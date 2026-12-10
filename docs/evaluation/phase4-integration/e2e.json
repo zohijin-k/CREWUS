@@ -1,0 +1,258 @@
+{
+  "kind": "phase4_vertical_slice",
+  "data": "synthetic demo season, virtual clock (origin demo_replay); no real match or athlete",
+  "model_calls": 0,
+  "api_cost_usd": 0,
+  "checks": {
+    "A_analysis_matches_independent_recount": true,
+    "A_no_composite_or_ranking_fields": true,
+    "A_unmeasured_stays_unmeasured": true,
+    "E_player_cannot_read_another_player": true,
+    "E_player_cannot_open_squad_graph": true,
+    "E_other_team_sees_no_player": true,
+    "E_player_cannot_change_records": true,
+    "E_coach_cannot_change_unassigned_player": true,
+    "E_player_never_gets_a_two_person_group_line": true,
+    "B_version_changes_at_once": true,
+    "B_other_player_version_unchanged": true,
+    "B_routine_recorded_the_recalculation": true,
+    "B_graph_values_recalculated": true,
+    "B_recalculation_record_kept": true,
+    "B_same_version_not_recomputed": true,
+    "C_briefing_announced_before_it_is_due": true,
+    "C_routines_ran_without_a_request": true,
+    "C_rerun_creates_nothing": true,
+    "C_double_submit_is_one_match": true,
+    "C_briefing_ready_on_home": true,
+    "D_same_position_material_differs": true,
+    "D_director_and_coach_sources_both_used": true,
+    "D_private_note_never_used": true,
+    "E_player_home_shows_nothing_unapproved": true,
+    "E_delivery_before_approval_blocked": true,
+    "E_coach_cannot_approve": true,
+    "E_delivered_once": true,
+    "E_player_home_shows_approved_briefing": true,
+    "E_other_player_still_waiting": true,
+    "F_new_match_is_a_new_graph_point": true,
+    "F_untranslated_task_not_delivered": true,
+    "F_training_task_delivered": true,
+    "F_result_creates_one_followup": true,
+    "F_result_changes_next_preparation": true,
+    "F_one_record_across_five_domains": true,
+    "F_result_event_in_the_record": true,
+    "C_chat_answers_from_stored_analysis": true,
+    "C_repeated_question_is_not_new_work": true,
+    "C_forwarded_question_created_once": true,
+    "C_no_failed_or_stuck_job": true,
+    "C_same_record_after_restart": true,
+    "C_restart_repeats_no_work": true
+  },
+  "passed": true,
+  "notes": {
+    "A": {
+      "figures_compared": 21,
+      "mismatches": []
+    },
+    "D": {
+      "sources": {
+        "player": [
+          "coach",
+          "director",
+          "goal",
+          "record"
+        ],
+        "player2": [
+          "coach",
+          "director",
+          "record"
+        ]
+      },
+      "focus": {
+        "player": "reception_positive_rate",
+        "player2": "attack_efficiency"
+      }
+    },
+    "F": {
+      "domains": [
+        {
+          "domain": "match_prep",
+          "ko": "경기 준비",
+          "work_items": 5
+        },
+        {
+          "domain": "live_support",
+          "ko": "실시간 경기 지원",
+          "work_items": 1
+        },
+        {
+          "domain": "post_match",
+          "ko": "경기 사후 분석",
+          "work_items": 1
+        },
+        {
+          "domain": "training",
+          "ko": "훈련 설계 및 관리",
+          "work_items": 3
+        },
+        {
+          "domain": "player_management",
+          "ko": "선수 개인 매니징",
+          "work_items": 1
+        },
+        {
+          "domain": "team_operations",
+          "ko": "팀 운영 지원",
+          "work_items": 0
+        }
+      ],
+      "steps": 33
+    },
+    "C": {
+      "jobs": 14,
+      "job_states": {
+        "done": 13,
+        "pending": 1
+      },
+      "work_items": 17
+    }
+  },
+  "latency": {
+    "http_calls": 79,
+    "median_ms": 4.39,
+    "p95_ms": 13.79,
+    "max_ms": 35.95,
+    "by_route": {
+      "GET /api/chat": {
+        "calls": 1,
+        "median_ms": 2.6,
+        "max_ms": 2.6
+      },
+      "GET /api/clock": {
+        "calls": 1,
+        "median_ms": 2.64,
+        "max_ms": 2.64
+      },
+      "GET /api/home": {
+        "calls": 5,
+        "median_ms": 6.55,
+        "max_ms": 7.27
+      },
+      "GET /api/matches/*/timeline": {
+        "calls": 1,
+        "median_ms": 5.85,
+        "max_ms": 5.85
+      },
+      "GET /api/schedule": {
+        "calls": 1,
+        "median_ms": 3.6,
+        "max_ms": 3.6
+      },
+      "GET /api/skills": {
+        "calls": 7,
+        "median_ms": 7.84,
+        "max_ms": 8.44
+      },
+      "GET /api/skills-version": {
+        "calls": 2,
+        "median_ms": 3.77,
+        "max_ms": 3.92
+      },
+      "GET /api/skills-version/*": {
+        "calls": 2,
+        "median_ms": 4.47,
+        "max_ms": 4.73
+      },
+      "GET /api/skills/*": {
+        "calls": 3,
+        "median_ms": 5.56,
+        "max_ms": 10.98
+      },
+      "GET /api/squad": {
+        "calls": 2,
+        "median_ms": 9.19,
+        "max_ms": 14.99
+      },
+      "GET /api/work": {
+        "calls": 7,
+        "median_ms": 5.73,
+        "max_ms": 7.59
+      },
+      "GET /api/work/*": {
+        "calls": 3,
+        "median_ms": 3.21,
+        "max_ms": 5.2
+      },
+      "POST /api/*": {
+        "calls": 7,
+        "median_ms": 3.74,
+        "max_ms": 7.19
+      },
+      "POST /api/chat": {
+        "calls": 4,
+        "median_ms": 4.21,
+        "max_ms": 5.04
+      },
+      "POST /api/clock/advance": {
+        "calls": 3,
+        "median_ms": 13.79,
+        "max_ms": 16.81
+      },
+      "POST /api/matches": {
+        "calls": 2,
+        "median_ms": 3.1,
+        "max_ms": 3.7
+      },
+      "POST /api/matches/status": {
+        "calls": 2,
+        "median_ms": 4.13,
+        "max_ms": 4.38
+      },
+      "POST /api/routines/run": {
+        "calls": 8,
+        "median_ms": 4.31,
+        "max_ms": 35.95
+      },
+      "POST /api/stats": {
+        "calls": 1,
+        "median_ms": 4.23,
+        "max_ms": 4.23
+      },
+      "POST /api/stats/correct": {
+        "calls": 3,
+        "median_ms": 2.99,
+        "max_ms": 3.28
+      },
+      "POST /api/work/ack": {
+        "calls": 1,
+        "median_ms": 3.63,
+        "max_ms": 3.63
+      },
+      "POST /api/work/deliver": {
+        "calls": 5,
+        "median_ms": 3.67,
+        "max_ms": 6.89
+      },
+      "POST /api/work/outcome": {
+        "calls": 1,
+        "median_ms": 3.61,
+        "max_ms": 3.61
+      },
+      "POST /api/work/review": {
+        "calls": 5,
+        "median_ms": 4.01,
+        "max_ms": 5.72
+      },
+      "POST /api/work/revise": {
+        "calls": 1,
+        "median_ms": 4.08,
+        "max_ms": 4.08
+      },
+      "POST /api/work/revoke": {
+        "calls": 1,
+        "median_ms": 4.39,
+        "max_ms": 4.39
+      }
+    },
+    "machine": "Apple M2, 16 GB, loopback, single process"
+  }
+}

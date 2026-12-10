@@ -1,0 +1,86 @@
+{
+  "generator": "deterministic_template_v1",
+  "data": "synthetic demo season; no real athlete",
+  "model_calls": 0,
+  "A_same_position": {
+    "position": [
+      "OH",
+      "OH"
+    ],
+    "focus": [
+      {
+        "metric": "reception_positive_rate",
+        "reason": "approved_goal",
+        "skill": "리시브"
+      },
+      {
+        "metric": "attack_efficiency",
+        "reason": "largest_measured_decline",
+        "skill": "공격"
+      }
+    ],
+    "conclusions": [
+      "상대 D전 준비 — 리시브 효율(정확+양호) 중심",
+      "상대 D전 준비 — 공격 효율 중심"
+    ],
+    "points": [
+      [
+        "목표 · 리시브 효율 55% 이상 회복 — 리시브 효율(정확+양호): 지난 경기 36.0% (9/25), 이전 58.0% (29/50)",
+        "리시브·수비 코치: 선수 A는 플로터 서브에 반응이 늦다. 준비 자세를 반 박자 빨리 잡는다.",
+        "상대 메모(상대 D): 상대 D는 짧은 플로터 서브로 OH 앞 공간을 노린다."
+      ],
+      [
+        "공격 효율: 지난 경기 -4.2% (-1/24), 이전 40.0% (18/45)",
+        "공격 코치: 선수 B는 블로커 손을 보고 터치아웃과 연타를 섞는다. 강타만 고집하지 않는다.",
+        "상대 메모(상대 D): 상대 D는 짧은 플로터 서브로 OH 앞 공간을 노린다."
+      ]
+    ],
+    "knowledge_used": [
+      [
+        "demo-k-00",
+        "demo-k-01",
+        "demo-k-02",
+        "demo-k-03",
+        "demo-k-05"
+      ],
+      [
+        "demo-k-00",
+        "demo-k-01",
+        "demo-k-02",
+        "demo-k-04",
+        "demo-k-05"
+      ]
+    ],
+    "point_jaccard": 0.2,
+    "knowledge_jaccard": 0.667,
+    "metrics_equal_engine": [
+      true,
+      true
+    ],
+    "pass": true
+  },
+  "C_privacy_and_conflicts": {
+    "private_note_in_any_material": false,
+    "conflicts_opened": 3,
+    "conflicting_item_used": false,
+    "excluded_count_player_A": 4,
+    "pass": true
+  },
+  "B_different_director_knowledge_same_player": {
+    "player": "player3",
+    "points": [
+      [
+        "감독: 리시브가 흔들리면 서브 공략보다 첫 패스 안정에 먼저 집중한다.",
+        "상대 메모(상대 D): 상대 D는 짧은 플로터 서브로 OH 앞 공간을 노린다."
+      ],
+      [
+        "감독: 리시브는 완벽보다 높이. 공을 띄우면 세터가 해결한다.",
+        "상대 메모(상대 D): 상대 D는 강한 점프 서브로 리베로 쪽을 피한다."
+      ]
+    ],
+    "point_jaccard": 0.0,
+    "metrics_identical": true,
+    "pass": true
+  },
+  "passed": true
+}

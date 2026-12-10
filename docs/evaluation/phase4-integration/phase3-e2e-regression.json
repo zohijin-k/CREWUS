@@ -1,0 +1,448 @@
+{
+  "kind": "phase3_vertical_slice",
+  "data": "synthetic demo season, virtual clock (origin demo_replay); no real match or athlete",
+  "model_calls": 0,
+  "api_cost_usd": 0,
+  "checks": {
+    "delivery_before_approval_blocked": true,
+    "coach_cannot_approve": true,
+    "delivered_once": true,
+    "second_delivery_is_duplicate": true,
+    "other_player_inbox_empty": true,
+    "player_ack": true,
+    "stats_entry": true,
+    "training_task_delivered": true,
+    "outcome_recorded": true,
+    "connected": true,
+    "same_after_restart": true
+  },
+  "passed": true,
+  "chain": {
+    "prep_delivered": true,
+    "prep_acknowledged": true,
+    "postmatch": true,
+    "training_task_delivered": true,
+    "outcome_recorded": true
+  },
+  "deliveries": 2,
+  "steps": [
+    {
+      "at": 1797000000.0,
+      "stage": "trigger",
+      "kind": "match_scheduled",
+      "ko": "경기 일정 등록",
+      "origin": "demo_replay"
+    },
+    {
+      "at": 1797000000.0,
+      "stage": "job",
+      "routine": "opponent_check",
+      "label": "상대 자료 확인",
+      "state": "done",
+      "due_at": 1797000000.0
+    },
+    {
+      "at": 1797000000.0,
+      "stage": "work_version",
+      "work_id": "work-eb6e5a15b1c2",
+      "routine": "opponent_check",
+      "player_id": null,
+      "version": 1,
+      "actor_id": "crewus",
+      "reason": "CREWUS 초안"
+    },
+    {
+      "at": 1797172800.0,
+      "stage": "job",
+      "routine": "player_prep",
+      "label": "선수별 준비 자료",
+      "state": "done",
+      "due_at": 1797172800.0
+    },
+    {
+      "at": 1797172800.0,
+      "stage": "job",
+      "routine": "prematch_brief",
+      "label": "감독 경기 전 브리핑",
+      "state": "done",
+      "due_at": 1797172800.0
+    },
+    {
+      "at": 1797172800.0,
+      "stage": "work_version",
+      "work_id": "work-b749f29a52cb",
+      "routine": "player_prep",
+      "player_id": "player",
+      "version": 1,
+      "actor_id": "crewus",
+      "reason": "CREWUS 초안"
+    },
+    {
+      "at": 1797172800.0,
+      "stage": "work_version",
+      "work_id": "work-1a43aeae4c7c",
+      "routine": "player_prep",
+      "player_id": "player2",
+      "version": 1,
+      "actor_id": "crewus",
+      "reason": "CREWUS 초안"
+    },
+    {
+      "at": 1797172800.0,
+      "stage": "work_version",
+      "work_id": "work-da4f5ae8c53d",
+      "routine": "player_prep",
+      "player_id": "player3",
+      "version": 1,
+      "actor_id": "crewus",
+      "reason": "CREWUS 초안"
+    },
+    {
+      "at": 1797172800.0,
+      "stage": "work_version",
+      "work_id": "work-d382541a5718",
+      "routine": "prematch_brief",
+      "player_id": null,
+      "version": 1,
+      "actor_id": "crewus",
+      "reason": "CREWUS 초안"
+    },
+    {
+      "at": 1797172800.0,
+      "stage": "review",
+      "work_id": "work-b749f29a52cb",
+      "routine": "player_prep",
+      "player_id": "player",
+      "version": 1,
+      "decision": "approved"
+    },
+    {
+      "at": 1797172800.0,
+      "stage": "delivered",
+      "work_id": "work-b749f29a52cb",
+      "routine": "player_prep",
+      "player_id": "player",
+      "version": 1
+    },
+    {
+      "at": 1797172800.0,
+      "stage": "player_response",
+      "work_id": "work-b749f29a52cb",
+      "routine": "player_prep",
+      "player_id": "player",
+      "version": 1
+    },
+    {
+      "at": 1797259200.0,
+      "stage": "trigger",
+      "kind": "match_ended",
+      "ko": "경기 종료",
+      "origin": "demo_replay"
+    },
+    {
+      "at": 1797259200.0,
+      "stage": "trigger",
+      "kind": "match_started",
+      "ko": "경기 시작",
+      "origin": "demo_replay"
+    },
+    {
+      "at": 1797259200.0,
+      "stage": "trigger",
+      "kind": "work_outcome_recorded",
+      "ko": "훈련 결과 기록",
+      "origin": "demo_replay",
+      "work_id": "work-d31108870dce"
+    },
+    {
+      "at": 1797259200.0,
+      "stage": "job",
+      "routine": "live_window",
+      "label": "경기 중 변화 근거 준비",
+      "state": "done",
+      "due_at": 1797259200.0
+    },
+    {
+      "at": 1797259200.0,
+      "stage": "job",
+      "routine": "postmatch_review",
+      "label": "경기 사후 분석",
+      "state": "done",
+      "due_at": 1797259200.0
+    },
+    {
+      "at": 1797259200.0,
+      "stage": "job",
+      "routine": "skill_refresh",
+      "label": "선수 기량 갱신",
+      "state": "done",
+      "due_at": 1797259200.0
+    },
+    {
+      "at": 1797259200.0,
+      "stage": "job",
+      "routine": "training_plan",
+      "label": "다음 훈련 개선안",
+      "state": "done",
+      "due_at": 1797259200.0
+    },
+    {
+      "at": 1797259200.0,
+      "stage": "job",
+      "routine": "outcome_followup",
+      "label": "훈련 결과 반영",
+      "state": "pending",
+      "due_at": 1797259200.0,
+      "work_id": "work-d31108870dce"
+    },
+    {
+      "at": 1797259200.0,
+      "stage": "work_version",
+      "work_id": "work-9b1bf8a61b4f",
+      "routine": "live_window",
+      "player_id": null,
+      "version": 1,
+      "actor_id": "crewus",
+      "reason": "CREWUS 초안"
+    },
+    {
+      "at": 1797259200.0,
+      "stage": "work_version",
+      "work_id": "work-4728b02cc15d",
+      "routine": "postmatch_review",
+      "player_id": null,
+      "version": 1,
+      "actor_id": "crewus",
+      "reason": "CREWUS 초안"
+    },
+    {
+      "at": 1797259200.0,
+      "stage": "work_version",
+      "work_id": "work-1e1e57c5f843",
+      "routine": "training_plan",
+      "player_id": null,
+      "version": 1,
+      "actor_id": "crewus",
+      "reason": "CREWUS 초안"
+    },
+    {
+      "at": 1797259200.0,
+      "stage": "work_version",
+      "work_id": "work-d31108870dce",
+      "routine": "training_task",
+      "player_id": "player",
+      "version": 1,
+      "actor_id": "crewus",
+      "reason": "CREWUS 초안"
+    },
+    {
+      "at": 1797259200.0,
+      "stage": "work_version",
+      "work_id": "work-df029a8692f7",
+      "routine": "training_task",
+      "player_id": "player2",
+      "version": 1,
+      "actor_id": "crewus",
+      "reason": "CREWUS 초안"
+    },
+    {
+      "at": 1797259200.0,
+      "stage": "review",
+      "work_id": "work-1e1e57c5f843",
+      "routine": "training_plan",
+      "player_id": null,
+      "version": 1,
+      "decision": "approved"
+    },
+    {
+      "at": 1797259200.0,
+      "stage": "review",
+      "work_id": "work-d31108870dce",
+      "routine": "training_task",
+      "player_id": "player",
+      "version": 1,
+      "decision": "approved"
+    },
+    {
+      "at": 1797259200.0,
+      "stage": "delivered",
+      "work_id": "work-d31108870dce",
+      "routine": "training_task",
+      "player_id": "player",
+      "version": 1
+    },
+    {
+      "at": 1797259200.0,
+      "stage": "player_response",
+      "work_id": "work-d31108870dce",
+      "routine": "training_task",
+      "player_id": "player",
+      "version": 1
+    },
+    {
+      "at": 1797259200.0,
+      "stage": "outcome",
+      "work_id": "work-d31108870dce",
+      "routine": "training_task",
+      "player_id": "player",
+      "outcome": "done"
+    }
+  ],
+  "http_calls": [
+    {
+      "path": "/api/demo-login",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/api/demo-login",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/api/demo-login",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/api/demo-login",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/api/routines/run",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/api/clock/advance",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/api/work",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/work/deliver",
+      "method": "POST",
+      "status": 400
+    },
+    {
+      "path": "/api/work/review",
+      "method": "POST",
+      "status": 403
+    },
+    {
+      "path": "/api/work/review",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/api/work/deliver",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/api/work/deliver",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/api/team-inbox",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/work/ack",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/api/clock/advance",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/api/matches/status",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/api/matches/status",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/api/stats",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/api/routines/run",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/api/work",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/work/review",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/api/work",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/work/review",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/api/work/deliver",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/api/work/ack",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/api/clock",
+      "method": "GET",
+      "status": 200
+    },
+    {
+      "path": "/api/trainings",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/api/trainings/end",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/api/routines/run",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/api/work/outcome",
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "path": "/api/matches/demo-match-next/timeline",
+      "method": "GET",
+      "status": 200
+    }
+  ]
+}
