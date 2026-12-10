@@ -5,6 +5,7 @@ No language model is involved in these tests except the declared v3 contract uni
 """
 import json
 import tempfile
+import time
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -138,8 +139,8 @@ class RoutineTests(Base):
 
     def test_same_schedule_request_is_idempotent(self):
         now = self.t.clock(self.tok['director'])['now']
-        a = self.t.schedule_match(self.tok['director'], '상대 E', now + 86400 * 5, idem_key='req-1')
-        b = self.t.schedule_match(self.tok['director'], '상대 E', now + 86400 * 5, idem_key='req-1')
+        a = self.t.schedule_match(self.tok['director'], '상대 E', now + 86400 * 5, request_id='req-00000001')
+        b = self.t.schedule_match(self.tok['director'], '상대 E', now + 86400 * 5, request_id='req-00000001')
         self.assertEqual((a['match_id'], b['duplicate']), (b['match_id'], True))
         jobs = self.wf.db.execute('SELECT COUNT(*) FROM tm_job WHERE subject_id=?', (a['match_id'],)).fetchone()[0]
         self.assertEqual(jobs, 4)
@@ -152,11 +153,12 @@ class RoutineTests(Base):
         self.wf = Workflow(self.path)
         self.t = TeamOps(self.wf)
         self.assertEqual(self.t.run_team('demo-team', now)['ran'], [])  # lease still valid: not run twice
-        later = now + 400
-        out = self.t.run_team('demo-team', later)
+        self.assertEqual(self.t.run_team('demo-team', now + 86400)['ran'], [])  # moving the virtual clock never expires a lease
+        later = time.time() + 400  # leases use wall-clock time
+        out = self.t.run_team('demo-team', now, wall=later)
         self.assertEqual([r['routine'] for r in out['ran']], ['opponent_check'])
         self.assertEqual(self.wf.db.execute("SELECT COUNT(*) FROM tm_work WHERE routine='opponent_check'").fetchone()[0], 1)
-        self.assertEqual(self.t.run_team('demo-team', later + 400)['ran'], [])
+        self.assertEqual(self.t.run_team('demo-team', now, wall=later + 400)['ran'], [])
 
     def test_failing_handler_is_retried_then_failed_visibly(self):
         with patch.object(TeamOps, '_r_opponent_check', side_effect=RuntimeError('boom')):
@@ -295,9 +297,10 @@ class TeamIntelligenceTests(Base):
         self.approve(w)
         self.t.update_knowledge(self.tok['coach'], 'demo-k-03', text='선수 A: 플로터 서브에는 한 발 뒤에서 준비한다.')
         w = self.t.get_work(d, w['work_id'])
-        with self.assertRaises(ValueError):
-            self.t.deliver_work(d, w['work_id'], w['version'], w['payload_hash'])  # inputs changed
-        self.t.run_due(d)
+        out = self.t.deliver_work(d, w['work_id'], w['version'], w['payload_hash'])  # inputs changed: regenerated, not delivered
+        self.assertEqual((out['delivered'], out['regenerated']), (False, True))
+        self.assertEqual(self.deliveries(), 0)
+        self.t.run_due(d)  # the routine finds nothing more to do
         w2 = self.t.get_work(d, w['work_id'])
         self.assertEqual((w2['state'], w2['version']), ('draft', w['version'] + 1))
         self.assertIn('한 발 뒤에서', json.dumps(w2['payload'], ensure_ascii=False))
@@ -557,3 +560,105 @@ class SafeHoldTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class ReviewFindingRegressionTests(Base):
+    """Defects found by the independent Phase 3 review, each reproduced before the fix."""
+
+    def test_other_match_final_does_not_strand_an_approved_prep(self):
+        d = self.tok['director']
+        w = self.approve(self.prep_ready()['player'])
+        now = self.t.clock(d)['now']
+        m2 = self.t.schedule_match(d, '연습 상대', now + 3600)['match_id']
+        self.t.set_match_status(d, m2, 'final')
+        self.t.add_stats(self.tok['coach'], [{'player_id': 'player', 'match_id': m2, 'skill': 'reception', 'outcome': 'error', 'count': 6}])
+        out = self.t.deliver_work(d, w['work_id'], w['version'], w['payload_hash'])
+        w2 = self.t.get_work(d, w['work_id'])
+        if out.get('regenerated') or w2['version'] != w['version']:
+            w2 = self.approve(w2)
+            self.assertTrue(self.t.deliver_work(d, w2['work_id'], w2['version'], w2['payload_hash'])['delivered'])
+        else:
+            self.assertTrue(out['delivered'])
+
+    def test_new_match_after_cancel_or_reschedule_is_not_a_duplicate(self):
+        d = self.tok['director']
+        t0 = self.t.clock(d)['now'] + 86400 * 6
+        a = self.t.schedule_match(d, 'Y', t0)
+        self.t.cancel_match(d, a['match_id'], '사정')
+        b = self.t.schedule_match(d, 'Y', t0)
+        self.assertNotEqual(a['match_id'], b['match_id'])
+        self.assertFalse(b['duplicate'])
+
+    def test_reschedule_keeps_opponent_check_and_cancels_old_brief(self):
+        d = self.tok['director']
+        self.t.reschedule_match(d, 'demo-match-next', self.t.clock(d)['now'] + 86400 * 5)
+        self.t.advance_clock(d, 24 * 6)
+        works = self.t.list_work(d)
+        self.assertEqual(len([w for w in works if w['routine'] == 'opponent_check']), 1)
+        live_briefs = [w for w in works if w['routine'] == 'prematch_brief' and w['state'] != 'cancelled']
+        self.assertEqual(len(live_briefs), 1)
+
+    def test_conflict_history_kept_and_wording_fix_does_not_reopen(self):
+        d, c, c2 = self.tok['director'], self.tok['coach'], self.tok['coach2']
+        a = self.t.add_knowledge(c, kind='coaching_method', text='서브는 강하게', scope_type='position', scope_id='OH', topic='serve', stance='emphasize')
+        b = self.t.add_knowledge(c2, kind='coaching_method', text='서브는 안전하게', scope_type='position', scope_id='OH', topic='serve', stance='avoid')
+        cid = b['conflicts'][0]
+        self.t.resolve_conflict(d, cid, 'both')
+        self.t.update_knowledge(c, a['knowledge_id'], text='서브는 강하게 (오타 수정)')
+        conflicts = self.t.list_knowledge(d)['conflicts']
+        self.assertEqual([x['resolution'] for x in conflicts if x['conflict_id'] == cid], ['kept:both'])
+        self.assertFalse(any(x['status'] == 'open' for x in conflicts))
+        self.t.update_knowledge(c, a['knowledge_id'], topic='serve', stance='limit')  # a changed directive is re-evaluated
+        self.t.archive_knowledge(c2, b['knowledge_id'])
+        orphan = [w for w in self.t.list_work(d) if w['routine'] == 'knowledge_conflict' and w['state'] == 'draft']
+        self.assertEqual(orphan, [])
+        with self.assertRaises(ValueError):
+            w = next(w for w in self.t.list_work(d) if w['routine'] == 'knowledge_conflict')
+            self.t.review_work(d, w['work_id'], w['version'], w['payload_hash'], 'approved')
+
+    def test_one_notice_per_delivered_version(self):
+        d = self.tok['director']
+        w = self.approve(self.prep_ready()['player3'])
+        self.t.deliver_work(d, w['work_id'], w['version'], w['payload_hash'])
+        for text in ('C 메모', 'B 메모 1', 'B 메모 2'):
+            target = 'player3' if text.startswith('C') else 'player2'
+            coach = self.tok['coach'] if target == 'player3' else self.tok['coach2']
+            self.t.add_knowledge(coach, kind='player_note', text=text, scope_type='player', scope_id=target)
+            self.t.run_due(d)
+        notices = [x for x in self.t.list_work(d) if x['routine'] == 'prep_review' and x['player_id'] == 'player3']
+        self.assertEqual(len(notices), 1)
+
+    def test_coach_cannot_close_an_undelivered_player_item(self):
+        w = self.approve(self.prep_ready()['player'])
+        with self.assertRaises(ValueError):
+            self.t.record_outcome(self.tok['coach'], w['work_id'], 'no_longer_needed', 'x')
+
+    def test_rejected_plan_cancels_its_tasks(self):
+        d = self.tok['director']
+        self.prep_ready()
+        self.t.advance_clock(d, 24)
+        self.t.set_match_status(d, 'demo-match-next', 'final')
+        self.t.run_due(d)
+        plan = next(w for w in self.t.list_work(d) if w['routine'] == 'training_plan')
+        plan = self.approve(plan)
+        self.t.revoke_approval(d, plan['work_id'], plan['version'], plan['payload_hash'], '다시')
+        tasks = [w for w in self.t.list_work(d) if w['routine'] == 'training_task']
+        self.assertTrue(tasks)
+        self.assertEqual({w['state'] for w in tasks}, {'cancelled'})
+
+    def test_correction_cannot_create_a_second_active_line(self):
+        rid = self.wf.db.execute("SELECT record_id FROM tm_stat WHERE player_id='player' AND match_id='demo-match-3' AND skill='reception' AND outcome='positive'").fetchone()[0]
+        with self.assertRaises(ValueError):
+            self.t.correct_stat(self.tok['coach'], rid, 5, '분류 오류', outcome='perfect')
+
+    def test_double_submit_with_request_id_creates_one_item(self):
+        c = self.tok['coach']
+        now = self.t.clock(c)['now']
+        a = self.t.add_training(c, now + 3600, now + 7200, '서브', request_id='req-train-01')
+        b = self.t.add_training(c, now + 3600, now + 7200, '서브', request_id='req-train-01')
+        self.assertEqual((a['session_id'], b['duplicate']), (b['session_id'], True))
+        k1 = self.t.add_knowledge(c, kind='coaching_method', text='x', request_id='req-know-001')
+        k2 = self.t.add_knowledge(c, kind='coaching_method', text='x', request_id='req-know-001')
+        self.assertEqual(k1['knowledge_id'], k2['knowledge_id'])
+        with self.assertRaises(ValueError):
+            self.t.add_training(c, float('nan'), now, 'x')

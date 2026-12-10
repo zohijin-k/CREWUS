@@ -39,11 +39,12 @@ TRIGGERS = {
     # Order matters for equal due times: player material is prepared before the director brief summarizes it.
     'match_scheduled': [('opponent_check', 'now', 0), ('player_prep', 'start', -24 * HOUR), ('prematch_brief', 'start', -24 * HOUR),
                         ('live_window', 'start', 0)],
-    'match_rescheduled': [('schedule_change', 'now', 0), ('player_prep', 'start', -24 * HOUR), ('prematch_brief', 'start', -24 * HOUR),
+    'match_rescheduled': [('schedule_change', 'now', 0), ('opponent_check', 'now', 0), ('player_prep', 'start', -24 * HOUR), ('prematch_brief', 'start', -24 * HOUR),
                           ('live_window', 'start', 0)],
     'match_cancelled': [('schedule_change', 'now', 0)],
     'match_started': [('live_window', 'now', 0)],
-    'match_ended': [('postmatch_review', 'now', 0), ('training_plan', 'now', 0)],
+    # A final match changes the records behind other matches' preparation, so preps are re-checked too.
+    'match_ended': [('postmatch_review', 'now', 0), ('training_plan', 'now', 0), ('skill_refresh', 'now', 0)],
     'stats_updated': [('skill_refresh', 'now', 0)],
     'video_registered': [('video_intake', 'now', 0)],
     'coach_feedback_changed': [('prep_review', 'now', 0)],

@@ -18,6 +18,7 @@ from __future__ import annotations
 import csv
 import io
 import json
+import math
 import secrets
 import time
 from hashlib import sha256
@@ -58,6 +59,18 @@ def _id(prefix):
     return f'{prefix}-{secrets.token_hex(6)}'
 
 
+def _time(value, label='time'):
+    if type(value) not in (int, float) or not math.isfinite(value):
+        raise ValueError(f'invalid {label}')
+    return float(value)
+
+
+def _ref(value, label='id'):
+    if not isinstance(value, str) or not value or len(value) > 120:
+        raise ValueError(f'invalid {label}')
+    return value
+
+
 class TeamOps:
     def __init__(self, wf):
         self.wf, self.db = wf, wf.db
@@ -91,9 +104,11 @@ class TeamOps:
                 PRIMARY KEY(team_id,knowledge_id));
             CREATE TABLE IF NOT EXISTS tm_knowledge_version(team_id TEXT,knowledge_id TEXT,version INTEGER,body TEXT NOT NULL,actor_id TEXT NOT NULL,
                 change TEXT NOT NULL,at REAL NOT NULL,PRIMARY KEY(team_id,knowledge_id,version,change));
-            CREATE TABLE IF NOT EXISTS tm_conflict(team_id TEXT,conflict_id TEXT,a_id TEXT NOT NULL,b_id TEXT NOT NULL,topic TEXT NOT NULL,
+            CREATE TABLE IF NOT EXISTS tm_knowledge_conflict(team_id TEXT,conflict_id TEXT,a_id TEXT NOT NULL,b_id TEXT NOT NULL,topic TEXT NOT NULL,
                 status TEXT NOT NULL CHECK(status IN ('open','resolved')),resolution TEXT,resolved_by TEXT,created_at REAL NOT NULL,resolved_at REAL,
-                PRIMARY KEY(team_id,conflict_id),UNIQUE(team_id,a_id,b_id));
+                PRIMARY KEY(team_id,conflict_id));
+            CREATE TABLE IF NOT EXISTS tm_request(team_id TEXT,request_id TEXT,actor_id TEXT NOT NULL,kind TEXT NOT NULL,result TEXT NOT NULL,
+                created_at REAL NOT NULL,PRIMARY KEY(team_id,request_id));
             CREATE TABLE IF NOT EXISTS tm_goal(team_id TEXT,goal_id TEXT,player_id TEXT NOT NULL,metric TEXT,text TEXT NOT NULL,proposed_by TEXT NOT NULL,
                 status TEXT NOT NULL CHECK(status IN ('proposed','approved','rejected','archived')),decided_by TEXT,version INTEGER NOT NULL,
                 origin TEXT NOT NULL,created_at REAL NOT NULL,updated_at REAL NOT NULL,PRIMARY KEY(team_id,goal_id));
@@ -161,6 +176,24 @@ class TeamOps:
         if not person or person['role'] != 'player':
             raise KeyError('player not found')
         return person
+
+    def _replayed(self, team, person, request_id, kind):
+        """Client request id: a repeated submit (double click, retry) returns the first result instead of new work."""
+        if request_id is None:
+            return None
+        if not isinstance(request_id, str) or not 8 <= len(request_id) <= 80:
+            raise ValueError('invalid request id')
+        row = self.db.execute('SELECT * FROM tm_request WHERE team_id=? AND request_id=?', (team, request_id)).fetchone()
+        if row is None:
+            return None
+        if row['actor_id'] != person['actor_id'] or row['kind'] != kind:
+            raise ValueError('request id already used for another request')
+        return {**json.loads(row['result']), 'duplicate': True}
+
+    def _remember(self, team, person, request_id, kind, result):
+        if request_id is not None:
+            self.db.execute('INSERT INTO tm_request VALUES (?,?,?,?,?,?)', (team, request_id, person['actor_id'], kind, _j(result), self._now(team)))
+        return result
 
     def _can_write_player(self, person, player_id):
         if person['role'] == 'director':
@@ -259,30 +292,28 @@ class TeamOps:
         value['domain'] = ROUTINES[value['routine']][0]
         return value
 
-    def schedule_match(self, token, opponent, starts_at, venue='', *, idem_key=None):
+    def schedule_match(self, token, opponent, starts_at, venue='', *, request_id=None):
         opponent = _t(opponent, 'opponent', limit=80)
         venue = _t(venue, 'venue', limit=80, empty=True)
-        if type(starts_at) not in (int, float):
-            raise ValueError('invalid start time')
+        starts_at = _time(starts_at, 'start time')
         with self._tx():
             person = self._auth(token, ('director',))
             team = person['team_id']
+            replay = self._replayed(team, person, request_id, 'schedule_match')
+            if replay:
+                return replay
             now = self._now(team)
             if starts_at <= now:
                 raise ValueError('match must start in the future')
-            key = idem_key or digest(['match', team, opponent, starts_at])
-            prior = self.db.execute('SELECT subject_id FROM tm_trigger WHERE team_id=? AND idem_key=?', (team, key)).fetchone()
-            if prior:
-                return {'match_id': prior['subject_id'], 'duplicate': True}
             match_id = _id('match')
-            self.db.execute('INSERT INTO tm_match VALUES (?,?,?,?,?,?,?,?,?,?,?)', (team, match_id, opponent, float(starts_at), venue, 'scheduled', 1,
+            self.db.execute('INSERT INTO tm_match VALUES (?,?,?,?,?,?,?,?,?,?,?)', (team, match_id, opponent, starts_at, venue, 'scheduled', 1,
                                                                                   self._origin(team), person['actor_id'], now, now))
-            self._emit(team, person, 'match_scheduled', match_id, {'opponent': opponent, 'starts_at': starts_at, 'version': 1}, key)
-            return {'match_id': match_id, 'duplicate': False}
+            self._emit(team, person, 'match_scheduled', match_id, {'opponent': opponent, 'starts_at': starts_at, 'version': 1}, digest(['match', team, match_id]))
+            return self._remember(team, person, request_id, 'schedule_match', {'match_id': match_id, 'duplicate': False})
 
     def reschedule_match(self, token, match_id, starts_at):
-        if type(starts_at) not in (int, float):
-            raise ValueError('invalid start time')
+        starts_at = _time(starts_at, 'start time')
+        match_id = _ref(match_id, 'match id')
         with self._tx():
             person = self._auth(token, ('director',))
             team = person['team_id']
@@ -295,12 +326,18 @@ class TeamOps:
             version = match['version'] + 1
             self.db.execute('UPDATE tm_match SET starts_at=?,version=?,updated_at=? WHERE team_id=? AND match_id=?', (float(starts_at), version, now, team, match_id))
             cancelled = self._cancel_jobs(team, match_id)
+            # Briefs and live-support items are tied to the old time; they are cancelled and prepared again for the new version.
+            for row in self.db.execute("SELECT * FROM tm_work WHERE team_id=? AND match_id=? AND routine IN ('prematch_brief','live_window') AND state IN ('draft','approved','stale')",
+                                       (team, match_id)).fetchall():
+                self._review_row(team, row['work_id'], row['version'], row['payload_hash'], person['actor_id'], 'cancelled', '일정 변경: 새 일정으로 다시 준비')
+                self._set_work_state(team, row['work_id'], 'cancelled')
             self._emit(team, person, 'match_rescheduled', match_id, {'from': match['starts_at'], 'to': starts_at, 'version': version,
                                                                      'cancelled_jobs': cancelled}, digest(['reschedule', team, match_id, version]))
             return {'match_id': match_id, 'changed': True, 'version': version, 'cancelled_jobs': cancelled}
 
     def cancel_match(self, token, match_id, reason):
         reason = _t(reason, 'cancel reason', limit=300)
+        match_id = _ref(match_id, 'match id')
         with self._tx():
             person = self._auth(token, ('director',))
             team = person['team_id']
@@ -311,7 +348,7 @@ class TeamOps:
             self.db.execute("UPDATE tm_match SET status='cancelled',version=version+1,updated_at=? WHERE team_id=? AND match_id=?", (now, team, match_id))
             jobs = self._cancel_jobs(team, match_id)
             works = 0
-            for row in self.db.execute("SELECT * FROM tm_work WHERE team_id=? AND match_id=? AND state IN ('draft','approved','stale')", (team, match_id)).fetchall():
+            for row in self.db.execute("SELECT * FROM tm_work WHERE team_id=? AND (match_id=? OR subject_id=?) AND state IN ('draft','approved','stale')", (team, match_id, match_id)).fetchall():
                 self._review_row(team, row['work_id'], row['version'], row['payload_hash'], person['actor_id'], 'cancelled', '경기 취소: ' + reason)
                 self._set_work_state(team, row['work_id'], 'cancelled')
                 works += 1
@@ -322,6 +359,7 @@ class TeamOps:
     def set_match_status(self, token, match_id, status):
         if status not in ('live', 'final'):
             raise ValueError('invalid match status')
+        match_id = _ref(match_id, 'match id')
         with self._tx():
             person = self._auth(token, ('director',))
             team = person['team_id']
@@ -336,19 +374,24 @@ class TeamOps:
             self._emit(team, person, kind, match_id, {'version': match['version']}, digest([kind, team, match_id]))
             return {'match_id': match_id, 'status': status, 'duplicate': False}
 
-    def add_training(self, token, starts_at, ends_at, focus):
+    def add_training(self, token, starts_at, ends_at, focus, *, request_id=None):
         focus = _t(focus, 'training focus', limit=200)
-        if type(starts_at) not in (int, float) or type(ends_at) not in (int, float) or ends_at <= starts_at:
+        starts_at, ends_at = _time(starts_at, 'training time'), _time(ends_at, 'training time')
+        if ends_at <= starts_at:
             raise ValueError('invalid training time')
         with self._tx():
             person = self._auth(token, STAFF)
             team = person['team_id']
+            replay = self._replayed(team, person, request_id, 'add_training')
+            if replay:
+                return replay
             sid = _id('training')
-            self.db.execute('INSERT INTO tm_training VALUES (?,?,?,?,?,?,?,?)', (team, sid, float(starts_at), float(ends_at), focus, 'scheduled',
+            self.db.execute('INSERT INTO tm_training VALUES (?,?,?,?,?,?,?,?)', (team, sid, starts_at, ends_at, focus, 'scheduled',
                                                                                self._origin(team), person['actor_id']))
-            return {'session_id': sid}
+            return self._remember(team, person, request_id, 'add_training', {'session_id': sid, 'duplicate': False})
 
     def end_training(self, token, session_id):
+        session_id = _ref(session_id, 'session id')
         with self._tx():
             person = self._auth(token, STAFF)
             team = person['team_id']
@@ -363,7 +406,7 @@ class TeamOps:
             self._emit(team, person, 'training_ended', session_id, {'focus': row['focus']}, digest(['training_ended', team, session_id]))
             return {'session_id': session_id, 'duplicate': False}
 
-    def register_video(self, token, label, content_kind, rights_note, *, match_id=None, sha=None):
+    def register_video(self, token, label, content_kind, rights_note, *, match_id=None, sha=None, request_id=None):
         label = _t(label, 'video label', limit=120)
         rights_note = _t(rights_note, 'rights note', limit=300)
         if content_kind not in ('synthetic', 'consented'):
@@ -373,13 +416,16 @@ class TeamOps:
         with self._tx():
             person = self._auth(token, ('director',))
             team = person['team_id']
+            replay = self._replayed(team, person, request_id, 'register_video')
+            if replay:
+                return replay
             if match_id is not None:
-                self._match(team, match_id)
+                self._match(team, _ref(match_id, 'match id'))
             vid = _id('video')
             self.db.execute('INSERT INTO tm_video VALUES (?,?,?,?,?,?,?,?,?,?)', (team, vid, match_id, label, content_kind, sha, rights_note,
                                                                                  self._origin(team), person['actor_id'], self._now(team)))
             self._emit(team, person, 'video_registered', vid, {'match_id': match_id, 'content_kind': content_kind}, digest(['video', team, vid]))
-            return {'video_id': vid}
+            return self._remember(team, person, request_id, 'register_video', {'video_id': vid, 'duplicate': False})
 
     # ------------------------------------------------------------------ triggers & jobs
     def _emit(self, team, person, kind, subject_id, payload, idem_key):
@@ -407,25 +453,28 @@ class TeamOps:
                               (self._now(team), team, subject_id))
         return cur.rowcount
 
-    def recover(self, team, now=None):
-        """Restart recovery: a job whose lease expired while 'running' (crash) goes back to pending, or fails after MAX_ATTEMPTS."""
+    def recover(self, team, wall=None):
+        """Restart recovery: a job whose lease expired while 'running' (crash) goes back to pending, or fails after MAX_ATTEMPTS.
+        Leases use wall-clock time, so moving the virtual demo clock never expires a job another request is running."""
         with self._tx():
-            now = self._now(team) if now is None else now
-            rows = self.db.execute("SELECT * FROM tm_job WHERE team_id=? AND state='running' AND lease_until<?", (team, now)).fetchall()
+            wall = time.time() if wall is None else wall
+            now = self._now(team)
+            rows = self.db.execute("SELECT * FROM tm_job WHERE team_id=? AND state='running' AND lease_until<?", (team, wall)).fetchall()
             for r in rows:
                 state = 'failed' if r['attempts'] >= MAX_ATTEMPTS else 'pending'
                 self.db.execute('UPDATE tm_job SET state=?,lease_until=NULL,updated_at=?,result=? WHERE team_id=? AND job_id=?',
                                 (state, now, _j({'recovered_after_lease_expiry': True}), team, r['job_id']))
             return len(rows)
 
-    def _claim(self, team, now, limit=50):
+    def _claim(self, team, now, limit=50, wall=None):
+        wall = time.time() if wall is None else wall
         with self._tx():
             rows = self.db.execute("SELECT * FROM tm_job WHERE team_id=? AND state='pending' AND due_at<=? ORDER BY due_at,rowid LIMIT ?",
                                    (team, now, limit)).fetchall()
             claimed = []
             for r in rows:
                 cur = self.db.execute("UPDATE tm_job SET state='running',lease_until=?,attempts=attempts+1,updated_at=? WHERE team_id=? AND job_id=? AND state='pending'",
-                                      (now + LEASE_SECONDS, now, team, r['job_id']))
+                                      (wall + LEASE_SECONDS, now, team, r['job_id']))
                 if cur.rowcount == 1:
                     claimed.append(dict(r))
             return claimed
@@ -435,12 +484,12 @@ class TeamOps:
             person = self._auth(token, STAFF)
         return self.run_team(person['team_id'])
 
-    def run_team(self, team, now=None):
+    def run_team(self, team, now=None, wall=None):
         """Scheduler tick for one team. Each job's work and its completion commit atomically."""
         now = self._now(team) if now is None else now
-        self.recover(team, now)
+        self.recover(team, wall)
         done = []
-        for job in self._claim(team, now):
+        for job in self._claim(team, now, wall=wall):
             try:
                 with self._tx():
                     current = self.db.execute('SELECT state FROM tm_job WHERE team_id=? AND job_id=?', (team, job['job_id'])).fetchone()
@@ -580,11 +629,21 @@ class TeamOps:
             self._check_version(work, version, payload_hash)
             if work['state'] != 'draft':
                 raise ValueError('only a current draft can be reviewed')
+            if work['routine'] == 'knowledge_conflict':
+                raise ValueError('resolve a knowledge conflict by choosing which knowledge to keep')
             self._review_row(team, work_id, version, payload_hash, person['actor_id'], decision, reason)
             self._set_work_state(team, work_id, decision)
             if decision == 'approved' and work['routine'] == 'training_plan':
                 self._spawn_training_tasks(team, work)
+            elif work['routine'] == 'training_plan':
+                self._cancel_children(team, work_id, person['actor_id'], '훈련 개선안 ' + ('거절' if decision == 'rejected' else '취소'))
             return self._work_full(team, work_id)
+
+    def _cancel_children(self, team, plan_id, actor, reason):
+        for row in self.db.execute("SELECT * FROM tm_work WHERE team_id=? AND routine='training_task' AND subject_id=? AND state IN ('draft','approved','stale')",
+                                   (team, plan_id)).fetchall():
+            self._review_row(team, row['work_id'], row['version'], row['payload_hash'], actor, 'cancelled', reason)
+            self._set_work_state(team, row['work_id'], 'cancelled')
 
     def revoke_approval(self, token, work_id, version, payload_hash, reason):
         """Approval cancellation before delivery: the item returns to draft and needs a fresh approval."""
@@ -598,6 +657,8 @@ class TeamOps:
                 raise ValueError('only an approved, undelivered item can be revoked')
             self._review_row(team, work_id, version, payload_hash, person['actor_id'], 'revoked', reason)
             self._set_work_state(team, work_id, 'draft')
+            if work['routine'] == 'training_plan':
+                self._cancel_children(team, work_id, person['actor_id'], '훈련 개선안 승인 취소')
             return self._work_full(team, work_id)
 
     def _approved_exact(self, team, work):
@@ -621,9 +682,12 @@ class TeamOps:
                 match = self._match(team, work['match_id'])
                 if match['status'] != 'scheduled':
                     raise ValueError('match is no longer scheduled')
-                fresh = self._prep_payload(team, self._player(team, work['player_id']), match)['source_hash']
-                if fresh != work['payload'].get('source_hash'):
-                    raise ValueError('inputs changed since this version; run the routine to regenerate and re-approve')
+                fresh = self._prep_payload(team, self._player(team, work['player_id']), match)
+                if fresh['source_hash'] != work['payload'].get('source_hash'):
+                    # Inputs changed after approval: never deliver the old content; prepare a new draft that needs a new approval.
+                    new_version = self._regenerate_prep(team, work, fresh, person['actor_id'], '전달 직전 입력 변경 확인')
+                    return {'delivered': False, 'duplicate': False, 'regenerated': True, 'work_id': work_id, 'version': new_version,
+                            'reason': 'inputs changed since approval; a new draft version needs approval'}
             interp = work['payload'].get('interpreter')
             if interp and not (isinstance(interp.get('translation'), str) and interp['translation'].strip()):
                 raise ValueError('interpreter translation required before delivery')
@@ -688,8 +752,9 @@ class TeamOps:
             work = self._work(team, work_id)
             if not self._can_edit_work(person, work):
                 raise PermissionError('not authorized for this player')
-            if work['state'] not in ('approved', 'delivered', 'acknowledged'):
-                raise ValueError('outcome requires approved or delivered work')
+            allowed = ('delivered', 'acknowledged') if work['audience'] == 'player' else ('approved', 'delivered', 'acknowledged')
+            if work['state'] not in allowed:
+                raise ValueError('outcome requires delivered player work or approved staff work')
             if self.db.execute('SELECT 1 FROM tm_work_outcome WHERE team_id=? AND work_id=?', (team, work_id)).fetchone():
                 raise ValueError('outcome already recorded')
             self.db.execute('INSERT INTO tm_work_outcome VALUES (?,?,?,?,?,?)', (team, work_id, outcome, notes, person['actor_id'], self._now(team)))
@@ -782,6 +847,10 @@ class TeamOps:
             errors = record_errors(new)
             if errors:
                 raise ValueError('invalid correction: ' + ','.join(errors))
+            if new['outcome'] != old['outcome'] and self.db.execute(
+                    "SELECT 1 FROM tm_stat WHERE team_id=? AND player_id=? AND match_id=? AND skill=? AND outcome=? AND status='active'",
+                    (team, old['player_id'], old['match_id'], old['skill'], new['outcome'])).fetchone():
+                raise ValueError('a line for that outcome already exists; correct that line instead')
             rid = _id('stat')
             now = self._now(team)
             self.db.execute("UPDATE tm_stat SET status='superseded',superseded_by=?,correction_reason=? WHERE team_id=? AND record_id=?", (rid, reason, team, record_id))
@@ -830,7 +899,7 @@ class TeamOps:
     # ------------------------------------------------------------------ team intelligence
     def _knowledge(self, team, *, viewer=None):
         rows = [dict(r) for r in self.db.execute('SELECT * FROM tm_knowledge WHERE team_id=? ORDER BY created_at,knowledge_id', (team,))]
-        conflicted = {x for r in self.db.execute("SELECT a_id,b_id FROM tm_conflict WHERE team_id=? AND status='open'", (team,)) for x in (r['a_id'], r['b_id'])}
+        conflicted = {x for r in self.db.execute("SELECT a_id,b_id FROM tm_knowledge_conflict WHERE team_id=? AND status='open'", (team,)) for x in (r['a_id'], r['b_id'])}
         for r in rows:
             r['in_open_conflict'] = r['knowledge_id'] in conflicted
         if viewer is not None:
@@ -842,8 +911,8 @@ class TeamOps:
             raise ValueError('invalid scope')
         if persistence not in ('standing', 'one_time'):
             raise ValueError('invalid persistence')
-        if persistence == 'one_time' and scope_type != 'match':
-            raise ValueError('a one-time instruction must be scoped to one match')
+        if (persistence == 'one_time') != (scope_type == 'match'):
+            raise ValueError('a one-time instruction is scoped to exactly one match, and match-scoped knowledge is one-time')
         if scope_type == 'team':
             return 'team'
         scope_id = _t(scope_id, 'scope id', limit=80)
@@ -859,7 +928,8 @@ class TeamOps:
                 raise ValueError('match already closed')
         return scope_id
 
-    def add_knowledge(self, token, *, kind, text, scope_type='team', scope_id='team', persistence='standing', visibility='team_staff', topic=None, stance=None):
+    def add_knowledge(self, token, *, kind, text, scope_type='team', scope_id='team', persistence='standing', visibility='team_staff', topic=None, stance=None,
+                      request_id=None):
         if kind not in KNOWLEDGE_KINDS:
             raise ValueError('invalid knowledge kind')
         if visibility not in ('team_staff', 'private'):
@@ -872,6 +942,9 @@ class TeamOps:
             team = person['team_id']
             if kind in ('philosophy', 'team_principle') and person['role'] != 'director':
                 raise PermissionError('team philosophy and principles are written by the director')
+            replay = self._replayed(team, person, request_id, 'add_knowledge')
+            if replay:
+                return replay
             scope_id = self._validate_scope(team, person, scope_type, scope_id, persistence)
             kid = _id('k')
             now = self._now(team)
@@ -882,7 +955,19 @@ class TeamOps:
             conflicts = self._detect_conflicts(team, kid)
             if visibility == 'team_staff':
                 self._emit(team, person, 'coach_feedback_changed', kid, {'knowledge_id': kid, 'version': 1}, digest(['k', team, kid, 1]))
-            return {'knowledge_id': kid, 'conflicts': conflicts}
+            return self._remember(team, person, request_id, 'add_knowledge', {'knowledge_id': kid, 'conflicts': conflicts, 'duplicate': False})
+
+    def _close_conflicts(self, team, actor, knowledge_id, resolution, *, exclude=None):
+        """Close open conflicts that involve this item and complete their director review items (no orphaned drafts)."""
+        rows = self.db.execute("SELECT conflict_id FROM tm_knowledge_conflict WHERE team_id=? AND status='open' AND (a_id=? OR b_id=?) AND conflict_id<>?",
+                               (team, knowledge_id, knowledge_id, exclude or '')).fetchall()
+        for r in rows:
+            self.db.execute("UPDATE tm_knowledge_conflict SET status='resolved',resolution=?,resolved_by=?,resolved_at=? WHERE team_id=? AND conflict_id=?",
+                            (resolution, actor, self._now(team), team, r['conflict_id']))
+            for w in self.db.execute("SELECT * FROM tm_work WHERE team_id=? AND dedupe_key=? AND state='draft'", (team, f"conflict:{r['conflict_id']}")).fetchall():
+                self._review_row(team, w['work_id'], w['version'], w['payload_hash'], actor, 'cancelled', 'conflict closed: ' + resolution)
+                self._set_work_state(team, w['work_id'], 'completed')
+        return len(rows)
 
     def _knowledge_version(self, team, kid, actor, change):
         row = dict(self.db.execute('SELECT * FROM tm_knowledge WHERE team_id=? AND knowledge_id=?', (team, kid)).fetchone())
@@ -911,10 +996,11 @@ class TeamOps:
             self.db.execute('UPDATE tm_knowledge SET text=?,topic=?,stance=?,version=version+1,updated_at=? WHERE team_id=? AND knowledge_id=?',
                             (new_text, new_topic, new_stance, self._now(team), team, knowledge_id))
             self._knowledge_version(team, knowledge_id, person['actor_id'], 'updated')
-            # Stale conflicts are re-evaluated against the new version.
-            self.db.execute("UPDATE tm_conflict SET status='resolved',resolution='superseded_by_edit',resolved_by=?,resolved_at=? WHERE team_id=? AND status='open' AND (a_id=? OR b_id=?)",
-                            (person['actor_id'], self._now(team), team, knowledge_id, knowledge_id))
-            conflicts = self._detect_conflicts(team, knowledge_id)
+            conflicts = []
+            if (new_topic, new_stance) != (row['topic'], row['stance']):
+                # Only a changed directive is re-evaluated; a wording fix never reopens a decided conflict.
+                self._close_conflicts(team, person['actor_id'], knowledge_id, 'superseded_by_edit')
+                conflicts = self._detect_conflicts(team, knowledge_id)
             version = row['version'] + 1
             if row['visibility'] == 'team_staff':
                 self._emit(team, person, 'coach_feedback_changed', knowledge_id, {'knowledge_id': knowledge_id, 'version': version}, digest(['k', team, knowledge_id, version]))
@@ -948,8 +1034,7 @@ class TeamOps:
                 return {'knowledge_id': knowledge_id, 'duplicate': True}
             self.db.execute("UPDATE tm_knowledge SET status='archived',version=version+1,updated_at=? WHERE team_id=? AND knowledge_id=?", (self._now(team), team, knowledge_id))
             self._knowledge_version(team, knowledge_id, person['actor_id'], 'archived')
-            self.db.execute("UPDATE tm_conflict SET status='resolved',resolution='archived',resolved_by=?,resolved_at=? WHERE team_id=? AND status='open' AND (a_id=? OR b_id=?)",
-                            (person['actor_id'], self._now(team), team, knowledge_id, knowledge_id))
+            self._close_conflicts(team, person['actor_id'], knowledge_id, 'archived')
             if row['visibility'] == 'team_staff':
                 self._emit(team, person, 'coach_feedback_changed', knowledge_id, {'knowledge_id': knowledge_id, 'version': row['version'] + 1},
                            digest(['k', team, knowledge_id, row['version'] + 1]))
@@ -960,7 +1045,7 @@ class TeamOps:
             person = self._auth(token, STAFF)
             team = person['team_id']
             rows = self._knowledge(team, viewer=person['actor_id'])
-            conflicts = [dict(r) for r in self.db.execute('SELECT * FROM tm_conflict WHERE team_id=? ORDER BY created_at', (team,))]
+            conflicts = [dict(r) for r in self.db.execute('SELECT * FROM tm_knowledge_conflict WHERE team_id=? ORDER BY created_at', (team,))]
             return {'knowledge': rows, 'conflicts': conflicts, 'names': self._names(team)}
 
     def knowledge_history(self, token, knowledge_id):
@@ -999,10 +1084,10 @@ class TeamOps:
                     or other['stance'] == new['stance'] or other['author_id'] == new['author_id'] or not self._overlap(team, new, other)):
                 continue
             a, b = sorted((kid, other['knowledge_id']))
-            if self.db.execute("SELECT 1 FROM tm_conflict WHERE team_id=? AND a_id=? AND b_id=? AND status='open'", (team, a, b)).fetchone():
+            if self.db.execute("SELECT 1 FROM tm_knowledge_conflict WHERE team_id=? AND a_id=? AND b_id=? AND status='open'", (team, a, b)).fetchone():
                 continue
             cid = _id('conflict')
-            self.db.execute('INSERT OR REPLACE INTO tm_conflict VALUES (?,?,?,?,?,?,?,?,?,?)', (team, cid, a, b, new['topic'], 'open', None, None, self._now(team), None))
+            self.db.execute('INSERT INTO tm_knowledge_conflict VALUES (?,?,?,?,?,?,?,?,?,?)', (team, cid, a, b, new['topic'], 'open', None, None, self._now(team), None))
             names = self._names(team)
             payload = {'summary': summary(f"{SKILLS.get(new['topic'], {}).get('ko', new['topic'])} 지도 방향이 서로 다릅니다 — 감독 검토 필요",
                                           [{'text': f"{names.get(k['author_id'], k['author_id'])} ({k['stance']}): {k['text']}", 'refs': [f"knowledge:{k['knowledge_id']}@v{k['version']}"]}
@@ -1017,7 +1102,7 @@ class TeamOps:
         with self._tx():
             person = self._auth(token, ('director',))
             team = person['team_id']
-            c = self.db.execute('SELECT * FROM tm_conflict WHERE team_id=? AND conflict_id=?', (team, conflict_id)).fetchone()
+            c = self.db.execute('SELECT * FROM tm_knowledge_conflict WHERE team_id=? AND conflict_id=?', (team, conflict_id)).fetchone()
             if not c:
                 raise KeyError('conflict not found')
             if c['status'] != 'open':
@@ -1029,9 +1114,8 @@ class TeamOps:
                 drop = c['b_id'] if keep == c['a_id'] else c['a_id']
                 self.db.execute("UPDATE tm_knowledge SET status='archived',version=version+1,updated_at=? WHERE team_id=? AND knowledge_id=?", (now, team, drop))
                 self._knowledge_version(team, drop, person['actor_id'], 'archived_by_conflict_resolution')
-                self.db.execute("UPDATE tm_conflict SET status='resolved',resolution='archived',resolved_by=?,resolved_at=? WHERE team_id=? AND status='open' AND conflict_id<>? AND (a_id=? OR b_id=?)",
-                                (person['actor_id'], now, team, conflict_id, drop, drop))
-            self.db.execute("UPDATE tm_conflict SET status='resolved',resolution=?,resolved_by=?,resolved_at=? WHERE team_id=? AND conflict_id=?",
+                self._close_conflicts(team, person['actor_id'], drop, 'archived', exclude=conflict_id)
+            self.db.execute("UPDATE tm_knowledge_conflict SET status='resolved',resolution=?,resolved_by=?,resolved_at=? WHERE team_id=? AND conflict_id=?",
                             ('kept:' + keep, person['actor_id'], now, team, conflict_id))
             for w in self.db.execute("SELECT * FROM tm_work WHERE team_id=? AND dedupe_key=? AND state='draft'", (team, f'conflict:{conflict_id}')).fetchall():
                 self._review_row(team, w['work_id'], w['version'], w['payload_hash'], person['actor_id'], 'approved', 'resolved: ' + keep)
@@ -1040,14 +1124,17 @@ class TeamOps:
             return {'conflict_id': conflict_id, 'kept': keep}
 
     # ------------------------------------------------------------------ goals
-    def propose_goal(self, token, player_id, text, metric=None):
+    def propose_goal(self, token, player_id, text, metric=None, *, request_id=None):
         text = _t(text, 'goal', limit=300)
         if metric is not None and metric not in METRICS:
             raise ValueError('unknown metric')
         with self._tx():
             person = self._auth(token, STAFF)
             team = person['team_id']
-            player = self._player(team, player_id)
+            replay = self._replayed(team, person, request_id, 'propose_goal')
+            if replay:
+                return replay
+            player = self._player(team, _ref(player_id, 'player id'))
             if metric is not None and metric not in POSITIONS[player['position']]['metrics']:
                 raise ValueError('metric is not part of this position set')
             if not self._can_write_player(person, player_id):
@@ -1059,7 +1146,7 @@ class TeamOps:
                                                                                     person['actor_id'] if status == 'approved' else None, 1, self._origin(team), now, now))
             if status == 'approved':
                 self._emit(team, person, 'coach_feedback_changed', gid, {'goal_id': gid, 'player_id': player_id}, digest(['goal', team, gid, 'approved']))
-            return {'goal_id': gid, 'status': status}
+            return self._remember(team, person, request_id, 'propose_goal', {'goal_id': gid, 'status': status, 'duplicate': False})
 
     def decide_goal(self, token, goal_id, decision):
         if decision not in ('approved', 'rejected', 'archived'):
@@ -1129,7 +1216,7 @@ class TeamOps:
         payload = {'title': f"{match['opponent']}전 상대 자료 확인", 'summary': summary(f"{match['opponent']}전 준비 시작 — 상대 자료 {len(notes)}건", points),
                    'details': {'match': match}}
         wid, created = self._create_work(team, job, routine='opponent_check', subject_id=match['match_id'], match_id=match['match_id'],
-                                         payload=payload, audience='staff', dedupe_key=job['dedupe_key'])
+                                         payload=payload, audience='staff', dedupe_key=f"opponent_check:{match['match_id']}")
         return {'work_id': wid, 'created': created}
 
     def _r_player_prep(self, team, job, now):
@@ -1163,7 +1250,7 @@ class TeamOps:
         if match['status'] != 'scheduled':
             return {'skipped': 'match not scheduled'}
         preps = [dict(r) for r in self.db.execute("SELECT state,player_id FROM tm_work WHERE team_id=? AND match_id=? AND routine='player_prep'", (team, match['match_id']))]
-        conflicts = self.db.execute("SELECT COUNT(*) n FROM tm_conflict WHERE team_id=? AND status='open'", (team,)).fetchone()['n']
+        conflicts = self.db.execute("SELECT COUNT(*) n FROM tm_knowledge_conflict WHERE team_id=? AND status='open'", (team,)).fetchone()['n']
         names = self._names(team)
         focus = []
         for p in self._players(team):
@@ -1291,22 +1378,25 @@ class TeamOps:
             payload = self._prep_payload(team, players[work['player_id']], match)
             if payload['source_hash'] == work['payload'].get('source_hash'):
                 continue  # inputs unchanged: keep the current (possibly human-edited) version
-            # Inputs changed: a fresh draft from the new inputs; any translation must be redone by the director.
-            payload = {**{k: work['payload'][k] for k in ('domain', 'domain_ko', 'routine', 'routine_ko', 'origin')}, **payload}
             if work['state'] in ('draft', 'approved', 'stale'):
-                if work['state'] == 'approved':
-                    self._review_row(team, work['work_id'], work['version'], work['payload_hash'], SYSTEM, 'stale', reason)
-                self._new_version(team, work, payload, SYSTEM, '입력 변경 반영: ' + reason)
+                self._regenerate_prep(team, work, payload, SYSTEM, reason)
                 changed.append(work['work_id'])
             elif work['state'] in ('delivered', 'acknowledged'):
                 p = {'title': '전달된 준비 자료 재검토 필요', 'summary': summary('전달 후 입력이 바뀌었습니다 — 보완 자료가 필요한지 검토',
                                                                          [{'text': f"{players[work['player_id']]['display_name']} · {reason}", 'refs': [f"work:{work['work_id']}"]}]),
                      'details': {'work_id': work['work_id'], 'reason': reason}}
                 nid, created = self._create_work(team, job, routine='prep_review', subject_id=work['work_id'], player_id=work['player_id'], payload=p,
-                                                 audience='director', dedupe_key=f"prep_review:{work['work_id']}:{job['dedupe_key']}")
+                                                 audience='director', dedupe_key=f"prep_review:{work['work_id']}:v{work['version']}")  # one notice per delivered version
                 if created:
                     notices.append(nid)
         return {'regenerated': changed, 'notices': notices}
+
+    def _regenerate_prep(self, team, work, fresh, actor, reason):
+        """Inputs changed: a fresh draft from the new inputs. Any approval of the old version is marked stale; translation must be redone."""
+        payload = {**{k: work['payload'][k] for k in ('domain', 'domain_ko', 'routine', 'routine_ko', 'origin')}, **fresh}
+        if work['state'] == 'approved':
+            self._review_row(team, work['work_id'], work['version'], work['payload_hash'], actor, 'stale', reason)
+        return self._new_version(team, work, payload, actor, '입력 변경 반영: ' + reason)
 
     def _r_prep_review(self, team, job, now):
         return self._refresh_preps(team, job, f"팀 지식 변경 ({job['subject_id']})")
@@ -1393,7 +1483,8 @@ class TeamOps:
                 points = [{'text': f"새 자료 {len(pending)}건 — 확인이 필요합니다" if pending else '새로 받은 자료가 없습니다', 'refs': []}]
                 if focus:
                     m = next(x for x in report['metrics'] if x['metric'] == focus)
-                    points.append({'text': f"내 중점: {m['ko']} · 누적 {pct(m['value'])} ({m['numerator']}/{m['denominator']})", 'refs': [f'metric:{focus}']})
+                    figure = f"누적 {pct(m['value'])} ({m['numerator']}/{m['denominator']})" if m['status'] == 'measured' else '아직 측정 기록 없음'
+                    points.append({'text': f"내 중점: {m['ko']} · {figure}", 'refs': [f'metric:{focus}']})
                 if nxt:
                     points.append({'text': f"다음 경기: {nxt['opponent']}", 'refs': []})
                 out['summary'] = summary(f"{me['display_name']} 님, 확인할 자료 {len(pending)}건", points)
@@ -1401,7 +1492,7 @@ class TeamOps:
                 return out
             drafts = self.db.execute("SELECT COUNT(*) n FROM tm_work WHERE team_id=? AND state='draft'", (team,)).fetchone()['n']
             approved = self.db.execute("SELECT COUNT(*) n FROM tm_work WHERE team_id=? AND state='approved' AND audience='player'", (team,)).fetchone()['n']
-            conflicts = self.db.execute("SELECT COUNT(*) n FROM tm_conflict WHERE team_id=? AND status='open'", (team,)).fetchone()['n']
+            conflicts = self.db.execute("SELECT COUNT(*) n FROM tm_knowledge_conflict WHERE team_id=? AND status='open'", (team,)).fetchone()['n']
             due = self.db.execute("SELECT COUNT(*) n FROM tm_job WHERE team_id=? AND state='pending' AND due_at<=?", (team, now)).fetchone()['n']
             issues = self.db.execute("SELECT COUNT(*) n FROM wf_issue WHERE team_id=? AND state IN ('draft','observed','followup_observed')", (team,)).fetchone()['n']
             points = [{'text': f"검토 대기 업무 {drafts}건 · 승인 후 미전달 {approved}건", 'refs': []},

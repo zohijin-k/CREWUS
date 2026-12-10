@@ -93,12 +93,13 @@ def change(records, metric: str, matches: list[dict]) -> dict:
     last, earlier = measured[-1], {m['match_id'] for m in measured[:-1]}
     latest = compute([r for r in records if r['match_id'] == last['match_id']], metric)
     previous = compute([r for r in records if r['match_id'] in earlier], metric)
-    delta = round(latest['value'] - previous['value'], 4)
-    better = delta > 0 if METRICS[metric]['higher_is_better'] else delta < 0
+    exact = Fraction(latest['numerator'], latest['denominator']) - Fraction(previous['numerator'], previous['denominator'])
+    delta = round(float(exact), 4)
+    better = exact > 0 if METRICS[metric]['higher_is_better'] else exact < 0
     return {'metric': metric, 'status': 'compared', 'latest_match_id': last['match_id'],
             'latest': {k: latest[k] for k in ('value', 'numerator', 'denominator', 'small_sample')},
             'previous': {k: previous[k] for k in ('value', 'numerator', 'denominator', 'small_sample')},
-            'delta': delta, 'direction': 'flat' if delta == 0 else ('better' if better else 'worse'),
+            'delta': delta, 'direction': 'flat' if exact == 0 else ('better' if better else 'worse'),
             'small_sample': latest['small_sample'] or previous['small_sample']}
 
 

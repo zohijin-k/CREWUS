@@ -187,3 +187,10 @@ class Phase3HTTP(HTTPIntegration):
         self.assertEqual(self.request("/api/matches/demo-match-next/timeline", cookie=d)[0], 200)
         status, answer, _ = self.request("/api/chat", {"question": "다음 경기 준비는?"}, cookie=p)
         self.assertEqual((status, answer["answer_source"]), (200, "prepared_material"))
+        for path, body in (("/api/work/deliver", {"work_id": [], "version": 1, "payload_hash": "x"}),
+                           ("/api/matches/cancel", {"match_id": {"a": 1}, "reason": "x"})):
+            self.assertEqual(self.request(path, body, cookie=d)[0], 400)
+        conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=30)
+        conn.request("POST", "/api/trainings", '{"starts_at": NaN, "ends_at": 1, "focus": "x"}', {"Cookie": c, "Content-Type": "application/json"})
+        self.assertEqual(conn.getresponse().status, 400)
+        conn.close()

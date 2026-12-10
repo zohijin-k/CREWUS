@@ -133,6 +133,21 @@ class Application:
         return result
 
 
+def _check_body(value, key=""):
+    """Phase 3 request shape guard: identifiers are strings and numbers are finite, so malformed input is a 400, never a 500."""
+    import math
+    if isinstance(value, dict):
+        for k, v in value.items():
+            _check_body(v, k)
+    elif isinstance(value, list):
+        for v in value:
+            _check_body(v, key)
+    elif isinstance(value, float) and not math.isfinite(value):
+        raise ValueError("숫자 값이 올바르지 않습니다.")
+    if (key.endswith("_id") or key == "keep") and value is not None and not isinstance(value, str):
+        raise ValueError(key + " 형식이 올바르지 않습니다.")
+
+
 class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
     app: Application
@@ -260,23 +275,24 @@ class Handler(BaseHTTPRequestHandler):
         routes = {
             "clock/advance": lambda: t.advance_clock(token, body["hours"]),
             "routines/run": lambda: t.run_due(token),
-            "matches": lambda: t.schedule_match(token, body["opponent"], body["starts_at"], body.get("venue", "")),
+            "matches": lambda: t.schedule_match(token, body["opponent"], body["starts_at"], body.get("venue", ""), request_id=body.get("request_id")),
             "matches/reschedule": lambda: t.reschedule_match(token, body["match_id"], body["starts_at"]),
             "matches/cancel": lambda: t.cancel_match(token, body["match_id"], body["reason"]),
             "matches/status": lambda: t.set_match_status(token, body["match_id"], body["status"]),
-            "trainings": lambda: t.add_training(token, body["starts_at"], body["ends_at"], body["focus"]),
+            "trainings": lambda: t.add_training(token, body["starts_at"], body["ends_at"], body["focus"], request_id=body.get("request_id")),
             "trainings/end": lambda: t.end_training(token, body["session_id"]),
-            "videos": lambda: t.register_video(token, body["label"], body["content_kind"], body["rights_note"], match_id=body.get("match_id")),
+            "videos": lambda: t.register_video(token, body["label"], body["content_kind"], body["rights_note"], match_id=body.get("match_id"), request_id=body.get("request_id")),
             "stats": lambda: t.add_stats(token, body["rows"]),
             "stats/correct": lambda: t.correct_stat(token, body["record_id"], body["count"], body["reason"], outcome=body.get("outcome")),
             "knowledge": lambda: t.add_knowledge(token, kind=body["kind"], text=body["text"], scope_type=body.get("scope_type", "team"),
                                                  scope_id=body.get("scope_id", "team"), persistence=body.get("persistence", "standing"),
-                                                 visibility=body.get("visibility", "team_staff"), topic=body.get("topic"), stance=body.get("stance")),
+                                                 visibility=body.get("visibility", "team_staff"), topic=body.get("topic"), stance=body.get("stance"),
+                                                 request_id=body.get("request_id")),
             "knowledge/update": lambda: t.update_knowledge(token, body["knowledge_id"], text=body.get("text"), topic=body.get("topic"), stance=body.get("stance")),
             "knowledge/share": lambda: t.share_knowledge(token, body["knowledge_id"]),
             "knowledge/archive": lambda: t.archive_knowledge(token, body["knowledge_id"]),
             "conflicts/resolve": lambda: t.resolve_conflict(token, body["conflict_id"], body["keep"]),
-            "goals": lambda: t.propose_goal(token, body["player_id"], body["text"], body.get("metric")),
+            "goals": lambda: t.propose_goal(token, body["player_id"], body["text"], body.get("metric"), request_id=body.get("request_id")),
             "goals/decide": lambda: t.decide_goal(token, body["goal_id"], body["decision"]),
             "work/revise": lambda: t.revise_work(token, body["work_id"], body["version"], body["payload_hash"], conclusion=body.get("conclusion"),
                                                  points=body.get("points"), translation=body.get("translation"), reason=body.get("reason", "")),
@@ -287,7 +303,10 @@ class Handler(BaseHTTPRequestHandler):
             "work/outcome": lambda: t.record_outcome(token, body["work_id"], body["outcome"], body["notes"]),
             "chat": lambda: t.chat(token, body["question"], forward=body.get("forward", False)),
         }
-        return routes[route]() if route in routes else None
+        if route not in routes:
+            return None
+        _check_body(body)
+        return routes[route]()
 
     def _handle(self, post=False):
         from .workflow import Workflow

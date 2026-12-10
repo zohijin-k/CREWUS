@@ -25,6 +25,8 @@ const isStaff=()=>state.identity&&state.identity.role!=='player';
 const isDirector=()=>state.identity&&state.identity.role==='director';
 const kst=ts=>new Date(ts*1000).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit'});
 const pct=v=>v==null?'—':(v*100).toFixed(1)+'%';
+/* One id per rendered form: a double click or retry returns the first result instead of creating twice. */
+const rid=()=>(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2));
 function notice(t){$('notice').textContent=t||''}
 async function api(path,body){
  const response=await fetch('/api/'+path,{method:body===undefined?'GET':'POST',credentials:'same-origin',headers:body===undefined?{}:{'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),cache:'no-store'});
@@ -166,6 +168,7 @@ async function squad(){
  split.append(left,right);c.append(split);
 }
 async function playerDetail(parent,pid){
+ /* note: deliver may answer {regenerated:true} when inputs changed after approval */
  const rep=await api('skills/'+encodeURIComponent(pid));parent.append(node('h2',rep.display_name+' · '+rep.position_ko));
  parent.append(node('p','같은 기록은 누가 보더라도 같은 값입니다. 종합 점수나 순위는 만들지 않습니다.','meta'));
  for(const m of rep.metrics)parent.append(metricBlock(m));
@@ -173,7 +176,7 @@ async function playerDetail(parent,pid){
  for(const g of goals){const r=node('div',null,'row');r.append(chip(status(g.status)),node('span',g.text));if(isDirector()&&g.status==='proposed')r.append(rowActions(btn('승인',async()=>{await api('goals/decide',{goal_id:g.goal_id,decision:'approved'});await render()},'primary'),btn('거절',async()=>{await api('goals/decide',{goal_id:g.goal_id,decision:'rejected'});await render()})));gb.append(r)}
  if(!goals.length)gb.append(empty('등록된 목표가 없습니다.'));
  const gt=input(gb,'목표 제안 (코치 제안은 감독 승인 후 적용)','',false);const gm=select(gb,'연결 지표',[['','없음'],...rep.metrics.map(m=>[m.metric,m.ko])],'');
- gb.append(rowActions(btn('목표 제안',async()=>{await api('goals',{player_id:pid,text:gt.value,metric:gm.value||null});await render()})));parent.append(gb);
+ const req=rid();gb.append(rowActions(btn('목표 제안',async()=>{await api('goals',{player_id:pid,text:gt.value,metric:gm.value||null,request_id:req});await render()})));parent.append(gb);
  if(rep.records){const rec=node('div');const t=node('table');const hr=node('tr');for(const h of ['경기','기술','결과','횟수','출처','상태'])hr.append(node('th',h));t.append(hr);
   for(const x of rep.records){const r=node('tr');for(const v of [x.match_id,x.skill,x.outcome,x.count,x.source,x.status==='active'?'유효':'정정됨: '+(x.correction_reason||'')])r.append(node('td',String(v)));t.append(r)}
   rec.append(t);const d=node('details',null,'fold');d.append(node('summary','입력 기록과 정정 이력'),rec);parent.append(d)}
@@ -203,7 +206,7 @@ async function games(){
  if(state.sub==='live')return issues();
  const sc=await api('schedule');const c=$('content');
  if(isDirector()){const f=block('경기 일정 등록');const opp=input(f,'상대 팀','',false);const days=select(f,'경기까지',[['1','1일 뒤'],['2','2일 뒤'],['3','3일 뒤'],['5','5일 뒤'],['7','7일 뒤']],'3');
-  f.append(rowActions(btn('등록하고 준비 시작',async()=>{const r=await api('matches',{opponent:opp.value,starts_at:sc.now+Number(days.value)*86400});notice(r.duplicate?'이미 등록된 경기입니다.':'등록했습니다. 상대 자료 확인과 선수별 준비가 자동으로 예약됩니다.');await render()},'primary')));c.append(f)}
+  const req=rid();f.append(rowActions(btn('등록하고 준비 시작',async()=>{const r=await api('matches',{opponent:opp.value,starts_at:sc.now+Number(days.value)*86400,request_id:req});notice(r.duplicate?'이미 등록된 경기입니다.':'등록했습니다. 상대 자료 확인과 선수별 준비가 자동으로 예약됩니다.');await render()},'primary')));c.append(f)}
  const list=block('경기');for(const m of [...sc.matches].reverse()){
   const r=node('div',null,'row');put(r,node('strong',m.opponent+'전'),chip(status(m.status)),node('span',kst(m.starts_at),'meta'),originChip(m.origin));
   const acts=[btn('업무 연결 보기',async()=>{state.match=m.match_id;await render()})];
@@ -230,7 +233,7 @@ async function playerGames(){
 async function training(){
  const sc=await api('schedule');const c=$('content');
  const f=block('훈련 일정');const focus=input(f,'훈련 중점','',false);
- f.append(rowActions(btn('내일 훈련 추가',async()=>{await api('trainings',{starts_at:sc.now+86400,ends_at:sc.now+86400+7200,focus:focus.value});await render()})));
+ const req=rid();f.append(rowActions(btn('내일 훈련 추가',async()=>{await api('trainings',{starts_at:sc.now+86400,ends_at:sc.now+86400+7200,focus:focus.value,request_id:req});await render()})));
  for(const t of sc.trainings){const r=node('div',null,'row');r.append(node('strong',t.focus),chip(status(t.status)),node('span',kst(t.starts_at),'meta'));if(t.status==='scheduled')r.append(rowActions(btn('훈련 종료 · 과제 확인 시작',async()=>{await api('trainings/end',{session_id:t.session_id});await api('routines/run',{});await render()})));f.append(r)}
  if(!sc.trainings.length)f.append(empty('등록된 훈련이 없습니다.'));c.append(f);
  const work=(await api('work')).filter(w=>['training_plan','training_task','task_check'].includes(w.routine));const b=block('훈련 업무');if(!work.length)b.append(empty('경기가 끝나면 훈련 개선안이 자동으로 준비됩니다.'));
@@ -280,7 +283,7 @@ function workCard(w){
   const tr=p.interpreter&&isDirector()?input(ed,'번역 ('+p.interpreter.target_language+')',p.interpreter.translation||''):null;const why=input(ed,'수정 사유','',false);
   ed.append(rowActions(btn('새 버전 저장',async()=>{await api('work/revise',{...base,conclusion:ct.value,points:pts.value.split('\n').map(s=>s.trim()).filter(Boolean),translation:tr&&tr.value?tr.value:null,reason:why.value});await render()})));acts.append(ed)}
  if(isDirector()&&w.state==='draft')acts.append(rowActions(btn('승인',async()=>{await api('work/review',{...base,decision:'approved'});await render()},'primary'),btn('거절',async()=>{await api('work/review',{...base,decision:'rejected',reason:prompt('거절 사유')||''});await render()}),btn('취소',async()=>{await api('work/review',{...base,decision:'cancelled'});await render()})));
- if(isDirector()&&w.state==='approved'){const row=[];if(w.audience==='player')row.push(btn('선수에게 전달',async()=>{await api('work/deliver',base);notice('승인된 버전을 전달했습니다.');await render()},'primary'));row.push(btn('승인 취소',async()=>{const why=prompt('승인 취소 사유');if(why)await api('work/revoke',{...base,reason:why});await render()}));acts.append(rowActions(...row))}
+ if(isDirector()&&w.state==='approved'){const row=[];if(w.audience==='player')row.push(btn('선수에게 전달',async()=>{const r=await api('work/deliver',base);notice(r.regenerated?'승인 뒤 입력(기록·지식)이 바뀌어 새 초안을 만들었습니다. 다시 검토해 주세요.':r.duplicate?'이미 전달된 버전입니다.':'승인된 버전을 전달했습니다.');await render()},'primary'));row.push(btn('승인 취소',async()=>{const why=prompt('승인 취소 사유');if(why)await api('work/revoke',{...base,reason:why});await render()}));acts.append(rowActions(...row))}
  if(['approved','delivered','acknowledged'].includes(w.state)&&w.audience!=='director'){const o=select(acts,'결과 기록',[['done','완료'],['partly_done','일부'],['not_done','미완료'],['no_longer_needed','필요 없어짐']],'done');const n=input(acts,'결과 메모','',false);acts.append(rowActions(btn('결과 저장',async()=>{await api('work/outcome',{work_id:w.work_id,outcome:o.value,notes:n.value});await render()})))}
  const card=summaryCard(p.summary,{title:p.title,chips,body,details:det,actions:acts});if(state.selected===w.work_id)card.classList.add('selected');return card;
 }
@@ -295,7 +298,7 @@ async function knowledge(){
  const topic=select(f,'주제 (충돌 확인용, 선택)',[['','없음'],['reception','리시브'],['attack','공격'],['serve','서브'],['block','블로킹'],['dig','디그'],['workload','훈련량'],['communication','소통']],'');
  const stance=select(f,'방향',[['emphasize','강조'],['avoid','피함'],['limit','제한']],'emphasize');const text=input(f,'내용');
  const once=checkbox(f,' 이번 경기에만 적용 (일회성 지시)');const priv=checkbox(f,' 비공개 메모 (나만 보기, 자료에 쓰지 않음)');
- f.append(rowActions(btn('저장',async()=>{const r=await api('knowledge',{kind:kind.value,text:text.value,scope_type:scope.value,scope_id:scope.value==='team'?'team':sid.value,persistence:once.checked?'one_time':'standing',visibility:priv.checked?'private':'team_staff',topic:topic.value||null,stance:topic.value?stance.value:null});notice(r.conflicts.length?'다른 의견과 충돌합니다. 감독 검토를 요청했습니다.':'저장했습니다. 관련 선수 자료가 다시 검토됩니다.');await render()},'primary')));
+ const req=rid();f.append(rowActions(btn('저장',async()=>{const r=await api('knowledge',{request_id:req,kind:kind.value,text:text.value,scope_type:scope.value,scope_id:scope.value==='team'?'team':sid.value,persistence:once.checked?'one_time':'standing',visibility:priv.checked?'private':'team_staff',topic:topic.value||null,stance:topic.value?stance.value:null});notice(r.conflicts.length?'다른 의견과 충돌합니다. 감독 검토를 요청했습니다.':'저장했습니다. 관련 선수 자료가 다시 검토됩니다.');await render()},'primary')));
  const list=block('팀 지식 '+data.knowledge.filter(k=>k.status==='active').length+'건');
  for(const k of data.knowledge.filter(k=>k.status==='active')){const r=node('div',null,'row');put(r,chip(kindLabel[k.kind]||k.kind),chip(scopeLabel[k.scope_type]+(k.scope_type==='team'?'':' · '+(labels[k.scope_id]||k.scope_id))),k.visibility==='private'?chip('비공개','warn'):null,k.persistence==='one_time'?chip('일회성'):null,k.in_open_conflict?chip('충돌 검토 중','warn'):null,node('p',k.text),node('p',(names[k.author_id]||k.author_id)+' · v'+k.version+' · '+kst(k.updated_at)+' · 출처 '+k.source,'meta'));
   const mine=k.author_id===state.identity.actor_id;const acts=[btn('변경 이력',async()=>{const h=await api('knowledge/'+encodeURIComponent(k.knowledge_id)+'/history');details(r,'변경 이력',h).open=true})];

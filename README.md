@@ -1,8 +1,28 @@
 # CREWUS (크루스)
 
-CREW + US. **One app, one staff, your philosophy.** 감독과 함께 일하는 AI 전문 스태프. 관찰부터 승인, 전달, 후속 확인까지 이어지는 업무를 수행한다. 브랜드 기본: Full Dark 시그니처 테마, Power Blue `#00B4FF`. 최종 로고, 타이포그래피, IA는 미확정이다.
+CREW + US. **A new position. A better team.** · One app, one staff, your philosophy.
 
-## Phase 2 (현재)
+CREWUS는 기존 전문 스태프를 대신하는 도구가 아니라 새로운 AI 스태프 포지션이다. 감독의 철학, 코치진의 전문성, 선수별 경기력과 팀 운영 정보를 연결한다. 하나의 앱에서 하나의 Agent가 일한다. 브랜드 기본은 Full Dark 테마와 Power Blue `#00B4FF`이고, 고충실도 디자인은 별도 기획에서 정한다.
+
+## Phase 3 (현재)
+
+[Phase 3 보고서](docs/phase3-report.md) · [ADR 0004](docs/adr/0004-phase3-team-work-system.md)
+
+- **6대 업무 영역:** 경기 준비, 실시간 경기 지원, 경기 사후 분석, 훈련 설계 및 관리, 선수 개인 매니징, 팀 운영 지원. 모두 한 Agent의 일이다.
+- **선제적 루틴:** 일정, 기록, 영상, 피드백, 훈련 이벤트가 생기면 필요한 업무를 자동으로 예약한다. 같은 업무는 중복으로 만들지 않고, 재시작 후에도 이어서 처리한다.
+- **선수 기량 엔진:** LLM 없이 기록에서 정확한 계산식으로 지표를 낸다. 측정되지 않은 값은 0으로 표시하지 않고, 정정 이력을 남기며, 종합 점수는 만들지 않는다.
+- **Team Intelligence:** 감독·코치 지식(출처, 범위, 버전 포함), 승인된 목표, 상대 분석을 묶어 선수별 준비 자료를 만든다. 감독·코치 의견이 충돌하면 감독 검토를 요청한다.
+- **화면:** 역할별 6개 메뉴(감독·코치: 홈, 선수단, 경기, 훈련, 일정, 스태프 / 선수: 홈, 내 기량, 경기, 훈련, 일정, 스태프). 모바일에는 주요 메뉴 4개와 전체 메뉴를 둔다.
+
+```sh
+.venv/bin/python -m crewus.server --demo          # 데모 시즌(합성 데이터, 가상 시간) 포함
+.venv/bin/python scripts/phase3_e2e.py            # 경기 준비 → 승인 → 전달 → 후속까지 HTTP 검증
+.venv/bin/python scripts/phase3_personalization.py
+.venv/bin/python scripts/phase2_eval.py --mode local --model qwen3:8b --set phase3 --prompt-version phase3-staff-v3 --out artifacts/p3
+.venv/bin/python -m unittest discover -s tests
+```
+
+## Phase 2 (기록 보존)
 
 [Phase 2 보고서](docs/phase2-report.md) · [ADR 0003](docs/adr/0003-phase2-staff-contract.md) · [무료 API 키 설정](docs/free-api-setup.md) · [실제 영상 검증](docs/evaluation/phase2-video/README.md)
 
