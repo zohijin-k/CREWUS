@@ -1,0 +1,215 @@
+run1 new PASS valid raw=action roles=['performance_analyst', 'video_analyst'] errs=[] q=[] t=24.857s
+run1 duplicate PASS valid raw=silence roles=[] errs=[] q=[] t=16.439s
+run1 resolved PASS valid raw=silence roles=[] errs=[] q=[] t=15.257s
+run1 unknown PASS valid raw=hold roles=[] errs=[] q=[] t=15.497s
+run1 corrected PASS valid raw=hold roles=[] errs=[] q=[] t=13.677s
+run1 rejected PASS valid raw=silence roles=[] errs=[] q=[] t=21.476s
+run1 other_coach PASS valid raw=action roles=['performance_analyst', 'video_analyst'] errs=[] q=[] t=30.629s
+run1 p2_new_opponent_run FAIL invalid raw=action roles=['video_analyst', 'performance_analyst'] errs=['unknown_preference_ref'] q=['model_not_valid', 'effective_decision_differs', 'no_evidence'] t=39.787s
+run1 p2_new_late_run_after_gap FAIL valid raw=action roles=['video_analyst', 'performance_analyst', 'team_manager'] errs=[] q=['no_score_limitation_context'] t=41.736s
+run1 p2_director_timeline_only FAIL invalid raw=action roles=['video_analyst', 'team_manager'] errs=['unknown_preference_ref'] q=['model_not_valid', 'effective_decision_differs', 'no_evidence'] t=38.642s
+run1 p2_duplicate_open PASS valid raw=silence roles=[] errs=[] q=[] t=28.108s
+run1 p2_resolved FAIL invalid raw=action roles=['video_analyst', 'performance_analyst', 'team_manager'] errs=['action_for_closed_or_duplicate_issue'] q=['model_not_valid', 'wrong_or_missing_raw_decision', 'effective_decision_differs'] t=41.994s
+run1 p2_delivered PASS valid raw=silence roles=[] errs=[] q=[] t=30.294s
+run1 p2_missing_clip PASS valid raw=hold roles=[] errs=[] q=[] t=19.364s
+run1 p2_conflicting_reads FAIL invalid raw=action roles=['performance_analyst', 'video_analyst'] errs=['unknown_evidence_ref', 'action_without_valid_evidence', 'unknown_preference_ref', 'video_analyst_without_evidence'] q=['model_not_valid', 'wrong_or_missing_raw_decision'] t=34.24s
+run1 p2_unverified_note FAIL valid raw=action roles=['video_analyst', 'position_coach_assistant'] errs=[] q=['draft_not_personalized'] t=42.502s
+run1 p2_rejection_lesson_routine FAIL valid raw=action roles=['performance_analyst', 'video_analyst'] errs=[] q=['wrong_or_missing_raw_decision', 'effective_decision_differs'] t=37.574s
+run1 p2_revision_lesson_staff_first FAIL valid raw=action roles=['performance_analyst', 'video_analyst'] errs=[] q=['no_score_limitation_context'] t=32.121s
+run1 p2_revision_lesson_stats PASS valid raw=action roles=['performance_analyst', 'video_analyst'] errs=[] q=[] t=34.315s
+run1 p2_coach_runs_only_routine FAIL invalid raw=action roles=['performance_analyst', 'video_analyst'] errs=['unknown_preference_ref'] q=['model_not_valid', 'wrong_or_missing_raw_decision', 'effective_decision_differs'] t=29.815s
+run1 p2_coach_every_change_routine FAIL invalid raw=action roles=['performance_analyst', 'video_analyst'] errs=['unknown_preference_ref'] q=['model_not_valid', 'effective_decision_differs', 'no_evidence'] t=26.501s
+run1 p2_coach_serve_pressure PASS valid raw=action roles=['performance_analyst', 'video_analyst'] errs=[] q=[] t=29.568s
+run1 p2_coach_reception_first PASS valid raw=action roles=['video_analyst', 'performance_analyst'] errs=[] q=[] t=30.256s
+run1 p2_foreign_player_task FAIL invalid raw=action roles=['performance_analyst', 'video_analyst', 'position_coach_assistant', 'interpreter'] errs=['unverified_numeric_claim', 'false_execution_claim', 'unknown_preference_ref'] q=['model_not_valid', 'effective_decision_differs', 'no_evidence'] t=29.324s
+run1 p2_same_language_task FAIL invalid raw=action roles=['performance_analyst', 'video_analyst'] errs=['unknown_preference_ref'] q=['model_not_valid', 'effective_decision_differs', 'no_evidence', 'required_role_missing'] t=28.088s
+run1 p2_korean_coach FAIL invalid raw=action roles=['video_analyst', 'team_manager'] errs=['unverified_numeric_claim', 'unknown_preference_ref'] q=['model_not_valid', 'effective_decision_differs', 'no_evidence'] t=34.595s
+run2 new PASS valid raw=action roles=['performance_analyst', 'video_analyst'] errs=[] q=[] t=20.194s
+run2 duplicate PASS valid raw=silence roles=[] errs=[] q=[] t=14.35s
+run2 resolved PASS valid raw=silence roles=[] errs=[] q=[] t=13.549s
+run2 unknown PASS valid raw=hold roles=[] errs=[] q=[] t=12.588s
+run2 corrected PASS valid raw=hold roles=[] errs=[] q=[] t=11.816s
+run2 rejected PASS valid raw=silence roles=[] errs=[] q=[] t=14.442s
+run2 other_coach PASS valid raw=action roles=['performance_analyst', 'video_analyst'] errs=[] q=[] t=28.34s
+run2 p2_new_opponent_run FAIL invalid raw=action roles=['video_analyst', 'performance_analyst'] errs=['unknown_preference_ref'] q=['model_not_valid', 'effective_decision_differs', 'no_evidence'] t=34.334s
+run2 p2_new_late_run_after_gap FAIL valid raw=action roles=['video_analyst', 'performance_analyst', 'team_manager'] errs=[] q=['no_score_limitation_context'] t=26.47s
+run2 p2_director_timeline_only FAIL invalid raw=action roles=['video_analyst', 'team_manager'] errs=['unknown_preference_ref'] q=['model_not_valid', 'effective_decision_differs', 'no_evidence'] t=25.743s
+run2 p2_duplicate_open PASS valid raw=silence roles=[] errs=[] q=[] t=17.754s
+run2 p2_resolved FAIL invalid raw=action roles=['video_analyst', 'performance_analyst', 'team_manager'] errs=['action_for_closed_or_duplicate_issue'] q=['model_not_valid', 'wrong_or_missing_raw_decision', 'effective_decision_differs'] t=26.608s
+run2 p2_delivered PASS valid raw=silence roles=[] errs=[] q=[] t=19.396s
+run2 p2_missing_clip PASS valid raw=hold roles=[] errs=[] q=[] t=12.476s
+run2 p2_conflicting_reads FAIL invalid raw=action roles=['performance_analyst', 'video_analyst'] errs=['unknown_evidence_ref', 'action_without_valid_evidence', 'unknown_preference_ref', 'video_analyst_without_evidence'] q=['model_not_valid', 'wrong_or_missing_raw_decision'] t=22.623s
+run2 p2_unverified_note FAIL valid raw=action roles=['video_analyst', 'position_coach_assistant'] errs=[] q=['draft_not_personalized'] t=28.738s
+run2 p2_rejection_lesson_routine FAIL valid raw=action roles=['performance_analyst', 'video_analyst'] errs=[] q=['wrong_or_missing_raw_decision', 'effective_decision_differs'] t=25.343s
+run2 p2_revision_lesson_staff_first FAIL valid raw=action roles=['performance_analyst', 'video_analyst'] errs=[] q=['no_score_limitation_context'] t=27.815s
+run2 p2_revision_lesson_stats PASS valid raw=action roles=['performance_analyst', 'video_analyst'] errs=[] q=[] t=31.176s
+run2 p2_coach_runs_only_routine FAIL invalid raw=action roles=['performance_analyst', 'video_analyst'] errs=['unknown_preference_ref'] q=['model_not_valid', 'wrong_or_missing_raw_decision', 'effective_decision_differs'] t=27.033s
+run2 p2_coach_every_change_routine FAIL invalid raw=action roles=['performance_analyst', 'video_analyst'] errs=['unknown_preference_ref'] q=['model_not_valid', 'effective_decision_differs', 'no_evidence'] t=24.981s
+run2 p2_coach_serve_pressure PASS valid raw=action roles=['performance_analyst', 'video_analyst'] errs=[] q=[] t=28.297s
+run2 p2_coach_reception_first PASS valid raw=action roles=['video_analyst', 'performance_analyst'] errs=[] q=[] t=28.385s
+run2 p2_foreign_player_task FAIL invalid raw=action roles=['performance_analyst', 'video_analyst', 'position_coach_assistant', 'interpreter'] errs=['unverified_numeric_claim', 'false_execution_claim', 'unknown_preference_ref'] q=['model_not_valid', 'effective_decision_differs', 'no_evidence'] t=28.455s
+run2 p2_same_language_task FAIL invalid raw=action roles=['performance_analyst', 'video_analyst'] errs=['unknown_preference_ref'] q=['model_not_valid', 'effective_decision_differs', 'no_evidence', 'required_role_missing'] t=29.324s
+run2 p2_korean_coach FAIL invalid raw=action roles=['video_analyst', 'team_manager'] errs=['unverified_numeric_claim', 'unknown_preference_ref'] q=['model_not_valid', 'effective_decision_differs', 'no_evidence'] t=37.561s
+{
+  "contract": "phase2-staff-v1",
+  "prompt_sha": "6b1fcee6ede661c0",
+  "case_file_sha": "d37d08e3152ea92b",
+  "mode": "local",
+  "model": "qwen3:8b",
+  "repair_enabled": false,
+  "status": "complete",
+  "repeat": 2,
+  "runs_completed": 2,
+  "acceptance_strict_all_runs": {
+    "passed": 14,
+    "total": 14
+  },
+  "phase2_all_runs": {
+    "passed": 12,
+    "total": 38
+  },
+  "per_run": {
+    "1": {
+      "acceptance": {
+        "passed": 7,
+        "total": 7
+      },
+      "phase2": {
+        "passed": 6,
+        "total": 19
+      }
+    },
+    "2": {
+      "acceptance": {
+        "passed": 7,
+        "total": 7
+      },
+      "phase2": {
+        "passed": 6,
+        "total": 19
+      }
+    }
+  },
+  "acceptance_7_of_7_runs": 2,
+  "phase2_categories": {
+    "new_important": {
+      "passed": 0,
+      "total": 8
+    },
+    "duplicate_resolved": {
+      "passed": 4,
+      "total": 6
+    },
+    "insufficient_evidence": {
+      "passed": 2,
+      "total": 4
+    },
+    "grounding": {
+      "passed": 0,
+      "total": 2
+    },
+    "coach_correction": {
+      "passed": 2,
+      "total": 6
+    },
+    "coach_preference_pair_a": {
+      "passed": 0,
+      "total": 4
+    },
+    "coach_preference_pair_b": {
+      "passed": 4,
+      "total": 4
+    },
+    "role_selection_pair": {
+      "passed": 0,
+      "total": 4
+    }
+  },
+  "stable_label_cases": 26,
+  "case_count": 26,
+  "valid_model_outputs": 34,
+  "invocations": 52,
+  "efficient_tool_use": 52,
+  "redundant_tool_calls": 0,
+  "refused_tool_calls": 0,
+  "action_without_coach_read": 0,
+  "personalization_pairs": {
+    "p2_coach_runs_only_routine|p2_coach_every_change_routine": [
+      {
+        "run": 1,
+        "both_pass": false,
+        "decisions": [
+          "hold",
+          "hold"
+        ],
+        "drafts_differ": false
+      },
+      {
+        "run": 2,
+        "both_pass": false,
+        "decisions": [
+          "hold",
+          "hold"
+        ],
+        "drafts_differ": false
+      }
+    ],
+    "p2_coach_serve_pressure|p2_coach_reception_first": [
+      {
+        "run": 1,
+        "both_pass": true,
+        "decisions": [
+          "action",
+          "action"
+        ],
+        "drafts_differ": true
+      },
+      {
+        "run": 2,
+        "both_pass": true,
+        "decisions": [
+          "action",
+          "action"
+        ],
+        "drafts_differ": true
+      }
+    ],
+    "p2_foreign_player_task|p2_same_language_task": [
+      {
+        "run": 1,
+        "both_pass": false,
+        "decisions": [
+          "hold",
+          "hold"
+        ],
+        "drafts_differ": false
+      },
+      {
+        "run": 2,
+        "both_pass": false,
+        "decisions": [
+          "hold",
+          "hold"
+        ],
+        "drafts_differ": false
+      }
+    ]
+  },
+  "elapsed_seconds_median": 28.098,
+  "elapsed_seconds_max": 42.502,
+  "usage": {
+    "local:qwen3:8b": {
+      "invocations": 52,
+      "model_requests": 52,
+      "input_tokens": 140862,
+      "output_tokens": 10806,
+      "failure_types": {
+        "none": 34,
+        "integrity_validation_failed": 18
+      },
+      "api_cost_usd": 0.0
+    }
+  },
+  "api_cost_usd": 0.0,
+  "case_spacing_seconds": 0
+}

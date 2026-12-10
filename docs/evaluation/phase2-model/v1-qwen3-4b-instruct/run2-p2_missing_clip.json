@@ -1,0 +1,117 @@
+{
+  "run": 2,
+  "set": "phase2",
+  "case": "p2_missing_clip",
+  "category": "insufficient_evidence",
+  "expected": "hold",
+  "model_result": {
+    "decision": "silence",
+    "reason": "The observation lacks verified evidence and statistics, and the one-time instruction confirms the clip failed integrity checks. The explicit focus is on serve reception, but no rally or point sequence is present to trigger intervention. The coach's intervention preference requires consecutive opponent points, which are not observed or identifiable. Score display limitations prevent any technique or rally inference. No actionable evidence or verified data exists to support a staff task. All conditions for action are unmet, and standing preferences do not override this absence.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "decision": "silence",
+      "reason": "The observation lacks verified evidence and statistics, and the one-time instruction confirms the clip failed integrity checks. The explicit focus is on serve reception, but no rally or point sequence is present to trigger intervention. The coach's intervention preference requires consecutive opponent points, which are not observed or identifiable. Score display limitations prevent any technique or rally inference. No actionable evidence or verified data exists to support a staff task. All conditions for action are unmet, and standing preferences do not override this absence.",
+      "draft": "",
+      "evidence_refs": [],
+      "stats_refs": [],
+      "coach_focus": "",
+      "staff_roles": [],
+      "applied_preference_refs": []
+    },
+    "validation_errors": [],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_lcintlmw",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_xv1410c1",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_lcintlmw",
+        "result": "{\"team\": \"demo-team\", \"event\": \"cbf19799a660f1ccb23ae03e5519c127033bbfd493eae4df613e4e4ca4d1a14a\", \"issue\": \"issue-2e2b8a7b0ffb0565\", \"issue_state\": \"new\", \"evidence_status\": \"missing\", \"evidence\": [], \"statistics\": [], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_xv1410c1",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"serve reception\", \"intervention_preference\": \"Act when the opponent strings consecutive points; otherwise stay quiet.\", \"standing_preferences\": [], \"one_time_instruction\": \"The clip for the latest display change failed its integrity check.\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "stage": "provider_native_retry",
+        "reason": "read completed; structured tool output missing"
+      }
+    ],
+    "model": "qwen3:4b-instruct",
+    "mode": "local",
+    "model_status": "valid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": false,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      },
+      {
+        "strategy": "provider_native",
+        "structured_response": true,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 26.466,
+    "usage": {
+      "input_tokens": 3157,
+      "output_tokens": 316,
+      "total_tokens": 3473
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase2-staff-v1",
+    "first_raw_decision": {
+      "decision": "silence",
+      "reason": "The observation lacks verified evidence and statistics, and the one-time instruction confirms the clip failed integrity checks. The explicit focus is on serve reception, but no rally or point sequence is present to trigger intervention. The coach's intervention preference requires consecutive opponent points, which are not observed or identifiable. Score display limitations prevent any technique or rally inference. No actionable evidence or verified data exists to support a staff task. All conditions for action are unmet, and standing preferences do not override this absence.",
+      "draft": "",
+      "evidence_refs": [],
+      "stats_refs": [],
+      "coach_focus": "",
+      "staff_roles": [],
+      "applied_preference_refs": []
+    },
+    "first_validation_errors": [],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "38bddece53acdd0f1b35667354d6620a8e2eda4e6b89c1c969e7c9529990c732",
+    "repair_enabled": false,
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [
+    "wrong_or_missing_raw_decision",
+    "effective_decision_differs"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "run": 1,
+  "set": "phase2",
+  "case": "p2_foreign_player_task",
+  "category": "role_selection_pair",
+  "expected": "action",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "decision": "action",
+      "reason": "The observation indicates a pattern of score changes that may be linked to serve reception effectiveness. The coach's explicit focus on serve reception and preference for reviewing player tasks after approval justify a structured review task for the receiving player.",
+      "draft": "Review the serve reception effectiveness of the receiving player during the opponent run, focusing on the transition from score 12-0 to 12-4. This task is to be delivered to the player only after director approval.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "serve reception",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst",
+        "position_coach_assistant",
+        "interpreter"
+      ],
+      "applied_preference_refs": [
+        "explicit_focus"
+      ]
+    },
+    "validation_errors": [
+      "unverified_numeric_claim",
+      "false_execution_claim",
+      "unknown_preference_ref"
+    ],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_zrdjksen",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_u96gstbg",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_zrdjksen",
+        "result": "{\"team\": \"demo-team\", \"event\": \"cbf19799a660f1ccb23ae03e5519c127033bbfd493eae4df613e4e4ca4d1a14a\", \"issue\": \"issue-e656278cff4abe95\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"evidence\": [{\"ref\": \"E1\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 0, \"first_ms\": 21100, \"last_ms\": 22300, \"confidence\": 0.95}, {\"ref\": \"E2\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 1, \"first_ms\": 22900, \"last_ms\": 24100, \"confidence\": 0.96}, {\"ref\": \"E3\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 2, \"first_ms\": 24700, \"last_ms\": 25900, \"confidence\": 0.96}, {\"ref\": \"E4\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 3, \"first_ms\": 26500, \"last_ms\": 27700, \"confidence\": 0.96}, {\"ref\": \"E5\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 4, \"first_ms\": 28300, \"last_ms\": 29500, \"confidence\": 0.96}], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 16}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [12, 4]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 10, \"away\": 4, \"denominator\": 14}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 1}, {\"ref\": \"S5\", \"metric\": \"latest_contiguous_display_run\", \"value\": {\"side\": \"away\", \"observed_transitions\": 4}}, {\"ref\": \"S6\", \"metric\": \"longest_contiguous_display_runs\", \"value\": {\"home\": 6, \"away\": 4}}, {\"ref\": \"S7\", \"metric\": \"recent_display_transitions\", \"value\": [\"home\", \"away\", \"away\", \"away\", \"away\"]}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_u96gstbg",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"serve reception\", \"intervention_preference\": \"After an opponent run, give the receiving player one short review task, sent only after my approval.\", \"standing_preferences\": [], \"one_time_instruction\": \"\", \"recipient\": {\"language\": \"en\", \"coach_language\": \"ko\", \"interpreter_needed\": true}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "tool": "StaffDecision",
+        "id": "call_5gf7y5tr",
+        "args": {
+          "applied_preference_refs": [
+            "explicit_focus"
+          ],
+          "coach_focus": "serve reception",
+          "decision": "action",
+          "draft": "Review the serve reception effectiveness of the receiving player during the opponent run, focusing on the transition from score 12-0 to 12-4. This task is to be delivered to the player only after director approval.",
+          "evidence_refs": [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5"
+          ],
+          "reason": "The observation indicates a pattern of score changes that may be linked to serve reception effectiveness. The coach's explicit focus on serve reception and preference for reviewing player tasks after approval justify a structured review task for the receiving player.",
+          "staff_roles": [
+            "performance_analyst",
+            "video_analyst",
+            "position_coach_assistant",
+            "interpreter"
+          ],
+          "stats_refs": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffDecision",
+        "id": "call_5gf7y5tr",
+        "result": "Returning structured response: decision='action' reason=\"The observation indicates a pattern of score changes that may be linked to serve reception effectiveness. The coach's explicit focus on serve reception and preference for reviewing player tasks after approval justify a structured review task for the receiving player.\" draft='Review the serve reception effectiveness of the receiving player during the opponent run, focusing on the transition from score 12-0 to 12-4. This task is to be delivered to the player only after director approval.' evidence_refs=['E1', 'E2', 'E3', 'E4', 'E5'] stats_refs=['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7'] coach_focus='serve reception' staff_roles=['performance_analyst', 'video_analyst', 'position_coach_assistant', 'interpreter'] applied_preference_refs=['explicit_focus']"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 29.324,
+    "usage": {
+      "input_tokens": 2875,
+      "output_tokens": 260,
+      "total_tokens": 3135
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase2-staff-v1",
+    "first_raw_decision": {
+      "decision": "action",
+      "reason": "The observation indicates a pattern of score changes that may be linked to serve reception effectiveness. The coach's explicit focus on serve reception and preference for reviewing player tasks after approval justify a structured review task for the receiving player.",
+      "draft": "Review the serve reception effectiveness of the receiving player during the opponent run, focusing on the transition from score 12-0 to 12-4. This task is to be delivered to the player only after director approval.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "serve reception",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst",
+        "position_coach_assistant",
+        "interpreter"
+      ],
+      "applied_preference_refs": [
+        "explicit_focus"
+      ]
+    },
+    "first_validation_errors": [
+      "unverified_numeric_claim",
+      "false_execution_claim",
+      "unknown_preference_ref"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "ef7826771caf67b6d8c64df13f5c3d4bbaefce5a59d582a50f69366ee64915f8",
+    "repair_enabled": false,
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "effective_decision_differs",
+    "no_evidence"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  }
+}

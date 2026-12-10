@@ -1,0 +1,168 @@
+{
+  "run": 2,
+  "set": "phase2",
+  "case": "p2_korean_coach",
+  "category": "new_important",
+  "expected": "action",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "decision": "action",
+      "reason": "The observation shows a consistent score progression in favor of the home team during a sequence of score changes, with high confidence across multiple synthetic replay clips. The coach's explicit focus is '서브 리시브' (serve receive), and the tactical philosophy emphasizes stability in receiving, without intervention in routine point exchanges. While the score display does not indicate technique, rotation, or rally count, the sustained score progression suggests a potential receiving sequence that may have contributed to the point flow. Given the coach's preference to intervene only when the team",
+      "draft": "performance_analyst: Review statistics S3 (observed single point transitions) and S7 (recent display transitions) to assess the frequency and continuity of receiving transitions. Use S2 (last display score) as baseline. video_analyst: Provide timeline review of evidence E1 to E5, focusing on the score progression from 14-6 to 14-10, with emphasis on the sequence of score changes and their alignment with the serve receive phase. position_coach_assistant: Draft a player-facing task for the receiving position to review serve receive technique under controlled conditions, aligned with the explicit focus '서브 리시브'. team_manager: Schedule a follow-up observation to verify whether the receiving stability was maintained during the sequence of score changes. All actions are limited by the score display limitation: score displays do not show technique, athlete identity, causes, rotation, set, or actual rally count.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "서브 리시브",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst",
+        "position_coach_assistant",
+        "team_manager"
+      ],
+      "applied_preference_refs": [
+        "intervention_preference",
+        "explicit_focus",
+        "tactical_philosophy"
+      ]
+    },
+    "validation_errors": [
+      "unverified_numeric_claim",
+      "unknown_preference_ref"
+    ],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_9cc6yith",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_10w2iwit",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_9cc6yith",
+        "result": "{\"team\": \"demo-team\", \"event\": \"fa44f2a613fa21ed97dc15a69f93e367c91946b10a065583841f9de30c4cd859\", \"issue\": \"issue-065e71e36bd78378\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"evidence\": [{\"ref\": \"E1\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 14, \"away\": 6, \"first_ms\": 35500, \"last_ms\": 36700, \"confidence\": 0.96}, {\"ref\": \"E2\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 14, \"away\": 7, \"first_ms\": 37300, \"last_ms\": 38500, \"confidence\": 0.79}, {\"ref\": \"E3\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 14, \"away\": 8, \"first_ms\": 39100, \"last_ms\": 40300, \"confidence\": 0.96}, {\"ref\": \"E4\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 14, \"away\": 9, \"first_ms\": 40900, \"last_ms\": 42100, \"confidence\": 0.95}, {\"ref\": \"E5\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 14, \"away\": 10, \"first_ms\": 42700, \"last_ms\": 43900, \"confidence\": 0.96}], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 23}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [14, 10]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 12, \"away\": 8, \"denominator\": 20}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 2}, {\"ref\": \"S5\", \"metric\": \"latest_contiguous_display_run\", \"value\": {\"side\": \"away\", \"observed_transitions\": 4}}, {\"ref\": \"S6\", \"metric\": \"longest_contiguous_display_runs\", \"value\": {\"home\": 6, \"away\": 4}}, {\"ref\": \"S7\", \"metric\": \"recent_display_transitions\", \"value\": [\"unknown\", \"away\", \"away\", \"away\", \"away\"]}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_10w2iwit",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"서브 리시브\", \"tactical_philosophy\": \"리시브 안정이 우선이다. 평범한 득실 교환에는 개입하지 않는다.\", \"feedback_style\": \"짧고 근거 중심\", \"intervention_preference\": \"상대가 연속 득점할 때만 스태프 검토를 준비한다.\", \"standing_preferences\": [], \"one_time_instruction\": \"\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "stage": "provider_native_retry",
+        "reason": "read completed; structured tool output missing"
+      }
+    ],
+    "model": "qwen3:4b-instruct",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": false,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      },
+      {
+        "strategy": "provider_native",
+        "structured_response": true,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 77.979,
+    "usage": {
+      "input_tokens": 4435,
+      "output_tokens": 873,
+      "total_tokens": 5308
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase2-staff-v1",
+    "first_raw_decision": {
+      "decision": "action",
+      "reason": "The observation shows a consistent score progression in favor of the home team during a sequence of score changes, with high confidence across multiple synthetic replay clips. The coach's explicit focus is '서브 리시브' (serve receive), and the tactical philosophy emphasizes stability in receiving, without intervention in routine point exchanges. While the score display does not indicate technique, rotation, or rally count, the sustained score progression suggests a potential receiving sequence that may have contributed to the point flow. Given the coach's preference to intervene only when the team",
+      "draft": "performance_analyst: Review statistics S3 (observed single point transitions) and S7 (recent display transitions) to assess the frequency and continuity of receiving transitions. Use S2 (last display score) as baseline. video_analyst: Provide timeline review of evidence E1 to E5, focusing on the score progression from 14-6 to 14-10, with emphasis on the sequence of score changes and their alignment with the serve receive phase. position_coach_assistant: Draft a player-facing task for the receiving position to review serve receive technique under controlled conditions, aligned with the explicit focus '서브 리시브'. team_manager: Schedule a follow-up observation to verify whether the receiving stability was maintained during the sequence of score changes. All actions are limited by the score display limitation: score displays do not show technique, athlete identity, causes, rotation, set, or actual rally count.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "서브 리시브",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst",
+        "position_coach_assistant",
+        "team_manager"
+      ],
+      "applied_preference_refs": [
+        "intervention_preference",
+        "explicit_focus",
+        "tactical_philosophy"
+      ]
+    },
+    "first_validation_errors": [
+      "unverified_numeric_claim",
+      "unknown_preference_ref"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "8b6633cb0f66d5557f0582d28b1534c6a78d358b9028bbd1532e570c18e65a27",
+    "repair_enabled": false,
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "effective_decision_differs",
+    "no_evidence"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  }
+}

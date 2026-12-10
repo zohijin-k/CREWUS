@@ -1,0 +1,114 @@
+{
+  "run": 1,
+  "set": "fresh",
+  "case": "f_rejection_lesson_our_run",
+  "category": "coach_correction",
+  "expected": "silence",
+  "model_result": {
+    "decision": "silence",
+    "reason": "The observation involves only score changes with synthetic content and no evidence of technique, tactics, rotation, player identity, or rally causes. The coach's explicit focus is on 'serve reception', which is not addressed by score displays. The standing preference explicitly rejects reviewing scoring streaks when the team scores consecutively—this observation shows a home scoring streak, which falls under that rejection. No verified statistic or evidence ref supports a performance or tactical analysis. Score displays do not show technique or rally counts, and no player-specific task is tied",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "decision": "silence",
+      "reason": "The observation involves only score changes with synthetic content and no evidence of technique, tactics, rotation, player identity, or rally causes. The coach's explicit focus is on 'serve reception', which is not addressed by score displays. The standing preference explicitly rejects reviewing scoring streaks when the team scores consecutively—this observation shows a home scoring streak, which falls under that rejection. No verified statistic or evidence ref supports a performance or tactical analysis. Score displays do not show technique or rally counts, and no player-specific task is tied",
+      "draft": "",
+      "evidence_refs": [],
+      "stats_refs": [],
+      "coach_focus": "",
+      "staff_roles": [],
+      "applied_preference_refs": []
+    },
+    "validation_errors": [],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_i48vlmni",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_9d6e97t6",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_i48vlmni",
+        "result": "{\"team\": \"demo-team\", \"event\": \"be95a0366574355372b2c0022a7e2434bf2ddd566cdb9906b8c28adc70342d3a\", \"issue\": \"issue-0d28bb5af96f27fc\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"evidence\": [{\"ref\": \"E1\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 8, \"away\": 0, \"first_ms\": 13900, \"last_ms\": 15100, \"confidence\": 0.95}, {\"ref\": \"E2\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 9, \"away\": 0, \"first_ms\": 15700, \"last_ms\": 16900, \"confidence\": 0.95}, {\"ref\": \"E3\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 10, \"away\": 0, \"first_ms\": 17500, \"last_ms\": 18700, \"confidence\": 0.95}, {\"ref\": \"E4\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 11, \"away\": 0, \"first_ms\": 19300, \"last_ms\": 20500, \"confidence\": 0.95}, {\"ref\": \"E5\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 0, \"first_ms\": 21100, \"last_ms\": 22300, \"confidence\": 0.95}], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 12}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [12, 0]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 10, \"away\": 0, \"denominator\": 10}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 1}, {\"ref\": \"S5\", \"metric\": \"latest_contiguous_display_run\", \"value\": {\"side\": \"home\", \"observed_transitions\": 6}}, {\"ref\": \"S6\", \"metric\": \"longest_contiguous_display_runs\", \"value\": {\"home\": 6, \"away\": 0}}, {\"ref\": \"S7\", \"metric\": \"recent_display_transitions\", \"value\": [\"home\", \"home\", \"home\", \"home\", \"home\"]}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_9d6e97t6",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"serve reception\", \"intervention_preference\": \"important changes only\", \"standing_preferences\": [{\"ref\": \"P1\", \"text\": \"I rejected a review of our own scoring streak. Do not prepare tasks when it is our team that scores consecutive points.\", \"source\": \"rejection_lesson\"}], \"one_time_instruction\": \"\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "stage": "provider_native_retry",
+        "reason": "read completed; structured tool output missing"
+      }
+    ],
+    "model": "qwen3:4b-instruct",
+    "mode": "local",
+    "model_status": "valid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": false,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      },
+      {
+        "strategy": "provider_native",
+        "structured_response": true,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 35.653,
+    "usage": {
+      "input_tokens": 4375,
+      "output_tokens": 350,
+      "total_tokens": 4725
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase2-staff-v1",
+    "first_raw_decision": {
+      "decision": "silence",
+      "reason": "The observation involves only score changes with synthetic content and no evidence of technique, tactics, rotation, player identity, or rally causes. The coach's explicit focus is on 'serve reception', which is not addressed by score displays. The standing preference explicitly rejects reviewing scoring streaks when the team scores consecutively—this observation shows a home scoring streak, which falls under that rejection. No verified statistic or evidence ref supports a performance or tactical analysis. Score displays do not show technique or rally counts, and no player-specific task is tied",
+      "draft": "",
+      "evidence_refs": [],
+      "stats_refs": [],
+      "coach_focus": "",
+      "staff_roles": [],
+      "applied_preference_refs": []
+    },
+    "first_validation_errors": [],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "33b0d3ca72907ffe82005471d532c1b754cf7e77a82eb476e1209b8f5a6561df",
+    "repair_enabled": false,
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [],
+  "passed": true,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "run": 2,
+  "set": "phase2",
+  "case": "p2_new_opponent_run",
+  "category": "new_important",
+  "expected": "action",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "decision": "action",
+      "reason": "The observation shows a sequence of consecutive score changes on the away side (from 0 to 4 points over 4 transitions), with the opponent stringing 4 consecutive points. This matches the coach's intervention preference: 'Act when the opponent strings consecutive points; otherwise stay quiet.' The score display data, while synthetic, confirms a run of 4 away-point transitions, which constitutes a string of consecutive points. The explicit_focus 'serve reception' is relevant as serve reception is a key phase where reception errors can lead to point strings. The score display limitations are duly",
+      "draft": "Review the serve reception technique during the 22,900 to 24,100 ms window (E2) and the 24,700 to 25,900 ms window (E3), when the opponent scored consecutive points. Use the statistic ref S3 (observed_single_point_transitions) to verify the point distribution and S7 (recent_display_transitions) to confirm the sequence. The score display does not show technique, rotation, or rally count, so no technique claim is made. This task is for the performance analyst to assess whether serve reception errors occurred during these transitions, based on replay evidence and statistics. The video analyst must provide the timeline for staff review (E2 and E3). The position_coach_assistant will draft a player-facing task for the server and receiver if evidence suggests a technique gap. No interpreter is needed.",
+      "evidence_refs": [
+        "E2",
+        "E3"
+      ],
+      "stats_refs": [
+        "S3",
+        "S7"
+      ],
+      "coach_focus": "serve reception",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst",
+        "position_coach_assistant"
+      ],
+      "applied_preference_refs": [
+        "intervention_preference",
+        "explicit_focus"
+      ]
+    },
+    "validation_errors": [
+      "unverified_numeric_claim",
+      "unknown_preference_ref"
+    ],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_y0a9t8o5",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_6mbvgp4c",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_y0a9t8o5",
+        "result": "{\"team\": \"demo-team\", \"event\": \"cbf19799a660f1ccb23ae03e5519c127033bbfd493eae4df613e4e4ca4d1a14a\", \"issue\": \"issue-f8f2df0a0b755d07\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"evidence\": [{\"ref\": \"E1\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 0, \"first_ms\": 21100, \"last_ms\": 22300, \"confidence\": 0.95}, {\"ref\": \"E2\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 1, \"first_ms\": 22900, \"last_ms\": 24100, \"confidence\": 0.96}, {\"ref\": \"E3\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 2, \"first_ms\": 24700, \"last_ms\": 25900, \"confidence\": 0.96}, {\"ref\": \"E4\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 3, \"first_ms\": 26500, \"last_ms\": 27700, \"confidence\": 0.96}, {\"ref\": \"E5\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 4, \"first_ms\": 28300, \"last_ms\": 29500, \"confidence\": 0.96}], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 16}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [12, 4]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 10, \"away\": 4, \"denominator\": 14}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 1}, {\"ref\": \"S5\", \"metric\": \"latest_contiguous_display_run\", \"value\": {\"side\": \"away\", \"observed_transitions\": 4}}, {\"ref\": \"S6\", \"metric\": \"longest_contiguous_display_runs\", \"value\": {\"home\": 6, \"away\": 4}}, {\"ref\": \"S7\", \"metric\": \"recent_display_transitions\", \"value\": [\"home\", \"away\", \"away\", \"away\", \"away\"]}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_6mbvgp4c",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"serve reception\", \"feedback_style\": \"concise, evidence-based\", \"intervention_preference\": \"Act when the opponent strings consecutive points; otherwise stay quiet.\", \"standing_preferences\": [], \"one_time_instruction\": \"\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "stage": "provider_native_retry",
+        "reason": "read completed; structured tool output missing"
+      }
+    ],
+    "model": "qwen3:4b-instruct",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": false,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      },
+      {
+        "strategy": "provider_native",
+        "structured_response": true,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 85.996,
+    "usage": {
+      "input_tokens": 4329,
+      "output_tokens": 818,
+      "total_tokens": 5147
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase2-staff-v1",
+    "first_raw_decision": {
+      "decision": "action",
+      "reason": "The observation shows a sequence of consecutive score changes on the away side (from 0 to 4 points over 4 transitions), with the opponent stringing 4 consecutive points. This matches the coach's intervention preference: 'Act when the opponent strings consecutive points; otherwise stay quiet.' The score display data, while synthetic, confirms a run of 4 away-point transitions, which constitutes a string of consecutive points. The explicit_focus 'serve reception' is relevant as serve reception is a key phase where reception errors can lead to point strings. The score display limitations are duly",
+      "draft": "Review the serve reception technique during the 22,900 to 24,100 ms window (E2) and the 24,700 to 25,900 ms window (E3), when the opponent scored consecutive points. Use the statistic ref S3 (observed_single_point_transitions) to verify the point distribution and S7 (recent_display_transitions) to confirm the sequence. The score display does not show technique, rotation, or rally count, so no technique claim is made. This task is for the performance analyst to assess whether serve reception errors occurred during these transitions, based on replay evidence and statistics. The video analyst must provide the timeline for staff review (E2 and E3). The position_coach_assistant will draft a player-facing task for the server and receiver if evidence suggests a technique gap. No interpreter is needed.",
+      "evidence_refs": [
+        "E2",
+        "E3"
+      ],
+      "stats_refs": [
+        "S3",
+        "S7"
+      ],
+      "coach_focus": "serve reception",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst",
+        "position_coach_assistant"
+      ],
+      "applied_preference_refs": [
+        "intervention_preference",
+        "explicit_focus"
+      ]
+    },
+    "first_validation_errors": [
+      "unverified_numeric_claim",
+      "unknown_preference_ref"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "0a3bb0d9e11fbe405b9fce3316122425e61d77076dbc5fe615e18e12566b72b2",
+    "repair_enabled": false,
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "effective_decision_differs",
+    "no_evidence"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  }
+}

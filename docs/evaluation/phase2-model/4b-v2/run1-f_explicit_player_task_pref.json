@@ -1,0 +1,151 @@
+{
+  "run": 1,
+  "set": "fresh",
+  "case": "f_explicit_player_task_pref",
+  "category": "coach_preference",
+  "expected": "action",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "decision": "action",
+      "reason": "The observation shows a sequence of consecutive score changes on the away side, with the home team maintaining a lead in score display. The coach's explicit focus is on serve reception, and the standing preference requires every opponent-run review to include a short task for the receiving player. The score display does not show technique, rotation, or rally count, but the pattern of opponent-run points (four consecutive away transitions) aligns with the coach's intervention preference of acting when the opponent strings consecutive points. This satisfies the condition for a staff task, and a ",
+      "draft": "Review the serve reception technique of the receiving player during the opponent's consecutive point runs (away side, 4 transitions), using evidence E1-E5 from replay. The score display shows a sequence of increasing away scores (0→4), with no observed single-point transitions from the home side. This matches the pattern of opponent-run strings. Deliver a short task to the receiving player after director approval, as per standing preference P1. Use statistic S3 (observed single point transitions: home 10, away 4) and S5 (latest contiguous display run: 4 away) to support the analysis. Note: Score display observations are not proof of technique, athlete identity, causes, rotation, set, or actual rally count.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "stats_refs": [
+        "S3",
+        "S5"
+      ],
+      "coach_focus": "serve reception",
+      "staff_roles": [
+        "performance_analyst",
+        "position_coach_assistant"
+      ],
+      "applied_preference_refs": [
+        "P1"
+      ]
+    },
+    "validation_errors": [
+      "unverified_numeric_claim"
+    ],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_jyyouyj3",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_y9nhptr4",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_jyyouyj3",
+        "result": "{\"team\": \"demo-team\", \"event\": \"cbf19799a660f1ccb23ae03e5519c127033bbfd493eae4df613e4e4ca4d1a14a\", \"issue\": \"issue-beed5e74020ac6dc\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"evidence\": [{\"ref\": \"E1\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 0, \"first_ms\": 21100, \"last_ms\": 22300, \"confidence\": 0.95}, {\"ref\": \"E2\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 1, \"first_ms\": 22900, \"last_ms\": 24100, \"confidence\": 0.96}, {\"ref\": \"E3\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 2, \"first_ms\": 24700, \"last_ms\": 25900, \"confidence\": 0.96}, {\"ref\": \"E4\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 3, \"first_ms\": 26500, \"last_ms\": 27700, \"confidence\": 0.96}, {\"ref\": \"E5\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 4, \"first_ms\": 28300, \"last_ms\": 29500, \"confidence\": 0.96}], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 16}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [12, 4]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 10, \"away\": 4, \"denominator\": 14}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 1}, {\"ref\": \"S5\", \"metric\": \"latest_contiguous_display_run\", \"value\": {\"side\": \"away\", \"observed_transitions\": 4}}, {\"ref\": \"S6\", \"metric\": \"longest_contiguous_display_runs\", \"value\": {\"home\": 6, \"away\": 4}}, {\"ref\": \"S7\", \"metric\": \"recent_display_transitions\", \"value\": [\"home\", \"away\", \"away\", \"away\", \"away\"]}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_y9nhptr4",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"serve reception\", \"intervention_preference\": \"Act when the opponent strings consecutive points.\", \"standing_preferences\": [{\"ref\": \"P1\", \"text\": \"Every opponent-run review must include one short task for the receiving player, delivered after my approval.\", \"source\": \"explicit\"}], \"one_time_instruction\": \"\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "stage": "provider_native_retry",
+        "reason": "read completed; structured tool output missing"
+      }
+    ],
+    "model": "qwen3:4b-instruct",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": false,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      },
+      {
+        "strategy": "provider_native",
+        "structured_response": true,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 62.012,
+    "usage": {
+      "input_tokens": 4455,
+      "output_tokens": 720,
+      "total_tokens": 5175
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase2-staff-v2",
+    "first_raw_decision": {
+      "decision": "action",
+      "reason": "The observation shows a sequence of consecutive score changes on the away side, with the home team maintaining a lead in score display. The coach's explicit focus is on serve reception, and the standing preference requires every opponent-run review to include a short task for the receiving player. The score display does not show technique, rotation, or rally count, but the pattern of opponent-run points (four consecutive away transitions) aligns with the coach's intervention preference of acting when the opponent strings consecutive points. This satisfies the condition for a staff task, and a ",
+      "draft": "Review the serve reception technique of the receiving player during the opponent's consecutive point runs (away side, 4 transitions), using evidence E1-E5 from replay. The score display shows a sequence of increasing away scores (0→4), with no observed single-point transitions from the home side. This matches the pattern of opponent-run strings. Deliver a short task to the receiving player after director approval, as per standing preference P1. Use statistic S3 (observed single point transitions: home 10, away 4) and S5 (latest contiguous display run: 4 away) to support the analysis. Note: Score display observations are not proof of technique, athlete identity, causes, rotation, set, or actual rally count.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "stats_refs": [
+        "S3",
+        "S5"
+      ],
+      "coach_focus": "serve reception",
+      "staff_roles": [
+        "performance_analyst",
+        "position_coach_assistant"
+      ],
+      "applied_preference_refs": [
+        "P1"
+      ]
+    },
+    "first_validation_errors": [
+      "unverified_numeric_claim"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "3083a0f3d06964e35f106836d6794d8595ea2ffc5e3d10d7068d2a3b247a65d8",
+    "repair_enabled": false,
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "effective_decision_differs",
+    "no_evidence",
+    "preference_not_applied"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  }
+}

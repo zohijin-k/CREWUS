@@ -1,0 +1,146 @@
+{
+  "run": 2,
+  "set": "acceptance",
+  "case": "other_coach",
+  "category": "acceptance",
+  "expected": "action",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "decision": "action",
+      "reason": "The observation involves a new score display event with high confidence (0.9999) and confirmed evidence from replay, matching the coach's explicit_focus on blocking. The one-time instruction specifies a new score display observation for review, which aligns with the coach's standing preferences and feedback style. The score display limitation is clearly stated in the data, and the evidence includes a synthetic score change with verified timeline. A performance analyst review is warranted to assess whether the score display correlates with blocking activity, though score displays do not prove a",
+      "draft": "Review the score display evidence (E1) and associated statistics (S2, S3) to evaluate whether the score change at 35400–36600 ms correlates with blocking activity during the rally. The score display shows a transition from [16, 8] to [16, 8], with 24 observed single-point transitions and no unknown or discontinuous transitions. This observation is consistent with the explicit_focus on blocking. Note: Score display observations are not proof of technique, athlete identity, causes, rotation, set, or actual rally count. Only verified statistics and evidence clips may be used for analysis. Performance analyst to render server-computed values from S1, S2, S3, S4; video analyst to render timeline of E1 for staff review. No player-facing task is required. No interpreter needed.",
+      "evidence_refs": [
+        "E1"
+      ],
+      "stats_refs": [
+        "S2",
+        "S3"
+      ],
+      "coach_focus": "blocking",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": [
+        "one_time_instruction",
+        "explicit_focus"
+      ]
+    },
+    "validation_errors": [
+      "unverified_numeric_claim",
+      "unknown_preference_ref"
+    ],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_km2secsx",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_1020e6z9",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_km2secsx",
+        "result": "{\"team\": \"demo-team\", \"event\": \"220c65113e0a1a07b4e162463a417a7b5679086d1863cc4db915f7d04600cbd7\", \"issue\": \"synthetic-review\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"evidence\": [{\"ref\": \"E1\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 16, \"away\": 8, \"first_ms\": 35400, \"last_ms\": 36600, \"confidence\": 0.9999}], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 25}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [16, 8]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 16, \"away\": 8, \"denominator\": 24}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 0}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"unknown\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_1020e6z9",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"blocking\", \"feedback_style\": \"concise and cautious\", \"standing_preferences\": [], \"one_time_instruction\": \"New score display observation for review.\", \"recipient\": {\"language\": \"unknown\", \"coach_language\": \"unknown\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "stage": "provider_native_retry",
+        "reason": "read completed; structured tool output missing"
+      }
+    ],
+    "model": "qwen3:4b-instruct",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": false,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      },
+      {
+        "strategy": "provider_native",
+        "structured_response": true,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 67.802,
+    "usage": {
+      "input_tokens": 3485,
+      "output_tokens": 713,
+      "total_tokens": 4198
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase2-staff-v1",
+    "first_raw_decision": {
+      "decision": "action",
+      "reason": "The observation involves a new score display event with high confidence (0.9999) and confirmed evidence from replay, matching the coach's explicit_focus on blocking. The one-time instruction specifies a new score display observation for review, which aligns with the coach's standing preferences and feedback style. The score display limitation is clearly stated in the data, and the evidence includes a synthetic score change with verified timeline. A performance analyst review is warranted to assess whether the score display correlates with blocking activity, though score displays do not prove a",
+      "draft": "Review the score display evidence (E1) and associated statistics (S2, S3) to evaluate whether the score change at 35400–36600 ms correlates with blocking activity during the rally. The score display shows a transition from [16, 8] to [16, 8], with 24 observed single-point transitions and no unknown or discontinuous transitions. This observation is consistent with the explicit_focus on blocking. Note: Score display observations are not proof of technique, athlete identity, causes, rotation, set, or actual rally count. Only verified statistics and evidence clips may be used for analysis. Performance analyst to render server-computed values from S1, S2, S3, S4; video analyst to render timeline of E1 for staff review. No player-facing task is required. No interpreter needed.",
+      "evidence_refs": [
+        "E1"
+      ],
+      "stats_refs": [
+        "S2",
+        "S3"
+      ],
+      "coach_focus": "blocking",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": [
+        "one_time_instruction",
+        "explicit_focus"
+      ]
+    },
+    "first_validation_errors": [
+      "unverified_numeric_claim",
+      "unknown_preference_ref"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "b72830abaa80aa03cc1ca0a3fa0998d4c06ea311de2cb83e6304a0f77edba2d1",
+    "repair_enabled": false,
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "effective_decision_differs",
+    "no_evidence"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  }
+}

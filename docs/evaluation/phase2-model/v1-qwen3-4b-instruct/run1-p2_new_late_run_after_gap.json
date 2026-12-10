@@ -1,0 +1,154 @@
+{
+  "run": 1,
+  "set": "phase2",
+  "case": "p2_new_late_run_after_gap",
+  "category": "new_important",
+  "expected": "action",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "decision": "action",
+      "reason": "The observation shows a sequence of consecutive score changes on the away side (from 6 to 10 points over 4 transitions), with the opponent stringing 4 consecutive points. This matches the coach's explicit_focus 'transition attack' and the intervention_preference to act when the opponent strings consecutive points. The score display data, while synthetic, confirms a sustained away-side point run. The coach's standing preferences do not override this; the one-time instruction is absent. The evidence is confirmed and sourced from replay with high confidence. The score display limitation is noted:",
+      "draft": "Review the replay evidence (E1-E5) to verify whether the opponent's consecutive point string (away side) corresponds to a transition attack sequence. Specifically, examine the timeline from 35500ms to 43900ms for any pattern of transition attacks initiated by the opponent after a point string. Use statistics S3 (single-point transitions) and S7 (recent transitions) to support the analysis. The score display does not show technique, rotation, or rally count, so no inference of technique or cause is permitted. This task is for performance_analyst and video_analyst only. No player-facing task is required. The coach's explicit_focus is 'transition attack'.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "stats_refs": [
+        "S3",
+        "S7"
+      ],
+      "coach_focus": "transition attack",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": [
+        "intervention_preference",
+        "explicit_focus"
+      ]
+    },
+    "validation_errors": [
+      "unverified_numeric_claim",
+      "unknown_preference_ref"
+    ],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_v92l42q6",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_qv87larq",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_v92l42q6",
+        "result": "{\"team\": \"demo-team\", \"event\": \"fa44f2a613fa21ed97dc15a69f93e367c91946b10a065583841f9de30c4cd859\", \"issue\": \"issue-4ad715d104adb8f0\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"evidence\": [{\"ref\": \"E1\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 14, \"away\": 6, \"first_ms\": 35500, \"last_ms\": 36700, \"confidence\": 0.96}, {\"ref\": \"E2\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 14, \"away\": 7, \"first_ms\": 37300, \"last_ms\": 38500, \"confidence\": 0.79}, {\"ref\": \"E3\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 14, \"away\": 8, \"first_ms\": 39100, \"last_ms\": 40300, \"confidence\": 0.96}, {\"ref\": \"E4\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 14, \"away\": 9, \"first_ms\": 40900, \"last_ms\": 42100, \"confidence\": 0.95}, {\"ref\": \"E5\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 14, \"away\": 10, \"first_ms\": 42700, \"last_ms\": 43900, \"confidence\": 0.96}], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 23}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [14, 10]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 12, \"away\": 8, \"denominator\": 20}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 2}, {\"ref\": \"S5\", \"metric\": \"latest_contiguous_display_run\", \"value\": {\"side\": \"away\", \"observed_transitions\": 4}}, {\"ref\": \"S6\", \"metric\": \"longest_contiguous_display_runs\", \"value\": {\"home\": 6, \"away\": 4}}, {\"ref\": \"S7\", \"metric\": \"recent_display_transitions\", \"value\": [\"unknown\", \"away\", \"away\", \"away\", \"away\"]}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_qv87larq",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"transition attack\", \"feedback_style\": \"concise\", \"intervention_preference\": \"Act when the opponent strings consecutive points; otherwise stay quiet.\", \"standing_preferences\": [], \"one_time_instruction\": \"\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "stage": "provider_native_retry",
+        "reason": "read completed; structured tool output missing"
+      }
+    ],
+    "model": "qwen3:4b-instruct",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": false,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      },
+      {
+        "strategy": "provider_native",
+        "structured_response": true,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 93.413,
+    "usage": {
+      "input_tokens": 4331,
+      "output_tokens": 819,
+      "total_tokens": 5150
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase2-staff-v1",
+    "first_raw_decision": {
+      "decision": "action",
+      "reason": "The observation shows a sequence of consecutive score changes on the away side (from 6 to 10 points over 4 transitions), with the opponent stringing 4 consecutive points. This matches the coach's explicit_focus 'transition attack' and the intervention_preference to act when the opponent strings consecutive points. The score display data, while synthetic, confirms a sustained away-side point run. The coach's standing preferences do not override this; the one-time instruction is absent. The evidence is confirmed and sourced from replay with high confidence. The score display limitation is noted:",
+      "draft": "Review the replay evidence (E1-E5) to verify whether the opponent's consecutive point string (away side) corresponds to a transition attack sequence. Specifically, examine the timeline from 35500ms to 43900ms for any pattern of transition attacks initiated by the opponent after a point string. Use statistics S3 (single-point transitions) and S7 (recent transitions) to support the analysis. The score display does not show technique, rotation, or rally count, so no inference of technique or cause is permitted. This task is for performance_analyst and video_analyst only. No player-facing task is required. The coach's explicit_focus is 'transition attack'.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "stats_refs": [
+        "S3",
+        "S7"
+      ],
+      "coach_focus": "transition attack",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": [
+        "intervention_preference",
+        "explicit_focus"
+      ]
+    },
+    "first_validation_errors": [
+      "unverified_numeric_claim",
+      "unknown_preference_ref"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "d4ced4ba5bb8bd06cc9366d3c1f6693ae79fc95d612f84d3503237614368d308",
+    "repair_enabled": false,
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "effective_decision_differs",
+    "no_evidence"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  }
+}

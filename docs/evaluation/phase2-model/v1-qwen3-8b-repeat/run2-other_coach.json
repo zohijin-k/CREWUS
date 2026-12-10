@@ -1,0 +1,176 @@
+{
+  "run": 2,
+  "set": "acceptance",
+  "case": "other_coach",
+  "category": "acceptance",
+  "expected": "action",
+  "model_result": {
+    "decision": "action",
+    "reason": "The observation indicates a synthetic score change that may be relevant to the coach's focus on blocking. The score display observation is a new point of review as per the one-time instruction.",
+    "draft": "Review the synthetic score change observation for potential blocking insights. This observation is limited to score display data and does not include technique or player identity.",
+    "evidence_refs": [
+      "45d06fa823694dbeaf891a479279f9a2a98b210321397ef2125d96a0fdb540af"
+    ],
+    "stats_refs": [
+      "observations",
+      "last_display_score",
+      "observed_single_point_transitions",
+      "unknown_or_discontinuous_transitions"
+    ],
+    "coach_focus": "blocking",
+    "raw_decision": {
+      "decision": "action",
+      "reason": "The observation indicates a synthetic score change that may be relevant to the coach's focus on blocking. The score display observation is a new point of review as per the one-time instruction.",
+      "draft": "Review the synthetic score change observation for potential blocking insights. This observation is limited to score display data and does not include technique or player identity.",
+      "evidence_refs": [
+        "E1"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "coach_focus": "blocking",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": []
+    },
+    "validation_errors": [],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_25r53ise",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_gu8i45o8",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_25r53ise",
+        "result": "{\"team\": \"demo-team\", \"event\": \"220c65113e0a1a07b4e162463a417a7b5679086d1863cc4db915f7d04600cbd7\", \"issue\": \"synthetic-review\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"evidence\": [{\"ref\": \"E1\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 16, \"away\": 8, \"first_ms\": 35400, \"last_ms\": 36600, \"confidence\": 0.9999}], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 25}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [16, 8]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 16, \"away\": 8, \"denominator\": 24}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 0}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"unknown\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_gu8i45o8",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"blocking\", \"feedback_style\": \"concise and cautious\", \"standing_preferences\": [], \"one_time_instruction\": \"New score display observation for review.\", \"recipient\": {\"language\": \"unknown\", \"coach_language\": \"unknown\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "tool": "StaffDecision",
+        "id": "call_ckvzjb0q",
+        "args": {
+          "applied_preference_refs": [],
+          "coach_focus": "blocking",
+          "decision": "action",
+          "draft": "Review the synthetic score change observation for potential blocking insights. This observation is limited to score display data and does not include technique or player identity.",
+          "evidence_refs": [
+            "E1"
+          ],
+          "reason": "The observation indicates a synthetic score change that may be relevant to the coach's focus on blocking. The score display observation is a new point of review as per the one-time instruction.",
+          "staff_roles": [
+            "performance_analyst",
+            "video_analyst"
+          ],
+          "stats_refs": [
+            "S1",
+            "S2",
+            "S3",
+            "S4"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffDecision",
+        "id": "call_ckvzjb0q",
+        "result": "Returning structured response: decision='action' reason=\"The observation indicates a synthetic score change that may be relevant to the coach's focus on blocking. The score display observation is a new point of review as per the one-time instruction.\" draft='Review the synthetic score change observation for potential blocking insights. This observation is limited to score display data and does not include technique or player identity.' evidence_refs=['E1'] stats_refs=['S1', 'S2', 'S3', 'S4'] coach_focus='blocking' staff_roles=['performance_analyst', 'video_analyst'] applied_preference_refs=[]"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "valid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 28.34,
+    "usage": {
+      "input_tokens": 2459,
+      "output_tokens": 193,
+      "total_tokens": 2652
+    },
+    "resolved_statistics": {
+      "observations": 25,
+      "last_display_score": [
+        16,
+        8
+      ],
+      "observed_single_point_transitions": {
+        "home": 16,
+        "away": 8,
+        "denominator": 24
+      },
+      "unknown_or_discontinuous_transitions": 0
+    },
+    "prompt_version": "phase2-staff-v1",
+    "first_raw_decision": {
+      "decision": "action",
+      "reason": "The observation indicates a synthetic score change that may be relevant to the coach's focus on blocking. The score display observation is a new point of review as per the one-time instruction.",
+      "draft": "Review the synthetic score change observation for potential blocking insights. This observation is limited to score display data and does not include technique or player identity.",
+      "evidence_refs": [
+        "E1"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "coach_focus": "blocking",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": []
+    },
+    "first_validation_errors": [],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "b72830abaa80aa03cc1ca0a3fa0998d4c06ea311de2cb83e6304a0f77edba2d1",
+    "repair_enabled": false,
+    "staff_roles": [
+      "performance_analyst",
+      "video_analyst"
+    ],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [],
+  "passed": true,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  }
+}

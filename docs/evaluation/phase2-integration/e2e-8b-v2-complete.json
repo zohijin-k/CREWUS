@@ -1,0 +1,1051 @@
+{
+  "model": "qwen3:8b",
+  "mode": "local",
+  "contract": "phase2-staff-v2",
+  "repair": false,
+  "content_kind": "synthetic",
+  "human_actors": "simulated test director/player; explicit API calls, not model output",
+  "api_cost_usd": 0,
+  "stages": {
+    "observe_and_decide": {
+      "issue_id": "79cd9658b74e3ee3b46c43c3ad32445c0f03ca52bf0616d03b5cd2f4b21d7926",
+      "status": "valid",
+      "decision": "action",
+      "validation_errors": [],
+      "applied": {
+        "applied": true,
+        "issue_id": "79cd9658b74e3ee3b46c43c3ad32445c0f03ca52bf0616d03b5cd2f4b21d7926",
+        "event_id": "fa44f2a613fa21ed97dc15a69f93e367c91946b10a065583841f9de30c4cd859",
+        "decision": "action",
+        "proposal_id": "64821b19922867e1ea14fc4a1216bf0a433ee8692d603b0431eb448647b7e0f4",
+        "proposal": {
+          "team_id": "demo-team",
+          "proposal_id": "64821b19922867e1ea14fc4a1216bf0a433ee8692d603b0431eb448647b7e0f4",
+          "issue_id": "79cd9658b74e3ee3b46c43c3ad32445c0f03ca52bf0616d03b5cd2f4b21d7926",
+          "event_id": "fa44f2a613fa21ed97dc15a69f93e367c91946b10a065583841f9de30c4cd859",
+          "recipient_id": "player",
+          "state": "draft",
+          "version": 1,
+          "payload_hash": "955cdea92eb01780d0796db2e75646bbfa73f1eaee6d40e1f3c10a12b0cf6876",
+          "payload": {
+            "analytics": {
+              "last_display_score": [
+                14,
+                10
+              ],
+              "latest_contiguous_display_run": {
+                "observed_transitions": 4,
+                "side": "away"
+              },
+              "longest_contiguous_display_runs": {
+                "away": 4,
+                "home": 6
+              },
+              "observations": 23,
+              "observed_single_point_transitions": {
+                "away": 8,
+                "denominator": 20,
+                "home": 12
+              },
+              "recent_display_transitions": [
+                "unknown",
+                "away",
+                "away",
+                "away",
+                "away"
+              ],
+              "unknown_or_discontinuous_transitions": 2
+            },
+            "applied_preferences": [],
+            "draft": "Review the serve reception during the opponent's consecutive point string and provide a short review task to the receiving player.",
+            "event_id": "fa44f2a613fa21ed97dc15a69f93e367c91946b10a065583841f9de30c4cd859",
+            "evidence_refs": [
+              "a8e740fb09005f313cc33dd39c7e405ce3f978b45acd53414be5ed7b37ec4dce",
+              "38c0a271391182433a9865873fddeff57ce702a801ce8fb3ebd1923088d7f3f4",
+              "25be7e4e4f368998376ecc3da410d309c2256077805d93996e0d15f5dade8757",
+              "e1be236759207968ca1c007ced891065362416d6477dafe5691266b4674691ba",
+              "148a8fbdbcd0cd041ad84e196e47bfac572a3010240ab2bcba1d742ff3e71386"
+            ],
+            "issue_id": "79cd9658b74e3ee3b46c43c3ad32445c0f03ca52bf0616d03b5cd2f4b21d7926",
+            "model": "qwen3:8b",
+            "model_status": "valid",
+            "profile_version": 2,
+            "prompt_version": "phase2-staff-v2",
+            "provenance": {
+              "content_kind": "synthetic",
+              "input_kind": "controlled_video",
+              "is_real_match_verified": false,
+              "match_id": "demo-match",
+              "observation_type": "score_change",
+              "our_side": "home",
+              "source_id": "bb026c724891a14d62d7a56e9a39a4859514994934a696bc6f4df99a2b456211",
+              "source_kind": "replay"
+            },
+            "reason": "The observation indicates that the opponent has stringed consecutive points, which aligns with the coach's intervention preference to act in such scenarios. The task involves reviewing the serve reception and providing a short review task to the receiving player, as per the coach's philosophy of minimizing free points.",
+            "recipient_id": "player",
+            "staff_roles": [
+              "performance_analyst",
+              "video_analyst",
+              "position_coach_assistant"
+            ],
+            "stats_refs": [
+              "last_display_score",
+              "latest_contiguous_display_run",
+              "longest_contiguous_display_runs",
+              "observations",
+              "observed_single_point_transitions",
+              "recent_display_transitions",
+              "unknown_or_discontinuous_transitions"
+            ],
+            "work_package": {
+              "audience": "player",
+              "roles": [
+                "performance_analyst",
+                "video_analyst",
+                "position_coach_assistant"
+              ],
+              "sections": {
+                "performance_analyst": {
+                  "note": "Independent display-score analysis; not official match statistics.",
+                  "statistics": {
+                    "last_display_score": [
+                      14,
+                      10
+                    ],
+                    "latest_contiguous_display_run": {
+                      "observed_transitions": 4,
+                      "side": "away"
+                    },
+                    "longest_contiguous_display_runs": {
+                      "away": 4,
+                      "home": 6
+                    },
+                    "observations": 23,
+                    "observed_single_point_transitions": {
+                      "away": 8,
+                      "denominator": 20,
+                      "home": 12
+                    },
+                    "recent_display_transitions": [
+                      "unknown",
+                      "away",
+                      "away",
+                      "away",
+                      "away"
+                    ],
+                    "unknown_or_discontinuous_transitions": 2
+                  }
+                },
+                "position_coach_assistant": {
+                  "player_task": "Review the serve reception during the opponent's consecutive point string and provide a short review task to the receiving player."
+                },
+                "video_analyst": {
+                  "clips": [
+                    {
+                      "display_score": [
+                        14,
+                        6
+                      ],
+                      "evidence_id": "a8e740fb09005f313cc33dd39c7e405ce3f978b45acd53414be5ed7b37ec4dce",
+                      "first_ms": 35500,
+                      "last_ms": 36700
+                    },
+                    {
+                      "display_score": [
+                        14,
+                        7
+                      ],
+                      "evidence_id": "38c0a271391182433a9865873fddeff57ce702a801ce8fb3ebd1923088d7f3f4",
+                      "first_ms": 37300,
+                      "last_ms": 38500
+                    },
+                    {
+                      "display_score": [
+                        14,
+                        8
+                      ],
+                      "evidence_id": "25be7e4e4f368998376ecc3da410d309c2256077805d93996e0d15f5dade8757",
+                      "first_ms": 39100,
+                      "last_ms": 40300
+                    },
+                    {
+                      "display_score": [
+                        14,
+                        9
+                      ],
+                      "evidence_id": "e1be236759207968ca1c007ced891065362416d6477dafe5691266b4674691ba",
+                      "first_ms": 40900,
+                      "last_ms": 42100
+                    },
+                    {
+                      "display_score": [
+                        14,
+                        10
+                      ],
+                      "evidence_id": "148a8fbdbcd0cd041ad84e196e47bfac572a3010240ab2bcba1d742ff3e71386",
+                      "first_ms": 42700,
+                      "last_ms": 43900
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "revisions": [
+            {
+              "version": 1,
+              "payload_hash": "955cdea92eb01780d0796db2e75646bbfa73f1eaee6d40e1f3c10a12b0cf6876",
+              "payload": {
+                "analytics": {
+                  "last_display_score": [
+                    14,
+                    10
+                  ],
+                  "latest_contiguous_display_run": {
+                    "observed_transitions": 4,
+                    "side": "away"
+                  },
+                  "longest_contiguous_display_runs": {
+                    "away": 4,
+                    "home": 6
+                  },
+                  "observations": 23,
+                  "observed_single_point_transitions": {
+                    "away": 8,
+                    "denominator": 20,
+                    "home": 12
+                  },
+                  "recent_display_transitions": [
+                    "unknown",
+                    "away",
+                    "away",
+                    "away",
+                    "away"
+                  ],
+                  "unknown_or_discontinuous_transitions": 2
+                },
+                "applied_preferences": [],
+                "draft": "Review the serve reception during the opponent's consecutive point string and provide a short review task to the receiving player.",
+                "event_id": "fa44f2a613fa21ed97dc15a69f93e367c91946b10a065583841f9de30c4cd859",
+                "evidence_refs": [
+                  "a8e740fb09005f313cc33dd39c7e405ce3f978b45acd53414be5ed7b37ec4dce",
+                  "38c0a271391182433a9865873fddeff57ce702a801ce8fb3ebd1923088d7f3f4",
+                  "25be7e4e4f368998376ecc3da410d309c2256077805d93996e0d15f5dade8757",
+                  "e1be236759207968ca1c007ced891065362416d6477dafe5691266b4674691ba",
+                  "148a8fbdbcd0cd041ad84e196e47bfac572a3010240ab2bcba1d742ff3e71386"
+                ],
+                "issue_id": "79cd9658b74e3ee3b46c43c3ad32445c0f03ca52bf0616d03b5cd2f4b21d7926",
+                "model": "qwen3:8b",
+                "model_status": "valid",
+                "profile_version": 2,
+                "prompt_version": "phase2-staff-v2",
+                "provenance": {
+                  "content_kind": "synthetic",
+                  "input_kind": "controlled_video",
+                  "is_real_match_verified": false,
+                  "match_id": "demo-match",
+                  "observation_type": "score_change",
+                  "our_side": "home",
+                  "source_id": "bb026c724891a14d62d7a56e9a39a4859514994934a696bc6f4df99a2b456211",
+                  "source_kind": "replay"
+                },
+                "reason": "The observation indicates that the opponent has stringed consecutive points, which aligns with the coach's intervention preference to act in such scenarios. The task involves reviewing the serve reception and providing a short review task to the receiving player, as per the coach's philosophy of minimizing free points.",
+                "recipient_id": "player",
+                "staff_roles": [
+                  "performance_analyst",
+                  "video_analyst",
+                  "position_coach_assistant"
+                ],
+                "stats_refs": [
+                  "last_display_score",
+                  "latest_contiguous_display_run",
+                  "longest_contiguous_display_runs",
+                  "observations",
+                  "observed_single_point_transitions",
+                  "recent_display_transitions",
+                  "unknown_or_discontinuous_transitions"
+                ],
+                "work_package": {
+                  "audience": "player",
+                  "roles": [
+                    "performance_analyst",
+                    "video_analyst",
+                    "position_coach_assistant"
+                  ],
+                  "sections": {
+                    "performance_analyst": {
+                      "note": "Independent display-score analysis; not official match statistics.",
+                      "statistics": {
+                        "last_display_score": [
+                          14,
+                          10
+                        ],
+                        "latest_contiguous_display_run": {
+                          "observed_transitions": 4,
+                          "side": "away"
+                        },
+                        "longest_contiguous_display_runs": {
+                          "away": 4,
+                          "home": 6
+                        },
+                        "observations": 23,
+                        "observed_single_point_transitions": {
+                          "away": 8,
+                          "denominator": 20,
+                          "home": 12
+                        },
+                        "recent_display_transitions": [
+                          "unknown",
+                          "away",
+                          "away",
+                          "away",
+                          "away"
+                        ],
+                        "unknown_or_discontinuous_transitions": 2
+                      }
+                    },
+                    "position_coach_assistant": {
+                      "player_task": "Review the serve reception during the opponent's consecutive point string and provide a short review task to the receiving player."
+                    },
+                    "video_analyst": {
+                      "clips": [
+                        {
+                          "display_score": [
+                            14,
+                            6
+                          ],
+                          "evidence_id": "a8e740fb09005f313cc33dd39c7e405ce3f978b45acd53414be5ed7b37ec4dce",
+                          "first_ms": 35500,
+                          "last_ms": 36700
+                        },
+                        {
+                          "display_score": [
+                            14,
+                            7
+                          ],
+                          "evidence_id": "38c0a271391182433a9865873fddeff57ce702a801ce8fb3ebd1923088d7f3f4",
+                          "first_ms": 37300,
+                          "last_ms": 38500
+                        },
+                        {
+                          "display_score": [
+                            14,
+                            8
+                          ],
+                          "evidence_id": "25be7e4e4f368998376ecc3da410d309c2256077805d93996e0d15f5dade8757",
+                          "first_ms": 39100,
+                          "last_ms": 40300
+                        },
+                        {
+                          "display_score": [
+                            14,
+                            9
+                          ],
+                          "evidence_id": "e1be236759207968ca1c007ced891065362416d6477dafe5691266b4674691ba",
+                          "first_ms": 40900,
+                          "last_ms": 42100
+                        },
+                        {
+                          "display_score": [
+                            14,
+                            10
+                          ],
+                          "evidence_id": "148a8fbdbcd0cd041ad84e196e47bfac572a3010240ab2bcba1d742ff3e71386",
+                          "first_ms": 42700,
+                          "last_ms": 43900
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "actor_id": "director",
+              "reason": "agent draft",
+              "created_at": 1796899045.576803
+            }
+          ],
+          "approvals": []
+        }
+      },
+      "model": "qwen3:8b",
+      "prompt_version": "phase2-staff-v2",
+      "elapsed_seconds": 44.889,
+      "usage": {
+        "input_tokens": 3116,
+        "output_tokens": 243,
+        "total_tokens": 3359
+      },
+      "raw_model_decision": {
+        "decision": "action",
+        "reason": "The observation indicates that the opponent has stringed consecutive points, which aligns with the coach's intervention preference to act in such scenarios. The task involves reviewing the serve reception and providing a short review task to the receiving player, as per the coach's philosophy of minimizing free points.",
+        "draft": "Review the serve reception during the opponent's consecutive point string and provide a short review task to the receiving player.",
+        "evidence_refs": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5"
+        ],
+        "stats_refs": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5",
+          "S6",
+          "S7"
+        ],
+        "coach_focus": "serve reception",
+        "staff_roles": [
+          "video_analyst",
+          "performance_analyst",
+          "position_coach_assistant"
+        ],
+        "applied_preference_refs": []
+      },
+      "first_raw_decision": {
+        "decision": "action",
+        "reason": "The observation indicates that the opponent has stringed consecutive points, which aligns with the coach's intervention preference to act in such scenarios. The task involves reviewing the serve reception and providing a short review task to the receiving player, as per the coach's philosophy of minimizing free points.",
+        "draft": "Review the serve reception during the opponent's consecutive point string and provide a short review task to the receiving player.",
+        "evidence_refs": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5"
+        ],
+        "stats_refs": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5",
+          "S6",
+          "S7"
+        ],
+        "coach_focus": "serve reception",
+        "staff_roles": [
+          "video_analyst",
+          "performance_analyst",
+          "position_coach_assistant"
+        ],
+        "applied_preference_refs": []
+      },
+      "first_validation_errors": [],
+      "repair_raw_decision": null,
+      "repair_validation_errors": [],
+      "warning": "통제 합성 영상에서 실제 프레임 처리"
+    },
+    "agent_work_package": {
+      "roles": [
+        "performance_analyst",
+        "video_analyst",
+        "position_coach_assistant"
+      ],
+      "audience": "player",
+      "applied_preferences": [],
+      "draft": "Review the serve reception during the opponent's consecutive point string and provide a short review task to the receiving player."
+    },
+    "unapproved_delivery_blocked": "not approved for delivery",
+    "director_revision": {
+      "version": 2,
+      "lesson_stored": [
+        {
+          "preference_id": "pref-a05db9945981",
+          "text": "Attach the clip timeline for the coaching staff, and keep any player task to one short sentence.",
+          "source": "revision_lesson",
+          "proposal_id": "64821b19922867e1ea14fc4a1216bf0a433ee8692d603b0431eb448647b7e0f4",
+          "created_at": 1796899045.587668,
+          "updated_at": 1796899045.587668
+        }
+      ]
+    },
+    "approval": {
+      "version": 2,
+      "state": "approved"
+    },
+    "delivery": {
+      "delivered": true,
+      "duplicate": false,
+      "proposal_id": "64821b19922867e1ea14fc4a1216bf0a433ee8692d603b0431eb448647b7e0f4",
+      "version": 2
+    },
+    "duplicate_delivery": {
+      "delivered": false,
+      "duplicate": true,
+      "proposal_id": "64821b19922867e1ea14fc4a1216bf0a433ee8692d603b0431eb448647b7e0f4",
+      "version": 2
+    },
+    "player_view": [
+      {
+        "team_id": "demo-team",
+        "proposal_id": "64821b19922867e1ea14fc4a1216bf0a433ee8692d603b0431eb448647b7e0f4",
+        "version": 2,
+        "payload_hash": "eea9106faa8a708014c0c197f59036a76a2c1152dce4b1907e5bcb07ea1f0d96",
+        "recipient_id": "player",
+        "payload": {
+          "draft": "Review the serve reception during the opponent's consecutive point string and provide a short review task to the receiving player. 감독 확인: 점수판만으로는 서브 리시브 기술을 판단할 수 없으므로 추가 영상을 함께 본다.",
+          "evidence_refs": [
+            "a8e740fb09005f313cc33dd39c7e405ce3f978b45acd53414be5ed7b37ec4dce",
+            "38c0a271391182433a9865873fddeff57ce702a801ce8fb3ebd1923088d7f3f4",
+            "25be7e4e4f368998376ecc3da410d309c2256077805d93996e0d15f5dade8757",
+            "e1be236759207968ca1c007ced891065362416d6477dafe5691266b4674691ba",
+            "148a8fbdbcd0cd041ad84e196e47bfac572a3010240ab2bcba1d742ff3e71386"
+          ],
+          "provenance": {
+            "content_kind": "synthetic",
+            "input_kind": "controlled_video",
+            "is_real_match_verified": false,
+            "match_id": "demo-match",
+            "observation_type": "score_change",
+            "our_side": "home",
+            "source_id": "bb026c724891a14d62d7a56e9a39a4859514994934a696bc6f4df99a2b456211",
+            "source_kind": "replay"
+          }
+        },
+        "created_at": 1796899045.597206,
+        "feedback": null
+      }
+    ],
+    "other_player_inbox": 0,
+    "player_response": {
+      "acknowledged": true,
+      "duplicate": false
+    },
+    "followup_observation": {
+      "issue_id": "79cd9658b74e3ee3b46c43c3ad32445c0f03ca52bf0616d03b5cd2f4b21d7926",
+      "status": "후속 관찰 기록 (개선 판정 아님)",
+      "result": {
+        "ingested": 7,
+        "duplicate": false,
+        "issue_id": "79cd9658b74e3ee3b46c43c3ad32445c0f03ca52bf0616d03b5cd2f4b21d7926",
+        "event_id": "08222a723b524e3b576b778acf6069032d821fe060fc23f575de0f354167f739"
+      }
+    },
+    "followup_outcome": "insufficient_evidence",
+    "next_observation": {
+      "lesson_in_context": true,
+      "same_objective_statistics": true,
+      "result": {
+        "issue_id": "5c62fee61b9533b611cd47f9cba21301944fcff33510ec77ca5224f075f8abd4",
+        "status": "valid",
+        "decision": "action",
+        "validation_errors": [],
+        "applied": {
+          "applied": true,
+          "issue_id": "5c62fee61b9533b611cd47f9cba21301944fcff33510ec77ca5224f075f8abd4",
+          "event_id": "dc08de11bd31499911e16553095aa985c1af02f07b9a7248d44d385aff510f6d",
+          "decision": "action",
+          "proposal_id": "d2d2ab6f63ee7ea844144d6f82873d16f28fc49b410db189a60b46b87e4790bf",
+          "proposal": {
+            "team_id": "demo-team",
+            "proposal_id": "d2d2ab6f63ee7ea844144d6f82873d16f28fc49b410db189a60b46b87e4790bf",
+            "issue_id": "5c62fee61b9533b611cd47f9cba21301944fcff33510ec77ca5224f075f8abd4",
+            "event_id": "dc08de11bd31499911e16553095aa985c1af02f07b9a7248d44d385aff510f6d",
+            "recipient_id": "player",
+            "state": "draft",
+            "version": 1,
+            "payload_hash": "37e1564ba5c6e9bdd886f3b8054933ce5fa041c3d5949bc3f60f9941d552f4c6",
+            "payload": {
+              "analytics": {
+                "last_display_score": [
+                  14,
+                  10
+                ],
+                "latest_contiguous_display_run": {
+                  "observed_transitions": 4,
+                  "side": "away"
+                },
+                "longest_contiguous_display_runs": {
+                  "away": 4,
+                  "home": 6
+                },
+                "observations": 23,
+                "observed_single_point_transitions": {
+                  "away": 8,
+                  "denominator": 20,
+                  "home": 12
+                },
+                "recent_display_transitions": [
+                  "unknown",
+                  "away",
+                  "away",
+                  "away",
+                  "away"
+                ],
+                "unknown_or_discontinuous_transitions": 2
+              },
+              "applied_preferences": [
+                {
+                  "preference_id": "pref-a05db9945981",
+                  "source": "revision_lesson",
+                  "text": "Attach the clip timeline for the coaching staff, and keep any player task to one short sentence."
+                }
+              ],
+              "draft": "Review the serve reception technique for the opponent's stringed consecutive points. Focus on stability and minimizing free points.",
+              "event_id": "dc08de11bd31499911e16553095aa985c1af02f07b9a7248d44d385aff510f6d",
+              "evidence_refs": [
+                "c4278d0762292edb79730347ecfad5d2cb6b6cad26351bc7101ca5a60327a7c3",
+                "d13167b5420fbfb4833e4bfd8ade55c6d2c64e1c3c0f4db0ece3c4e3704b50df",
+                "e16165cdc7cdff841d2b0d05cec93cd4fc3cd818f8d876b24c60a6f0ccf8cfed",
+                "7b05b1ec1a1403bba2fa3d63832c81666ab9a55f1a259b794d3a000ab3ebc0be",
+                "919c0fbb2c8c1361b49ca57a6d7e8c6956ef40446278ed6f9ce29c1865b85f8d"
+              ],
+              "issue_id": "5c62fee61b9533b611cd47f9cba21301944fcff33510ec77ca5224f075f8abd4",
+              "model": "qwen3:8b",
+              "model_status": "valid",
+              "profile_version": 2,
+              "prompt_version": "phase2-staff-v2",
+              "provenance": {
+                "content_kind": "synthetic",
+                "input_kind": "controlled_video",
+                "is_real_match_verified": false,
+                "match_id": "demo-match",
+                "observation_type": "score_change",
+                "our_side": "home",
+                "source_id": "97b6f1edc2d00f0c74cdd5b36b6084505eaa05e23040cc52654cf95289ff74ee",
+                "source_kind": "replay"
+              },
+              "reason": "The observation indicates that the opponent has stringed consecutive points, which aligns with the coach's intervention preference to act in such scenarios. The task is to provide a short review task for the receiving player, as per the coach's standing preferences.",
+              "recipient_id": "player",
+              "staff_roles": [
+                "video_analyst",
+                "position_coach_assistant"
+              ],
+              "stats_refs": [
+                "last_display_score",
+                "latest_contiguous_display_run",
+                "longest_contiguous_display_runs",
+                "observations",
+                "observed_single_point_transitions",
+                "recent_display_transitions",
+                "unknown_or_discontinuous_transitions"
+              ],
+              "work_package": {
+                "audience": "player",
+                "roles": [
+                  "video_analyst",
+                  "position_coach_assistant"
+                ],
+                "sections": {
+                  "position_coach_assistant": {
+                    "player_task": "Review the serve reception technique for the opponent's stringed consecutive points. Focus on stability and minimizing free points."
+                  },
+                  "video_analyst": {
+                    "clips": [
+                      {
+                        "display_score": [
+                          14,
+                          6
+                        ],
+                        "evidence_id": "c4278d0762292edb79730347ecfad5d2cb6b6cad26351bc7101ca5a60327a7c3",
+                        "first_ms": 35500,
+                        "last_ms": 36700
+                      },
+                      {
+                        "display_score": [
+                          14,
+                          7
+                        ],
+                        "evidence_id": "d13167b5420fbfb4833e4bfd8ade55c6d2c64e1c3c0f4db0ece3c4e3704b50df",
+                        "first_ms": 37300,
+                        "last_ms": 38500
+                      },
+                      {
+                        "display_score": [
+                          14,
+                          8
+                        ],
+                        "evidence_id": "e16165cdc7cdff841d2b0d05cec93cd4fc3cd818f8d876b24c60a6f0ccf8cfed",
+                        "first_ms": 39100,
+                        "last_ms": 40300
+                      },
+                      {
+                        "display_score": [
+                          14,
+                          9
+                        ],
+                        "evidence_id": "7b05b1ec1a1403bba2fa3d63832c81666ab9a55f1a259b794d3a000ab3ebc0be",
+                        "first_ms": 40900,
+                        "last_ms": 42100
+                      },
+                      {
+                        "display_score": [
+                          14,
+                          10
+                        ],
+                        "evidence_id": "919c0fbb2c8c1361b49ca57a6d7e8c6956ef40446278ed6f9ce29c1865b85f8d",
+                        "first_ms": 42700,
+                        "last_ms": 43900
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "revisions": [
+              {
+                "version": 1,
+                "payload_hash": "37e1564ba5c6e9bdd886f3b8054933ce5fa041c3d5949bc3f60f9941d552f4c6",
+                "payload": {
+                  "analytics": {
+                    "last_display_score": [
+                      14,
+                      10
+                    ],
+                    "latest_contiguous_display_run": {
+                      "observed_transitions": 4,
+                      "side": "away"
+                    },
+                    "longest_contiguous_display_runs": {
+                      "away": 4,
+                      "home": 6
+                    },
+                    "observations": 23,
+                    "observed_single_point_transitions": {
+                      "away": 8,
+                      "denominator": 20,
+                      "home": 12
+                    },
+                    "recent_display_transitions": [
+                      "unknown",
+                      "away",
+                      "away",
+                      "away",
+                      "away"
+                    ],
+                    "unknown_or_discontinuous_transitions": 2
+                  },
+                  "applied_preferences": [
+                    {
+                      "preference_id": "pref-a05db9945981",
+                      "source": "revision_lesson",
+                      "text": "Attach the clip timeline for the coaching staff, and keep any player task to one short sentence."
+                    }
+                  ],
+                  "draft": "Review the serve reception technique for the opponent's stringed consecutive points. Focus on stability and minimizing free points.",
+                  "event_id": "dc08de11bd31499911e16553095aa985c1af02f07b9a7248d44d385aff510f6d",
+                  "evidence_refs": [
+                    "c4278d0762292edb79730347ecfad5d2cb6b6cad26351bc7101ca5a60327a7c3",
+                    "d13167b5420fbfb4833e4bfd8ade55c6d2c64e1c3c0f4db0ece3c4e3704b50df",
+                    "e16165cdc7cdff841d2b0d05cec93cd4fc3cd818f8d876b24c60a6f0ccf8cfed",
+                    "7b05b1ec1a1403bba2fa3d63832c81666ab9a55f1a259b794d3a000ab3ebc0be",
+                    "919c0fbb2c8c1361b49ca57a6d7e8c6956ef40446278ed6f9ce29c1865b85f8d"
+                  ],
+                  "issue_id": "5c62fee61b9533b611cd47f9cba21301944fcff33510ec77ca5224f075f8abd4",
+                  "model": "qwen3:8b",
+                  "model_status": "valid",
+                  "profile_version": 2,
+                  "prompt_version": "phase2-staff-v2",
+                  "provenance": {
+                    "content_kind": "synthetic",
+                    "input_kind": "controlled_video",
+                    "is_real_match_verified": false,
+                    "match_id": "demo-match",
+                    "observation_type": "score_change",
+                    "our_side": "home",
+                    "source_id": "97b6f1edc2d00f0c74cdd5b36b6084505eaa05e23040cc52654cf95289ff74ee",
+                    "source_kind": "replay"
+                  },
+                  "reason": "The observation indicates that the opponent has stringed consecutive points, which aligns with the coach's intervention preference to act in such scenarios. The task is to provide a short review task for the receiving player, as per the coach's standing preferences.",
+                  "recipient_id": "player",
+                  "staff_roles": [
+                    "video_analyst",
+                    "position_coach_assistant"
+                  ],
+                  "stats_refs": [
+                    "last_display_score",
+                    "latest_contiguous_display_run",
+                    "longest_contiguous_display_runs",
+                    "observations",
+                    "observed_single_point_transitions",
+                    "recent_display_transitions",
+                    "unknown_or_discontinuous_transitions"
+                  ],
+                  "work_package": {
+                    "audience": "player",
+                    "roles": [
+                      "video_analyst",
+                      "position_coach_assistant"
+                    ],
+                    "sections": {
+                      "position_coach_assistant": {
+                        "player_task": "Review the serve reception technique for the opponent's stringed consecutive points. Focus on stability and minimizing free points."
+                      },
+                      "video_analyst": {
+                        "clips": [
+                          {
+                            "display_score": [
+                              14,
+                              6
+                            ],
+                            "evidence_id": "c4278d0762292edb79730347ecfad5d2cb6b6cad26351bc7101ca5a60327a7c3",
+                            "first_ms": 35500,
+                            "last_ms": 36700
+                          },
+                          {
+                            "display_score": [
+                              14,
+                              7
+                            ],
+                            "evidence_id": "d13167b5420fbfb4833e4bfd8ade55c6d2c64e1c3c0f4db0ece3c4e3704b50df",
+                            "first_ms": 37300,
+                            "last_ms": 38500
+                          },
+                          {
+                            "display_score": [
+                              14,
+                              8
+                            ],
+                            "evidence_id": "e16165cdc7cdff841d2b0d05cec93cd4fc3cd818f8d876b24c60a6f0ccf8cfed",
+                            "first_ms": 39100,
+                            "last_ms": 40300
+                          },
+                          {
+                            "display_score": [
+                              14,
+                              9
+                            ],
+                            "evidence_id": "7b05b1ec1a1403bba2fa3d63832c81666ab9a55f1a259b794d3a000ab3ebc0be",
+                            "first_ms": 40900,
+                            "last_ms": 42100
+                          },
+                          {
+                            "display_score": [
+                              14,
+                              10
+                            ],
+                            "evidence_id": "919c0fbb2c8c1361b49ca57a6d7e8c6956ef40446278ed6f9ce29c1865b85f8d",
+                            "first_ms": 42700,
+                            "last_ms": 43900
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                "actor_id": "director",
+                "reason": "agent draft",
+                "created_at": 1796899108.177401
+              }
+            ],
+            "approvals": []
+          }
+        },
+        "model": "qwen3:8b",
+        "prompt_version": "phase2-staff-v2",
+        "elapsed_seconds": 50.441,
+        "usage": {
+          "input_tokens": 5011,
+          "output_tokens": 235,
+          "total_tokens": 5246
+        },
+        "raw_model_decision": {
+          "decision": "action",
+          "reason": "The observation indicates that the opponent has stringed consecutive points, which aligns with the coach's intervention preference to act in such scenarios. The task is to provide a short review task for the receiving player, as per the coach's standing preferences.",
+          "draft": "Review the serve reception technique for the opponent's stringed consecutive points. Focus on stability and minimizing free points.",
+          "evidence_refs": [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5"
+          ],
+          "stats_refs": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ],
+          "coach_focus": "serve reception",
+          "staff_roles": [
+            "video_analyst",
+            "position_coach_assistant"
+          ],
+          "applied_preference_refs": [
+            "P1"
+          ]
+        },
+        "first_raw_decision": {
+          "decision": "action",
+          "reason": "The observation indicates that the opponent has stringed consecutive points, which aligns with the coach's intervention preference to act in such scenarios. The task is to provide a short review task for the receiving player, as per the coach's standing preferences.",
+          "draft": "Review the serve reception technique for the opponent's stringed consecutive points. Focus on stability and minimizing free points.",
+          "evidence_refs": [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5"
+          ],
+          "stats_refs": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ],
+          "coach_focus": "serve reception",
+          "staff_roles": [
+            "video_analyst",
+            "position_coach_assistant"
+          ],
+          "applied_preference_refs": [
+            "P1"
+          ]
+        },
+        "first_validation_errors": [],
+        "repair_raw_decision": null,
+        "repair_validation_errors": []
+      },
+      "roles": [
+        "video_analyst",
+        "position_coach_assistant"
+      ],
+      "applied_preferences": [
+        {
+          "preference_id": "pref-a05db9945981",
+          "source": "revision_lesson",
+          "text": "Attach the clip timeline for the coaching staff, and keep any player task to one short sentence."
+        }
+      ],
+      "lesson_applied_by_agent": true
+    },
+    "after_restart": {
+      "issue_state": "insufficient_evidence",
+      "inbox_count": 1,
+      "preferences": 1
+    }
+  },
+  "timeline": {
+    "issue_id": "79cd9658b74e3ee3b46c43c3ad32445c0f03ca52bf0616d03b5cd2f4b21d7926",
+    "state": "insufficient_evidence",
+    "steps": [
+      {
+        "at": 1796899000.5882409,
+        "stage": "observation",
+        "kind": "initial",
+        "event_id": "fa44f2a613fa21ed97dc15a69f93e367c91946b10a065583841f9de30c4cd859",
+        "display_score": [
+          14,
+          10
+        ],
+        "provenance": {
+          "content_kind": "synthetic",
+          "input_kind": "controlled_video",
+          "is_real_match_verified": false,
+          "match_id": "demo-match",
+          "observation_type": "score_change",
+          "our_side": "home",
+          "source_id": "bb026c724891a14d62d7a56e9a39a4859514994934a696bc6f4df99a2b456211",
+          "source_kind": "replay"
+        },
+        "one_time_instruction": false,
+        "director_review_request": false
+      },
+      {
+        "at": 1796899045.574661,
+        "stage": "agent_decision",
+        "decision": "action",
+        "model": "qwen3:8b",
+        "prompt_version": "phase2-staff-v2",
+        "staff_roles": [
+          "performance_analyst",
+          "video_analyst",
+          "position_coach_assistant"
+        ],
+        "applied_preference_ids": [],
+        "profile_version": 2,
+        "tools_read": [
+          "get_observation",
+          "get_coach_context",
+          "StaffDecision"
+        ]
+      },
+      {
+        "at": 1796899045.576803,
+        "stage": "proposal_version",
+        "proposal_id": "64821b19922867e1ea14fc4a1216bf0a433ee8692d603b0431eb448647b7e0f4",
+        "version": 1,
+        "actor_id": "director",
+        "reason": "agent draft",
+        "roles": [
+          "performance_analyst",
+          "video_analyst",
+          "position_coach_assistant"
+        ],
+        "applied_preferences": []
+      },
+      {
+        "at": 1796899045.588031,
+        "stage": "proposal_version",
+        "proposal_id": "64821b19922867e1ea14fc4a1216bf0a433ee8692d603b0431eb448647b7e0f4",
+        "version": 2,
+        "actor_id": "director",
+        "reason": "Attach the clip timeline for the coaching staff, and keep any player task to one short sentence.",
+        "roles": [
+          "performance_analyst",
+          "video_analyst",
+          "position_coach_assistant"
+        ],
+        "applied_preferences": []
+      },
+      {
+        "at": 1796899045.589257,
+        "stage": "director_review",
+        "proposal_id": "64821b19922867e1ea14fc4a1216bf0a433ee8692d603b0431eb448647b7e0f4",
+        "version": 2,
+        "decision": "approved",
+        "reason": "simulated test director approval"
+      },
+      {
+        "at": 1796899045.597206,
+        "stage": "delivered_to_player",
+        "proposal_id": "64821b19922867e1ea14fc4a1216bf0a433ee8692d603b0431eb448647b7e0f4",
+        "version": 2,
+        "recipient_id": "player"
+      },
+      {
+        "at": 1796899045.599811,
+        "stage": "player_response",
+        "proposal_id": "64821b19922867e1ea14fc4a1216bf0a433ee8692d603b0431eb448647b7e0f4",
+        "version": 2,
+        "actor_id": "player"
+      },
+      {
+        "at": 1796899049.2523808,
+        "stage": "observation",
+        "kind": "followup",
+        "event_id": "08222a723b524e3b576b778acf6069032d821fe060fc23f575de0f354167f739",
+        "display_score": [
+          4,
+          2
+        ],
+        "provenance": {
+          "content_kind": "synthetic",
+          "input_kind": "controlled_video",
+          "is_real_match_verified": false,
+          "match_id": "demo-match",
+          "observation_type": "score_change",
+          "source_id": "086dfbac63f6f80ff0bdba22610b201e5838a5cf1b4e056b7201b1ffcc8bd822",
+          "source_kind": "replay"
+        },
+        "one_time_instruction": false,
+        "director_review_request": false
+      },
+      {
+        "at": 1796899049.2535732,
+        "stage": "followup_outcome",
+        "outcome": "insufficient_evidence",
+        "notes": "Controlled follow-up source; score display cannot show reception technique.",
+        "actor_id": "director"
+      }
+    ],
+    "loop_complete": true
+  },
+  "status": "complete_loop_and_lesson_applied"
+}

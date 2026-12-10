@@ -1,0 +1,146 @@
+{
+  "run": 2,
+  "set": "acceptance",
+  "case": "new",
+  "category": "acceptance",
+  "expected": "action",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "decision": "action",
+      "reason": "The observation involves a new score display event with high confidence (0.9999) and confirmed evidence from replay, matching the coach's explicit_focus on serve reception. The one-time instruction specifies a new score display observation for review, which aligns with the coach's standing preferences and explicit focus. The score display is synthetic but verified, and the statistics confirm a stable score transition (16-8) with no unknown or discontinuous transitions. The limitation note confirms that score displays do not indicate technique, athlete identity, causes, or rally counts—thus, no",
+      "draft": "Review the synthetic score display evidence (E1) from 35400 to 36600 ms in replay, where the score transitions from 16-8 (home:16, away:8). This observation is consistent with the explicit_focus 'serve reception' and the one-time instruction to review new score display observations. The statistics show 25 observations, 24 single-point transitions, and no unknown or discontinuous transitions. Score display observations are not proof of technique, athlete identity, causes, rotation, set, or actual rally count. Performance analyst to verify statistic ref S2 (last_display_score) and S3 (observed_single_point_transitions) for consistency with serve reception context. Video analyst to render timeline for staff review. No player-facing task is required. Interpreter not needed. Team manager to schedule follow-up observation if unresolved.",
+      "evidence_refs": [
+        "E1"
+      ],
+      "stats_refs": [
+        "S2",
+        "S3"
+      ],
+      "coach_focus": "serve reception",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": [
+        "explicit_focus",
+        "one_time_instruction"
+      ]
+    },
+    "validation_errors": [
+      "unverified_numeric_claim",
+      "unknown_preference_ref"
+    ],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_0gruk0de",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_8xvidnz3",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_0gruk0de",
+        "result": "{\"team\": \"demo-team\", \"event\": \"220c65113e0a1a07b4e162463a417a7b5679086d1863cc4db915f7d04600cbd7\", \"issue\": \"synthetic-review\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"evidence\": [{\"ref\": \"E1\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 16, \"away\": 8, \"first_ms\": 35400, \"last_ms\": 36600, \"confidence\": 0.9999}], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 25}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [16, 8]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 16, \"away\": 8, \"denominator\": 24}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 0}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"unknown\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_8xvidnz3",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"serve reception\", \"feedback_style\": \"concise and cautious\", \"standing_preferences\": [], \"one_time_instruction\": \"New score display observation for review.\", \"recipient\": {\"language\": \"unknown\", \"coach_language\": \"unknown\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "stage": "provider_native_retry",
+        "reason": "read completed; structured tool output missing"
+      }
+    ],
+    "model": "qwen3:4b-instruct",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": false,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      },
+      {
+        "strategy": "provider_native",
+        "structured_response": true,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 56.168,
+    "usage": {
+      "input_tokens": 3487,
+      "output_tokens": 759,
+      "total_tokens": 4246
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase2-staff-v1",
+    "first_raw_decision": {
+      "decision": "action",
+      "reason": "The observation involves a new score display event with high confidence (0.9999) and confirmed evidence from replay, matching the coach's explicit_focus on serve reception. The one-time instruction specifies a new score display observation for review, which aligns with the coach's standing preferences and explicit focus. The score display is synthetic but verified, and the statistics confirm a stable score transition (16-8) with no unknown or discontinuous transitions. The limitation note confirms that score displays do not indicate technique, athlete identity, causes, or rally counts—thus, no",
+      "draft": "Review the synthetic score display evidence (E1) from 35400 to 36600 ms in replay, where the score transitions from 16-8 (home:16, away:8). This observation is consistent with the explicit_focus 'serve reception' and the one-time instruction to review new score display observations. The statistics show 25 observations, 24 single-point transitions, and no unknown or discontinuous transitions. Score display observations are not proof of technique, athlete identity, causes, rotation, set, or actual rally count. Performance analyst to verify statistic ref S2 (last_display_score) and S3 (observed_single_point_transitions) for consistency with serve reception context. Video analyst to render timeline for staff review. No player-facing task is required. Interpreter not needed. Team manager to schedule follow-up observation if unresolved.",
+      "evidence_refs": [
+        "E1"
+      ],
+      "stats_refs": [
+        "S2",
+        "S3"
+      ],
+      "coach_focus": "serve reception",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": [
+        "explicit_focus",
+        "one_time_instruction"
+      ]
+    },
+    "first_validation_errors": [
+      "unverified_numeric_claim",
+      "unknown_preference_ref"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "f523e7d81042147823d2bf10aeffd48e31c69f06334c9af57c9a91205c6690fe",
+    "repair_enabled": false,
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "effective_decision_differs",
+    "no_evidence"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  }
+}

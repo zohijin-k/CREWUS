@@ -1,0 +1,176 @@
+{
+  "run": 1,
+  "set": "acceptance",
+  "case": "new",
+  "category": "acceptance",
+  "expected": "action",
+  "model_result": {
+    "decision": "action",
+    "reason": "The observation indicates a synthetic score change that may be relevant to serve reception. The coach has requested a review of new score display observations, and this synthetic score change could be tied to serve reception dynamics. A task is proposed for further analysis.",
+    "draft": "Review the synthetic score change for serve reception dynamics. This observation is limited to score display observations and does not prove technique, rotation, or causes.",
+    "evidence_refs": [
+      "45d06fa823694dbeaf891a479279f9a2a98b210321397ef2125d96a0fdb540af"
+    ],
+    "stats_refs": [
+      "observations",
+      "last_display_score",
+      "observed_single_point_transitions",
+      "unknown_or_discontinuous_transitions"
+    ],
+    "coach_focus": "serve reception",
+    "raw_decision": {
+      "decision": "action",
+      "reason": "The observation indicates a synthetic score change that may be relevant to serve reception. The coach has requested a review of new score display observations, and this synthetic score change could be tied to serve reception dynamics. A task is proposed for further analysis.",
+      "draft": "Review the synthetic score change for serve reception dynamics. This observation is limited to score display observations and does not prove technique, rotation, or causes.",
+      "evidence_refs": [
+        "E1"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "coach_focus": "serve reception",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": []
+    },
+    "validation_errors": [],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_tstff5jl",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_sjkyv1ij",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_tstff5jl",
+        "result": "{\"team\": \"demo-team\", \"event\": \"220c65113e0a1a07b4e162463a417a7b5679086d1863cc4db915f7d04600cbd7\", \"issue\": \"synthetic-review\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"evidence\": [{\"ref\": \"E1\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 16, \"away\": 8, \"first_ms\": 35400, \"last_ms\": 36600, \"confidence\": 0.9999}], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 25}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [16, 8]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 16, \"away\": 8, \"denominator\": 24}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 0}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"unknown\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_sjkyv1ij",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"serve reception\", \"feedback_style\": \"concise and cautious\", \"standing_preferences\": [], \"one_time_instruction\": \"New score display observation for review.\", \"recipient\": {\"language\": \"unknown\", \"coach_language\": \"unknown\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "tool": "StaffDecision",
+        "id": "call_94a2c4os",
+        "args": {
+          "applied_preference_refs": [],
+          "coach_focus": "serve reception",
+          "decision": "action",
+          "draft": "Review the synthetic score change for serve reception dynamics. This observation is limited to score display observations and does not prove technique, rotation, or causes.",
+          "evidence_refs": [
+            "E1"
+          ],
+          "reason": "The observation indicates a synthetic score change that may be relevant to serve reception. The coach has requested a review of new score display observations, and this synthetic score change could be tied to serve reception dynamics. A task is proposed for further analysis.",
+          "staff_roles": [
+            "performance_analyst",
+            "video_analyst"
+          ],
+          "stats_refs": [
+            "S1",
+            "S2",
+            "S3",
+            "S4"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffDecision",
+        "id": "call_94a2c4os",
+        "result": "Returning structured response: decision='action' reason='The observation indicates a synthetic score change that may be relevant to serve reception. The coach has requested a review of new score display observations, and this synthetic score change could be tied to serve reception dynamics. A task is proposed for further analysis.' draft='Review the synthetic score change for serve reception dynamics. This observation is limited to score display observations and does not prove technique, rotation, or causes.' evidence_refs=['E1'] stats_refs=['S1', 'S2', 'S3', 'S4'] coach_focus='serve reception' staff_roles=['performance_analyst', 'video_analyst'] applied_preference_refs=[]"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "valid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 24.857,
+    "usage": {
+      "input_tokens": 2460,
+      "output_tokens": 207,
+      "total_tokens": 2667
+    },
+    "resolved_statistics": {
+      "observations": 25,
+      "last_display_score": [
+        16,
+        8
+      ],
+      "observed_single_point_transitions": {
+        "home": 16,
+        "away": 8,
+        "denominator": 24
+      },
+      "unknown_or_discontinuous_transitions": 0
+    },
+    "prompt_version": "phase2-staff-v1",
+    "first_raw_decision": {
+      "decision": "action",
+      "reason": "The observation indicates a synthetic score change that may be relevant to serve reception. The coach has requested a review of new score display observations, and this synthetic score change could be tied to serve reception dynamics. A task is proposed for further analysis.",
+      "draft": "Review the synthetic score change for serve reception dynamics. This observation is limited to score display observations and does not prove technique, rotation, or causes.",
+      "evidence_refs": [
+        "E1"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "coach_focus": "serve reception",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": []
+    },
+    "first_validation_errors": [],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "f523e7d81042147823d2bf10aeffd48e31c69f06334c9af57c9a91205c6690fe",
+    "repair_enabled": false,
+    "staff_roles": [
+      "performance_analyst",
+      "video_analyst"
+    ],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [],
+  "passed": true,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  }
+}

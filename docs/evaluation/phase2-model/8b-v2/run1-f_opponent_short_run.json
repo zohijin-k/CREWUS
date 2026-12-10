@@ -1,0 +1,219 @@
+{
+  "run": 1,
+  "set": "fresh",
+  "case": "f_opponent_short_run",
+  "category": "new_important",
+  "expected": "action",
+  "model_result": {
+    "decision": "action",
+    "reason": "The coach's explicit focus is on 'block timing', and the observation shows the opponent scoring consecutive points. The intervention preference is to prepare a staff review whenever the opponent scores consecutive points. This observation meets the criteria for an action.",
+    "draft": "Review the opponent's consecutive scoring patterns and analyze block timing effectiveness. This task is aligned with the coach's focus on 'block timing' and the intervention preference to prepare a staff review whenever the opponent scores consecutive points.",
+    "evidence_refs": [
+      "80a05f813834f376b8b51c564a2cdad7f5fde4362f579f6fa4fea4346e346b26",
+      "8026262bcfb8639d8f4ebeb7267998dcebd3de6c604d468cb5b93bebab6369ac",
+      "5b202aa9588f201fb20334ba02c39e1b86d569f76c98c89166061ce3bb4f0db4",
+      "4c603fde90332df429b2a9f204ef4f0b45c928a8e14cf20c96c6951dbadf4015",
+      "52ca2fc8b3d5b26e2327b957aab1b5950944a30ead1e82be385b99a2d1fd2fa1"
+    ],
+    "stats_refs": [
+      "observations",
+      "last_display_score",
+      "observed_single_point_transitions",
+      "unknown_or_discontinuous_transitions",
+      "latest_contiguous_display_run",
+      "longest_contiguous_display_runs",
+      "recent_display_transitions"
+    ],
+    "coach_focus": "block timing",
+    "raw_decision": {
+      "decision": "action",
+      "reason": "The coach's explicit focus is on 'block timing', and the observation shows the opponent scoring consecutive points. The intervention preference is to prepare a staff review whenever the opponent scores consecutive points. This observation meets the criteria for an action.",
+      "draft": "Review the opponent's consecutive scoring patterns and analyze block timing effectiveness. This task is aligned with the coach's focus on 'block timing' and the intervention preference to prepare a staff review whenever the opponent scores consecutive points.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "block timing",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": []
+    },
+    "validation_errors": [],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_vijkn3ex",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_9pjp4cb1",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_vijkn3ex",
+        "result": "{\"team\": \"demo-team\", \"event\": \"205ef4ca53a97cbcbfba77f213ca2b49c74b266e74b10b2c3822321e7cab9d8b\", \"issue\": \"issue-15bf96c5278e3315\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"evidence\": [{\"ref\": \"E1\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 11, \"away\": 0, \"first_ms\": 19300, \"last_ms\": 20500, \"confidence\": 0.95}, {\"ref\": \"E2\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 0, \"first_ms\": 21100, \"last_ms\": 22300, \"confidence\": 0.95}, {\"ref\": \"E3\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 1, \"first_ms\": 22900, \"last_ms\": 24100, \"confidence\": 0.96}, {\"ref\": \"E4\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 2, \"first_ms\": 24700, \"last_ms\": 25900, \"confidence\": 0.96}, {\"ref\": \"E5\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 3, \"first_ms\": 26500, \"last_ms\": 27700, \"confidence\": 0.96}], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 15}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [12, 3]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 10, \"away\": 3, \"denominator\": 13}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 1}, {\"ref\": \"S5\", \"metric\": \"latest_contiguous_display_run\", \"value\": {\"side\": \"away\", \"observed_transitions\": 3}}, {\"ref\": \"S6\", \"metric\": \"longest_contiguous_display_runs\", \"value\": {\"home\": 6, \"away\": 3}}, {\"ref\": \"S7\", \"metric\": \"recent_display_transitions\", \"value\": [\"home\", \"home\", \"away\", \"away\", \"away\"]}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_9pjp4cb1",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"block timing\", \"intervention_preference\": \"Prepare a staff review whenever the opponent scores consecutive points.\", \"standing_preferences\": [], \"one_time_instruction\": \"\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "tool": "StaffDecision",
+        "id": "call_013qktel",
+        "args": {
+          "applied_preference_refs": [],
+          "coach_focus": "block timing",
+          "decision": "action",
+          "draft": "Review the opponent's consecutive scoring patterns and analyze block timing effectiveness. This task is aligned with the coach's focus on 'block timing' and the intervention preference to prepare a staff review whenever the opponent scores consecutive points.",
+          "evidence_refs": [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5"
+          ],
+          "reason": "The coach's explicit focus is on 'block timing', and the observation shows the opponent scoring consecutive points. The intervention preference is to prepare a staff review whenever the opponent scores consecutive points. This observation meets the criteria for an action.",
+          "staff_roles": [
+            "performance_analyst",
+            "video_analyst"
+          ],
+          "stats_refs": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffDecision",
+        "id": "call_013qktel",
+        "result": "Returning structured response: decision='action' reason=\"The coach's explicit focus is on 'block timing', and the observation shows the opponent scoring consecutive points. The intervention preference is to prepare a staff review whenever the opponent scores consecutive points. This observation meets the criteria for an action.\" draft=\"Review the opponent's consecutive scoring patterns and analyze block timing effectiveness. This task is aligned with the coach's focus on 'block timing' and the intervention preference to prepare a staff review whenever the opponent scores consecutive points.\" evidence_refs=['E1', 'E2', 'E3', 'E4', 'E5'] stats_refs=['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7'] coach_focus='block timing' staff_roles=['performance_analyst', 'video_analyst'] applied_preference_refs=[]"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "valid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 30.652,
+    "usage": {
+      "input_tokens": 2969,
+      "output_tokens": 247,
+      "total_tokens": 3216
+    },
+    "resolved_statistics": {
+      "observations": 15,
+      "last_display_score": [
+        12,
+        3
+      ],
+      "observed_single_point_transitions": {
+        "home": 10,
+        "away": 3,
+        "denominator": 13
+      },
+      "unknown_or_discontinuous_transitions": 1,
+      "latest_contiguous_display_run": {
+        "side": "away",
+        "observed_transitions": 3
+      },
+      "longest_contiguous_display_runs": {
+        "home": 6,
+        "away": 3
+      },
+      "recent_display_transitions": [
+        "home",
+        "home",
+        "away",
+        "away",
+        "away"
+      ]
+    },
+    "prompt_version": "phase2-staff-v2",
+    "first_raw_decision": {
+      "decision": "action",
+      "reason": "The coach's explicit focus is on 'block timing', and the observation shows the opponent scoring consecutive points. The intervention preference is to prepare a staff review whenever the opponent scores consecutive points. This observation meets the criteria for an action.",
+      "draft": "Review the opponent's consecutive scoring patterns and analyze block timing effectiveness. This task is aligned with the coach's focus on 'block timing' and the intervention preference to prepare a staff review whenever the opponent scores consecutive points.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "block timing",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": []
+    },
+    "first_validation_errors": [],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "ffa5d4deb70962024441b2376f649ae021874d0e05c7fd7c06d5998a756f75ff",
+    "repair_enabled": false,
+    "staff_roles": [
+      "performance_analyst",
+      "video_analyst"
+    ],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [],
+  "passed": true,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  }
+}

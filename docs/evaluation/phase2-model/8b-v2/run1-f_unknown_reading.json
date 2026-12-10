@@ -1,0 +1,157 @@
+{
+  "run": 1,
+  "set": "fresh",
+  "case": "f_unknown_reading",
+  "category": "insufficient_evidence",
+  "expected": "hold",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "decision": "action",
+      "reason": "The latest display reading was near the recognition threshold and has not been verified. This observation aligns with the coach's focus on serve pressure and the preference for important changes only. A review of the evidence and statistics is necessary to confirm the observation.",
+      "draft": "Review the latest display reading and verify if it meets the recognition threshold for serve pressure. Collect evidence and statistics to support the observation.",
+      "evidence_refs": [],
+      "stats_refs": [
+        "S2",
+        "S3",
+        "S5",
+        "S7"
+      ],
+      "coach_focus": "serve pressure",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": []
+    },
+    "validation_errors": [
+      "action_without_valid_evidence",
+      "video_analyst_without_evidence"
+    ],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_36pmif6h",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_36pmif6h",
+        "result": "{\"team\": \"demo-team\", \"event\": \"50c6aede2a53d2e199ff81f36696c5f783dd3ca5fb5068423547905579563a06\", \"issue\": \"issue-ef49bc3240165bf2\", \"issue_state\": \"new\", \"evidence_status\": \"unknown\", \"evidence\": [], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 10}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [8, 6]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 6, \"away\": 2, \"denominator\": 8}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 1}, {\"ref\": \"S5\", \"metric\": \"latest_contiguous_display_run\", \"value\": {\"side\": \"home\", \"observed_transitions\": 2}}, {\"ref\": \"S6\", \"metric\": \"longest_contiguous_display_runs\", \"value\": {\"home\": 2, \"away\": 1}}, {\"ref\": \"S7\", \"metric\": \"recent_display_transitions\", \"value\": [\"home\", \"home\", \"away\", \"home\", \"home\"]}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\"}"
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_zi3171q3",
+        "args": {}
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_zi3171q3",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"serve pressure\", \"intervention_preference\": \"important changes only\", \"standing_preferences\": [], \"one_time_instruction\": \"The latest display reading was near the recognition threshold and has not been verified.\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "tool": "StaffDecision",
+        "id": "call_ddv6lvgg",
+        "args": {
+          "applied_preference_refs": [],
+          "coach_focus": "serve pressure",
+          "decision": "action",
+          "draft": "Review the latest display reading and verify if it meets the recognition threshold for serve pressure. Collect evidence and statistics to support the observation.",
+          "evidence_refs": [],
+          "reason": "The latest display reading was near the recognition threshold and has not been verified. This observation aligns with the coach's focus on serve pressure and the preference for important changes only. A review of the evidence and statistics is necessary to confirm the observation.",
+          "staff_roles": [
+            "performance_analyst",
+            "video_analyst"
+          ],
+          "stats_refs": [
+            "S2",
+            "S3",
+            "S5",
+            "S7"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffDecision",
+        "id": "call_ddv6lvgg",
+        "result": "Returning structured response: decision='action' reason=\"The latest display reading was near the recognition threshold and has not been verified. This observation aligns with the coach's focus on serve pressure and the preference for important changes only. A review of the evidence and statistics is necessary to confirm the observation.\" draft='Review the latest display reading and verify if it meets the recognition threshold for serve pressure. Collect evidence and statistics to support the observation.' evidence_refs=[] stats_refs=['S2', 'S3', 'S5', 'S7'] coach_focus='serve pressure' staff_roles=['performance_analyst', 'video_analyst'] applied_preference_refs=[]"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 24.64,
+    "usage": {
+      "input_tokens": 3979,
+      "output_tokens": 204,
+      "total_tokens": 4183
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase2-staff-v2",
+    "first_raw_decision": {
+      "decision": "action",
+      "reason": "The latest display reading was near the recognition threshold and has not been verified. This observation aligns with the coach's focus on serve pressure and the preference for important changes only. A review of the evidence and statistics is necessary to confirm the observation.",
+      "draft": "Review the latest display reading and verify if it meets the recognition threshold for serve pressure. Collect evidence and statistics to support the observation.",
+      "evidence_refs": [],
+      "stats_refs": [
+        "S2",
+        "S3",
+        "S5",
+        "S7"
+      ],
+      "coach_focus": "serve pressure",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": []
+    },
+    "first_validation_errors": [
+      "action_without_valid_evidence",
+      "video_analyst_without_evidence"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "46cde815ace45ed2d8f74625e443ca0ce05b84d979aede851ed64cf6dad67c45",
+    "repair_enabled": false,
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "wrong_or_missing_raw_decision"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  }
+}

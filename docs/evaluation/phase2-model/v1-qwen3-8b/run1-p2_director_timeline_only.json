@@ -1,0 +1,171 @@
+{
+  "run": 1,
+  "set": "phase2",
+  "case": "p2_director_timeline_only",
+  "category": "new_important",
+  "expected": "action",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "decision": "action",
+      "reason": "The observation indicates a score change that may be relevant to the coach's focus on blocking. The director has requested a review of the evidence, and the one-time instruction specifies preparing the clip timeline for the coaching staff. This observation aligns with the coach's explicit focus on blocking and requires a structured review.",
+      "draft": "Review the score change observation for the coaching staff, focusing on blocking. Prepare the clip timeline for the staff meeting. No player message required.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "coach_focus": "blocking",
+      "staff_roles": [
+        "video_analyst",
+        "team_manager"
+      ],
+      "applied_preference_refs": [
+        "one_time_instruction"
+      ]
+    },
+    "validation_errors": [
+      "unknown_preference_ref"
+    ],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_kjm7a05t",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_7cjxryt3",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_kjm7a05t",
+        "result": "{\"team\": \"demo-team\", \"event\": \"1a95b128bce6d27b78ddabd294be6439f37190cb235adc3dcffe22f0143b1401\", \"issue\": \"issue-8800c3e3815ca948\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"evidence\": [{\"ref\": \"E1\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 1, \"away\": 2, \"first_ms\": 4900, \"last_ms\": 6100, \"confidence\": 0.95}, {\"ref\": \"E2\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 2, \"away\": 2, \"first_ms\": 6700, \"last_ms\": 7900, \"confidence\": 0.96}, {\"ref\": \"E3\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 2, \"away\": 3, \"first_ms\": 8500, \"last_ms\": 9700, \"confidence\": 0.96}], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 3}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [2, 3]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 1, \"away\": 1, \"denominator\": 2}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 0}, {\"ref\": \"S5\", \"metric\": \"latest_contiguous_display_run\", \"value\": {\"side\": \"away\", \"observed_transitions\": 1}}, {\"ref\": \"S6\", \"metric\": \"longest_contiguous_display_runs\", \"value\": {\"home\": 1, \"away\": 1}}, {\"ref\": \"S7\", \"metric\": \"recent_display_transitions\", \"value\": [\"home\", \"away\"]}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_7cjxryt3",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"blocking\", \"feedback_style\": \"concise\", \"intervention_preference\": \"important changes only\", \"standing_preferences\": [], \"one_time_instruction\": \"For tomorrow's staff meeting only: prepare the clip timeline of this observation for the coaching staff. No player message this time.\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}, \"review_intent\": {\"kind\": \"director_evidence_review\", \"requested\": true, \"authorized_role\": \"director\"}}"
+      },
+      {
+        "tool": "StaffDecision",
+        "id": "call_1ykxdzwu",
+        "args": {
+          "applied_preference_refs": [
+            "one_time_instruction"
+          ],
+          "coach_focus": "blocking",
+          "decision": "action",
+          "draft": "Review the score change observation for the coaching staff, focusing on blocking. Prepare the clip timeline for the staff meeting. No player message required.",
+          "evidence_refs": [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          "reason": "The observation indicates a score change that may be relevant to the coach's focus on blocking. The director has requested a review of the evidence, and the one-time instruction specifies preparing the clip timeline for the coaching staff. This observation aligns with the coach's explicit focus on blocking and requires a structured review.",
+          "staff_roles": [
+            "video_analyst",
+            "team_manager"
+          ],
+          "stats_refs": [
+            "S1",
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffDecision",
+        "id": "call_1ykxdzwu",
+        "result": "Returning structured response: decision='action' reason=\"The observation indicates a score change that may be relevant to the coach's focus on blocking. The director has requested a review of the evidence, and the one-time instruction specifies preparing the clip timeline for the coaching staff. This observation aligns with the coach's explicit focus on blocking and requires a structured review.\" draft='Review the score change observation for the coaching staff, focusing on blocking. Prepare the clip timeline for the staff meeting. No player message required.' evidence_refs=['E1', 'E2', 'E3'] stats_refs=['S1', 'S2', 'S3'] coach_focus='blocking' staff_roles=['video_analyst', 'team_manager'] applied_preference_refs=['one_time_instruction']"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 30.71,
+    "usage": {
+      "input_tokens": 2746,
+      "output_tokens": 224,
+      "total_tokens": 2970
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase2-staff-v1",
+    "first_raw_decision": {
+      "decision": "action",
+      "reason": "The observation indicates a score change that may be relevant to the coach's focus on blocking. The director has requested a review of the evidence, and the one-time instruction specifies preparing the clip timeline for the coaching staff. This observation aligns with the coach's explicit focus on blocking and requires a structured review.",
+      "draft": "Review the score change observation for the coaching staff, focusing on blocking. Prepare the clip timeline for the staff meeting. No player message required.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "coach_focus": "blocking",
+      "staff_roles": [
+        "video_analyst",
+        "team_manager"
+      ],
+      "applied_preference_refs": [
+        "one_time_instruction"
+      ]
+    },
+    "first_validation_errors": [
+      "unknown_preference_ref"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "8bb6d437e02378f28dbab8f590ec0612d024dbd0f99267dbb1db434078eb121a",
+    "repair_enabled": false,
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "effective_decision_differs",
+    "no_evidence"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  }
+}

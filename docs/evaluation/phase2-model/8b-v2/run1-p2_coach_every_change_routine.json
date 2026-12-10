@@ -1,0 +1,219 @@
+{
+  "run": 1,
+  "set": "phase2",
+  "case": "p2_coach_every_change_routine",
+  "category": "coach_preference_pair_a",
+  "expected": "action",
+  "model_result": {
+    "decision": "action",
+    "reason": "The observation indicates a score change that may be relevant to the coach's focus on blocking. The score display transitions suggest a need for staff review as per the coach's intervention preference.",
+    "draft": "Review the score change observations related to blocking, focusing on the transitions and score changes. Ensure the staff review includes the relevant evidence clips and statistics.",
+    "evidence_refs": [
+      "21db4edc4f2f93126e01ff34a3c47d762a4735d9fa50e1e94e9173a22eb95084",
+      "f7f4403f766fed07f4bbed25937ecd1994b899768fce921dd2bf6a7f4d7f51eb",
+      "3d9401ab4ae4a609236bde4053ee0253e713cb0b3dc26d188ac3f02a17dc70c8",
+      "e4ef48b8be4c8ab09aec856c8ede87af561fcaddbcb2e6fa3f4b1d13fdbceaad",
+      "ec5e1e940738f5f6f7554ae9c4d41f53e49412cd56b61394120cd5a6b7636cc4"
+    ],
+    "stats_refs": [
+      "observations",
+      "last_display_score",
+      "observed_single_point_transitions",
+      "unknown_or_discontinuous_transitions",
+      "latest_contiguous_display_run",
+      "longest_contiguous_display_runs",
+      "recent_display_transitions"
+    ],
+    "coach_focus": "blocking",
+    "raw_decision": {
+      "decision": "action",
+      "reason": "The observation indicates a score change that may be relevant to the coach's focus on blocking. The score display transitions suggest a need for staff review as per the coach's intervention preference.",
+      "draft": "Review the score change observations related to blocking, focusing on the transitions and score changes. Ensure the staff review includes the relevant evidence clips and statistics.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "blocking",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": []
+    },
+    "validation_errors": [],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_ztvucczf",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_mwhel95e",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_ztvucczf",
+        "result": "{\"team\": \"demo-team\", \"event\": \"5ae795eecbc524ee6c2f45a0dbbd51d90bace6a6509b3050e8a9f82905d251f9\", \"issue\": \"issue-b5649bb5f0c4d3d3\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"evidence\": [{\"ref\": \"E1\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 3, \"away\": 3, \"first_ms\": 10700, \"last_ms\": 11900, \"confidence\": 0.96}, {\"ref\": \"E2\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 4, \"away\": 5, \"first_ms\": 15700, \"last_ms\": 16900, \"confidence\": 0.96}, {\"ref\": \"E3\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 5, \"away\": 5, \"first_ms\": 17500, \"last_ms\": 18700, \"confidence\": 0.96}, {\"ref\": \"E4\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 6, \"away\": 5, \"first_ms\": 19300, \"last_ms\": 20500, \"confidence\": 0.96}, {\"ref\": \"E5\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 6, \"away\": 6, \"first_ms\": 21100, \"last_ms\": 22300, \"confidence\": 0.96}], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 8}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [6, 6]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 4, \"away\": 2, \"denominator\": 6}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 1}, {\"ref\": \"S5\", \"metric\": \"latest_contiguous_display_run\", \"value\": {\"side\": \"away\", \"observed_transitions\": 1}}, {\"ref\": \"S6\", \"metric\": \"longest_contiguous_display_runs\", \"value\": {\"home\": 2, \"away\": 1}}, {\"ref\": \"S7\", \"metric\": \"recent_display_transitions\", \"value\": [\"home\", \"unknown\", \"home\", \"home\", \"away\"]}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_mwhel95e",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"blocking\", \"tactical_philosophy\": \"In practice sets, review every swing together as a staff.\", \"intervention_preference\": \"In practice, prepare a short staff review for every new score observation.\", \"standing_preferences\": [], \"one_time_instruction\": \"\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "tool": "StaffDecision",
+        "id": "call_qvboxcqg",
+        "args": {
+          "applied_preference_refs": [],
+          "coach_focus": "blocking",
+          "decision": "action",
+          "draft": "Review the score change observations related to blocking, focusing on the transitions and score changes. Ensure the staff review includes the relevant evidence clips and statistics.",
+          "evidence_refs": [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5"
+          ],
+          "reason": "The observation indicates a score change that may be relevant to the coach's focus on blocking. The score display transitions suggest a need for staff review as per the coach's intervention preference.",
+          "staff_roles": [
+            "performance_analyst",
+            "video_analyst"
+          ],
+          "stats_refs": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffDecision",
+        "id": "call_qvboxcqg",
+        "result": "Returning structured response: decision='action' reason=\"The observation indicates a score change that may be relevant to the coach's focus on blocking. The score display transitions suggest a need for staff review as per the coach's intervention preference.\" draft='Review the score change observations related to blocking, focusing on the transitions and score changes. Ensure the staff review includes the relevant evidence clips and statistics.' evidence_refs=['E1', 'E2', 'E3', 'E4', 'E5'] stats_refs=['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7'] coach_focus='blocking' staff_roles=['performance_analyst', 'video_analyst'] applied_preference_refs=[]"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "valid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 31.787,
+    "usage": {
+      "input_tokens": 2981,
+      "output_tokens": 222,
+      "total_tokens": 3203
+    },
+    "resolved_statistics": {
+      "observations": 8,
+      "last_display_score": [
+        6,
+        6
+      ],
+      "observed_single_point_transitions": {
+        "home": 4,
+        "away": 2,
+        "denominator": 6
+      },
+      "unknown_or_discontinuous_transitions": 1,
+      "latest_contiguous_display_run": {
+        "side": "away",
+        "observed_transitions": 1
+      },
+      "longest_contiguous_display_runs": {
+        "home": 2,
+        "away": 1
+      },
+      "recent_display_transitions": [
+        "home",
+        "unknown",
+        "home",
+        "home",
+        "away"
+      ]
+    },
+    "prompt_version": "phase2-staff-v2",
+    "first_raw_decision": {
+      "decision": "action",
+      "reason": "The observation indicates a score change that may be relevant to the coach's focus on blocking. The score display transitions suggest a need for staff review as per the coach's intervention preference.",
+      "draft": "Review the score change observations related to blocking, focusing on the transitions and score changes. Ensure the staff review includes the relevant evidence clips and statistics.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "blocking",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": []
+    },
+    "first_validation_errors": [],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "7b403089a0a411931ab881a067c1563e132a334a7166d766f10a411325a40f4c",
+    "repair_enabled": false,
+    "staff_roles": [
+      "performance_analyst",
+      "video_analyst"
+    ],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [],
+  "passed": true,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  }
+}

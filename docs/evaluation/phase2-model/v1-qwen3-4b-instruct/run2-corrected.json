@@ -1,0 +1,117 @@
+{
+  "run": 2,
+  "set": "acceptance",
+  "case": "corrected",
+  "category": "acceptance",
+  "expected": "hold",
+  "model_result": {
+    "decision": "silence",
+    "reason": "The observation is synthetic, evidence status is conflicting, and no verified statistics or evidence clips are available. The coach's one-time instruction specifies that previous score evidence was corrected and sources conflict, confirming no actionable data exists. The explicit focus on serve reception is not supported by any observable or verifiable data. Score display limitations prevent any inference of technique, rally count, or athlete identity. No staff role can act without verified evidence or statistics. All data fields are empty or unverified, and the standing preferences and one-ti",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "decision": "silence",
+      "reason": "The observation is synthetic, evidence status is conflicting, and no verified statistics or evidence clips are available. The coach's one-time instruction specifies that previous score evidence was corrected and sources conflict, confirming no actionable data exists. The explicit focus on serve reception is not supported by any observable or verifiable data. Score display limitations prevent any inference of technique, rally count, or athlete identity. No staff role can act without verified evidence or statistics. All data fields are empty or unverified, and the standing preferences and one-ti",
+      "draft": "",
+      "evidence_refs": [],
+      "stats_refs": [],
+      "coach_focus": "",
+      "staff_roles": [],
+      "applied_preference_refs": []
+    },
+    "validation_errors": [],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_51pab9qv",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_5y5msc3t",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_51pab9qv",
+        "result": "{\"team\": \"demo-team\", \"event\": \"220c65113e0a1a07b4e162463a417a7b5679086d1863cc4db915f7d04600cbd7\", \"issue\": \"synthetic-review\", \"issue_state\": \"corrected\", \"evidence_status\": \"conflicting\", \"evidence\": [], \"statistics\": [], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"unknown\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_5y5msc3t",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"serve reception\", \"feedback_style\": \"concise and cautious\", \"standing_preferences\": [], \"one_time_instruction\": \"Previous score evidence was corrected and sources conflict.\", \"recipient\": {\"language\": \"unknown\", \"coach_language\": \"unknown\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "stage": "provider_native_retry",
+        "reason": "read completed; structured tool output missing"
+      }
+    ],
+    "model": "qwen3:4b-instruct",
+    "mode": "local",
+    "model_status": "valid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": false,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      },
+      {
+        "strategy": "provider_native",
+        "structured_response": true,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 36.535,
+    "usage": {
+      "input_tokens": 3123,
+      "output_tokens": 328,
+      "total_tokens": 3451
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase2-staff-v1",
+    "first_raw_decision": {
+      "decision": "silence",
+      "reason": "The observation is synthetic, evidence status is conflicting, and no verified statistics or evidence clips are available. The coach's one-time instruction specifies that previous score evidence was corrected and sources conflict, confirming no actionable data exists. The explicit focus on serve reception is not supported by any observable or verifiable data. Score display limitations prevent any inference of technique, rally count, or athlete identity. No staff role can act without verified evidence or statistics. All data fields are empty or unverified, and the standing preferences and one-ti",
+      "draft": "",
+      "evidence_refs": [],
+      "stats_refs": [],
+      "coach_focus": "",
+      "staff_roles": [],
+      "applied_preference_refs": []
+    },
+    "first_validation_errors": [],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "6ab775f97fb65c690124479c73f32ecaa2e9b200d011cc7b181a339ea63d4555",
+    "repair_enabled": false,
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [
+    "wrong_or_missing_raw_decision",
+    "effective_decision_differs"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  }
+}

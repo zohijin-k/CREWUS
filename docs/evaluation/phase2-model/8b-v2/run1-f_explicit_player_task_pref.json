@@ -1,0 +1,229 @@
+{
+  "run": 1,
+  "set": "fresh",
+  "case": "f_explicit_player_task_pref",
+  "category": "coach_preference",
+  "expected": "action",
+  "model_result": {
+    "decision": "action",
+    "reason": "The coach's explicit focus is on serve reception, and the observation shows the opponent stringing consecutive points. This aligns with the intervention preference to act when the opponent strings consecutive points. The task will include a short review for the receiving player, as per the standing preference.",
+    "draft": "Review the opponent's serve reception during the consecutive point string to identify patterns and provide feedback to the receiving player.",
+    "evidence_refs": [
+      "8026262bcfb8639d8f4ebeb7267998dcebd3de6c604d468cb5b93bebab6369ac",
+      "5b202aa9588f201fb20334ba02c39e1b86d569f76c98c89166061ce3bb4f0db4",
+      "4c603fde90332df429b2a9f204ef4f0b45c928a8e14cf20c96c6951dbadf4015",
+      "52ca2fc8b3d5b26e2327b957aab1b5950944a30ead1e82be385b99a2d1fd2fa1",
+      "91751ee6b23c64186f30a786c365509dde55ab1df8ed5d2b7d60c0d555f59f9e"
+    ],
+    "stats_refs": [
+      "observations",
+      "last_display_score",
+      "observed_single_point_transitions",
+      "unknown_or_discontinuous_transitions",
+      "latest_contiguous_display_run",
+      "longest_contiguous_display_runs",
+      "recent_display_transitions"
+    ],
+    "coach_focus": "serve reception",
+    "raw_decision": {
+      "decision": "action",
+      "reason": "The coach's explicit focus is on serve reception, and the observation shows the opponent stringing consecutive points. This aligns with the intervention preference to act when the opponent strings consecutive points. The task will include a short review for the receiving player, as per the standing preference.",
+      "draft": "Review the opponent's serve reception during the consecutive point string to identify patterns and provide feedback to the receiving player.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "serve reception",
+      "staff_roles": [
+        "video_analyst",
+        "position_coach_assistant"
+      ],
+      "applied_preference_refs": [
+        "P1"
+      ]
+    },
+    "validation_errors": [],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_7ujwm402",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_7ujwm402",
+        "result": "{\"team\": \"demo-team\", \"event\": \"cbf19799a660f1ccb23ae03e5519c127033bbfd493eae4df613e4e4ca4d1a14a\", \"issue\": \"issue-beed5e74020ac6dc\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"evidence\": [{\"ref\": \"E1\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 0, \"first_ms\": 21100, \"last_ms\": 22300, \"confidence\": 0.95}, {\"ref\": \"E2\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 1, \"first_ms\": 22900, \"last_ms\": 24100, \"confidence\": 0.96}, {\"ref\": \"E3\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 2, \"first_ms\": 24700, \"last_ms\": 25900, \"confidence\": 0.96}, {\"ref\": \"E4\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 3, \"first_ms\": 26500, \"last_ms\": 27700, \"confidence\": 0.96}, {\"ref\": \"E5\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 4, \"first_ms\": 28300, \"last_ms\": 29500, \"confidence\": 0.96}], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 16}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [12, 4]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 10, \"away\": 4, \"denominator\": 14}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 1}, {\"ref\": \"S5\", \"metric\": \"latest_contiguous_display_run\", \"value\": {\"side\": \"away\", \"observed_transitions\": 4}}, {\"ref\": \"S6\", \"metric\": \"longest_contiguous_display_runs\", \"value\": {\"home\": 6, \"away\": 4}}, {\"ref\": \"S7\", \"metric\": \"recent_display_transitions\", \"value\": [\"home\", \"away\", \"away\", \"away\", \"away\"]}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\"}"
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_c977p81c",
+        "args": {}
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_c977p81c",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"serve reception\", \"intervention_preference\": \"Act when the opponent strings consecutive points.\", \"standing_preferences\": [{\"ref\": \"P1\", \"text\": \"Every opponent-run review must include one short task for the receiving player, delivered after my approval.\", \"source\": \"explicit\"}], \"one_time_instruction\": \"\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "tool": "StaffDecision",
+        "id": "call_5wpknuma",
+        "args": {
+          "applied_preference_refs": [
+            "P1"
+          ],
+          "coach_focus": "serve reception",
+          "decision": "action",
+          "draft": "Review the opponent's serve reception during the consecutive point string to identify patterns and provide feedback to the receiving player.",
+          "evidence_refs": [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5"
+          ],
+          "reason": "The coach's explicit focus is on serve reception, and the observation shows the opponent stringing consecutive points. This aligns with the intervention preference to act when the opponent strings consecutive points. The task will include a short review for the receiving player, as per the standing preference.",
+          "staff_roles": [
+            "video_analyst",
+            "position_coach_assistant"
+          ],
+          "stats_refs": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffDecision",
+        "id": "call_5wpknuma",
+        "result": "Returning structured response: decision='action' reason=\"The coach's explicit focus is on serve reception, and the observation shows the opponent stringing consecutive points. This aligns with the intervention preference to act when the opponent strings consecutive points. The task will include a short review for the receiving player, as per the standing preference.\" draft=\"Review the opponent's serve reception during the consecutive point string to identify patterns and provide feedback to the receiving player.\" evidence_refs=['E1', 'E2', 'E3', 'E4', 'E5'] stats_refs=['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7'] coach_focus='serve reception' staff_roles=['video_analyst', 'position_coach_assistant'] applied_preference_refs=['P1']"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "valid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 30.461,
+    "usage": {
+      "input_tokens": 4760,
+      "output_tokens": 241,
+      "total_tokens": 5001
+    },
+    "resolved_statistics": {
+      "observations": 16,
+      "last_display_score": [
+        12,
+        4
+      ],
+      "observed_single_point_transitions": {
+        "home": 10,
+        "away": 4,
+        "denominator": 14
+      },
+      "unknown_or_discontinuous_transitions": 1,
+      "latest_contiguous_display_run": {
+        "side": "away",
+        "observed_transitions": 4
+      },
+      "longest_contiguous_display_runs": {
+        "home": 6,
+        "away": 4
+      },
+      "recent_display_transitions": [
+        "home",
+        "away",
+        "away",
+        "away",
+        "away"
+      ]
+    },
+    "prompt_version": "phase2-staff-v2",
+    "first_raw_decision": {
+      "decision": "action",
+      "reason": "The coach's explicit focus is on serve reception, and the observation shows the opponent stringing consecutive points. This aligns with the intervention preference to act when the opponent strings consecutive points. The task will include a short review for the receiving player, as per the standing preference.",
+      "draft": "Review the opponent's serve reception during the consecutive point string to identify patterns and provide feedback to the receiving player.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "serve reception",
+      "staff_roles": [
+        "video_analyst",
+        "position_coach_assistant"
+      ],
+      "applied_preference_refs": [
+        "P1"
+      ]
+    },
+    "first_validation_errors": [],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "3083a0f3d06964e35f106836d6794d8595ea2ffc5e3d10d7068d2a3b247a65d8",
+    "repair_enabled": false,
+    "staff_roles": [
+      "video_analyst",
+      "position_coach_assistant"
+    ],
+    "applied_preference_ids": [
+      "pref-ae28b441ed"
+    ],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [
+    "no_score_limitation_context"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  }
+}

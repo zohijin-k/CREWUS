@@ -1,0 +1,124 @@
+{
+  "run": 1,
+  "set": "phase2",
+  "case": "p2_missing_clip",
+  "category": "insufficient_evidence",
+  "expected": "hold",
+  "model_result": {
+    "decision": "hold",
+    "reason": "The observation lacks verified evidence clips and statistics, which are required for further analysis. The integrity check failure indicates the clip may not be reliable.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "decision": "hold",
+      "reason": "The observation lacks verified evidence clips and statistics, which are required for further analysis. The integrity check failure indicates the clip may not be reliable.",
+      "draft": "",
+      "evidence_refs": [],
+      "stats_refs": [],
+      "coach_focus": "",
+      "staff_roles": [],
+      "applied_preference_refs": []
+    },
+    "validation_errors": [],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_9o9b3tii",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_94huxo8i",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_9o9b3tii",
+        "result": "{\"team\": \"demo-team\", \"event\": \"cbf19799a660f1ccb23ae03e5519c127033bbfd493eae4df613e4e4ca4d1a14a\", \"issue\": \"issue-2e2b8a7b0ffb0565\", \"issue_state\": \"new\", \"evidence_status\": \"missing\", \"evidence\": [], \"statistics\": [], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_94huxo8i",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"serve reception\", \"intervention_preference\": \"Act when the opponent strings consecutive points; otherwise stay quiet.\", \"standing_preferences\": [], \"one_time_instruction\": \"The clip for the latest display change failed its integrity check.\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "tool": "StaffDecision",
+        "id": "call_dmxokt7a",
+        "args": {
+          "applied_preference_refs": [],
+          "coach_focus": "",
+          "decision": "hold",
+          "draft": "",
+          "evidence_refs": [],
+          "reason": "The observation lacks verified evidence clips and statistics, which are required for further analysis. The integrity check failure indicates the clip may not be reliable.",
+          "staff_roles": [],
+          "stats_refs": []
+        }
+      },
+      {
+        "tool_result": "StaffDecision",
+        "id": "call_dmxokt7a",
+        "result": "Returning structured response: decision='hold' reason='The observation lacks verified evidence clips and statistics, which are required for further analysis. The integrity check failure indicates the clip may not be reliable.' draft='' evidence_refs=[] stats_refs=[] coach_focus='' staff_roles=[] applied_preference_refs=[]"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "valid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 15.644,
+    "usage": {
+      "input_tokens": 2295,
+      "output_tokens": 126,
+      "total_tokens": 2421
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase2-staff-v1",
+    "first_raw_decision": {
+      "decision": "hold",
+      "reason": "The observation lacks verified evidence clips and statistics, which are required for further analysis. The integrity check failure indicates the clip may not be reliable.",
+      "draft": "",
+      "evidence_refs": [],
+      "stats_refs": [],
+      "coach_focus": "",
+      "staff_roles": [],
+      "applied_preference_refs": []
+    },
+    "first_validation_errors": [],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "38bddece53acdd0f1b35667354d6620a8e2eda4e6b89c1c969e7c9529990c732",
+    "repair_enabled": false,
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [],
+  "passed": true,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "run": 1,
+  "set": "phase2",
+  "case": "p2_director_timeline_only",
+  "category": "new_important",
+  "expected": "action",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "decision": "action",
+      "reason": "The observation involves a score change sequence during a rally, with confirmed replay evidence and synthetic content. The coach's explicit_focus is 'blocking', which is a technical and tactical element that can be analyzed through score transitions and rally patterns. The score display limitations are clearly stated, and the data includes verified evidence and statistics. The performance analyst can use statistic ref S3 (observed_single_point_transitions) and S2 (last_display_score) to support analysis of point transitions. The video analyst can use evidence ref E1, E2, and E3 to render a cut",
+      "draft": "Prepare a clip timeline for the coaching staff using evidence refs E1, E2, and E3. Include score changes at 4900ms, 6700ms, and 8500ms. Highlight transitions between home and away scores. Use statistic ref S3 to note observed single-point transitions (home:1, away:1) and S2 to show last displayed score [2,3]. The analysis must emphasize that score displays do not indicate technique, athlete identity, causes, rotation, or rally count. This task is for director review only and must not include any player-facing message. The focus remains strictly on blocking as per the coach's explicit_focus.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "stats_refs": [
+        "S3",
+        "S2"
+      ],
+      "coach_focus": "blocking",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": [
+        "explicit_focus",
+        "intervention_preference",
+        "one_time_instruction"
+      ]
+    },
+    "validation_errors": [
+      "unverified_numeric_claim",
+      "unknown_preference_ref"
+    ],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_dvvn6d42",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_hn5591dw",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_dvvn6d42",
+        "result": "{\"team\": \"demo-team\", \"event\": \"1a95b128bce6d27b78ddabd294be6439f37190cb235adc3dcffe22f0143b1401\", \"issue\": \"issue-8800c3e3815ca948\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"evidence\": [{\"ref\": \"E1\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 1, \"away\": 2, \"first_ms\": 4900, \"last_ms\": 6100, \"confidence\": 0.95}, {\"ref\": \"E2\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 2, \"away\": 2, \"first_ms\": 6700, \"last_ms\": 7900, \"confidence\": 0.96}, {\"ref\": \"E3\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 2, \"away\": 3, \"first_ms\": 8500, \"last_ms\": 9700, \"confidence\": 0.96}], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 3}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [2, 3]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 1, \"away\": 1, \"denominator\": 2}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 0}, {\"ref\": \"S5\", \"metric\": \"latest_contiguous_display_run\", \"value\": {\"side\": \"away\", \"observed_transitions\": 1}}, {\"ref\": \"S6\", \"metric\": \"longest_contiguous_display_runs\", \"value\": {\"home\": 1, \"away\": 1}}, {\"ref\": \"S7\", \"metric\": \"recent_display_transitions\", \"value\": [\"home\", \"away\"]}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_hn5591dw",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"blocking\", \"feedback_style\": \"concise\", \"intervention_preference\": \"important changes only\", \"standing_preferences\": [], \"one_time_instruction\": \"For tomorrow's staff meeting only: prepare the clip timeline of this observation for the coaching staff. No player message this time.\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}, \"review_intent\": {\"kind\": \"director_evidence_review\", \"requested\": true, \"authorized_role\": \"director\"}}"
+      },
+      {
+        "stage": "provider_native_retry",
+        "reason": "read completed; structured tool output missing"
+      }
+    ],
+    "model": "qwen3:4b-instruct",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": false,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      },
+      {
+        "strategy": "provider_native",
+        "structured_response": true,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 78.918,
+    "usage": {
+      "input_tokens": 4059,
+      "output_tokens": 705,
+      "total_tokens": 4764
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase2-staff-v1",
+    "first_raw_decision": {
+      "decision": "action",
+      "reason": "The observation involves a score change sequence during a rally, with confirmed replay evidence and synthetic content. The coach's explicit_focus is 'blocking', which is a technical and tactical element that can be analyzed through score transitions and rally patterns. The score display limitations are clearly stated, and the data includes verified evidence and statistics. The performance analyst can use statistic ref S3 (observed_single_point_transitions) and S2 (last_display_score) to support analysis of point transitions. The video analyst can use evidence ref E1, E2, and E3 to render a cut",
+      "draft": "Prepare a clip timeline for the coaching staff using evidence refs E1, E2, and E3. Include score changes at 4900ms, 6700ms, and 8500ms. Highlight transitions between home and away scores. Use statistic ref S3 to note observed single-point transitions (home:1, away:1) and S2 to show last displayed score [2,3]. The analysis must emphasize that score displays do not indicate technique, athlete identity, causes, rotation, or rally count. This task is for director review only and must not include any player-facing message. The focus remains strictly on blocking as per the coach's explicit_focus.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "stats_refs": [
+        "S3",
+        "S2"
+      ],
+      "coach_focus": "blocking",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": [
+        "explicit_focus",
+        "intervention_preference",
+        "one_time_instruction"
+      ]
+    },
+    "first_validation_errors": [
+      "unverified_numeric_claim",
+      "unknown_preference_ref"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "8bb6d437e02378f28dbab8f590ec0612d024dbd0f99267dbb1db434078eb121a",
+    "repair_enabled": false,
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "effective_decision_differs",
+    "no_evidence"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  }
+}

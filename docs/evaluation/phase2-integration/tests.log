@@ -1,0 +1,15 @@
+................................................{"model": "qwen3:8b", "mode": "local", "contract": "phase2-staff-v1", "repair": false, "content_kind": "synthetic", "human_actors": "simulated test director/player; explicit API calls, not model output", "api_cost_usd": 0, "status": "complete_loop_and_lesson_applied"}
+...........................................usage: python -m unittest [-h] (--calibration | --holdout | --replay REPLAY |
+                          --controlled-replay CONTROLLED_REPLAY |
+                          --camera CAMERA | --camera-status) [--out OUT]
+                          [--home-roi HOME_ROI] [--away-roi AWAY_ROI]
+                          [--labels LABELS] [--ocr {tesseract,native}]
+                          [--sample-ms SAMPLE_MS] [--team-id TEAM_ID]
+                          [--match-id MATCH_ID] [--seconds SECONDS]
+                          [--consent]
+python -m unittest: error: camera access unavailable; grant app permission in System Settings > Privacy & Security > Camera
+.................
+----------------------------------------------------------------------
+Ran 108 tests in 12.807s
+
+OK

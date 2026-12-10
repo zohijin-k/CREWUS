@@ -1,0 +1,227 @@
+{
+  "run": 1,
+  "set": "phase2",
+  "case": "p2_revision_lesson_stats",
+  "category": "coach_correction",
+  "expected": "action",
+  "model_result": {
+    "decision": "action",
+    "reason": "The coach's explicit focus is on 'transition attack', and the observation shows the opponent (away) has a string of consecutive points. The intervention preference is to act when the opponent strings consecutive points. The score display observations indicate the away team has a string of consecutive points, which aligns with the coach's focus and intervention preference. The task requires a performance analyst and a video analyst to review the evidence and statistics.",
+    "draft": "Review the transition attack during the opponent's string of consecutive points. Focus on the away team's scoring sequence. Use the attached score statistics and evidence clips for analysis.",
+    "evidence_refs": [
+      "a8e740fb09005f313cc33dd39c7e405ce3f978b45acd53414be5ed7b37ec4dce",
+      "38c0a271391182433a9865873fddeff57ce702a801ce8fb3ebd1923088d7f3f4",
+      "25be7e4e4f368998376ecc3da410d309c2256077805d93996e0d15f5dade8757",
+      "e1be236759207968ca1c007ced891065362416d6477dafe5691266b4674691ba",
+      "148a8fbdbcd0cd041ad84e196e47bfac572a3010240ab2bcba1d742ff3e71386"
+    ],
+    "stats_refs": [
+      "observations",
+      "last_display_score",
+      "observed_single_point_transitions",
+      "unknown_or_discontinuous_transitions",
+      "latest_contiguous_display_run",
+      "longest_contiguous_display_runs",
+      "recent_display_transitions"
+    ],
+    "coach_focus": "transition attack",
+    "raw_decision": {
+      "decision": "action",
+      "reason": "The coach's explicit focus is on 'transition attack', and the observation shows the opponent (away) has a string of consecutive points. The intervention preference is to act when the opponent strings consecutive points. The score display observations indicate the away team has a string of consecutive points, which aligns with the coach's focus and intervention preference. The task requires a performance analyst and a video analyst to review the evidence and statistics.",
+      "draft": "Review the transition attack during the opponent's string of consecutive points. Focus on the away team's scoring sequence. Use the attached score statistics and evidence clips for analysis.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "transition attack",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": [
+        "P1"
+      ]
+    },
+    "validation_errors": [],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_1hzbitl1",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_tfme7t3j",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_1hzbitl1",
+        "result": "{\"team\": \"demo-team\", \"event\": \"fa44f2a613fa21ed97dc15a69f93e367c91946b10a065583841f9de30c4cd859\", \"issue\": \"issue-3af3d9e3b8255bbd\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"evidence\": [{\"ref\": \"E1\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 14, \"away\": 6, \"first_ms\": 35500, \"last_ms\": 36700, \"confidence\": 0.96}, {\"ref\": \"E2\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 14, \"away\": 7, \"first_ms\": 37300, \"last_ms\": 38500, \"confidence\": 0.79}, {\"ref\": \"E3\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 14, \"away\": 8, \"first_ms\": 39100, \"last_ms\": 40300, \"confidence\": 0.96}, {\"ref\": \"E4\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 14, \"away\": 9, \"first_ms\": 40900, \"last_ms\": 42100, \"confidence\": 0.95}, {\"ref\": \"E5\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 14, \"away\": 10, \"first_ms\": 42700, \"last_ms\": 43900, \"confidence\": 0.96}], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 23}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [14, 10]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 12, \"away\": 8, \"denominator\": 20}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 2}, {\"ref\": \"S5\", \"metric\": \"latest_contiguous_display_run\", \"value\": {\"side\": \"away\", \"observed_transitions\": 4}}, {\"ref\": \"S6\", \"metric\": \"longest_contiguous_display_runs\", \"value\": {\"home\": 6, \"away\": 4}}, {\"ref\": \"S7\", \"metric\": \"recent_display_transitions\", \"value\": [\"unknown\", \"away\", \"away\", \"away\", \"away\"]}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_tfme7t3j",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"transition attack\", \"intervention_preference\": \"Act when the opponent strings consecutive points; otherwise stay quiet.\", \"standing_preferences\": [{\"ref\": \"P1\", \"text\": \"When you propose a review, attach the objective score statistics for the analyst.\", \"source\": \"revision_lesson\"}], \"one_time_instruction\": \"\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "tool": "StaffDecision",
+        "id": "call_tm8wfpls",
+        "args": {
+          "applied_preference_refs": [
+            "P1"
+          ],
+          "coach_focus": "transition attack",
+          "decision": "action",
+          "draft": "Review the transition attack during the opponent's string of consecutive points. Focus on the away team's scoring sequence. Use the attached score statistics and evidence clips for analysis.",
+          "evidence_refs": [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5"
+          ],
+          "reason": "The coach's explicit focus is on 'transition attack', and the observation shows the opponent (away) has a string of consecutive points. The intervention preference is to act when the opponent strings consecutive points. The score display observations indicate the away team has a string of consecutive points, which aligns with the coach's focus and intervention preference. The task requires a performance analyst and a video analyst to review the evidence and statistics.",
+          "staff_roles": [
+            "performance_analyst",
+            "video_analyst"
+          ],
+          "stats_refs": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffDecision",
+        "id": "call_tm8wfpls",
+        "result": "Returning structured response: decision='action' reason=\"The coach's explicit focus is on 'transition attack', and the observation shows the opponent (away) has a string of consecutive points. The intervention preference is to act when the opponent strings consecutive points. The score display observations indicate the away team has a string of consecutive points, which aligns with the coach's focus and intervention preference. The task requires a performance analyst and a video analyst to review the evidence and statistics.\" draft=\"Review the transition attack during the opponent's string of consecutive points. Focus on the away team's scoring sequence. Use the attached score statistics and evidence clips for analysis.\" evidence_refs=['E1', 'E2', 'E3', 'E4', 'E5'] stats_refs=['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7'] coach_focus='transition attack' staff_roles=['performance_analyst', 'video_analyst'] applied_preference_refs=['P1']"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "valid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 34.601,
+    "usage": {
+      "input_tokens": 2909,
+      "output_tokens": 278,
+      "total_tokens": 3187
+    },
+    "resolved_statistics": {
+      "observations": 23,
+      "last_display_score": [
+        14,
+        10
+      ],
+      "observed_single_point_transitions": {
+        "home": 12,
+        "away": 8,
+        "denominator": 20
+      },
+      "unknown_or_discontinuous_transitions": 2,
+      "latest_contiguous_display_run": {
+        "side": "away",
+        "observed_transitions": 4
+      },
+      "longest_contiguous_display_runs": {
+        "home": 6,
+        "away": 4
+      },
+      "recent_display_transitions": [
+        "unknown",
+        "away",
+        "away",
+        "away",
+        "away"
+      ]
+    },
+    "prompt_version": "phase2-staff-v1",
+    "first_raw_decision": {
+      "decision": "action",
+      "reason": "The coach's explicit focus is on 'transition attack', and the observation shows the opponent (away) has a string of consecutive points. The intervention preference is to act when the opponent strings consecutive points. The score display observations indicate the away team has a string of consecutive points, which aligns with the coach's focus and intervention preference. The task requires a performance analyst and a video analyst to review the evidence and statistics.",
+      "draft": "Review the transition attack during the opponent's string of consecutive points. Focus on the away team's scoring sequence. Use the attached score statistics and evidence clips for analysis.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "transition attack",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": [
+        "P1"
+      ]
+    },
+    "first_validation_errors": [],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "21f9ccdeabdaa4cfcad57eb2bc9f209ffd6197e4d898fcecf53fd02d81377271",
+    "repair_enabled": false,
+    "staff_roles": [
+      "performance_analyst",
+      "video_analyst"
+    ],
+    "applied_preference_ids": [
+      "pref-f8ddc10fa1"
+    ],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [],
+  "passed": true,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  }
+}
