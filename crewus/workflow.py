@@ -531,9 +531,37 @@ class Workflow:
                  'prior_observation_count':len(observations)-1,
                  'coach_preferences':[{k:p[k] for k in ('preference_id','text','source')} for p in self._preferences(team,issue['coach_id'])],
                  'recipient':{'actor_id':issue['recipient_id'],'language':self._language(team,issue['recipient_id']),'coach_language':self._language(team,issue['coach_id'])},
-                 'our_side':latest['provenance'].get('our_side','unknown')}
+                 'our_side':latest['provenance'].get('our_side','unknown'),
+                 'score_sequence':self._score_sequence(team,latest)}
         context['context_hash']=digest(context)
         return context
+
+    def _score_sequence(self, team, observation):
+        """Display observations of exactly this observation's report, in time order (input of crewus.analysis)."""
+        refs=set(observation['evidence_refs']); rows=[]
+        for r in self.db.execute("SELECT body FROM wf_event WHERE team_id=? AND json_extract(body,'$.source_id')=?",(team,observation['provenance']['source_id'])):
+            e=_load(r['body'])
+            if e['evidence_id'] in refs:
+                rows.append({k:e[k] for k in ('timestamp_ms','home','away','confidence','evidence_id')})
+        return sorted(rows,key=lambda e:(e['timestamp_ms'],e['evidence_id']))
+
+    def record_guard(self, token, issue_id, guard):
+        """Phase 4 server guard (no model asked): recorded as a guard row, never as an Agent decision.
+        No proposal, no delivery and no state change; the guard is recomputed here from the stored facts."""
+        from .judgment import pregate
+        with self._tx():
+            team=self._auth(token,STAFF)['team_id']; self._issue(team,issue_id); context=self._context(team,issue_id)
+            expected=pregate(context)
+            if not expected or not isinstance(guard,dict) or guard.get('guard')!=expected['guard']:
+                raise ValueError('server guard does not match the current verified facts')
+            last=self.db.execute('SELECT body FROM wf_attempt WHERE team_id=? AND issue_id=? AND event_id=? ORDER BY id DESC LIMIT 1',(team,issue_id,context['event_id'])).fetchone()
+            duplicate=bool(last) and _load(last['body']).get('server_guard')==expected['guard'] and _load(last['body']).get('fact_sheet_hash')==expected['fact_sheet_hash']
+            if not duplicate:
+                self.db.execute('INSERT INTO wf_attempt(team_id,issue_id,event_id,body,created_at) VALUES (?,?,?,?,?)',
+                                (team,issue_id,context['event_id'],_json({'server_guard':expected['guard'],'decision':expected['decision'],'ko':expected['ko'],
+                                    'facts':expected['facts'],'fact_sheet_hash':expected['fact_sheet_hash'],'error':'server guard: '+expected['guard'],
+                                    'model':None,'validation_errors':[],'trace':[]}),time.time()))
+            return {'applied':False,'issue_id':issue_id,'event_id':context['event_id'],'server_guard':expected['guard'],'decision':expected['decision'],'duplicate':duplicate}
 
     def context(self, token, issue_id):
         with self.lock:
@@ -613,6 +641,28 @@ class Workflow:
                 raise ValueError('preference reference is not a stored coach preference')
             if choice!='action' and pref_ids:
                 raise ValueError('non-action cannot claim applied preferences')
+        judgment=None
+        if result.get('judgment') is not None:
+            from .judgment import PHASE4_V4, LIMITATION_KO, fact_sheet, public_facts, sheet_hash
+            j=result['judgment']; sheet=fact_sheet(context)
+            if not isinstance(j,dict) or j.get('contract')!=PHASE4_V4 or j.get('fact_sheet_hash')!=sheet_hash(sheet):
+                raise ValueError('verified facts do not match independent analysis')
+            fact_refs=j.get('fact_refs')
+            if not isinstance(fact_refs,list) or len(fact_refs)!=len(set(fact_refs)) or not set(fact_refs)<={f['ref'] for f in sheet if f['cite']}:
+                raise ValueError('fact reference is not a server-verified fact')
+            if choice=='action' and not fact_refs:
+                raise ValueError('action lacks a verified fact reference')
+            if j.get('coach_relation') not in ('calls_for_action','calls_for_no_action','not_addressed') or j.get('importance') not in ('high','medium','low'):
+                raise ValueError('invalid judgment fields')
+            if choice=='action' and j['coach_relation']=='calls_for_no_action':
+                raise ValueError('action contradicts the agent own assessment')
+            lesson_ids=j.get('preference_ids',[])
+            if not isinstance(lesson_ids,list) or len(lesson_ids)!=len(set(lesson_ids)) or not set(lesson_ids)<={p['preference_id'] for p in context.get('coach_preferences',[])}:
+                raise ValueError('preference reference is not a stored coach preference')
+            judgment={'contract':PHASE4_V4,'coach_relation':j['coach_relation'],'importance':j['importance'],'fact_refs':fact_refs,
+                      'preference_ids':lesson_ids,'facts':public_facts(sheet,set(fact_refs)),'fact_sheet_hash':sheet_hash(sheet),
+                      'coach_focus':context['coach_profile'].get('focus','') if choice=='action' else '','limitation':LIMITATION_KO if choice=='action' else None,
+                      'server_attached':['coach_focus','evidence_refs','limitation','verified_facts'] if choice=='action' else ['verified_facts']}
         model=_text(result.get('model'),'model identifier',limit=200)
         trace=Workflow._decision_trace(result)
         if result['model_status']=='valid':
@@ -644,7 +694,8 @@ class Workflow:
         return {'decision':choice,'reason':reason,'draft':draft,'evidence_refs':refs,'stats_refs':stat_refs,'resolved_statistics':resolved_stats,
                 'model':model,'model_status':result['model_status'],'prompt_version':str(result.get('prompt_version','unspecified'))[:100],'trace':trace,'context_hash':context['context_hash'],'validation_errors':[],
                 'profile_version':context['coach_profile']['version'],
-                **({'staff_roles':[r for r in ROLE_NAMES if r in roles],'applied_preference_ids':pref_ids} if phase2 else {})}
+                **({'staff_roles':[r for r in ROLE_NAMES if r in roles],'applied_preference_ids':pref_ids} if phase2 else {}),
+                **({'judgment':judgment} if judgment else {})}
 
     def apply_decision(self, token, issue_id, result):
         """Internal after server-side actual decide call. Never expose a client-supplied decision endpoint."""
@@ -684,6 +735,9 @@ class Workflow:
                         evidence_refs=verified['evidence_refs'],resolved_statistics=verified['resolved_statistics'],recipient=context['recipient'])
                     # Snapshot of the explicit preferences the agent says it applied: shows the director how past corrections were used.
                     payload['applied_preferences']=[{'preference_id':i,'text':prefs[i]['text'],'source':prefs[i]['source']} for i in verified['applied_preference_ids']]
+                if 'judgment' in verified:
+                    # Server-attached, server-computed block: verified facts, coach focus and the score-display limitation.
+                    payload['judgment']=verified['judgment']
                 hashed=digest(payload)
                 self.db.execute('INSERT INTO wf_proposal VALUES (?,?,?,?,?,?,?,?,?)',(team,proposal_id,issue_id,event_id,issue['recipient_id'],'draft',1,hashed,_json(payload)))
                 self.db.execute('INSERT INTO wf_revision VALUES (?,?,?,?,?,?,?,?)',(team,proposal_id,1,hashed,_json(payload),person['actor_id'],'agent draft',time.time()))
@@ -723,7 +777,8 @@ class Workflow:
         # Distinguish a model failure (safe hold: nothing drafted or delivered) from a model-chosen hold.
         latest_decided=any(d['event_id']==latest['event_id'] for d in issue['decisions'])
         latest_failed=[a for a in issue['attempts'] if a['event_id']==latest['event_id']]
-        issue['agent_status']='decided' if latest_decided else ('model_failed_safe_hold' if latest_failed else 'awaiting_decision')
+        guarded=bool(latest_failed) and bool(latest_failed[-1].get('server_guard'))
+        issue['agent_status']='decided' if latest_decided else ('server_guard_hold' if guarded else ('model_failed_safe_hold' if latest_failed else 'awaiting_decision'))
         issue['feedback']=[{**dict(r),'response':_load(r['response'])} for r in self.db.execute('''SELECT f.* FROM wf_feedback f JOIN wf_proposal p
                     ON f.team_id=p.team_id AND f.proposal_id=p.proposal_id WHERE f.team_id=? AND p.issue_id=? ORDER BY f.created_at''',(team,issue_id))]
         issue['evidence_refs']=latest['evidence_refs']
@@ -875,9 +930,11 @@ class Workflow:
             for d in issue['decisions']:
                 steps.append({'at':d['created_at'],'stage':'agent_decision','decision':d['decision'],'model':d['model'],'prompt_version':d['prompt_version'],
                               'staff_roles':d.get('staff_roles'),'applied_preference_ids':d.get('applied_preference_ids'),'profile_version':d.get('profile_version'),
-                              'tools_read':[t.get('tool') for t in d.get('trace',[]) if t.get('tool')]})
+                              'tools_read':[t.get('tool') for t in d.get('trace',[]) if t.get('tool')],
+                              'judgment':{k:d['judgment'][k] for k in ('importance','coach_relation','fact_refs')} if d.get('judgment') else None})
             for a in issue['attempts']:
-                steps.append({'at':a['created_at'],'stage':'agent_attempt_blocked','error':a.get('error'),'validation_errors':a.get('validation_errors',[])})
+                steps.append({'at':a['created_at'],'stage':'server_guard' if a.get('server_guard') else 'agent_attempt_blocked','error':a.get('error'),
+                              'validation_errors':a.get('validation_errors',[]),'server_guard':a.get('server_guard')})
             for p in issue['proposals']:
                 for r in p['revisions']:
                     steps.append({'at':r['created_at'],'stage':'proposal_version','proposal_id':p['proposal_id'],'version':r['version'],'actor_id':r['actor_id'],
@@ -890,7 +947,7 @@ class Workflow:
                 steps.append({'at':f['created_at'],'stage':'player_response','proposal_id':f['proposal_id'],'version':f['version'],'actor_id':f['actor_id']})
             for f in issue['followup']:
                 steps.append({'at':f['created_at'],'stage':'followup_outcome','outcome':f['outcome'],'notes':f['notes'],'actor_id':f['actor_id']})
-            order={'observation':0,'agent_decision':1,'agent_attempt_blocked':1,'proposal_version':2,'director_review':3,'delivered_to_player':4,'player_response':5,'followup_outcome':6}
+            order={'observation':0,'agent_decision':1,'agent_attempt_blocked':1,'server_guard':1,'proposal_version':2,'director_review':3,'delivered_to_player':4,'player_response':5,'followup_outcome':6}
             steps.sort(key=lambda s:(s['at'],order[s['stage']]))
             stages={s['stage'] for s in steps}
             complete=all(x in stages for x in ('observation','agent_decision','director_review','followup_outcome')) and (

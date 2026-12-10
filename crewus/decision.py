@@ -297,11 +297,16 @@ def _base_result(model: str, mode: str) -> dict:
             'quota_exhausted':False}
 
 
-def decide(context: dict, *, mode: str='local', model: str | None=None, model_instance: Any=None, native_retry: bool=True, prompt_version: str=PROMPT_VERSION, repair: bool=False) -> dict:
+def decide(context: dict, *, mode: str='local', model: str | None=None, model_instance: Any=None, native_retry: bool=True, prompt_version: str=PROMPT_VERSION, repair: bool=False, use_pregate: bool=False) -> dict:
     """Run SDK using one scoped read tool and structured response ToolStrategy.
 
     `model_instance` is explicit dependency injection for wiring tests only. It is never counted as actual model quality.
     """
+    if prompt_version.startswith('phase4-'):
+        # Phase 4: the server states verified facts (crewus.analysis); the model only judges (crewus.judgment).
+        from .judgment import decide_judgment
+        return decide_judgment(context, mode=mode, model=model, model_instance=model_instance, native_retry=native_retry,
+                               prompt_version=prompt_version, repair=repair, use_pregate=use_pregate)
     if prompt_version.startswith(('phase2-', 'phase3-')):
         from .staff_agent import decide_staff
         return decide_staff(context, mode=mode, model=model, model_instance=model_instance, native_retry=native_retry,

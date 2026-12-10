@@ -87,19 +87,27 @@ class Application:
                         "validation_errors": ["lifecycle_state_does_not_permit_model_execution"]}
             kwargs = {"prompt_version": self.prompt_version} if self.prompt_version else {}
             if self.repair: kwargs["repair"] = True
+            if (self.prompt_version or "").startswith("phase4-"):
+                kwargs["use_pregate"] = True  # server guards first: no model is asked about facts the server already knows
             result = decide(ctx, mode=self.mode, model=self.model, **kwargs)
             result["context_hash"] = ctx["context_hash"]
-            applied = wf.apply_decision(token, issue_id, result)
-        # Service outcome is reported separately from the model status: a model that fails validation never
-        # becomes a decision; the issue stays open and nothing is drafted or delivered (safe hold).
+            if result.get("model_status") == "server_guard":
+                applied = wf.record_guard(token, issue_id, result["server_guard"])
+            else:
+                applied = wf.apply_decision(token, issue_id, result)
+        # Three outcomes are reported apart (Phase 4): an Agent decision that passed every check, a server guard
+        # that needed no model, and a model output held because it failed validation. Only the first is Agent judgment.
         if applied.get("applied"):
             outcome = "agent_decision_applied"
+        elif applied.get("server_guard"):
+            outcome = "server_guard_" + applied["server_guard"]
         else:
             outcome = "safe_hold_model_validation_failed"
         response = {"issue_id": issue_id, "status": result.get("model_status"), "service_outcome": outcome, "decision": result.get("decision"),
                     "validation_errors": result.get("validation_errors", []), "applied": applied,
                     "model": result.get("model"), "prompt_version": result.get("prompt_version"),
-                    "elapsed_seconds": result.get("elapsed_seconds"), "usage": result.get("usage", {})}
+                    "elapsed_seconds": result.get("elapsed_seconds"), "usage": result.get("usage", {}),
+                    "server_guard": result.get("server_guard"), "judgment": result.get("judgment")}
         if self.capture_synthetic_model_output and ctx.get("content_kind") == "synthetic":
             # Explicit offline benchmark only; never expose invalid raw model prose in the app API.
             response["raw_model_decision"] = result.get("raw_decision")
@@ -434,7 +442,8 @@ def main():
     p.add_argument("--port", type=int, default=8787)
     p.add_argument("--mode", choices=["local", "gemini", "groq"], default="local")
     p.add_argument("--model")
-    p.add_argument("--prompt-version", choices=["phase1-review-v1", "phase1-review-v2", "phase1-review-v3", "phase2-staff-v1", "phase2-staff-v2", "phase3-staff-v3"])
+    p.add_argument("--prompt-version", choices=["phase1-review-v1", "phase1-review-v2", "phase1-review-v3", "phase2-staff-v1", "phase2-staff-v2", "phase3-staff-v3", "phase4-staff-v4"],
+                   help="Default (unset) keeps the Phase 2 baseline contract phase2-staff-v1. phase4-staff-v4 is opt-in: server-verified facts + model judgment.")
     p.add_argument("--repair", action="store_true", help="Experimental one bounded local repair, only on invalid structured output.")
     p.add_argument("--demo", action="store_true", help="Explicitly enable local synthetic demo accounts.")
     a = p.parse_args()
