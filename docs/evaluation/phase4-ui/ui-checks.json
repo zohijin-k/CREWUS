@@ -26,8 +26,8 @@
  },
  "script_errors": [],
  "expected_network_log": [
-  "Failed to load resource: the server responded with a status of 401 (Unauthorized) :60591/api/me",
-  "Failed to load resource: the server responded with a status of 404 (Not Found) :60591/favicon.ico"
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized) :65461/api/me",
+  "Failed to load resource: the server responded with a status of 404 (Not Found) :65461/favicon.ico"
  ],
  "views": [
   {
@@ -298,7 +298,7 @@
     "max_points_in_a_card": 3,
     "cards": 4,
     "charts": 1,
-    "conclusion": "오늘 확인할 업무 5건 · 관찰 이슈 2건",
+    "conclusion": "오늘 확인할 업무 5건 · 관찰 이슈 1건",
     "headings": [
      "경기 브리핑",
      "먼저 볼 업무",
@@ -394,7 +394,7 @@
     "max_points_in_a_card": 3,
     "cards": 4,
     "charts": 1,
-    "conclusion": "오늘 확인할 업무 5건 · 관찰 이슈 2건",
+    "conclusion": "오늘 확인할 업무 5건 · 관찰 이슈 1건",
     "headings": [
      "경기 브리핑",
      "먼저 볼 업무",
@@ -490,7 +490,7 @@
     "max_points_in_a_card": 3,
     "cards": 4,
     "charts": 1,
-    "conclusion": "오늘 확인할 업무 5건 · 관찰 이슈 2건",
+    "conclusion": "오늘 확인할 업무 5건 · 관찰 이슈 1건",
     "headings": [
      "경기 브리핑",
      "먼저 볼 업무",
@@ -684,7 +684,7 @@
      "점수판 관찰",
      "관찰된 이슈"
     ],
-    "text_length": 299,
+    "text_length": 301,
     "bg": "rgb(24, 24, 24)",
     "accent": "#00B4FF"
    }
@@ -726,7 +726,7 @@
     "max_points_in_a_card": 3,
     "cards": 4,
     "charts": 1,
-    "conclusion": "오늘 확인할 업무 5건 · 관찰 이슈 2건",
+    "conclusion": "오늘 확인할 업무 5건 · 관찰 이슈 1건",
     "headings": [
      "경기 브리핑",
      "먼저 볼 업무",

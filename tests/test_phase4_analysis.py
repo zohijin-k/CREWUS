@@ -339,6 +339,35 @@ class SkillFactTests(unittest.TestCase):
         wrong = A.position_reference(by_player, positions, 'dig_success_rate', MATCHES, position='OH', min_players=2)
         self.assertEqual(wrong['status'], 'unmeasured')
 
+    def test_position_reference_applies_the_minimum_to_each_match(self):
+        # Three OH players overall, but only two of them play match 3: for a player (minimum 3) that point would be
+        # "the group minus me" = exactly one other athlete, and total minus the other points would reveal it too.
+        def rec(n, player, match, outcome, count):
+            return {'record_id': f'x{n}', 'player_id': player, 'match_id': match, 'skill': 'attack', 'outcome': outcome, 'count': count, 'source': 'manual'}
+        by_player = {'a': [rec(1, 'a', 'demo-match-1', 'kill', 4), rec(2, 'a', 'demo-match-1', 'error', 6), rec(3, 'a', 'demo-match-3', 'kill', 5), rec(4, 'a', 'demo-match-3', 'error', 5)],
+                     'b': [rec(5, 'b', 'demo-match-1', 'kill', 7), rec(6, 'b', 'demo-match-1', 'error', 3), rec(7, 'b', 'demo-match-3', 'kill', 9), rec(8, 'b', 'demo-match-3', 'error', 1)],
+                     'c': [rec(9, 'c', 'demo-match-1', 'kill', 2), rec(10, 'c', 'demo-match-1', 'error', 8)]}
+        positions = {'a': 'OH', 'b': 'OH', 'c': 'OH'}
+        ref = A.position_reference(by_player, positions, 'attack_kill_rate', MATCHES, position='OH', min_players=3)
+        points = {pt['match_id']: pt for pt in ref['value']['series']}
+        self.assertEqual((points['demo-match-1']['numerator'], points['demo-match-1']['denominator']), (13, 30))
+        self.assertEqual((points['demo-match-3']['status'], points['demo-match-3']['value'], points['demo-match-3']['numerator'], points['demo-match-3']['denominator']),
+                         ('withheld', None, None, None))
+        self.assertEqual(points['demo-match-2']['status'], 'unmeasured')                 # nobody played: not measured, not withheld
+        self.assertEqual(ref['value']['total'], {'value': round(13 / 30, 4), 'numerator': 13, 'denominator': 30})   # the withheld match is not in the total
+        self.assertEqual((ref['value']['matches_shown'], ref['value']['matches_withheld'], ref['value']['players']), (1, 1, 3))
+        self.assertTrue(any('withheld' in u for u in ref['unmeasured']))
+        blob = json.dumps(ref['value'])
+        self.assertFalse(any(n in blob for n in ('"numerator": 14', '"denominator": 20', '"numerator": 27', '"denominator": 50')))
+        staff = A.position_reference(by_player, positions, 'attack_kill_rate', MATCHES, position='OH', min_players=2)
+        self.assertEqual(staff['value']['total']['denominator'], 50)                      # staff may already read each player line
+        none = A.position_reference({k: [r for r in v if r['match_id'] == 'demo-match-3'] for k, v in by_player.items()}, positions,
+                                    'attack_kill_rate', MATCHES, position='OH', min_players=3)
+        self.assertEqual((none['status'], 'total' in none['value']), ('insufficient', False))
+        changed = A.position_reference({**by_player, 'c': by_player['c'] + [rec(11, 'c', 'demo-match-3', 'kill', 1)]}, positions,
+                                       'attack_kill_rate', MATCHES, position='OH', min_players=3)
+        self.assertNotEqual(changed['data_version'], ref['data_version'])
+
     def test_team_metric_pools_counts_instead_of_averaging_rates(self):
         t = A.team_metric(stat_records(), 'reception_positive_rate', MATCHES)
         good = sum(c for _p, _m, s, o, c in STAT_LINES if s == 'reception' and o in ('perfect', 'positive'))

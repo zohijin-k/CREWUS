@@ -547,21 +547,26 @@ class Workflow:
 
     def record_guard(self, token, issue_id, guard):
         """Phase 4 server guard (no model asked): recorded as a guard row, never as an Agent decision.
-        No proposal, no delivery and no state change; the guard is recomputed here from the stored facts."""
+        No proposal and no delivery; the guard is recomputed here from the stored facts. Unusable evidence moves an
+        undecided issue to 'hold', the same state a held judgment reaches, so a later observation or a staff outcome
+        can continue it instead of leaving it stuck. An already-handled issue keeps its state."""
         from .judgment import pregate
         with self._tx():
-            team=self._auth(token,STAFF)['team_id']; self._issue(team,issue_id); context=self._context(team,issue_id)
+            team=self._auth(token,STAFF)['team_id']; issue=self._issue(team,issue_id); context=self._context(team,issue_id)
             expected=pregate(context)
             if not expected or not isinstance(guard,dict) or guard.get('guard')!=expected['guard']:
                 raise ValueError('server guard does not match the current verified facts')
             last=self.db.execute('SELECT body FROM wf_attempt WHERE team_id=? AND issue_id=? AND event_id=? ORDER BY id DESC LIMIT 1',(team,issue_id,context['event_id'])).fetchone()
-            duplicate=bool(last) and _load(last['body']).get('server_guard')==expected['guard'] and _load(last['body']).get('fact_sheet_hash')==expected['fact_sheet_hash']
+            duplicate=bool(last) and _load(last['body']).get('server_guard')==expected['guard']   # same guard on the same observation: one row (the hold itself changes the lifecycle fact)
             if not duplicate:
                 self.db.execute('INSERT INTO wf_attempt(team_id,issue_id,event_id,body,created_at) VALUES (?,?,?,?,?)',
                                 (team,issue_id,context['event_id'],_json({'server_guard':expected['guard'],'decision':expected['decision'],'ko':expected['ko'],
                                     'facts':expected['facts'],'fact_sheet_hash':expected['fact_sheet_hash'],'error':'server guard: '+expected['guard'],
                                     'model':None,'validation_errors':[],'trace':[]}),time.time()))
-            return {'applied':False,'issue_id':issue_id,'event_id':context['event_id'],'server_guard':expected['guard'],'decision':expected['decision'],'duplicate':duplicate}
+            held=expected['guard']=='evidence_not_usable' and issue['state'] in ('observed','followup_observed','corrected')
+            if held: self._set_state(team,issue_id,'hold')
+            return {'applied':False,'issue_id':issue_id,'event_id':context['event_id'],'server_guard':expected['guard'],'decision':expected['decision'],
+                    'duplicate':duplicate,'state':'hold' if held else issue['state']}
 
     def context(self, token, issue_id):
         with self.lock:
@@ -644,6 +649,7 @@ class Workflow:
         judgment=None
         if result.get('judgment') is not None:
             from .judgment import PHASE4_V4, LIMITATION_KO, fact_sheet, public_facts, sheet_hash
+            from .decision import _focus   # the same derivation the verifier uses: a profile that states its focus under another field is not shown as empty
             j=result['judgment']; sheet=fact_sheet(context)
             if not isinstance(j,dict) or j.get('contract')!=PHASE4_V4 or j.get('fact_sheet_hash')!=sheet_hash(sheet):
                 raise ValueError('verified facts do not match independent analysis')
@@ -661,7 +667,7 @@ class Workflow:
                 raise ValueError('preference reference is not a stored coach preference')
             judgment={'contract':PHASE4_V4,'coach_relation':j['coach_relation'],'importance':j['importance'],'fact_refs':fact_refs,
                       'preference_ids':lesson_ids,'facts':public_facts(sheet,set(fact_refs)),'fact_sheet_hash':sheet_hash(sheet),
-                      'coach_focus':context['coach_profile'].get('focus','') if choice=='action' else '','limitation':LIMITATION_KO if choice=='action' else None,
+                      'coach_focus':_focus(context['coach_profile']) if choice=='action' else '','limitation':LIMITATION_KO if choice=='action' else None,
                       'server_attached':['coach_focus','evidence_refs','limitation','verified_facts'] if choice=='action' else ['verified_facts']}
         model=_text(result.get('model'),'model identifier',limit=200)
         trace=Workflow._decision_trace(result)

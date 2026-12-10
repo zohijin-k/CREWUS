@@ -88,13 +88,13 @@ function lineChart(series,{title,format=pct}={}){
  const hit=svgNode('rect',{x:L-10,y:0,width:W-L-R+20,height:H,class:'hit'});svg.append(hit);
  const show=evt=>{const box=svg.getBoundingClientRect();const px=(evt.clientX-box.left)*W/box.width;let i=xs.length<2?0:Math.round((px-L)/((W-L-R)/(xs.length-1)));i=Math.max(0,Math.min(xs.length-1,i));
   cross.setAttribute('x1',x(i));cross.setAttribute('x2',x(i));cross.setAttribute('visibility','visible');clear(tip);tip.append(node('strong',xs[i]));
-  for(const s of series){const p=s.points[i];const line=node('div');const key=node('span',null,'key s'+(series.indexOf(s)+1));line.append(key,document.createTextNode((series.length>1?s.name+' · ':'')+(p.value==null?'측정 안 됨':format(p.value)+' ('+p.numerator+'/'+p.denominator+')'+(p.small_sample?' · 표본 적음':''))));tip.append(line)}
+  for(const s of series){const p=s.points[i];const line=node('div');const key=node('span',null,'key s'+(series.indexOf(s)+1));line.append(key,document.createTextNode((series.length>1?s.name+' · ':'')+(p.value==null?(p.status==='withheld'?'표시 안 함(인원 부족)':'측정 안 됨'):format(p.value)+' ('+p.numerator+'/'+p.denominator+')'+(p.small_sample?' · 표본 적음':''))));tip.append(line)}
   tip.hidden=false;tip.style.left=Math.min(box.width-170,Math.max(0,(x(i)/W)*box.width+10))+'px'};
  hit.addEventListener('pointermove',show);hit.addEventListener('pointerleave',()=>{tip.hidden=true;cross.setAttribute('visibility','hidden')});
  const plot=node('div',null,'plot');plot.append(svg,tip);wrap.append(plot);
  if(series.length>1){const lg=node('div',null,'legend');series.forEach((s,i)=>{const it=node('span');it.append(node('span',null,'key s'+(i+1)),document.createTextNode(s.name));lg.append(it)});wrap.append(lg)}
  const tv=node('details',null,'fold');tv.append(node('summary','표로 보기'));const table=node('table');const hr=node('tr');hr.append(node('th','경기'));for(const s of series)hr.append(node('th',s.name||'값'));table.append(hr);
- xs.forEach((l,i)=>{const r=node('tr');r.append(node('td',l));for(const s of series){const p=s.points[i];r.append(node('td',p.value==null?'측정 안 됨':format(p.value)+' ('+p.numerator+'/'+p.denominator+')'+(p.small_sample?' 표본 적음':'')))}table.append(r)});
+ xs.forEach((l,i)=>{const r=node('tr');r.append(node('td',l));for(const s of series){const p=s.points[i];r.append(node('td',p.value==null?(p.status==='withheld'?'표시 안 함(인원 부족)':'측정 안 됨'):format(p.value)+' ('+p.numerator+'/'+p.denominator+')'+(p.small_sample?' 표본 적음':'')))}table.append(r)});
  tv.append(table);wrap.append(tv);wrap.append(node('p','속이 빈 점: 표본 10회 미만. 빈 구간: 측정 기록 없음.','meta'));
  return wrap;
 }
@@ -179,7 +179,7 @@ function homeGraph(g){
 /* Open graphs re-read themselves when the version of the records behind them changes. */
 function watch(path){
  clearInterval(state.timer);let seen=null;
- state.timer=setInterval(async()=>{if(document.hidden||state.busy)return;try{const v=(await api(path)).data_version;if(seen===null){seen=v;return}if(v!==seen){await render();notice('기록이 갱신되어 그래프를 다시 계산했습니다.')}}catch(e){}},5000);
+ state.timer=setInterval(async()=>{if(document.hidden||state.busy)return;try{const r=await api(path);const v=r.view_version??r.data_version;if(seen===null){seen=v;return}if(v!==seen){await render();notice('기록이 갱신되어 그래프를 다시 계산했습니다.')}}catch(e){}},5000);
 }
 
 /* ---------- Phase 4: analysis-engine facts (source, sample, basis, version, unmeasured) ---------- */
@@ -221,6 +221,7 @@ function factBlock(m,{own='내',name='내 기록',formula=null}={}){
  const series=[{name,points:v.series}];const r=m.reference;
  if(r&&(r.status==='measured'||r.status==='small_sample'))series.push({name:'같은 포지션 합산('+r.value.players+'명)',points:r.value.series,ref:true});
  box.append(lineChart(series));
+ if(r&&r.value?.matches_withheld)box.append(node('p','같은 포지션 합산은 그 경기에 기록이 있는 선수가 '+r.value.min_players+'명 이상인 경기만 보여 줍니다. '+r.value.matches_withheld+'경기는 표시하지 않고 합계에도 넣지 않았습니다.','meta'));
  if(r&&r.status==='insufficient')box.append(node('p','같은 포지션 비교는 기록이 있는 선수가 '+r.value.min_players+'명 이상일 때만 보여 줍니다(현재 '+r.value.players+'명). 개인 값은 비교에 나오지 않습니다.','meta'));
  box.append(evidenceFold(f,formula));
  return box;
@@ -242,7 +243,7 @@ async function squad(){
  if(state.sub==='board')return board();
  const r=await api('roster');const c=$('content');const split=node('div',null,'split');const left=node('section'),right=node('section',null,'detail');
  left.append(node('h2','선수단'));
- for(const p of r.players){const row=node('div',null,'row');row.append(node('strong',p.display_name),chip(p.position_ko||p.position||'포지션 미정'),node('p',p.focus_metric?'중점: '+(metricKo[p.focus_metric]||p.focus_metric)+(p.focus_reason==='approved_goal'?' (승인 목표)':' (최근 하락)'):'측정된 하락 지표 없음','meta'),btn('기량 보기',async()=>{state.player=p.actor_id;await render()}));left.append(row)}
+ for(const p of r.players){const row=node('div',null,'row');row.append(node('strong',p.display_name),chip(p.position_ko||p.position||'포지션 미정'),node('p',p.focus_metric?'중점: '+(metricKo[p.focus_metric]||p.focus_metric)+(p.focus_reason==='approved_goal'?' (승인 목표)':p.focus_reason==='unfinished_training_task'?' (지난 훈련 과제)':' (최근 하락)'):'측정된 하락 지표 없음','meta'),btn('기량 보기',async()=>{state.player=p.actor_id;await render()}));left.append(row)}
  const st=node('div');st.append(node('h3','스태프'));for(const s of r.staff)st.append(node('p',s.display_name+(s.assigned.length?' · 담당 '+s.assigned.map(a=>labels[a]||a).join(', '):''),'meta'));left.append(st);
  if(state.player)await playerDetail(right,state.player);else right.append(empty('선수를 고르면 기량 그래프와 목표를 볼 수 있습니다.'));
  split.append(left,right);c.append(split);
@@ -277,7 +278,10 @@ async function board(){
  s.append(factBlock({fact:m.team},{own:'팀',name:'팀 합산',formula:m.formula}));const wide=node('div',null,'tower');wide.append(s);c.append(wide);
  const pos=Object.entries(m.positions);
  if(pos.length){const ps=block('포지션 합산');const shown=pos.filter(([,r])=>r.status==='measured'||r.status==='small_sample');
-  if(shown.length)ps.append(lineChart(shown.slice(0,3).map(([k,r])=>({name:k+' 합산('+r.value.players+'명)',points:r.value.series})),{title:m.ko+(shown.length===1?' · '+shown[0][0]+' 합산('+shown[0][1].value.players+'명)':'')}));
+  /* Up to three lines share one chart (the palette has three validated slots); more positions get one small chart each, on the same order, so no position is dropped. */
+  if(shown.length&&shown.length<=3)ps.append(lineChart(shown.map(([k,r])=>({name:k+' 합산('+r.value.players+'명)',points:r.value.series})),{title:m.ko+(shown.length===1?' · '+shown[0][0]+' 합산('+shown[0][1].value.players+'명)':'')}));
+  else if(shown.length){const g=node('div',null,'multiples');for(const [k,r] of shown){const cell=node('div',null,'cell');cell.append(lineChart([{name:k+' 합산',points:r.value.series}],{title:k+' 합산('+r.value.players+'명)'}));g.append(cell)}ps.append(g)}
+  for(const [k,r] of shown)if(r.value.matches_withheld)ps.append(node('p',k+': '+r.value.matches_withheld+'경기는 기록이 있는 선수가 '+r.value.min_players+'명 미만이라 표시하지 않았습니다.','meta'));
   for(const [k,r] of pos)if(r.status==='insufficient')ps.append(node('p',k+': 기록이 있는 선수가 '+r.value.players+'명이라 합산 선을 만들지 않습니다(최소 '+r.value.min_players+'명).','meta'));wide.append(ps)}
  const pl=block('선수별 추이');if(!m.players.length)pl.append(empty('이 지표를 쓰는 포지션의 선수가 없습니다.'));
  const grid=node('div',null,'multiples');

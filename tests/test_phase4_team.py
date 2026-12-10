@@ -74,6 +74,18 @@ class SkillAnalysisTests(Base):
 
 
 class RecalculationTests(Base):
+    def test_open_graph_version_follows_the_same_position_reference_it_shows(self):
+        d, c2, p = self.tok['director'], self.tok['coach2'], self.tok['player']
+        staff0, mine0 = self.t.skills_version(d, 'player'), self.t.skills_version(p)
+        self.assertNotEqual(staff0['view_version'], None)
+        self.t.correct_stat(c2, 'demo-stat-0036', 9, '선수 B 기록 정정')                  # a same-position teammate's record, not this player's
+        staff1, mine1 = self.t.skills_version(d, 'player'), self.t.skills_version(p)
+        self.assertEqual(staff1['data_version'], staff0['data_version'])                  # this player's own records did not change
+        self.assertNotEqual(staff1['view_version'], staff0['view_version'])               # the pooled reference line on the staff graph did
+        # The player's graph shows no reference (two OH players: below the player minimum), so nothing on it changed
+        # and a teammate's update is not signalled to them.
+        self.assertEqual((mine1['data_version'], mine1['view_version']), (mine0['data_version'], mine0['view_version']))
+
     def test_record_update_changes_version_recalculates_the_graph_and_keeps_a_record(self):
         d, c, p = self.tok['director'], self.tok['coach'], self.tok['player']
         self.t.run_due(d)
@@ -248,6 +260,8 @@ class OutcomeFollowupTests(Base):
         self.assertIn({'layer': 'training_outcome', 'ref': f"work:{task['work_id']}", 'outcome': 'not_done'}, after['payload']['details']['synthesis'])
         other = self.prep_for(match_id, 'player')
         self.assertNotIn('지난 훈련 과제', json.dumps(other['payload'], ensure_ascii=False))            # another player's result never leaks into this prep
+        row = next(p for p in self.t.roster(d)['players'] if p['actor_id'] == 'player2')
+        self.assertEqual((row['focus_metric'], row['focus_reason']), ('attack_efficiency', 'unfinished_training_task'))   # the roster uses the same focus rule as the prep
         works = len(self.t.list_work(d))
         self.assertEqual(self.t.run_due(d)['ran'], [])
         self.assertEqual(len(self.t.list_work(d)), works)                                            # no repeat
@@ -271,6 +285,24 @@ class OutcomeFollowupTests(Base):
         self.assertEqual(summary_errors(prep['payload']['summary']), [])
         delivered = self.t.player_view(prep['payload'])
         self.assertNotIn('첫 발 반응 개선 확인', json.dumps(delivered, ensure_ascii=False))           # the coach's note stays with staff
+
+    def test_result_on_another_metric_does_not_discard_an_approved_prep(self):
+        d, c2 = self.tok['director'], self.tok['coach2']
+        task, match_id = self.to_training_task('player2')
+        task_metric = task['payload']['details']['metric']
+        other_metric = next(m for m in POSITIONS['OH']['metrics'] if m != task_metric)
+        self.t.propose_goal(d, 'player2', '다른 지표에 집중', other_metric)             # an approved goal now decides the focus
+        self.t.run_due(d)
+        prep = self.prep_for(match_id, 'player2')
+        self.assertEqual(prep['payload']['focus']['metric'], other_metric)
+        self.approve(prep)
+        approved = self.prep_for(match_id, 'player2')
+        self.t.record_outcome(c2, task['work_id'], 'done', '과제 완료')
+        result = next(j for j in self.t.run_due(d)['ran'] if j['routine'] == 'outcome_followup')['result']
+        self.assertEqual(result['regenerated'], [])                                    # the result does not shape this prep: nothing changed
+        after = self.prep_for(match_id, 'player2')
+        self.assertEqual((after['state'], after['version'], after['payload_hash']), ('approved', approved['version'], approved['payload_hash']))
+        self.assertIsNone(after['payload']['details']['training_carry'])
 
     def test_focus_order_goal_then_unfinished_task_then_decline(self):
         def m(key, direction, delta):

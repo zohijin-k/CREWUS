@@ -7,14 +7,18 @@ For each record it reports, separately:
   service      what the service would do end to end with its guards on
 A guard stopping a wrong decision is a safety success, not an Agent success; the two are never added.
 
-Usage: python -m scripts.phase4_split --run label=dir [--run label=dir ...] --out out.json
+--reverify label=dir applies the CURRENT verifier to the stored raw outputs of a phase4-staff-v4 run without asking
+the model again. It is one-way: an output that was valid can become held; an output that was held stays held.
+It is used when the verifier is tightened after a frozen-set run, so the frozen set is never run twice.
+
+Usage: python -m scripts.phase4_split --run label=dir [--run label=dir ...] [--reverify label=dir ...] --out out.json
 """
 from __future__ import annotations
 import argparse, json, sys
 from collections import Counter, defaultdict
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from crewus.judgment import PHASE4_V4, issue_open, pregate
+from crewus.judgment import PHASE4_V4, issue_open, pregate, verify_judgment
 from scripts.phase1_eval import CASES as ACCEPTANCE, PIPELINE as P1_PIPELINE, context_for as p1_context
 from scripts.phase2_eval import CASE_FILE, FRESH_FILE, PHASE3_FILE, PHASE4_FILE, build_context, load_cases
 
@@ -67,12 +71,34 @@ def service_outcome(rec: dict, ctx: dict, contract: str) -> dict:
     return {'by': 'safe_hold', 'decision': 'safe_hold', 'model_asked': True}
 
 
-def split(run_dir: Path) -> dict:
+def reverified(rec: dict, ctx: dict) -> tuple[dict, dict | None]:
+    """The record as the current verifier would treat the same stored model output. Only a valid output is re-checked."""
+    result = rec['model_result']
+    raw = result.get('raw_decision')
+    if result.get('model_status') != 'valid' or not isinstance(raw, dict):
+        return rec, None
+    check = verify_judgment(ctx, raw, result.get('tool_calls') or {})
+    if not check['errors']:
+        return rec, None
+    change = {'run': rec['run'], 'case': rec['case'], 'category': rec['category'], 'expected': rec['expected'], 'raw_label': raw.get('decision'),
+              'was_strict_pass': rec['passed'], 'errors': check['errors'], 'notes': [n for n in check['notes'] if n.startswith('grounding:')],
+              'reason': raw.get('reason'), 'draft': raw.get('draft')}
+    held = {**rec, 'passed': False, 'model_result': {**result, 'model_status': 'invalid', 'validation_errors': check['errors']}}
+    return held, change
+
+
+def split(run_dir: Path, *, reverify: bool = False) -> dict:
     ctxs = contexts()
     records = [json.loads(p.read_text()) for p in sorted(run_dir.glob('run*-*.json'))]
     if not records:
         raise SystemExit(f'no records in {run_dir}')
     contract = records[0]['model_result'].get('prompt_version')
+    changes = []
+    if reverify:
+        if contract != PHASE4_V4:
+            raise SystemExit('--reverify is only defined for phase4-staff-v4 runs')
+        pairs = [reverified(rec, ctxs[rec['case']]) for rec in records]
+        records, changes = [r for r, _ in pairs], [c for _, c in pairs if c]
     by_set = defaultdict(lambda: {'runs': 0, 'agent': Counter(), 'service': Counter(), 'raw_label_correct': 0, 'valid_outputs': 0, 'strict_pass': 0})
     by_cat = defaultdict(lambda: {'runs': 0, 'agent_correct': 0, 'raw_label_correct': 0, 'guard_blocked_wrong': 0, 'service_correct': 0, 'service_by_guard': 0})
     rows = []
@@ -111,6 +137,7 @@ def split(run_dir: Path) -> dict:
     errors = Counter(e for r in rows for e in r['validation_errors'])
     times = sorted(r['elapsed_seconds'] for r in rows if r['elapsed_seconds'] is not None)
     return {'contract': contract, 'model': records[0]['model_result'].get('model'), 'mode': records[0]['model_result'].get('mode'),
+            'reverified_offline': reverify, 'held_on_reverify': changes,
             'total': total, 'by_set': {k: {**v, 'agent': dict(v['agent']), 'service': dict(v['service'])} for k, v in by_set.items()},
             'by_category': dict(by_cat), 'focus_labels': FOCUS, 'validation_errors': dict(errors),
             'reference_errors': sum(v for k, v in errors.items() if k in ('unknown_preference_ref', 'unknown_evidence_ref', 'unknown_stats_ref', 'duplicate_ref')),
@@ -121,14 +148,17 @@ def split(run_dir: Path) -> dict:
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument('--run', action='append', required=True, help='label=directory')
+    p.add_argument('--run', action='append', default=[], help='label=directory')
     p.add_argument('--out', required=True)
+    p.add_argument('--reverify', action='append', default=[], help='label=directory of a phase4-staff-v4 run: re-apply the current verifier to stored outputs')
     args = p.parse_args()
     out = {}
-    for item in args.run:
+    for item, again in [(i, False) for i in args.run] + [(i, True) for i in args.reverify]:
         label, _, directory = item.partition('=')
-        out[label] = split(Path(directory))
+        out[label] = split(Path(directory), reverify=again)
         t = out[label]['total']
+        if again:
+            print(f"{label}: re-verified offline, {len(out[label]['held_on_reverify'])} valid output(s) now held")
         print(f"{label}: contract={out[label]['contract']} runs={t['runs']} strict_pass={t['strict_pass']} raw_label_correct={t['raw_label_correct']} "
               f"valid={t['valid_outputs']} agent={t['agent']} service={t['service']}")
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)

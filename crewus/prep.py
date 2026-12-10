@@ -139,5 +139,7 @@ def compose_player_prep(*, player: dict, match: dict, report: dict, goals: list[
                     'knowledge_used': [{'knowledge_id': k['knowledge_id'], 'version': k['version'], 'author_id': k['author_id'], 'author_role': k['author_role'],
                                         'kind': k['kind'], 'scope_type': k['scope_type'], 'persistence': k['persistence'], 'text': k['text']} for k in usable],
                     'excluded_open_conflicts': excluded_conflicts, 'synthesis': synthesis,
-                    'training_carry': carry if carry and carry.get('outcome') in CARRY_KO else None},
+                    # Stored only when the result shaped this prep: a result on another metric changes nothing here,
+                    # so it must not look like a changed input and discard an approved or hand-edited version.
+                    'training_carry': carry if carried else None},
     }

@@ -273,29 +273,161 @@ def scope_v4(context: dict):
 
 # --------------------------------------------------------------------------- verification
 
-_REF_TOKEN = re.compile(r'\b[FEPS]\d{1,2}\b')
+_REF_TOKEN = re.compile(r'\b[FP]\d{1,2}\b')
 _NUMBER = re.compile(r'\d+')
 _WORDS_EN = {'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7, 'eight': 8, 'nine': 9, 'ten': 10, 'eleven': 11, 'twelve': 12,
-             'thirteen': 13, 'fourteen': 14, 'fifteen': 15, 'twenty': 20}
-_WORDS_KO = {'두': 2, '세': 3, '네': 4, '다섯': 5, '여섯': 6, '일곱': 7, '여덟': 8, '아홉': 9, '열': 10}
-_UNIT_EN = r'(?:points?|aces?|errors?|kills?|blocks?|in a row|straight|consecutive|unanswered|-point)'
-_WORD_CLAIM_EN = re.compile(r'\b(' + '|'.join(_WORDS_EN) + r')\b[\s-]{0,2}(?:\w+\s){0,1}' + _UNIT_EN, re.I)
-_WORD_CLAIM_KO = re.compile(r'(' + '|'.join(_WORDS_KO) + r')\s?(?:점|연속|득점|실점|개|번 연속)')
+             'thirteen': 13, 'fourteen': 14, 'fifteen': 15, 'sixteen': 16, 'seventeen': 17, 'eighteen': 18, 'nineteen': 19, 'twenty': 20,
+             'thirty': 30, 'forty': 40, 'fifty': 50}
+# Longest forms first so that 열두 is read as 12, not as 두 (2). 이/일 alone are left out: "이 점" is almost always "this point".
+_WORDS_KO = {'열하나': 11, '열한': 11, '열둘': 12, '열두': 12, '열셋': 13, '열세': 13, '열넷': 14, '열네': 14, '열다섯': 15, '열여섯': 16, '열일곱': 17,
+             '열여덟': 18, '열아홉': 19, '스물': 20, '스무': 20, '다섯': 5, '여섯': 6, '일곱': 7, '여덟': 8, '아홉': 9,
+             '둘': 2, '두': 2, '셋': 3, '세': 3, '넷': 4, '네': 4, '열': 10}
+_SINO_KO = {'십일': 11, '십이': 12, '십삼': 13, '십사': 14, '십오': 15, '십육': 16, '십칠': 17, '십팔': 18, '십구': 19, '이십': 20,
+            '삼': 3, '사': 4, '오': 5, '육': 6, '칠': 7, '팔': 8, '구': 9, '십': 10}
+_EN = '|'.join(_WORDS_EN)
+_KO = '|'.join(_WORDS_KO)
+_SINO = '|'.join(_SINO_KO)
+_WORD_CLAIM_EN = re.compile(r'\b(' + _EN + r')\b', re.I)          # any spelled-out count ("one" is not a count claim)
+_WORD_CLAIM_KO = re.compile(r'(?<![가-힣])(' + _KO + r')\s?(?:점|연속|득점|실점|개|번(?!째)|회|차례|포인트|랠리)')
+_SINO_CLAIM_KO = re.compile(r'(?<![가-힣])(' + _SINO + r')\s?(?:점|연속|득점|실점|포인트)')
+_N = r'(\d+|' + _EN + r')'
+_NK = r'(?<![가-힣\d])(\d+|' + _KO + '|' + _SINO + r')'
+_RUN_CLAIMS = (
+    re.compile(_N + r'[\s-]*(?:(?:points?|rall(?:y|ies))\s+)?(?:in a row|straight|consecutive|unanswered|in succession|on the trot|back[- ]to[- ]back)', re.I),
+    re.compile(_N + r'[\s-]*point\s+(?:run|streak|burst|stretch)', re.I),
+    re.compile(r'(?:run|streak|string)\s+of\s+' + _N, re.I),
+    re.compile(_N + r'\s*[-:–]\s*0\s+(?:run|streak|burst)', re.I),
+    re.compile(_NK + r'\s*(?:점|포인트|번|회|득점|실점)?\s*(?:을|를)?\s*(?:연속|연달아|내리)'),
+    re.compile(r'(?:연속|연달아|내리)(?:으로|해서)?\s*' + _NK + r'\s*(?:점|포인트|득점|실점)'),
+)
+_PAIR = re.compile(r'(?<![\d:–-])(\d{1,2})\s*(?:[-:–]|to|대)\s*(\d{1,2})(?![\d:–-])')
+_MARGIN_CLAIMS = (
+    re.compile(r'\b(?:leads?|leading|led|ahead|behind|trail(?:s|ing|ed)?|down|up|margin|deficit|gap)\b[^.;!?\n]{0,25}?\b(?:by|of|is|to)\s+' + _N + r'\b', re.I),
+    re.compile(_N + r'[\s-]*point\s+(?:lead|deficit|margin|gap|cushion)', re.I),
+    re.compile(_NK + r'\s*점\s*(?:차|앞|뒤|리드|열세)'),
+)
+_SENTENCE = re.compile(r'[^.!?;\n]+')
+_OURS = re.compile(r'\b(?:our team|our side|we|our)\b|우리', re.I)
+_THEIRS = re.compile(r'\b(?:opponents?|they|their|the other (?:side|team))\b|상대', re.I)
+_SCORED = re.compile(r'\b(?:scor\w+|won|win(?:s|ning)?|took|reeled off|went on|rattled off|ran off)\b', re.I)
+_CONCEDED = re.compile(r'\b(?:conced\w+|allow\w+|gave up|giv\w+ up|given up|lost|los(?:e|es|ing)|dropp\w+|surrender\w+)\b', re.I)
+_KO_SCORED = re.compile(r'득점|따냈|따내|올렸|올리')
+_KO_CONCEDED = re.compile(r'실점|내줬|내주|허용|잃')
 
 
-def numeric_claims(text: str) -> list[int]:
-    """Every number a text asserts: digits (ref tokens such as F3 excluded) and spelled-out counts with a scoring unit."""
-    plain = _REF_TOKEN.sub(' ', text)
+def _count(token: str) -> int:
+    token = token.lower()
+    return int(token) if token.isdigit() else _WORDS_EN.get(token) or _WORDS_KO.get(token) or _SINO_KO[token]
+
+
+def numeric_claims(text: str, refs=None) -> list[int]:
+    """Every number a text asserts: digits and spelled-out counts. Only reference tokens are excluded: F/P tokens,
+    and when `refs` is given only the ones that really exist in this context (E7 or F99 are numbers like any other)."""
+    plain = _REF_TOKEN.sub(lambda m: ' ' if refs is None or m.group(0) in refs else m.group(0), text)
+    plain = re.sub(r'(\d+)\s*[-:–]\s*0(\s+(?:run|streak|burst))', r'\1\2', plain, flags=re.I)   # "4-0 run" claims the 4; the 0 is notation
     found = [int(n) for n in _NUMBER.findall(plain)]
     found += [_WORDS_EN[m.group(1).lower()] for m in _WORD_CLAIM_EN.finditer(plain)]
     found += [_WORDS_KO[m.group(1)] for m in _WORD_CLAIM_KO.finditer(plain)]
+    found += [_SINO_KO[m.group(1)] for m in _SINO_CLAIM_KO.finditer(plain)]
     return found
 
 
-def ungrounded_numbers(text: str, cited: list[dict]) -> list[int]:
+def ungrounded_numbers(text: str, cited: list[dict], refs=None) -> list[int]:
     """Numbers asserted in free text that do not appear in any fact the model cited."""
     allowed = {int(n) for f in cited for n in _NUMBER.findall(f['statement'])}
-    return sorted({n for n in numeric_claims(text) if n not in allowed})
+    return sorted({n for n in numeric_claims(text, refs) if n not in allowed})
+
+
+def _value(cited, key):
+    return next((f['envelope']['value'] for f in cited if f['key'] == key and f['envelope'].get('value')), None)
+
+
+def _run_lengths(runs: dict | None) -> dict:
+    """Verified run lengths per team from a cited score_runs fact: the latest run and the longest run of each team."""
+    out = {'our_team': set(), 'opponent': set(), 'any': set()}
+    if not runs:
+        return out
+    rows = [runs.get('latest') or {}] + list(runs.get('runs') or [])
+    for r in rows:
+        if r.get('length'):
+            out['any'].add(r['length'])
+            if r.get('team') in ('our_team', 'opponent'):
+                out[r['team']].add(r['length'])
+    longest = runs.get('longest') or {}
+    for team in ('our_team', 'opponent'):
+        if longest.get(team):
+            out[team].add(longest[team])
+            out['any'].add(longest[team])
+    out['any'] |= {n for n in (longest.get('home'), longest.get('away')) if n}
+    return out
+
+
+def _claimed_scorer(sentence: str, start: int, end: int) -> str | None:
+    """The team a sentence plainly names as the one that scored a run, or None when the wording is not plain enough.
+    Only two unambiguous shapes count: "<team> scored/won ... N" and "<team> conceded/allowed ... N" (the other team scored)."""
+    before, after = sentence[:start], sentence[end:end + 14]
+    korean = re.search(r'[가-힣]', sentence) is not None
+    mentions = sorted([(m.start(), m.end(), 'our_team') for m in _OURS.finditer(before)] + [(m.start(), m.end(), 'opponent') for m in _THEIRS.finditer(before)])
+    if not mentions:
+        return None
+    at, stop, team = mentions[-1]
+    other = 'opponent' if team == 'our_team' else 'our_team'
+    if korean:
+        if re.match(r'\s*(?:팀)?\s*(?:에게|한테|에(?!서)|의|과|와)', sentence[stop:]):       # "상대에게 4연속 실점": the named team is not the subject
+            return None
+        if len({m[2] for m in mentions}) > 1:
+            return None
+        if _KO_CONCEDED.search(after):
+            return other
+        return team if _KO_SCORED.search(after) else None
+    between = before[stop:]
+    if _OURS.search(sentence[end:]) or _THEIRS.search(sentence[end:]) or re.search(r'\b(?:to|against|by|from|versus|vs)\s+(?:the\s+)?$', before[:at], re.I):
+        return None                                                                    # "... 4 in a row against the opponent": not plain
+    scored, conceded = list(_SCORED.finditer(between)), list(_CONCEDED.finditer(between))
+    if conceded and not scored:
+        return other
+    return team if scored and not conceded else None
+
+
+def grounding_issues(text: str, cited: list[dict], refs=None) -> list[str]:
+    """Why a free-text number is not backed by the facts the model cited. Empty means every numeric claim is grounded.
+
+    Beyond "the number appears in a cited fact", a number is checked against the fact of its own kind: a run length
+    against the cited run fact (and against the team named as scoring), a score pair against the cited score or
+    recent split, a margin against the cited margin. A number borrowed from an unrelated fact is not grounded."""
+    plain = _REF_TOKEN.sub(lambda m: ' ' if refs is None or m.group(0) in refs else m.group(0), text)
+    issues = []
+    if ungrounded_numbers(text, cited, refs):
+        issues.append('number_not_in_cited_fact')
+    lengths = _run_lengths(_value(cited, 'score_runs'))
+    for sentence in _SENTENCE.findall(plain):
+        for pattern in _RUN_CLAIMS:
+            for m in pattern.finditer(sentence):
+                n = _count(m.group(1))
+                if n not in lengths['any']:
+                    issues.append('run_length_not_in_cited_run_fact')
+                    continue
+                scorer = _claimed_scorer(sentence, m.start(), m.end())
+                if scorer and n not in lengths[scorer]:
+                    issues.append('run_attributed_to_wrong_team')
+    state, flow = _value(cited, 'score_state'), _value(cited, 'match_flow')
+    pairs = set()
+    if state:
+        display = state.get('display') or {}
+        pairs |= {(display.get('home'), display.get('away')), (display.get('away'), display.get('home'))}
+    if flow and flow.get('recent'):
+        pairs |= {(flow['recent'].get('home'), flow['recent'].get('away')), (flow['recent'].get('away'), flow['recent'].get('home'))}
+    run_pairs = {span for pattern in _RUN_CLAIMS[3:4] for span in (m.span() for m in pattern.finditer(plain))}
+    for m in _PAIR.finditer(plain):
+        if any(a <= m.start() < b for a, b in run_pairs):
+            continue                                                                   # "4-0 run" was checked as a run length
+        if (int(m.group(1)), int(m.group(2))) not in pairs:
+            issues.append('score_pair_not_in_cited_fact')
+    for pattern in _MARGIN_CLAIMS:
+        for m in pattern.finditer(plain):
+            if not state or _count(m.group(1)) != state.get('margin'):
+                issues.append('margin_not_in_cited_score')
+    return list(dict.fromkeys(issues))
 
 
 def attached_evidence(context: dict, sheet: list[dict]) -> list[str]:
@@ -343,8 +475,10 @@ def verify_judgment(context: dict, raw: dict, reads: dict[str, int]) -> dict:
     p1_errors, refs, stat_refs = p1.verify(context, base, read_called=reads.get('get_observation', 0) > 0)
     # The blanket "no digit" rule is replaced by a stricter grounded rule: a number must appear in a cited verified fact.
     p1_errors = [e for e in p1_errors if e != 'unverified_numeric_claim']
-    if ungrounded_numbers(schema.reason + ' ' + draft, cited):
+    grounding = grounding_issues(schema.reason + '. ' + draft, cited, set(by_ref) | set(pref_aliases))
+    if grounding:
         p1_errors.append('unverified_numeric_claim')
+        out['notes'] += ['grounding:' + g for g in grounding]
     errors += p1_errors
     if action:
         if schema.coach_relation == 'calls_for_no_action':

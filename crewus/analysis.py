@@ -465,24 +465,38 @@ def position_reference(records_by_player: dict[str, list], positions: dict[str, 
     ids = {m['match_id'] for m in matches}
     group = sorted(p for p, pos in positions.items() if pos == position)
     scoped = {p: [r for r in records_by_player.get(p, []) if r['skill'] == spec['skill'] and r['match_id'] in ids] for p in group}
-    contributing = [p for p in group if sum(r['count'] for r in scoped[p]) > 0]
+    # The minimum applies to every match on its own: a match where fewer players contribute is withheld and left out of the
+    # period total, so no point (and no difference between the total and the points) can stand for one or two other athletes.
+    in_match = {m['match_id']: sorted(p for p in group if sum(r['count'] for r in scoped[p] if r['match_id'] == m['match_id']) > 0) for m in matches}
+    shown = {mid for mid, who in in_match.items() if len(who) >= min_players}
+    contributing = sorted({p for mid in shown for p in in_match[mid]})
+    ever = [p for p in group if sum(r['count'] for r in scoped[p]) > 0]
     basis = (f"{spec['formula']} over the pooled counts of all {position} players with records (sum of counts, not an average of rates). "
-             f"Shown only when at least {min_players} players contribute; individual values are never part of this reference.")
+             f"A match is shown only when at least {min_players} players contribute in that match; other matches are withheld and are not part of the total. "
+             f"Individual values are never part of this reference.")
     inputs = ['position_reference', metric, position, min_players, sorted(ids), [(p, _records_inputs(scoped[p])) for p in group]]
     if metric not in POSITIONS.get(position, {}).get('metrics', ()):
         return fact('position_reference', None, status='unmeasured', sample_size=0, basis=basis, sources=['records'], inputs=inputs,
                     unmeasured=('this metric is not part of the position set',))
-    if len(contributing) < min_players:
-        return fact('position_reference', {'metric': metric, 'position': position, 'players': len(contributing), 'min_players': min_players},
+    if not shown:
+        return fact('position_reference', {'metric': metric, 'position': position, 'players': len(ever), 'min_players': min_players},
                     status='insufficient', sample_size=0, basis=basis, sources=['records'], inputs=inputs,
-                    unmeasured=(f'same-position comparison (needs {min_players} players with records)',))
-    pooled = [r for p in contributing for r in scoped[p]]
+                    unmeasured=(f'same-position comparison (needs {min_players} players with records in the same match)',))
+    pooled = [r for p in group for r in scoped[p] if r['match_id'] in shown]
     total = compute(pooled, metric)
-    series = [{k: v for k, v in pt.items() if k != 'evidence'} for pt in metric_series(pooled, metric, matches)]
+    series = []
+    for pt in metric_series(pooled, metric, matches):
+        pt = {k: v for k, v in pt.items() if k != 'evidence'}
+        if pt['match_id'] not in shown and in_match[pt['match_id']]:
+            pt.update(status='withheld', value=None, numerator=None, denominator=None, small_sample=False)
+        series.append(pt)
+    withheld = sum(1 for pt in series if pt['status'] == 'withheld')
     value = {'metric': metric, 'position': position, 'players': len(contributing), 'min_players': min_players,
+             'matches_shown': len(shown), 'matches_withheld': withheld,
              'total': {'value': total['value'], 'numerator': total['numerator'], 'denominator': total['denominator']}, 'series': series}
+    unmeasured = ('who is better or worse', 'order among players') + ((f'{withheld} match(es) withheld: fewer than {min_players} players contributed',) if withheld else ())
     return fact('position_reference', value, status=_status(total['denominator']), sample_size=total['denominator'], basis=basis,
-                sources={r['source'] for r in pooled} | {'records'}, inputs=inputs, unmeasured=('who is better or worse', 'order among players'))
+                sources={r['source'] for r in pooled} | {'records'}, inputs=inputs, unmeasured=unmeasured)
 
 
 def team_metric(records, metric: str, matches: list[dict]) -> dict:

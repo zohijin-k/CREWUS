@@ -438,17 +438,26 @@ def build_server(app: Application, port: int = 8787):
     return ThreadingHTTPServer(("127.0.0.1", port), AppHandler)
 
 
-def main():
+def build_parser():
+    from .staff_agent import PHASE2_VERSION
     p = argparse.ArgumentParser()
     p.add_argument("--db", default="artifacts/phase1.sqlite")
     p.add_argument("--work-dir", default="artifacts/phase1-work")
     p.add_argument("--port", type=int, default=8787)
     p.add_argument("--mode", choices=["local", "gemini", "groq"], default="local")
     p.add_argument("--model")
-    p.add_argument("--prompt-version", choices=["phase1-review-v1", "phase1-review-v2", "phase1-review-v3", "phase2-staff-v1", "phase2-staff-v2", "phase3-staff-v3", "phase4-staff-v4"],
-                   help="Default (unset) keeps the Phase 2 baseline contract phase2-staff-v1. phase4-staff-v4 is opt-in: server-verified facts + model judgment.")
+    # The operating default is the Phase 2 baseline, stated here explicitly. Until Phase 4 the flag had no default, so an
+    # unset flag silently fell through to the library default (the Phase 1 single-review contract) while the reports said v1.
+    p.add_argument("--prompt-version", default=PHASE2_VERSION,
+                   choices=["phase1-review-v1", "phase1-review-v2", "phase1-review-v3", "phase2-staff-v1", "phase2-staff-v2", "phase3-staff-v3", "phase4-staff-v4"],
+                   help="Default: the Phase 2 baseline contract phase2-staff-v1. phase4-staff-v4 is opt-in: server-verified facts + model judgment.")
     p.add_argument("--repair", action="store_true", help="Experimental one bounded local repair, only on invalid structured output.")
     p.add_argument("--demo", action="store_true", help="Explicitly enable local synthetic demo accounts.")
+    return p
+
+
+def main():
+    p = build_parser()
     a = p.parse_args()
     load_env(Path(".env"))
     if not a.demo:

@@ -9,7 +9,7 @@ CREWUS는 기존 전문 스태프를 대신하는 도구가 아니라 새로운 
 [Phase 4 보고서](docs/phase4-report.md) · [ADR 0005](docs/adr/0005-phase4-analysis-engine-and-judgment.md)
 
 - **독립 분석 엔진 (`crewus/analysis.py`):** 점수·세트 상태, 연속 득점과 실점, 경기 흐름, 기술별 기록, 이전 경기·본인 기록 대비 변화, 포지션·팀 합산을 모델 없이 계산한다. 모든 결과에 출처, 표본 수, 계산 기준, 데이터 버전, 미측정 항목이 붙는다.
-- **판단 전용 Agent 계약 `phase4-staff-v4` (선택 사용):** 서버가 검증된 사실을 주고, 모델은 업무 필요성·중요도·감독 철학과의 관계·필요 직무만 판단한다. 운영 기본값은 여전히 `phase2-staff-v1`이다.
+- **판단 전용 Agent 계약 `phase4-staff-v4` (선택 사용):** 서버가 검증된 사실을 주고, 모델은 업무 필요성·중요도·감독 철학과의 관계·필요 직무만 판단한다. 운영 기본값은 `phase2-staff-v1`이며, 서버가 이 값을 명시적으로 기본 설정한다.
 - **안전장치와 Agent 판단을 따로 집계:** 서버 안전장치가 막은 것과 Agent가 스스로 맞힌 것을 구분해 기록한다.
 - **기량 그래프:** 선수 홈에는 개인 그래프, 감독·코치 홈에는 선수단 그래프. 기록이 바뀌면 다시 계산하고 재계산 기록을 남긴다. 종합 점수와 선수 순위는 없다.
 - **선제적 루틴:** 훈련 결과가 다음 준비 자료에 반영된다. 브리핑은 미리 준비되고, 같은 질문과 같은 업무는 반복하지 않는다.
@@ -21,7 +21,7 @@ CREWUS는 기존 전문 스태프를 대신하는 도구가 아니라 새로운 
 .venv/bin/python -m scripts.phase4_e2e                                     # HTTP 수직 슬라이스 42개 점검
 .venv/bin/python -m scripts.phase4_ui                                      # 실제 브라우저 화면 점검과 캡처
 .venv/bin/python -m scripts.phase2_eval --mode local --model qwen3:8b --set phase4 --prompt-version phase4-staff-v4 --repeat 2 --out artifacts/p4
-.venv/bin/python -m scripts.phase4_split --run v4=artifacts/p4 --out artifacts/p4-split.json
+.venv/bin/python -m scripts.phase4_split --run v4=artifacts/p4 --out artifacts/p4-split.json   # --reverify v4=artifacts/p4: 저장된 출력에 현재 검증기만 다시 적용
 .venv/bin/python -m unittest discover -s tests
 ```
 

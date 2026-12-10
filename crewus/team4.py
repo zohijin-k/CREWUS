@@ -176,8 +176,19 @@ class Phase4Mixin:
             inputs = self._p4_inputs(team)
             if player_id:
                 player = self._player(team, player_id)
-                version = self._player_version(player, inputs) if player['position'] in POSITIONS else None
-                return {'scope': 'player', 'player_id': player_id, 'data_version': version, 'now': self._now(team)}
+                version = view = None
+                if player['position'] in POSITIONS:
+                    version = self._player_version(player, inputs)
+                    # What this viewer's graph shows also includes the same-position reference line, which moves when a
+                    # teammate's record changes. view_version covers exactly what is shown to this viewer (a withheld
+                    # reference contributes nothing), so the open graph refreshes without exposing anyone's update.
+                    matches, by_player, _v = inputs
+                    positions = {p['actor_id']: p['position'] for p in self._players(team)}
+                    minimum = A.POSITION_GROUP_MIN_STAFF if person['role'] in STAFF else A.POSITION_GROUP_MIN_PLAYER
+                    refs = [A.position_reference(by_player, positions, k, matches, position=player['position'], min_players=minimum)
+                            for k in POSITIONS[player['position']]['metrics']]
+                    view = digest(['skill-view', version, [[r['status'], (r['value'] or {}).get('total'), (r['value'] or {}).get('series')] for r in refs]])[:16]
+                return {'scope': 'player', 'player_id': player_id, 'data_version': version, 'view_version': view, 'now': self._now(team)}
             matches, by_player, _v = inputs
             everything = [r for rows in by_player.values() for r in rows]
             return {'scope': 'squad', 'data_version': digest(['squad-live', A.records_version(everything), [m['match_id'] for m in matches]])[:16], 'now': self._now(team)}

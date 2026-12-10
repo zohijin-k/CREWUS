@@ -118,139 +118,139 @@
   },
   "latency": {
     "http_calls": 79,
-    "median_ms": 4.39,
-    "p95_ms": 13.79,
-    "max_ms": 35.95,
+    "median_ms": 1.73,
+    "p95_ms": 5.47,
+    "max_ms": 12.14,
     "by_route": {
       "GET /api/chat": {
         "calls": 1,
-        "median_ms": 2.6,
-        "max_ms": 2.6
+        "median_ms": 1.44,
+        "max_ms": 1.44
       },
       "GET /api/clock": {
         "calls": 1,
-        "median_ms": 2.64,
-        "max_ms": 2.64
+        "median_ms": 0.97,
+        "max_ms": 0.97
       },
       "GET /api/home": {
         "calls": 5,
-        "median_ms": 6.55,
-        "max_ms": 7.27
+        "median_ms": 2.97,
+        "max_ms": 3.15
       },
       "GET /api/matches/*/timeline": {
         "calls": 1,
-        "median_ms": 5.85,
-        "max_ms": 5.85
+        "median_ms": 2.33,
+        "max_ms": 2.33
       },
       "GET /api/schedule": {
         "calls": 1,
-        "median_ms": 3.6,
-        "max_ms": 3.6
+        "median_ms": 1.57,
+        "max_ms": 1.57
       },
       "GET /api/skills": {
         "calls": 7,
-        "median_ms": 7.84,
-        "max_ms": 8.44
+        "median_ms": 2.98,
+        "max_ms": 3.49
       },
       "GET /api/skills-version": {
         "calls": 2,
-        "median_ms": 3.77,
-        "max_ms": 3.92
+        "median_ms": 1.75,
+        "max_ms": 1.76
       },
       "GET /api/skills-version/*": {
         "calls": 2,
-        "median_ms": 4.47,
-        "max_ms": 4.73
+        "median_ms": 1.99,
+        "max_ms": 2.02
       },
       "GET /api/skills/*": {
         "calls": 3,
-        "median_ms": 5.56,
-        "max_ms": 10.98
+        "median_ms": 1.08,
+        "max_ms": 5.24
       },
       "GET /api/squad": {
         "calls": 2,
-        "median_ms": 9.19,
-        "max_ms": 14.99
+        "median_ms": 3.23,
+        "max_ms": 5.47
       },
       "GET /api/work": {
         "calls": 7,
-        "median_ms": 5.73,
-        "max_ms": 7.59
+        "median_ms": 2.12,
+        "max_ms": 4.94
       },
       "GET /api/work/*": {
         "calls": 3,
-        "median_ms": 3.21,
-        "max_ms": 5.2
+        "median_ms": 1.2,
+        "max_ms": 3.02
       },
       "POST /api/*": {
         "calls": 7,
-        "median_ms": 3.74,
-        "max_ms": 7.19
+        "median_ms": 1.23,
+        "max_ms": 1.75
       },
       "POST /api/chat": {
         "calls": 4,
-        "median_ms": 4.21,
-        "max_ms": 5.04
+        "median_ms": 2.35,
+        "max_ms": 3.9
       },
       "POST /api/clock/advance": {
         "calls": 3,
-        "median_ms": 13.79,
-        "max_ms": 16.81
+        "median_ms": 6.68,
+        "max_ms": 6.74
       },
       "POST /api/matches": {
         "calls": 2,
-        "median_ms": 3.1,
-        "max_ms": 3.7
+        "median_ms": 1.23,
+        "max_ms": 1.39
       },
       "POST /api/matches/status": {
         "calls": 2,
-        "median_ms": 4.13,
-        "max_ms": 4.38
+        "median_ms": 1.3,
+        "max_ms": 1.3
       },
       "POST /api/routines/run": {
         "calls": 8,
-        "median_ms": 4.31,
-        "max_ms": 35.95
+        "median_ms": 1.62,
+        "max_ms": 12.14
       },
       "POST /api/stats": {
         "calls": 1,
-        "median_ms": 4.23,
-        "max_ms": 4.23
+        "median_ms": 1.59,
+        "max_ms": 1.59
       },
       "POST /api/stats/correct": {
         "calls": 3,
-        "median_ms": 2.99,
-        "max_ms": 3.28
+        "median_ms": 1.09,
+        "max_ms": 1.45
       },
       "POST /api/work/ack": {
         "calls": 1,
-        "median_ms": 3.63,
-        "max_ms": 3.63
+        "median_ms": 1.4,
+        "max_ms": 1.4
       },
       "POST /api/work/deliver": {
         "calls": 5,
-        "median_ms": 3.67,
-        "max_ms": 6.89
+        "median_ms": 1.38,
+        "max_ms": 2.48
       },
       "POST /api/work/outcome": {
         "calls": 1,
-        "median_ms": 3.61,
-        "max_ms": 3.61
+        "median_ms": 1.59,
+        "max_ms": 1.59
       },
       "POST /api/work/review": {
         "calls": 5,
-        "median_ms": 4.01,
-        "max_ms": 5.72
+        "median_ms": 1.68,
+        "max_ms": 1.78
       },
       "POST /api/work/revise": {
         "calls": 1,
-        "median_ms": 4.08,
-        "max_ms": 4.08
+        "median_ms": 1.52,
+        "max_ms": 1.52
       },
       "POST /api/work/revoke": {
         "calls": 1,
-        "median_ms": 4.39,
-        "max_ms": 4.39
+        "median_ms": 1.62,
+        "max_ms": 1.62
       }
     },
     "machine": "Apple M2, 16 GB, loopback, single process"

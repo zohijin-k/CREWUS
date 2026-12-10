@@ -1199,7 +1199,7 @@ class TeamOps(Phase4Mixin):
             players = []
             for p in self._players(team):
                 report = self._report(team, p) if p['position'] else None
-                focus = select_focus(report, self._goals(team, p['actor_id'], approved_only=True)) if report else (None, 'no_position', None)
+                focus = select_focus(report, self._goals(team, p['actor_id'], approved_only=True), self._training_carry(team, p['actor_id'])) if report else (None, 'no_position', None)
                 players.append({k: p[k] for k in ('actor_id', 'display_name', 'position', 'language')} |
                                {'position_ko': POSITIONS.get(p['position'], {}).get('ko'), 'coaches': sorted(self._coaches_of(team, p['actor_id'])),
                                 'focus_metric': focus[0], 'focus_reason': focus[1],
@@ -1260,7 +1260,8 @@ class TeamOps(Phase4Mixin):
         focus = []
         for p in self._players(team):
             if p['position']:
-                f, why, _g = select_focus(self._report(team, p, before=match['starts_at']), self._goals(team, p['actor_id'], approved_only=True))
+                f, why, _g = select_focus(self._report(team, p, before=match['starts_at']), self._goals(team, p['actor_id'], approved_only=True),
+                                           self._training_carry(team, p['actor_id']))   # same focus rule as the player's own prep
                 if f:
                     focus.append(f"{names[p['actor_id']]} {METRICS[f]['ko']}")
         ready = sum(1 for p in preps if p['state'] in ('approved', 'delivered', 'acknowledged', 'completed'))

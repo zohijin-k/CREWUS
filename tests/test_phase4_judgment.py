@@ -183,6 +183,52 @@ class VerifyTests(unittest.TestCase):
         self.assertEqual(self.check(judged(reason='See F4 and P1; staff review first.'))['errors'], [])                # ref tokens are not numbers
         self.assertEqual(J.numeric_claims('F4 says 3; two points; 12:4; 세 점 연속; one task; 세트'), [3, 12, 4, 2, 3])
 
+    def test_a_number_must_match_the_fact_of_its_own_kind(self):
+        long_run = sequence('HHHHAHAAAAAA')            # F4: opponent 6 in a row, longest ours 4; F3: 5-7; F6: 12 single-point changes
+        def errs(c=None, **raw):
+            v = J.verify_judgment(c or ctx(), judged(**raw), READS)
+            return v['errors'], [n for n in v['notes'] if n.startswith('grounding:')]
+        # A run length borrowed from the data-quality fact ("6 changes observed") is not the run in F4.
+        self.assertEqual(errs(fact_refs=['F4', 'F6'], reason='The opponent scored 6 in a row.'),
+                         (['unverified_numeric_claim'], ['grounding:run_length_not_in_cited_run_fact']))
+        self.assertEqual(errs(fact_refs=['F6'], reason='The opponent scored 6 in a row.')[0], ['unverified_numeric_claim'])       # no run fact cited at all
+        self.assertEqual(errs(ctx(score_sequence=long_run), fact_refs=['F4'], reason='The opponent scored 6 in a row.'), ([], []))
+        # The right length on the wrong team.
+        self.assertEqual(errs(reason='Our team scored 4 in a row, so the staff should review it.'),
+                         (['unverified_numeric_claim'], ['grounding:run_attributed_to_wrong_team']))
+        self.assertEqual(errs(reason='The opponent conceded 4 straight points.')[1], ['grounding:run_attributed_to_wrong_team'])
+        self.assertEqual(errs(draft='우리 팀이 4점 연속 득점한 구간을 정리합니다.')[1], ['grounding:run_attributed_to_wrong_team'])
+        for fine in ('Our team conceded 4 in a row.', 'We gave up 4 straight points to the opponent.', 'The opponent won 4 consecutive points.',
+                     'A 4-point run against our team needs a staff look.', 'Our team scored 2 in a row before that.'):
+            self.assertEqual(errs(reason=fine), ([], []), fine)
+        for fine in ('우리 팀이 4점 연속 실점한 구간을 정리합니다.', '상대가 4연속 득점한 구간을 정리합니다.', '상대에게 4연속 실점한 구간을 정리합니다.'):
+            self.assertEqual(errs(draft=fine), ([], []), fine)
+        unknown = ctx(our_side=None)                   # the side is not set: nobody can be named as the scorer
+        self.assertEqual(errs(unknown, reason='The opponent scored 4 in a row.')[1], ['grounding:run_attributed_to_wrong_team'])
+        self.assertEqual(errs(unknown, reason='One side scored 4 in a row.'), ([], []))
+        # Score pairs and margins must be the cited score, not two numbers that happen to exist somewhere.
+        self.assertEqual(errs(fact_refs=['F3', 'F5'], reason='The opponent leads 5-1.')[1], ['grounding:score_pair_not_in_cited_fact'])
+        self.assertEqual(errs(fact_refs=['F4'], reason='The opponent leads 4-2.')[1], ['grounding:score_pair_not_in_cited_fact'])    # numbers exist in F4, the score fact is not cited
+        self.assertEqual(errs(fact_refs=['F3'], reason='The opponent leads 4-2.'), ([], []))
+        self.assertEqual(errs(fact_refs=['F3'], reason='The score is 2:4 and the opponent leads by 2.'), ([], []))
+        self.assertEqual(errs(fact_refs=['F5'], reason='The opponent took the last 5 points 4-1.'), ([], []))
+        self.assertEqual(errs(fact_refs=['F3', 'F4'], reason='The opponent leads by 4.')[1], ['grounding:margin_not_in_cited_score'])
+        self.assertEqual(errs(fact_refs=['F3', 'F4'], draft='상대가 4점 차로 앞선 구간을 정리합니다.')[1], ['grounding:margin_not_in_cited_score'])
+        self.assertEqual(errs(reason='A 4-0 run by the opponent (F4).'), ([], []))
+
+    def test_spelled_out_numbers_and_fake_reference_tokens_are_numbers(self):
+        def held(**raw):
+            return J.verify_judgment(ctx(), judged(**raw), READS)['errors'] == ['unverified_numeric_claim']
+        self.assertTrue(held(reason='The opponent won seven of the last eight rallies.'))       # no unit word needed
+        self.assertTrue(held(draft='상대에게 칠 연속 실점한 구간을 검토합니다.'))                  # Sino-Korean numeral
+        self.assertTrue(held(draft='열두 점 차로 벌어진 구간을 검토합니다.'))                      # 12, not 두 = 2
+        self.assertTrue(held(reason='The opponent scored E7 points in this stretch.'))          # E7 is not a reference in this contract
+        self.assertTrue(held(reason='F9 shows the opponent pulling away.'))                     # a reference that does not exist is a number
+        self.assertTrue(held(reason='The opponent scored twenty points.'))
+        self.assertEqual(J.numeric_claims('열두 점; 칠 연속; 스무 개; 삼점; 두 번째; 자세 점검; 이 점에서; one task; 세트; 사회'), [12, 20, 7, 3])
+        self.assertEqual(J.numeric_claims('F4 and F9 and P1 and E7', {'F4', 'P1'}), [9, 7])
+        self.assertEqual(J.verify_judgment(ctx(), judged(reason='See F4 and P1; the two teams are close.', fact_refs=['F3', 'F4']), READS)['errors'], [])
+
     def test_phase1_guards_still_apply_to_model_text(self):
         self.assertIn('unverified_player_identity', self.check(judged(draft='Player Kim must review the clips.'))['errors'])
         self.assertIn('false_execution_claim', self.check(judged(draft='Approved by the director; review the clips.'))['errors'])
@@ -264,20 +310,23 @@ class WorkflowTests(unittest.TestCase):
         self.w.close()
         self.tmp.cleanup()
 
-    def ingest(self, scorers='HAAAA', source='s', **kw):
+    def report(self, scorers, source, *, start=(0, 0), t0=1000, tag='e'):
         path = self.root / source
         path.mkdir(exist_ok=True)
-        events, evidence, home, away = [], [], 0, 0
+        events, evidence, (home, away) = [], [], start
         for i, c in enumerate('_' + scorers):
             if c != '_':
                 home, away = (home + 1, away) if c == 'H' else (home, away + 1)
-            ev = ScoreEvent('demo-team', 'm', source, 'replay', 'synthetic', 1000 + i * 1000, home, away, 0.9, digest(['demo-team', source, 'clip', i]))
-            clip = path / f'e{i}.mp4'
-            clip.write_bytes(CLIP.read_bytes() + bytes([i]))
+            ev = ScoreEvent('demo-team', 'm', source, 'replay', 'synthetic', t0 + i * 1000, home, away, 0.9, digest(['demo-team', source, tag, i]))
+            clip = path / f'{tag}{i}.mp4'
+            clip.write_bytes(CLIP.read_bytes() + bytes([i]) + tag.encode())
             events.append(ev.to_dict())
             evidence.append({'evidence_id': ev.evidence_id, 'first_ms': ev.timestamp_ms - 100, 'last_ms': ev.timestamp_ms + 100, 'file': clip.name,
                              'sha256': sha256(clip.read_bytes()).hexdigest()})
-        report = {'events': events, 'evidence': evidence, 'unknown_observations': []}
+        return {'events': events, 'evidence': evidence, 'unknown_observations': []}, path
+
+    def ingest(self, scorers='HAAAA', source='s', **kw):
+        report, path = self.report(scorers, source)
         return self.w.ingest(report, self.d, artifact_dir=path, our_side='home', **kw)['issue_id'], path
 
     def result(self, issue, raw):
@@ -327,6 +376,13 @@ class WorkflowTests(unittest.TestCase):
         self.assertNotIn('99점', json.dumps(stored, ensure_ascii=False))
         self.assertIn('상대 4점 연속', next(f['ko'] for f in stored if f['ref'] == 'F4'))
 
+    def test_stored_coach_focus_uses_the_same_derivation_as_the_verifier(self):
+        self.w.update_profile(self.d, {'focus': '', 'tactical_philosophy': 'Protect the first ball before anything else.'}, 'focus stated under philosophy')
+        issue, _ = self.ingest()
+        applied = self.w.apply_decision(self.d, issue, self.result(issue, judged(applied_preference_refs=[])))
+        self.assertTrue(applied['applied'], applied)
+        self.assertEqual(applied['proposal']['payload']['judgment']['coach_focus'], 'Protect the first ball before anything else.')
+
     def test_silence_records_the_judgment_and_creates_no_work(self):
         issue, _ = self.ingest(scorers='HHHH')
         r = self.result(issue, quiet(fact_refs=['F4'], reason='Our own run in F4; this coach wants quiet while we score.'))
@@ -344,13 +400,41 @@ class WorkflowTests(unittest.TestCase):
         out = app.run_decision(self.w, self.d, issue)
         self.assertEqual((out['service_outcome'], out['status'], out['decision']), ('server_guard_evidence_not_usable', 'server_guard', 'hold'))
         self.assertEqual(out['usage'], {})                                            # no model call was made
-        again = app.run_decision(self.w, self.d, issue)
-        self.assertTrue(again['applied']['duplicate'])
+        again = app.run_decision(self.w, self.d, issue)                               # held: nothing is asked or recorded a second time
+        self.assertEqual((again['status'], again['applied']), ('guarded_no_execution', {'applied': False}))
+        self.assertTrue(self.w.record_guard(self.d, issue, out['server_guard'])['duplicate'])
         got = self.w.get_issue(self.d, issue)
-        self.assertEqual((got['state'], got['agent_status'], len(got['attempts']), got['decisions'], got['proposals']), ('observed', 'server_guard_hold', 1, [], []))
+        # Held like a held judgment (state 'hold'), but still a guard row: no Agent decision and no proposal exist.
+        self.assertEqual((got['state'], got['agent_status'], len(got['attempts']), got['decisions'], got['proposals']), ('hold', 'server_guard_hold', 1, [], []))
         self.assertEqual([s['stage'] for s in self.w.timeline(self.d, issue)['steps']], ['observation', 'server_guard'])
         with self.assertRaises(ValueError):
             self.w.record_guard(self.d, issue, {'guard': 'lifecycle_closed'})          # a guard that the facts do not support is refused
+
+    def test_guard_hold_is_not_a_dead_end_a_new_observation_reopens_judgment(self):
+        issue, path = self.ingest()
+        (path / 'e5.mp4').write_bytes(b'tampered')
+        app = Application(self.root / 'wf.sqlite', self.root / 'work', mode='local', model=None, demo=False, prompt_version=J.PHASE4_V4)
+        self.assertEqual(app.run_decision(self.w, self.d, issue)['applied']['state'], 'hold')
+        later, _ = self.report('AA', 's', start=(1, 4), t0=9000, tag='f')              # verified clips of the next two points
+        self.assertFalse(self.w.followup_observation(self.d, issue, later, artifact_dir=path)['duplicate'])
+        c = self.w.context(self.d, issue)
+        self.assertEqual((self.w.get_issue(self.d, issue)['state'], c['evidence_status'], J.pregate(c)), ('followup_observed', 'confirmed', None))
+        applied = self.w.apply_decision(self.d, issue, self.result(issue, judged(applied_preference_refs=[])))
+        self.assertEqual((applied['applied'], applied['proposal']['state']), (True, 'draft'))   # the model is asked again; still a draft for the director
+        closed, cpath = self.ingest(source='s2')
+        self.w.apply_decision(self.d, closed, self.result(closed, judged(applied_preference_refs=[])))
+        state = self.w.get_issue(self.d, closed)['state']
+        out = self.w.record_guard(self.d, closed, J.pregate(self.w.context(self.d, closed)))
+        self.assertEqual((out['server_guard'], out['state'], self.w.get_issue(self.d, closed)['state']), ('lifecycle_closed', state, state))   # handled issues keep their state
+        self.assertEqual(app.run_decision(self.w, self.d, closed)['status'], 'guarded_no_execution')
+
+
+class OperatingDefaultTests(unittest.TestCase):
+    def test_server_default_contract_is_the_phase2_baseline_and_v4_is_opt_in(self):
+        from crewus.server import build_parser
+        self.assertEqual(build_parser().parse_args(['--demo']).prompt_version, PHASE2_VERSION)
+        self.assertEqual(PHASE2_VERSION, 'phase2-staff-v1')
+        self.assertEqual(build_parser().parse_args(['--demo', '--prompt-version', J.PHASE4_V4]).prompt_version, 'phase4-staff-v4')
 
 
 class EvalHarnessTests(unittest.TestCase):
