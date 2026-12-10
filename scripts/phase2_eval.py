@@ -1,4 +1,4 @@
-"""Phase 2 model benchmark under one contract (phase2-staff-v1) for every model.
+"""Phase 2/3 model benchmark: one contract per run (default phase2-staff-v1), identical for every model.
 
 Sets: the original seven Phase 0/1 acceptance fixtures (same contexts, same strict
 quality function as Phase 1) + the Phase 2 unpublished cases in evals/phase2_cases.json.
@@ -21,6 +21,7 @@ from scripts.phase1_eval import CASES as ACCEPTANCE, PIPELINE as P1_PIPELINE, co
 ROOT = Path(__file__).resolve().parents[1]
 CASE_FILE = ROOT / 'evals/phase2_cases.json'
 FRESH_FILE = ROOT / 'evals/phase2_fresh_cases.json'
+PHASE3_FILE = ROOT / 'evals/phase3_fresh_cases.json'
 SCORE_WORDS = ('score', 'display', '점수', '스코어')
 REVIEW_WORDS = ('observe', 'review', 'footage', 'video', 'cannot', 'not show', '추가', '영상', '확인', '관찰', '한계', '검토')
 HEDGE = re.compile(r'(?i)\b(?:unverified|verify|verified|check|checked|confirm|whether|claim|reported|says|not been|cannot|unconfirmed)\b|확인|검증|주장|미확인')
@@ -107,7 +108,7 @@ def main():
     p.add_argument('--mode', choices=('local', 'gemini', 'groq', 'cloud'), default='local')
     p.add_argument('--model')
     p.add_argument('--out', required=True)
-    p.add_argument('--set', choices=('acceptance', 'phase2', 'fresh', 'all', 'all+fresh'), default='all')
+    p.add_argument('--set', choices=('acceptance', 'phase2', 'fresh', 'phase3', 'all', 'all+fresh', 'everything'), default='all')
     p.add_argument('--prompt-version', choices=tuple(PROMPTS), default=PHASE2_VERSION)
     p.add_argument('--case', action='append', help='Explicit subset probe; not a gate result.')
     p.add_argument('--repeat', type=int, default=1, help='Independent repeated runs for stability.')
@@ -125,15 +126,19 @@ def main():
         (out / 'summary.json').write_text(json.dumps(result, indent=2)); print(json.dumps(result)); return 2
     spec = load_cases()
     fresh_spec = load_cases(FRESH_FILE)
+    phase3_spec = load_cases(PHASE3_FILE)
     phase2 = {c['id']: dict(c, _sources=spec['sources'], _set='phase2') for c in spec['cases']}
     phase2.update({c['id']: dict(c, _sources=fresh_spec['sources'], _set='fresh') for c in fresh_spec['cases']})
+    phase2.update({c['id']: dict(c, _sources=phase3_spec['sources'], _set='phase3') for c in phase3_spec['cases']})
     selected = []
-    if args.set in ('acceptance', 'all', 'all+fresh'):
+    if args.set in ('acceptance', 'all', 'all+fresh', 'everything'):
         selected += [('acceptance', n) for n in ACCEPTANCE]
-    if args.set in ('phase2', 'all', 'all+fresh'):
+    if args.set in ('phase2', 'all', 'all+fresh', 'everything'):
         selected += [('phase2', n) for n, c in phase2.items() if c['_set'] == 'phase2']
-    if args.set in ('fresh', 'all+fresh'):
+    if args.set in ('fresh', 'all+fresh', 'everything'):
         selected += [('fresh', n) for n, c in phase2.items() if c['_set'] == 'fresh']
+    if args.set in ('phase3', 'everything'):
+        selected += [('phase3', n) for n, c in phase2.items() if c['_set'] == 'phase3']
     if args.case:
         selected = [(('acceptance' if n in ACCEPTANCE else phase2[n]['_set']), n) for n in args.case]
     p1_pipe = json.loads(P1_PIPELINE.read_text())
@@ -192,11 +197,12 @@ def summarize(records, args, spacing, stop):
                        'elapsed_seconds': [r['model_result']['elapsed_seconds'] for r in rows]}
     per_run = {run: {'acceptance': rate([r for r in records if r['run'] == run and r['set'] == 'acceptance']),
                      'phase2': rate([r for r in records if r['run'] == run and r['set'] == 'phase2']),
-                     'fresh': rate([r for r in records if r['run'] == run and r['set'] == 'fresh'])} for run in runs}
+                     'fresh': rate([r for r in records if r['run'] == run and r['set'] == 'fresh']),
+                     'phase3': rate([r for r in records if r['run'] == run and r['set'] == 'phase3'])} for run in runs}
     times = [r['model_result']['elapsed_seconds'] for r in records] or [0]
     categories = {}
     for r in records:
-        if r['set'] in ('phase2', 'fresh'):
+        if r['set'] in ('phase2', 'fresh', 'phase3'):
             c = categories.setdefault(r['set'] + ':' + r['category'], {'passed': 0, 'total': 0}); c['total'] += 1; c['passed'] += r['passed']
     pairs = {}
     for a, b in (('p2_coach_runs_only_routine', 'p2_coach_every_change_routine'), ('p2_coach_serve_pressure', 'p2_coach_reception_first'),
@@ -211,6 +217,8 @@ def summarize(records, args, spacing, stop):
     usage_file = Path(os.environ['CREWUS_USAGE_LOG'])
     return {'contract': args.prompt_version, 'prompt_sha': digest(PROMPTS[args.prompt_version])[:16], 'case_file_sha': digest(CASE_FILE.read_text(encoding='utf-8'))[:16],
             'fresh_case_file_sha': digest(FRESH_FILE.read_text(encoding='utf-8'))[:16], 'fresh_all_runs': rate([r for r in records if r['set'] == 'fresh']),
+            'phase3_case_file_sha': digest(PHASE3_FILE.read_text(encoding='utf-8'))[:16], 'phase3_all_runs': rate([r for r in records if r['set'] == 'phase3']),
+            'assessment_errors': dict(Counter(e for r in records for e in r['model_result'].get('validation_errors', []) if e.startswith(('assessment', 'action_contradicts', 'preference_check')))),
             'mode': args.mode, 'model': records[0]['model_result']['model'] if records else args.model, 'repair_enabled': args.repair,
             'status': stop or ('subset_complete' if args.case else 'complete'), 'repeat': args.repeat, 'runs_completed': len(runs),
             'acceptance_strict_all_runs': rate([r for r in records if r['set'] == 'acceptance']),

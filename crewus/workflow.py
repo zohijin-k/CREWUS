@@ -23,8 +23,9 @@ STAFF = ('director', 'coach')
 PROFILE_FIELDS = {'focus', 'tactical_philosophy', 'priority_metrics', 'feedback_style', 'intervention_preference'}
 DEMO_IDENTITIES = {'director': ('demo-team','director','director'),
                    'coach': ('demo-team','coach','coach'), 'player': ('demo-team','player','player'),
-                   'player2': ('demo-team','player2','player'), 'other_director': ('other-team','director','director')}
-DEMO_LANGUAGES = {'director':'ko','coach':'ko','player':'ko','player2':'en','other_director':'ko'}
+                   'player2': ('demo-team','player2','player'), 'other_director': ('other-team','director','director'),
+                   'coach2': ('demo-team','coach2','coach'), 'player3': ('demo-team','player3','player')}
+DEMO_LANGUAGES = {'director':'ko','coach':'ko','player':'ko','player2':'en','other_director':'ko','coach2':'ko','player3':'ko'}
 PREFERENCE_SOURCES = ('explicit','revision_lesson','rejection_lesson')
 READ_TOOLS = ('get_review_context','get_observation','get_coach_context')
 DEFAULT_PROFILE = {'focus': 'serve reception', 'tactical_philosophy': '', 'priority_metrics': [],
@@ -719,6 +720,10 @@ class Workflow:
                      followup=[dict(r) for r in self.db.execute('SELECT * FROM wf_followup WHERE team_id=? AND issue_id=? ORDER BY created_at',(team,issue_id))])
         issue['proposals']=[self._proposal(team,r['proposal_id']) for r in self.db.execute('SELECT proposal_id FROM wf_proposal WHERE team_id=? AND issue_id=? ORDER BY rowid',(team,issue_id))]
         issue['trace']=[item for decision in issue['decisions'] for item in decision.get('trace',[])]
+        # Distinguish a model failure (safe hold: nothing drafted or delivered) from a model-chosen hold.
+        latest_decided=any(d['event_id']==latest['event_id'] for d in issue['decisions'])
+        latest_failed=[a for a in issue['attempts'] if a['event_id']==latest['event_id']]
+        issue['agent_status']='decided' if latest_decided else ('model_failed_safe_hold' if latest_failed else 'awaiting_decision')
         issue['feedback']=[{**dict(r),'response':_load(r['response'])} for r in self.db.execute('''SELECT f.* FROM wf_feedback f JOIN wf_proposal p
                     ON f.team_id=p.team_id AND f.proposal_id=p.proposal_id WHERE f.team_id=? AND p.issue_id=? ORDER BY f.created_at''',(team,issue_id))]
         issue['evidence_refs']=latest['evidence_refs']

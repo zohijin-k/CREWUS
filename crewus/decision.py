@@ -302,7 +302,7 @@ def decide(context: dict, *, mode: str='local', model: str | None=None, model_in
 
     `model_instance` is explicit dependency injection for wiring tests only. It is never counted as actual model quality.
     """
-    if prompt_version.startswith('phase2-'):
+    if prompt_version.startswith(('phase2-', 'phase3-')):
         from .staff_agent import decide_staff
         return decide_staff(context, mode=mode, model=model, model_instance=model_instance, native_retry=native_retry,
                             prompt_version=prompt_version, repair=repair)

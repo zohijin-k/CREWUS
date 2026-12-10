@@ -23,7 +23,7 @@ def main():
     ap.add_argument('--model', default='qwen3:8b')
     ap.add_argument('--out', type=Path, required=True)
     ap.add_argument('--repair', action='store_true')
-    ap.add_argument('--prompt-version', default='phase2-staff-v1', choices=('phase2-staff-v1', 'phase2-staff-v2'))
+    ap.add_argument('--prompt-version', default='phase2-staff-v1', choices=('phase2-staff-v1', 'phase2-staff-v2', 'phase3-staff-v3'))
     a = ap.parse_args()
     if (a.out / 'workflow.sqlite').exists():
         ap.error('choose a new output directory; never overwrite prior evidence')

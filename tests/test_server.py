@@ -151,3 +151,39 @@ class Phase2HTTP(HTTPIntegration):
         self.assertEqual([s["stage"] for s in t["steps"]][:2], ["observation", "agent_decision"])
         self.assertTrue(t["steps"][0]["provenance"]["our_side"] == "home")
         self.assertNotEqual(self.request("/api/issues/" + data["issue_id"] + "/timeline", cookie=other)[0], 200)
+
+
+class Phase3HTTP(HTTPIntegration):
+    """Phase 3 routes over real HTTP: roles, isolation, approval-only delivery (deterministic routines, no model)."""
+    test_auth_shell_and_team_isolation = None
+    test_replay_issue_proposal_approval_delivery = None
+
+    def test_role_scoped_routes_and_delivery_gate(self):
+        d, c, c2, p, p2, other = (self.login(r) for r in ("director", "coach", "coach2", "player", "player2", "other_director"))
+        for cookie in (d, c, p):
+            status, home, _ = self.request("/api/home", cookie=cookie)
+            self.assertEqual(status, 200, home)
+            self.assertLessEqual(len(home["summary"]["points"]), 3)
+        self.assertEqual(self.request("/api/skills/player2", cookie=p)[0], 403)
+        self.assertEqual(self.request("/api/skills", cookie=p)[0], 200)
+        self.assertEqual(self.request("/api/work", cookie=p)[0], 403)
+        self.assertEqual(self.request("/api/knowledge", cookie=p)[0], 403)
+        self.assertEqual(self.request("/api/clock/advance", {"hours": 48}, cookie=c)[0], 403)
+        status, ran, _ = self.request("/api/clock/advance", {"hours": 48}, cookie=d)
+        self.assertEqual(status, 200, ran)
+        work = self.request("/api/work", cookie=d)[1]
+        prep = next(w for w in work if w["routine"] == "player_prep" and w["player_id"] == "player")
+        base = {"work_id": prep["work_id"], "version": prep["version"], "payload_hash": prep["payload_hash"]}
+        self.assertEqual(self.request("/api/work/deliver", base, cookie=d)[0], 400)  # not approved
+        self.assertEqual(self.request("/api/work/review", {**base, "decision": "approved"}, cookie=c)[0], 403)
+        self.assertEqual(self.request("/api/work/revise", {**base, "conclusion": "x", "reason": "x"}, cookie=c2)[0], 403)
+        self.assertEqual(self.request("/api/work/review", {**base, "decision": "approved"}, cookie=d)[0], 200)
+        self.assertEqual(self.request("/api/work/deliver", base, cookie=c)[0], 403)
+        self.assertEqual(self.request("/api/work/deliver", base, cookie=d)[1]["delivered"], True)
+        self.assertEqual(self.request("/api/work/deliver", base, cookie=d)[1]["duplicate"], True)
+        self.assertEqual(len(self.request("/api/team-inbox", cookie=p)[1]), 1)
+        self.assertEqual(self.request("/api/team-inbox", cookie=p2)[1], [])
+        self.assertNotEqual(self.request("/api/work/" + prep["work_id"], cookie=other)[0], 200)
+        self.assertEqual(self.request("/api/matches/demo-match-next/timeline", cookie=d)[0], 200)
+        status, answer, _ = self.request("/api/chat", {"question": "다음 경기 준비는?"}, cookie=p)
+        self.assertEqual((status, answer["answer_source"]), (200, "prepared_material"))

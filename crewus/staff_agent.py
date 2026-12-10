@@ -47,7 +47,31 @@ Standing preferences include lessons from the coach's earlier revisions and reje
 Score displays do not show technique, tactics, rotation, player identity, causes or rally counts. An action may only propose review or further evidence collection; state that limit and never claim unseen technique.
 Roles: performance_analyst needs at least one stats ref; video_analyst needs at least one evidence ref; position_coach_assistant means the draft contains a task for the player; team_manager schedules follow-up observation; interpreter only when interpreter_needed is true and there is a player task (then it is required). Pick the smallest sufficient set.
 Output rules: for action, draft must include the exact explicit_focus phrase and the score-display limitation; copy exact E/S/P aliases; coach_focus equals explicit_focus. For silence/hold, draft and coach_focus are "" and all four lists are []. Free text (reason, draft) must contain no digits and no athlete names or numbers; use stats_refs for statistics. No approval or delivery claims.'''
-PROMPTS = {PHASE2_VERSION: PROMPT_P2, PHASE2_V2: PROMPT_P2}
+PHASE3_V3 = 'phase3-staff-v3'
+# v3 (Phase 3; its unseen set evals/phase3_fresh_cases.json was committed before this code existed):
+# the model first writes a structured assessment (copied states + how each written instruction bears on
+# acting), then decides. The verifier checks the copies against the data and that the decision does not
+# contradict the model's own assessment. It never chooses the decision; a contradiction fails closed.
+PROMPT_P3 = PROMPT_P2 + '''
+Assessment before deciding (fields come before decision in StaffDecision):
+- observed_issue_state and observed_evidence_status: copy issue_state and evidence_status exactly from get_observation.
+- latest_run_side: whose consecutive display points are latest: our_team, opponent, or unknown (use statistics latest_contiguous_display_run with our_side; unknown if either is unknown).
+- philosophy_bearing: how the coach's intervention_preference and tactical_philosophy bear on acting on this observation: supports_action, against_action or not_applicable.
+- one_time_bearing: the same for one_time_instruction; not_applicable when it is empty.
+- preference_checks: one item per standing preference P alias, each with its bearing.
+Then decide consistently: against_action in one_time_bearing means no action; otherwise any against_action means no action unless one_time_bearing is supports_action. Only issue_state new, followup or corrected can be acted on, and only with evidence_status confirmed.'''
+PROMPTS = {PHASE2_VERSION: PROMPT_P2, PHASE2_V2: PROMPT_P2, PHASE3_V3: PROMPT_P3}
+Bearing = Literal['supports_action', 'against_action', 'not_applicable']
+ASSESSMENT_FIELDS = ('observed_issue_state', 'observed_evidence_status', 'latest_run_side', 'philosophy_bearing', 'one_time_bearing', 'preference_checks')
+
+
+def latest_run_side(context: dict) -> str:
+    """Deterministic truth for the copied run side; never a decision input on its own."""
+    run = (context.get('analytics') or {}).get('latest_contiguous_display_run') or {}
+    ours = context.get('our_side')
+    if run.get('side') not in ('home', 'away') or ours not in ('home', 'away'):
+        return 'unknown'
+    return 'our_team' if run['side'] == ours else 'opponent'
 
 
 def _ref_list(values, description):
@@ -56,8 +80,28 @@ def _ref_list(values, description):
     return (list[Literal[tuple(values)]], Field(description=description))
 
 
+class PreferenceCheck(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    ref: str = Field(description='A standing preference P alias.')
+    bearing: Bearing
+
+
 def response_schema(prompt_version: str, aliases, stat_aliases, pref_aliases):
-    """v1: static StaffDecision. v2: same fields and name, reference arrays limited to existing aliases."""
+    """v1: static StaffDecision. v2: same fields and name, reference arrays limited to existing aliases.
+    v3: v2 plus an assessment block placed before the decision fields."""
+    if prompt_version == PHASE3_V3:
+        base = response_schema(PHASE2_V2, aliases, stat_aliases, pref_aliases)
+        refs = list(pref_aliases)
+        check = (create_model('PreferenceCheck', __config__=ConfigDict(extra='forbid'), ref=(Literal[tuple(refs)], Field(description='P alias.')), bearing=(Bearing, ...))
+                 if refs else PreferenceCheck)
+        fields = {'observed_issue_state': (str, Field(max_length=40, description='Exact issue_state copied from get_observation.')),
+                  'observed_evidence_status': (str, Field(max_length=40, description='Exact evidence_status copied from get_observation.')),
+                  'latest_run_side': (Literal['our_team', 'opponent', 'unknown'], Field(description='Whose consecutive display points are latest.')),
+                  'philosophy_bearing': (Bearing, Field(description='How intervention_preference and tactical_philosophy bear on acting now.')),
+                  'one_time_bearing': (Bearing, Field(description='How one_time_instruction bears on acting now; not_applicable if empty.')),
+                  'preference_checks': (list[check], Field(max_length=len(refs), description='One item per standing preference P alias.' if refs else 'No standing preferences: must be [].'))}
+        fields.update({name: (f.annotation, f) for name, f in base.model_fields.items()})
+        return create_model('StaffDecision', __config__=ConfigDict(extra='forbid'), **fields)
     if prompt_version != PHASE2_V2:
         return StaffDecision
     fields = {name: (f.annotation, f) for name, f in StaffDecision.model_fields.items()}
@@ -103,6 +147,10 @@ def scope(context: dict) -> tuple[dict, dict, dict[str, str], dict[str, str], di
 
 def verify(context: dict, result: dict, reads: dict[str, int]) -> tuple[list[str], list[str], list[str], list[str]]:
     """Return (errors, evidence ids, stat keys, preference ids). Reuses every Phase 1 guard."""
+    if isinstance(result, dict) and any(k in result for k in ASSESSMENT_FIELDS):
+        core = {k: v for k, v in result.items() if k not in ASSESSMENT_FIELDS}
+        errors, refs, stat_refs, pref_ids = verify(context, core, reads)
+        return list(dict.fromkeys(errors + assessment_errors(context, result))), refs, stat_refs, pref_ids
     try:
         schema = StaffDecision.model_validate(result)
         _obs, _coach, _a, _s, pref_aliases = scope(context)
@@ -129,6 +177,42 @@ def verify(context: dict, result: dict, reads: dict[str, int]) -> tuple[list[str
     if any(n > MAX_READS_PER_TOOL for n in reads.values()):
         errors.append('tool_call_budget_exceeded')
     return list(dict.fromkeys(errors)), refs, stat_refs, pref_ids
+
+
+def assessment_errors(context: dict, result: dict) -> list[str]:
+    """v3 only: copied facts must match the data, and the decision must not contradict the model's own bearings.
+    These are consistency checks on the model's written assessment, not a rule that picks the decision."""
+    bearings = ('supports_action', 'against_action', 'not_applicable')
+    try:
+        _obs, coach, _a, _s, pref_aliases = scope(context)
+    except (ValueError, KeyError, TypeError):
+        return ['invalid_schema_or_context']
+    if any(k not in result for k in ASSESSMENT_FIELDS):
+        return ['assessment_missing']
+    errors = []
+    if result['observed_issue_state'] != context.get('issue_state'):
+        errors.append('assessment_mismatch:issue_state')
+    if result['observed_evidence_status'] != context.get('evidence_status'):
+        errors.append('assessment_mismatch:evidence_status')
+    if result['latest_run_side'] != latest_run_side(context):
+        errors.append('assessment_mismatch:latest_run_side')
+    one_time, philosophy = result['one_time_bearing'], result['philosophy_bearing']
+    if one_time not in bearings or philosophy not in bearings:
+        errors.append('assessment_invalid_bearing')
+    if not (coach.get('one_time_instruction') or '').strip() and one_time != 'not_applicable':
+        errors.append('assessment_mismatch:one_time_bearing')
+    checks = result['preference_checks']
+    if not isinstance(checks, list) or any(not isinstance(c, dict) or c.get('bearing') not in bearings for c in checks):
+        errors.append('assessment_invalid_bearing')
+        checks = []
+    refs = [c.get('ref') for c in checks]
+    if sorted(refs) != sorted(pref_aliases) or len(refs) != len(set(refs)):
+        errors.append('preference_check_incomplete')
+    if result.get('decision') == 'action':
+        against = [philosophy] + [c.get('bearing') for c in checks]
+        if one_time == 'against_action' or (one_time != 'supports_action' and 'against_action' in against):
+            errors.append('action_contradicts_own_assessment')
+    return errors
 
 
 def _usage(state: dict, usage: dict) -> None:

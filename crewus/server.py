@@ -23,7 +23,7 @@ STATIC = {
     "/": "index.html", "/tokens.css": "tokens.css", "/app.css": "app.css", "/app.js": "app.js",
     "/manifest.webmanifest": "manifest.webmanifest", "/sw.js": "sw.js"
 }
-DEMO_ROLES = {"director", "coach", "player", "player2", "other_director"}
+DEMO_ROLES = {"director", "coach", "coach2", "player", "player2", "player3", "other_director"}
 
 
 def load_env(path: Path) -> None:
@@ -63,6 +63,9 @@ class Application:
         wf = Workflow(self.db)
         try:
             self.demo_tokens = wf.seed_demo() if demo else {}
+            if demo:
+                from .team import TeamOps
+                TeamOps(wf).seed_demo_team()
         finally:
             self.close(wf)
 
@@ -87,7 +90,13 @@ class Application:
             result = decide(ctx, mode=self.mode, model=self.model, **kwargs)
             result["context_hash"] = ctx["context_hash"]
             applied = wf.apply_decision(token, issue_id, result)
-        response = {"issue_id": issue_id, "status": result.get("model_status"), "decision": result.get("decision"),
+        # Service outcome is reported separately from the model status: a model that fails validation never
+        # becomes a decision; the issue stays open and nothing is drafted or delivered (safe hold).
+        if applied.get("applied"):
+            outcome = "agent_decision_applied"
+        else:
+            outcome = "safe_hold_model_validation_failed"
+        response = {"issue_id": issue_id, "status": result.get("model_status"), "service_outcome": outcome, "decision": result.get("decision"),
                     "validation_errors": result.get("validation_errors", []), "applied": applied,
                     "model": result.get("model"), "prompt_version": result.get("prompt_version"),
                     "elapsed_seconds": result.get("elapsed_seconds"), "usage": result.get("usage", {})}
@@ -227,6 +236,59 @@ class Handler(BaseHTTPRequestHandler):
                 self.wfile.write(chunk)
                 remaining -= len(chunk)
 
+    def _team_route(self, wf, token, route, body, post):
+        """Phase 3 routes. Returns None when the route is not a Phase 3 route."""
+        from .team import TeamOps
+        t = TeamOps(wf)
+        if not post:
+            if route == "home": return t.home(token)
+            if route == "roster": return t.roster(token)
+            if route == "schedule": return t.schedule(token)
+            if route == "clock": return t.clock(token)
+            if route == "work": return t.list_work(token)
+            if route.startswith("work/"): return t.get_work(token, unquote(route[5:]))
+            if route == "knowledge": return t.list_knowledge(token)
+            if route.startswith("knowledge/") and route.endswith("/history"): return t.knowledge_history(token, unquote(route[10:-8]))
+            if route == "goals": return t.goals(token)
+            if route == "skills": return t.skill_report(token)
+            if route.startswith("skills/"): return t.skill_report(token, unquote(route[7:]))
+            if route.startswith("board/"): return t.team_board(token, unquote(route[6:]))
+            if route == "team-inbox": return t.inbox(token)
+            if route == "chat": return t.chat_history(token)
+            if route.startswith("matches/") and route.endswith("/timeline"): return t.match_timeline(token, unquote(route[8:-9]))
+            return None
+        routes = {
+            "clock/advance": lambda: t.advance_clock(token, body["hours"]),
+            "routines/run": lambda: t.run_due(token),
+            "matches": lambda: t.schedule_match(token, body["opponent"], body["starts_at"], body.get("venue", "")),
+            "matches/reschedule": lambda: t.reschedule_match(token, body["match_id"], body["starts_at"]),
+            "matches/cancel": lambda: t.cancel_match(token, body["match_id"], body["reason"]),
+            "matches/status": lambda: t.set_match_status(token, body["match_id"], body["status"]),
+            "trainings": lambda: t.add_training(token, body["starts_at"], body["ends_at"], body["focus"]),
+            "trainings/end": lambda: t.end_training(token, body["session_id"]),
+            "videos": lambda: t.register_video(token, body["label"], body["content_kind"], body["rights_note"], match_id=body.get("match_id")),
+            "stats": lambda: t.add_stats(token, body["rows"]),
+            "stats/correct": lambda: t.correct_stat(token, body["record_id"], body["count"], body["reason"], outcome=body.get("outcome")),
+            "knowledge": lambda: t.add_knowledge(token, kind=body["kind"], text=body["text"], scope_type=body.get("scope_type", "team"),
+                                                 scope_id=body.get("scope_id", "team"), persistence=body.get("persistence", "standing"),
+                                                 visibility=body.get("visibility", "team_staff"), topic=body.get("topic"), stance=body.get("stance")),
+            "knowledge/update": lambda: t.update_knowledge(token, body["knowledge_id"], text=body.get("text"), topic=body.get("topic"), stance=body.get("stance")),
+            "knowledge/share": lambda: t.share_knowledge(token, body["knowledge_id"]),
+            "knowledge/archive": lambda: t.archive_knowledge(token, body["knowledge_id"]),
+            "conflicts/resolve": lambda: t.resolve_conflict(token, body["conflict_id"], body["keep"]),
+            "goals": lambda: t.propose_goal(token, body["player_id"], body["text"], body.get("metric")),
+            "goals/decide": lambda: t.decide_goal(token, body["goal_id"], body["decision"]),
+            "work/revise": lambda: t.revise_work(token, body["work_id"], body["version"], body["payload_hash"], conclusion=body.get("conclusion"),
+                                                 points=body.get("points"), translation=body.get("translation"), reason=body.get("reason", "")),
+            "work/review": lambda: t.review_work(token, body["work_id"], body["version"], body["payload_hash"], body["decision"], body.get("reason", "")),
+            "work/revoke": lambda: t.revoke_approval(token, body["work_id"], body["version"], body["payload_hash"], body["reason"]),
+            "work/deliver": lambda: t.deliver_work(token, body["work_id"], body["version"], body["payload_hash"]),
+            "work/ack": lambda: t.acknowledge(token, body["work_id"], body["version"], body.get("message", "")),
+            "work/outcome": lambda: t.record_outcome(token, body["work_id"], body["outcome"], body["notes"]),
+            "chat": lambda: t.chat(token, body["question"], forward=body.get("forward", False)),
+        }
+        return routes[route]() if route in routes else None
+
     def _handle(self, post=False):
         from .workflow import Workflow
         wf = None
@@ -262,6 +324,9 @@ class Handler(BaseHTTPRequestHandler):
                 identity = wf.authenticate(token)
             except (PermissionError, KeyError, ValueError):
                 return self._json(401, {"error": "로그인이 필요합니다."})
+            team_data = self._team_route(wf, token, route, body, post)
+            if team_data is not None:
+                return self._json(200, team_data)
             if not post:
                 if route == "me":
                     data = identity
@@ -350,7 +415,7 @@ def main():
     p.add_argument("--port", type=int, default=8787)
     p.add_argument("--mode", choices=["local", "gemini", "groq"], default="local")
     p.add_argument("--model")
-    p.add_argument("--prompt-version", choices=["phase1-review-v1", "phase1-review-v2", "phase1-review-v3", "phase2-staff-v1", "phase2-staff-v2"])
+    p.add_argument("--prompt-version", choices=["phase1-review-v1", "phase1-review-v2", "phase1-review-v3", "phase2-staff-v1", "phase2-staff-v2", "phase3-staff-v3"])
     p.add_argument("--repair", action="store_true", help="Experimental one bounded local repair, only on invalid structured output.")
     p.add_argument("--demo", action="store_true", help="Explicitly enable local synthetic demo accounts.")
     a = p.parse_args()

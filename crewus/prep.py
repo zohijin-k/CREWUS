@@ -1,0 +1,119 @@
+"""Per-player match preparation composed from team intelligence + the skill engine (Phase 3, P0).
+
+Deterministic template (generator `deterministic_template_v1`): no language model writes any
+sentence here. It combines, for ONE player only:
+  - that player's own position metrics (skill engine; identical for every coach/viewer),
+  - that player's director-approved goals,
+  - active, non-private, non-conflicting staff knowledge whose scope covers the player
+    (player > position > team), the opponent and one-time instructions for this match.
+Every point carries references (knowledge id + version, goal id, metric record counts) so the
+director can see where each sentence came from before approving it.
+"""
+from __future__ import annotations
+
+from .report import summary
+from .skills import METRICS, SKILLS, pct
+
+GENERATOR = 'deterministic_template_v1'
+SCOPE_RANK = {'player': 0, 'position': 1, 'team': 2}
+
+
+def applicable_knowledge(items: list[dict], *, player: dict, match: dict | None) -> list[dict]:
+    """Items usable for this player's material. Private, archived, pending-review and conflicted items never are."""
+    out = []
+    for k in items:
+        if k['status'] != 'active' or k['visibility'] != 'team_staff' or k.get('in_open_conflict'):
+            continue
+        scope, sid = k['scope_type'], k['scope_id']
+        if k['persistence'] == 'one_time':
+            if scope == 'match' and match and sid == match['match_id']:
+                out.append(k)
+            continue
+        if (scope == 'team' or (scope == 'position' and sid == player.get('position')) or (scope == 'player' and sid == player['actor_id'])
+                or (scope == 'opponent' and match and sid == match.get('opponent'))):
+            out.append(k)
+    return out
+
+
+def select_focus(report: dict, goals: list[dict]) -> tuple[str | None, str, dict | None]:
+    metrics = {m['metric']: m for m in report['metrics']}
+    for goal in goals:
+        if goal['status'] == 'approved' and goal.get('metric') in metrics:
+            return goal['metric'], 'approved_goal', goal
+    declines = [m for m in report['metrics'] if m['change']['status'] == 'compared' and m['change']['direction'] == 'worse'
+                and not m['change']['small_sample']]
+    if declines:
+        worst = max(declines, key=lambda m: (abs(m['change']['delta']), m['metric']))
+        return worst['metric'], 'largest_measured_decline', None
+    return None, 'no_measured_decline', None
+
+
+def _metric_text(m: dict) -> str:
+    c = m['change']
+    if m['status'] == 'unmeasured':
+        return f"{m['ko']}: 아직 측정 기록이 없습니다"
+    if c['status'] == 'compared':
+        flag = ' · 표본 적음' if c['small_sample'] else ''
+        return (f"{m['ko']}: 지난 경기 {pct(c['latest']['value'])} ({c['latest']['numerator']}/{c['latest']['denominator']}), "
+                f"이전 {pct(c['previous']['value'])} ({c['previous']['numerator']}/{c['previous']['denominator']}){flag}")
+    flag = ' · 표본 적음' if m['small_sample'] else ''
+    return f"{m['ko']}: 누적 {pct(m['value'])} ({m['numerator']}/{m['denominator']}){flag}"
+
+
+def _author(k: dict, names: dict) -> str:
+    name = names.get(k['author_id']) or ('감독' if k['author_role'] == 'director' else '코치')
+    return name if ('감독' in name or '코치' in name) else f"{'감독' if k['author_role'] == 'director' else '코치'} {name}"
+
+
+def _kref(k: dict) -> str:
+    return f"knowledge:{k['knowledge_id']}@v{k['version']}"
+
+
+def compose_player_prep(*, player: dict, match: dict, report: dict, goals: list[dict], knowledge: list[dict],
+                        assigned_coaches: set[str], names: dict, excluded_conflicts: int, coach_language: str) -> dict:
+    usable = applicable_knowledge(knowledge, player=player, match=match)
+    focus, reason, goal = select_focus(report, goals)
+    metrics = {m['metric']: m for m in report['metrics']}
+    points = []
+    if focus:
+        m = metrics[focus]
+        text = _metric_text(m)
+        if goal:
+            text = f"목표 · {goal['text']} — " + text
+        points.append({'text': text, 'refs': [f"metric:{focus}"] + ([f"goal:{goal['goal_id']}@v{goal['version']}"] if goal else [])})
+    topic = METRICS[focus]['skill'] if focus else None
+    coaching = [k for k in usable if k['kind'] in ('coaching_method', 'player_note', 'philosophy') and k['scope_type'] in SCOPE_RANK
+                and (topic is None or k.get('topic') in (topic, None))]
+    coaching.sort(key=lambda k: (SCOPE_RANK[k['scope_type']], k.get('topic') != topic, k['author_id'] not in assigned_coaches,
+                                 k['author_role'] != 'director', -k['updated_at']))
+    if coaching:
+        k = coaching[0]
+        points.append({'text': f"{_author(k, names)}: {k['text']}", 'refs': [_kref(k)]})
+    match_items = sorted([k for k in usable if k['scope_type'] == 'match'], key=lambda k: -k['updated_at']) or \
+        sorted([k for k in usable if k['scope_type'] == 'opponent'], key=lambda k: -k['updated_at']) or \
+        sorted([k for k in usable if k['kind'] == 'team_principle'], key=lambda k: -k['updated_at'])
+    if match_items:
+        k = match_items[0]
+        label = {'match': '이번 경기 지시', 'opponent': f"상대 메모({match.get('opponent')})"}.get(k['scope_type'], '팀 원칙')
+        points.append({'text': f"{label}: {k['text']}", 'refs': [_kref(k)]})
+    focus_ko = METRICS[focus]['ko'] if focus else '기본 점검'
+    conclusion = f"{match.get('opponent')}전 준비 — {focus_ko} 중심" if focus else f"{match.get('opponent')}전 준비 — 측정된 하락 지표 없음"
+    capabilities = ['performance_analyst', 'position_coach_assistant']
+    language = player.get('language', 'ko')
+    interpreter = None
+    if language and coach_language and language != coach_language:
+        capabilities.append('interpreter')
+        interpreter = {'source_language': coach_language, 'target_language': language, 'translation': None, 'status': 'needs_director_translation'}
+    return {
+        'kind': 'player_prep', 'generator': GENERATOR, 'player_id': player['actor_id'], 'match_id': match['match_id'],
+        'title': f"{names.get(player['actor_id'], player['actor_id'])} · {match.get('opponent')}전 개인 준비 자료",
+        'summary': summary(conclusion, points),
+        'focus': {'metric': focus, 'reason': reason, 'skill': SKILLS[METRICS[focus]['skill']]['ko'] if focus else None},
+        'capabilities': capabilities, 'interpreter': interpreter,
+        'details': {'position': report['position'], 'position_ko': report['position_ko'], 'metrics': report['metrics'],
+                    'usage_policy': report['usage_policy'],
+                    'goals': [{'goal_id': g['goal_id'], 'version': g['version'], 'text': g['text'], 'metric': g.get('metric')} for g in goals if g['status'] == 'approved'],
+                    'knowledge_used': [{'knowledge_id': k['knowledge_id'], 'version': k['version'], 'author_id': k['author_id'], 'author_role': k['author_role'],
+                                        'kind': k['kind'], 'scope_type': k['scope_type'], 'persistence': k['persistence'], 'text': k['text']} for k in usable],
+                    'excluded_open_conflicts': excluded_conflicts},
+    }
