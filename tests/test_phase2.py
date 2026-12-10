@@ -464,7 +464,11 @@ class StaffV2SchemaTests(unittest.TestCase):
         m = response_schema(PHASE2_V2, {'E1': 'a'}, {'S1': 'x'}, {})
         self.assertEqual(m.__name__, 'StaffDecision')
         props = m.model_json_schema()['properties']
-        self.assertEqual(props['evidence_refs']['items']['enum'], ['E1'])
+        items = props['evidence_refs']['items']  # one alias -> 'const', several -> 'enum'
+        self.assertEqual(items.get('enum', [items.get('const')]), ['E1'])
+        two = response_schema(PHASE2_V2, {'E1': 'a', 'E2': 'b'}, {}, {}).model_json_schema()['properties']
+        self.assertEqual(two['evidence_refs']['items']['enum'], ['E1', 'E2'])
+        self.assertEqual(two['stats_refs']['maxItems'], 0)
         self.assertEqual(props['applied_preference_refs']['maxItems'], 0)
 
     def test_v2_invented_preference_never_becomes_a_decision(self):
