@@ -31,6 +31,7 @@ ROUTINES = {
     'schedule_change': ('team_operations', ['team_manager'], '일정 변경 영향 확인'),
     'knowledge_conflict': ('team_operations', ['team_manager'], '감독·코치 지식 충돌 검토'),
     'player_question': ('player_management', ['position_coach_assistant'], '선수 질문 전달'),
+    'outcome_followup': ('player_management', ['position_coach_assistant', 'team_manager'], '훈련 결과 반영'),
 }
 
 HOUR = 3600.0
@@ -49,10 +50,12 @@ TRIGGERS = {
     'video_registered': [('video_intake', 'now', 0)],
     'coach_feedback_changed': [('prep_review', 'now', 0)],
     'training_ended': [('task_check', 'now', 0)],
+    # A coach-recorded result feeds the next preparation and, when unfinished, one follow-up item.
+    'work_outcome_recorded': [('outcome_followup', 'now', 0)],
 }
 TRIGGER_KO = {'match_scheduled': '경기 일정 등록', 'match_rescheduled': '경기 일정 변경', 'match_cancelled': '경기 취소',
               'match_started': '경기 시작', 'match_ended': '경기 종료', 'stats_updated': '경기 기록 갱신', 'video_registered': '영상 등록',
-              'coach_feedback_changed': '코치 피드백 변경', 'training_ended': '훈련 종료'}
+              'coach_feedback_changed': '코치 피드백 변경', 'training_ended': '훈련 종료', 'work_outcome_recorded': '훈련 결과 기록'}
 LEASE_SECONDS = 300.0
 MAX_ATTEMPTS = 3
 

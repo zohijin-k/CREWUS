@@ -29,6 +29,7 @@ from .prep import applicable_knowledge, compose_player_prep, select_focus
 from .report import summary, summary_errors
 from .routines import DOMAINS, LEASE_SECONDS, MAX_ATTEMPTS, ROUTINES, TRIGGER_KO, planned_jobs
 from .skills import METRICS, POSITIONS, SKILLS, USAGE_POLICY, compute, pct, player_report, record_errors, series
+from .team4 import SCHEMA as P4_SCHEMA, Phase4Mixin
 
 STAFF = ('director', 'coach')
 SYSTEM = 'crewus'
@@ -71,7 +72,7 @@ def _ref(value, label='id'):
     return value
 
 
-class TeamOps:
+class TeamOps(Phase4Mixin):
     def __init__(self, wf):
         self.wf, self.db = wf, wf.db
         with wf.lock:
@@ -136,7 +137,7 @@ class TeamOps:
                 created_at REAL NOT NULL,PRIMARY KEY(team_id,work_id));
             CREATE TABLE IF NOT EXISTS tm_chat(team_id TEXT,chat_id TEXT,actor_id TEXT NOT NULL,question TEXT NOT NULL,answer TEXT NOT NULL,
                 created_at REAL NOT NULL,PRIMARY KEY(team_id,chat_id));
-            ''')
+            ''' + P4_SCHEMA)
 
     # ------------------------------------------------------------------ basics
     def _tx(self):
@@ -759,6 +760,9 @@ class TeamOps:
                 raise ValueError('outcome already recorded')
             self.db.execute('INSERT INTO tm_work_outcome VALUES (?,?,?,?,?,?)', (team, work_id, outcome, notes, person['actor_id'], self._now(team)))
             self._set_work_state(team, work_id, 'completed')
+            if work['routine'] in ('training_task', 'player_prep'):   # a recorded result is an input of the next work, not a dead end
+                self._emit(team, person, 'work_outcome_recorded', work_id, {'routine': work['routine'], 'player_id': work['player_id'], 'outcome': outcome,
+                                                                          'match_id': work['match_id']}, digest(['outcome', team, work_id]))
             return self._work_full(team, work_id)
 
     # ------------------------------------------------------------------ skill records
@@ -874,6 +878,7 @@ class TeamOps:
             history = [dict(r) for r in self.db.execute('SELECT record_id,match_id,skill,outcome,count,source,source_ref,status,superseded_by,correction_reason,created_at '
                                                          'FROM tm_stat WHERE team_id=? AND player_id=? ORDER BY created_at,record_id', (team, player_id))]
             return {'player_id': player_id, 'display_name': player['display_name'], **report,
+                    'analysis': self._skill_view(team, player, person['role']),
                     'records': history if person['role'] in STAFF else None}
 
     def team_board(self, token, metric):
@@ -1241,7 +1246,7 @@ class TeamOps:
         payload = compose_player_prep(player=player, match=match, report=self._report(team, player, before=match['starts_at']),
                                    goals=self._goals(team, player['actor_id'], approved_only=True), knowledge=knowledge,
                                    assigned_coaches=self._coaches_of(team, player['actor_id']), names=self._names(team),
-                                   excluded_conflicts=excluded, coach_language='ko')
+                                   excluded_conflicts=excluded, coach_language='ko', carry=self._training_carry(team, player['actor_id']))
         payload['source_hash'] = digest(payload)  # identifies the inputs; a refresh compares this, so human edits are never silently replaced
         return payload
 
@@ -1263,7 +1268,7 @@ class TeamOps:
                   {'text': '선수별 중점: ' + (', '.join(focus) if focus else '측정된 하락 지표 없음'), 'refs': []},
                   {'text': f"미해결 지식 충돌 {conflicts}건" + (' — 해당 지식은 자료에서 제외됨' if conflicts else ''), 'refs': []}]
         payload = {'title': f"{match['opponent']}전 감독 브리핑", 'summary': summary(f"{match['opponent']}전 브리핑 — 승인 대기 {len(preps) - ready}건", points),
-                   'details': {'match': match, 'preps': preps}}
+                   'details': {'match': match, 'preps': preps, 'personalization': self._personalization(team, match['match_id'])}}
         wid, created = self._create_work(team, job, routine='prematch_brief', subject_id=match['match_id'], match_id=match['match_id'],
                                          payload=payload, audience='director', dedupe_key=job['dedupe_key'])
         return {'work_id': wid, 'created': created}
@@ -1322,7 +1327,7 @@ class TeamOps:
             if not p['position']:
                 continue
             report = self._report(team, p)
-            focus, why, goal = select_focus(report, self._goals(team, p['actor_id'], approved_only=True))
+            focus, why, goal = select_focus(report, self._goals(team, p['actor_id'], approved_only=True), self._training_carry(team, p['actor_id']))
             if not focus:
                 continue
             usable = [k for k in applicable_knowledge(self._knowledge(team), player=p, match=None)
@@ -1402,7 +1407,7 @@ class TeamOps:
         return self._refresh_preps(team, job, f"팀 지식 변경 ({job['subject_id']})")
 
     def _r_skill_refresh(self, team, job, now):
-        return self._refresh_preps(team, job, '경기 기록 갱신')
+        return {**self._refresh_preps(team, job, '경기 기록 갱신'), **self._refresh_snapshots(team, job)}
 
     def _r_video_intake(self, team, job, now):
         video = dict(self.db.execute('SELECT * FROM tm_video WHERE team_id=? AND video_id=?', (team, job['subject_id'])).fetchone())
@@ -1445,6 +1450,11 @@ class TeamOps:
             for j in self.db.execute('SELECT * FROM tm_job WHERE team_id=? AND subject_id=?', (team, match_id)):
                 steps.append({'at': j['updated_at'], 'stage': 'job', 'routine': j['routine'], 'label': ROUTINES[j['routine']][2], 'state': j['state'], 'due_at': j['due_at']})
             work_ids = [r['work_id'] for r in self.db.execute('SELECT work_id FROM tm_work WHERE team_id=? AND match_id=?', (team, match_id))]
+            for wid in work_ids:   # events and routines that hang off this match's work (e.g. a recorded training result)
+                for t in self.db.execute('SELECT * FROM tm_trigger WHERE team_id=? AND subject_id=?', (team, wid)):
+                    steps.append({'at': t['occurred_at'], 'stage': 'trigger', 'kind': t['kind'], 'ko': TRIGGER_KO.get(t['kind']), 'origin': t['origin'], 'work_id': wid})
+                for j in self.db.execute('SELECT * FROM tm_job WHERE team_id=? AND subject_id=?', (team, wid)):
+                    steps.append({'at': j['updated_at'], 'stage': 'job', 'routine': j['routine'], 'label': ROUTINES[j['routine']][2], 'state': j['state'], 'due_at': j['due_at'], 'work_id': wid})
             for wid in work_ids:
                 w = self._work_full(team, wid)
                 for r in w['revisions']:
@@ -1463,7 +1473,9 @@ class TeamOps:
             chain = {'prep_delivered': ('delivered', 'player_prep') in stages, 'prep_acknowledged': ('player_response', 'player_prep') in stages,
                      'postmatch': any(s['stage'] == 'work_version' and s.get('routine') == 'postmatch_review' for s in steps),
                      'training_task_delivered': ('delivered', 'training_task') in stages, 'outcome_recorded': any(s['stage'] == 'outcome' for s in steps)}
-            return {'match': match, 'steps': steps, 'chain': chain, 'connected': all(chain.values())}
+            domains = self._timeline_domains(team, work_ids)
+            return {'match': match, 'steps': steps, 'chain': chain, 'connected': all(chain.values()), 'domains': domains,
+                    'domains_covered': sum(1 for d in domains if d['work_items'])}
 
     def home(self, token):
         """Conclusion-first home: what needs attention now. Short and role-specific."""
@@ -1473,13 +1485,14 @@ class TeamOps:
             now = self._now(team)
             upcoming = [m for m in self._matches(team, status='scheduled') if m['starts_at'] >= now] + self._matches(team, status='live')
             nxt = min(upcoming, key=lambda m: m['starts_at']) if upcoming else None
-            out = {'now': now, 'origin': self._origin(team), 'role': role, 'next_match': nxt}
+            out = {'now': now, 'origin': self._origin(team), 'role': role, 'next_match': nxt, 'briefing': self._briefing(team, person, nxt)}
             if role == 'player':
                 me = self._player(team, actor)
                 inbox = self.inbox(token)
                 pending = [i for i in inbox if not i['ack']]
                 report = self._report(team, me) if me['position'] else None
-                focus = select_focus(report, self._goals(team, actor, approved_only=True))[0] if report else None
+                focus = select_focus(report, self._goals(team, actor, approved_only=True), self._training_carry(team, actor))[0] if report else None
+                out['graph'] = self._home_graph(team, person, focus)
                 points = [{'text': f"새 자료 {len(pending)}건 — 확인이 필요합니다" if pending else '새로 받은 자료가 없습니다', 'refs': []}]
                 if focus:
                     m = next(x for x in report['metrics'] if x['metric'] == focus)
@@ -1503,6 +1516,7 @@ class TeamOps:
                 coach_drafts = self.db.execute("SELECT COUNT(*) n FROM tm_work WHERE team_id=? AND state='draft' AND player_id IN (%s)" % ','.join('?' * len(mine)), (team, *mine)).fetchone()['n'] if mine else 0
                 points[0] = {'text': f"담당 선수 자료 검토 {coach_drafts}건 (승인은 감독)", 'refs': []}
             out['summary'] = summary(f"오늘 확인할 업무 {drafts + conflicts}건" + (f" · 관찰 이슈 {issues}건" if issues else ''), points)
+            out['graph'] = self._home_graph(team, person)
             out['counts'] = {'drafts': drafts, 'approved_undelivered': approved, 'conflicts': conflicts, 'due_jobs': due, 'open_issues': issues}
             out['top_work'] = [{k: w[k] for k in ('work_id', 'routine', 'state', 'player_id', 'audience')} | {'summary': w['payload']['summary'], 'title': w['payload'].get('title')}
                                for w in self.list_work(token, state='draft')[:3]]
@@ -1524,11 +1538,21 @@ class TeamOps:
             team, actor, role = person['team_id'], person['actor_id'], person['role']
             answer = self._chat_answer(team, person, intent)
             if forward and role == 'player':
-                p = {'title': '선수 질문', 'summary': summary('선수 질문이 도착했습니다 — 코치 답변 필요', [{'text': question, 'refs': [f'player:{actor}']}]),
-                     'details': {'question': question}}
-                wid, _ = self._create_work(team, None, routine='player_question', subject_id=actor, player_id=actor, payload=p, audience='staff',
-                                           dedupe_key=f"player_question:{actor}:{digest([question, self._now(team)])[:16]}")
-                answer['forwarded_work_id'] = wid
+                base = f"player_question:{actor}:{digest([question])[:16]}"
+                asked = self.db.execute("SELECT work_id,state FROM tm_work WHERE team_id=? AND dedupe_key LIKE ? ORDER BY created_at DESC,rowid DESC", (team, base + '%')).fetchall()
+                still_open = next((r['work_id'] for r in asked if r['state'] in ('draft', 'approved', 'stale')), None)
+                if still_open:      # the same question is already waiting for a coach: do not create it twice
+                    answer['forwarded_work_id'], answer['forward_reused'] = still_open, True
+                else:
+                    p = {'title': '선수 질문', 'summary': summary('선수 질문이 도착했습니다 — 코치 답변 필요', [{'text': question, 'refs': [f'player:{actor}']}]),
+                         'details': {'question': question}}
+                    wid, _ = self._create_work(team, None, routine='player_question', subject_id=actor, player_id=actor, payload=p, audience='staff',
+                                               dedupe_key=f"{base}:{len(asked)}")
+                    answer['forwarded_work_id'] = wid
+            last = self.db.execute('SELECT chat_id,question,answer FROM tm_chat WHERE team_id=? AND actor_id=? ORDER BY created_at DESC,rowid DESC LIMIT 1', (team, actor)).fetchone()
+            comparable = lambda a: _j({k: v for k, v in a.items() if k not in ('analysis', 'forward_reused')})
+            if last and last['question'] == question and comparable(json.loads(last['answer'])) == comparable(answer):
+                return {'chat_id': last['chat_id'], **answer, 'repeated': True}   # same question, same data: the earlier answer stands
             cid = _id('chat')
             self.db.execute('INSERT INTO tm_chat VALUES (?,?,?,?,?,?)', (team, cid, actor, question, _j(answer), self._now(team)))
             return {'chat_id': cid, **answer}
@@ -1538,11 +1562,7 @@ class TeamOps:
         names = self._names(team)
         if role == 'player':
             if intent == 'skills':
-                me = self._player(team, actor)
-                report = self._report(team, me)
-                pts = [{'text': f"{m['ko']}: {pct(m['value'])}" + (f" ({m['numerator']}/{m['denominator']})" if m['status'] == 'measured' else ''), 'refs': [f"metric:{m['metric']}"]}
-                       for m in report['metrics'] if m['status'] == 'measured'][:3]
-                return {'answer_source': 'skill_engine', 'summary': summary(f"{me['display_name']} 님의 최근 기록입니다", pts or [{'text': '아직 측정된 기록이 없습니다.', 'refs': []}])}
+                return self._chat_skills(team, person)
             if intent in ('match', 'training'):
                 routines = ('player_prep',) if intent == 'match' else ('training_task',)
                 rows = [r for r in self.db.execute('SELECT d.work_id,d.version,d.payload FROM tm_work_delivery d JOIN tm_work w ON w.team_id=d.team_id AND w.work_id=d.work_id '
@@ -1563,6 +1583,8 @@ class TeamOps:
                 if row:
                     w = self._work(team, row['work_id'])
                     return {'answer_source': 'prepared_material', 'work_id': w['work_id'], 'summary': w['payload']['summary']}
+                if intent == 'skills':
+                    return self._chat_skills(team, person)   # no prepared review yet: the stored squad analysis, never a fresh model call
                 return {'answer_source': 'none', 'summary': summary('준비된 자료가 아직 없습니다', [{'text': '해당 루틴이 실행되면 자료가 준비됩니다.', 'refs': []}])}
         if intent == 'schedule':
             now = self._now(team)

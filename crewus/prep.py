@@ -35,11 +35,17 @@ def applicable_knowledge(items: list[dict], *, player: dict, match: dict | None)
     return out
 
 
-def select_focus(report: dict, goals: list[dict]) -> tuple[str | None, str, dict | None]:
+CARRY_KO = {'done': '지난 훈련 과제 완료', 'partly_done': '지난 훈련 과제 일부 완료', 'not_done': '지난 훈련 과제 미완료'}
+
+
+def select_focus(report: dict, goals: list[dict], carry: dict | None = None) -> tuple[str | None, str, dict | None]:
+    """Order: a director-approved goal, then an unfinished coach-recorded training task, then the largest measured decline."""
     metrics = {m['metric']: m for m in report['metrics']}
     for goal in goals:
         if goal['status'] == 'approved' and goal.get('metric') in metrics:
             return goal['metric'], 'approved_goal', goal
+    if carry and carry.get('outcome') in ('partly_done', 'not_done') and carry.get('metric') in metrics:
+        return carry['metric'], 'unfinished_training_task', None
     declines = [m for m in report['metrics'] if m['change']['status'] == 'compared' and m['change']['direction'] == 'worse'
                 and not m['change']['small_sample']]
     if declines:
@@ -70,17 +76,27 @@ def _kref(k: dict) -> str:
 
 
 def compose_player_prep(*, player: dict, match: dict, report: dict, goals: list[dict], knowledge: list[dict],
-                        assigned_coaches: set[str], names: dict, excluded_conflicts: int, coach_language: str) -> dict:
+                        assigned_coaches: set[str], names: dict, excluded_conflicts: int, coach_language: str, carry: dict | None = None) -> dict:
     usable = applicable_knowledge(knowledge, player=player, match=match)
-    focus, reason, goal = select_focus(report, goals)
+    focus, reason, goal = select_focus(report, goals, carry)
     metrics = {m['metric']: m for m in report['metrics']}
     points = []
+    synthesis = []   # which approved source produced which point: record, goal, training result, director, coach
+    carried = bool(carry and carry.get('outcome') in CARRY_KO and carry.get('metric') == focus)
     if focus:
         m = metrics[focus]
         text = _metric_text(m)
         if goal:
             text = f"목표 · {goal['text']} — " + text
-        points.append({'text': text, 'refs': [f"metric:{focus}"] + ([f"goal:{goal['goal_id']}@v{goal['version']}"] if goal else [])})
+        if carried:
+            text = f"{CARRY_KO[carry['outcome']]} · " + text
+        points.append({'text': text, 'refs': [f"metric:{focus}"] + ([f"goal:{goal['goal_id']}@v{goal['version']}"] if goal else [])
+                       + ([f"work:{carry['work_id']}"] if carried else [])})
+        synthesis.append({'layer': 'record', 'ref': f'metric:{focus}'})
+        if goal:
+            synthesis.append({'layer': 'goal', 'ref': f"goal:{goal['goal_id']}@v{goal['version']}"})
+        if carried:
+            synthesis.append({'layer': 'training_outcome', 'ref': f"work:{carry['work_id']}", 'outcome': carry['outcome']})
     topic = METRICS[focus]['skill'] if focus else None
     coaching = [k for k in usable if k['kind'] in ('coaching_method', 'player_note', 'philosophy') and k['scope_type'] in SCOPE_RANK
                 and (topic is None or k.get('topic') in (topic, None))]
@@ -89,6 +105,7 @@ def compose_player_prep(*, player: dict, match: dict, report: dict, goals: list[
     if coaching:
         k = coaching[0]
         points.append({'text': f"{_author(k, names)}: {k['text']}", 'refs': [_kref(k)]})
+        synthesis.append({'layer': k['author_role'], 'ref': _kref(k), 'kind': k['kind'], 'scope': k['scope_type']})
     match_items = sorted([k for k in usable if k['scope_type'] == 'match'], key=lambda k: -k['updated_at']) or \
         sorted([k for k in usable if k['scope_type'] == 'opponent'], key=lambda k: -k['updated_at']) or \
         sorted([k for k in usable if k['kind'] == 'team_principle'], key=lambda k: -k['updated_at'])
@@ -96,6 +113,12 @@ def compose_player_prep(*, player: dict, match: dict, report: dict, goals: list[
         k = match_items[0]
         label = {'match': '이번 경기 지시', 'opponent': f"상대 메모({match.get('opponent')})"}.get(k['scope_type'], '팀 원칙')
         points.append({'text': f"{label}: {k['text']}", 'refs': [_kref(k)]})
+        synthesis.append({'layer': k['author_role'], 'ref': _kref(k), 'kind': k['kind'], 'scope': k['scope_type']})
+    if len(points) < 3 and coaching:   # a free slot: let the other role's approved guidance speak too (director + coach, not one of them)
+        other = next((k for k in coaching[1:] if k['author_role'] != coaching[0]['author_role']), None)
+        if other:
+            points.append({'text': f"{_author(other, names)}: {other['text']}", 'refs': [_kref(other)]})
+            synthesis.append({'layer': other['author_role'], 'ref': _kref(other), 'kind': other['kind'], 'scope': other['scope_type']})
     focus_ko = METRICS[focus]['ko'] if focus else '기본 점검'
     conclusion = f"{match.get('opponent')}전 준비 — {focus_ko} 중심" if focus else f"{match.get('opponent')}전 준비 — 측정된 하락 지표 없음"
     capabilities = ['performance_analyst', 'position_coach_assistant']
@@ -115,5 +138,6 @@ def compose_player_prep(*, player: dict, match: dict, report: dict, goals: list[
                     'goals': [{'goal_id': g['goal_id'], 'version': g['version'], 'text': g['text'], 'metric': g.get('metric')} for g in goals if g['status'] == 'approved'],
                     'knowledge_used': [{'knowledge_id': k['knowledge_id'], 'version': k['version'], 'author_id': k['author_id'], 'author_role': k['author_role'],
                                         'kind': k['kind'], 'scope_type': k['scope_type'], 'persistence': k['persistence'], 'text': k['text']} for k in usable],
-                    'excluded_open_conflicts': excluded_conflicts},
+                    'excluded_open_conflicts': excluded_conflicts, 'synthesis': synthesis,
+                    'training_carry': carry if carry and carry.get('outcome') in CARRY_KO else None},
     }

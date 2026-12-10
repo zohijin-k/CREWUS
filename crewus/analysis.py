@@ -454,7 +454,7 @@ def player_metric(records, metric: str, matches: list[dict], videos_by_match: di
     return fact('player_metric', value, status=_status(total['denominator']), sample_size=total['denominator'],
                 basis=f"{spec['formula']} over active counted records. Fewer than {MIN_SAMPLE} attempts = small sample; no record = unmeasured.",
                 sources={r['source'] for r in scoped} | {'records'}, inputs=['player_metric', metric, sorted(ids), _records_inputs(scoped)],
-                unmeasured=('overall ability', 'ranking among players') + (() if linked else ('video of the counted actions (no video is linked to these matches)',)))
+                unmeasured=('ability as a whole', 'order among players') + (() if linked else ('video of the counted actions (no video is linked to these matches)',)))
 
 
 def position_reference(records_by_player: dict[str, list], positions: dict[str, str | None], metric: str, matches: list[dict], *,
@@ -482,7 +482,7 @@ def position_reference(records_by_player: dict[str, list], positions: dict[str, 
     value = {'metric': metric, 'position': position, 'players': len(contributing), 'min_players': min_players,
              'total': {'value': total['value'], 'numerator': total['numerator'], 'denominator': total['denominator']}, 'series': series}
     return fact('position_reference', value, status=_status(total['denominator']), sample_size=total['denominator'], basis=basis,
-                sources={r['source'] for r in pooled} | {'records'}, inputs=inputs, unmeasured=('who is better or worse', 'ranking'))
+                sources={r['source'] for r in pooled} | {'records'}, inputs=inputs, unmeasured=('who is better or worse', 'order among players'))
 
 
 def team_metric(records, metric: str, matches: list[dict]) -> dict:
