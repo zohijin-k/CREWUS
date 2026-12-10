@@ -350,7 +350,7 @@ def main():
     p.add_argument("--port", type=int, default=8787)
     p.add_argument("--mode", choices=["local", "gemini", "groq"], default="local")
     p.add_argument("--model")
-    p.add_argument("--prompt-version", choices=["phase1-review-v1", "phase1-review-v2", "phase1-review-v3", "phase2-staff-v1"])
+    p.add_argument("--prompt-version", choices=["phase1-review-v1", "phase1-review-v2", "phase1-review-v3", "phase2-staff-v1", "phase2-staff-v2"])
     p.add_argument("--repair", action="store_true", help="Experimental one bounded local repair, only on invalid structured output.")
     p.add_argument("--demo", action="store_true", help="Explicitly enable local synthetic demo accounts.")
     a = p.parse_args()

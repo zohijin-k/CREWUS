@@ -455,3 +455,21 @@ class ReviewFindingRegressionTests(Phase2WorkflowTests):
                 patch('crewus.decision._provider', return_value=(scripted_staff(staff_action()), 'scripted-real-path')):
             r = decide(ctx(), prompt_version=PHASE2_VERSION)
         self.assertEqual(r['usage_log_error'], 'OSError')
+
+
+class StaffV2SchemaTests(unittest.TestCase):
+    def test_v2_schema_limits_refs_to_existing_aliases_same_prompt(self):
+        from crewus.staff_agent import response_schema, PHASE2_V2, PROMPTS
+        self.assertEqual(PROMPTS[PHASE2_V2], PROMPTS[PHASE2_VERSION])
+        m = response_schema(PHASE2_V2, {'E1': 'a'}, {'S1': 'x'}, {})
+        self.assertEqual(m.__name__, 'StaffDecision')
+        props = m.model_json_schema()['properties']
+        self.assertEqual(props['evidence_refs']['items']['enum'], ['E1'])
+        self.assertEqual(props['applied_preference_refs']['maxItems'], 0)
+
+    def test_v2_invented_preference_never_becomes_a_decision(self):
+        from crewus.staff_agent import PHASE2_V2
+        r = decide(ctx(coach_preferences=[]), prompt_version=PHASE2_V2,
+                   model_instance=scripted_staff(staff_action(applied_preference_refs=['intervention_preference'])))
+        self.assertEqual(r['model_status'], 'invalid')
+        self.assertIsNone(r['raw_decision'])

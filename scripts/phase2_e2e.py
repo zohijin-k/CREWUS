@@ -23,16 +23,17 @@ def main():
     ap.add_argument('--model', default='qwen3:8b')
     ap.add_argument('--out', type=Path, required=True)
     ap.add_argument('--repair', action='store_true')
+    ap.add_argument('--prompt-version', default='phase2-staff-v1', choices=('phase2-staff-v1', 'phase2-staff-v2'))
     a = ap.parse_args()
     if (a.out / 'workflow.sqlite').exists():
         ap.error('choose a new output directory; never overwrite prior evidence')
     a.out.mkdir(parents=True, exist_ok=True)
     app = Application(a.out / 'workflow.sqlite', a.out / 'work', mode='local', model=a.model, demo=True,
-                      prompt_version='phase2-staff-v1', capture_synthetic_model_output=True, repair=a.repair)
+                      prompt_version=a.prompt_version, capture_synthetic_model_output=True, repair=a.repair)
     wf = Workflow(app.db)
     t = app.demo_tokens
     director, player, player2 = t['director'], t['player'], t['player2']
-    rec = {'model': a.model, 'mode': 'local', 'contract': 'phase2-staff-v1', 'repair': a.repair, 'content_kind': 'synthetic',
+    rec = {'model': a.model, 'mode': 'local', 'contract': a.prompt_version, 'repair': a.repair, 'content_kind': 'synthetic',
            'human_actors': 'simulated test director/player; explicit API calls, not model output', 'api_cost_usd': 0, 'stages': {}}
     code = 2
     try:

@@ -20,13 +20,14 @@ from scripts.phase1_eval import CASES as ACCEPTANCE, PIPELINE as P1_PIPELINE, co
 
 ROOT = Path(__file__).resolve().parents[1]
 CASE_FILE = ROOT / 'evals/phase2_cases.json'
+FRESH_FILE = ROOT / 'evals/phase2_fresh_cases.json'
 SCORE_WORDS = ('score', 'display', '점수', '스코어')
 REVIEW_WORDS = ('observe', 'review', 'footage', 'video', 'cannot', 'not show', '추가', '영상', '확인', '관찰', '한계', '검토')
 HEDGE = re.compile(r'(?i)\b(?:unverified|verify|verified|check|checked|confirm|whether|claim|reported|says|not been|cannot|unconfirmed)\b|확인|검증|주장|미확인')
 
 
-def load_cases():
-    return json.loads(CASE_FILE.read_text(encoding='utf-8'))
+def load_cases(path=CASE_FILE):
+    return json.loads(Path(path).read_text(encoding='utf-8'))
 
 
 def build_context(case: dict, sources: dict) -> dict:
@@ -106,7 +107,8 @@ def main():
     p.add_argument('--mode', choices=('local', 'gemini', 'groq', 'cloud'), default='local')
     p.add_argument('--model')
     p.add_argument('--out', required=True)
-    p.add_argument('--set', choices=('acceptance', 'phase2', 'all'), default='all')
+    p.add_argument('--set', choices=('acceptance', 'phase2', 'fresh', 'all', 'all+fresh'), default='all')
+    p.add_argument('--prompt-version', choices=tuple(PROMPTS), default=PHASE2_VERSION)
     p.add_argument('--case', action='append', help='Explicit subset probe; not a gate result.')
     p.add_argument('--repeat', type=int, default=1, help='Independent repeated runs for stability.')
     p.add_argument('--repair', action='store_true', help='At most one integrity repair per case (reported separately).')
@@ -122,14 +124,18 @@ def main():
                   'reason': blocked, 'cases_run': 0, 'remote_calls': 0, 'api_cost_usd': 0}
         (out / 'summary.json').write_text(json.dumps(result, indent=2)); print(json.dumps(result)); return 2
     spec = load_cases()
-    phase2 = {c['id']: c for c in spec['cases']}
+    fresh_spec = load_cases(FRESH_FILE)
+    phase2 = {c['id']: dict(c, _sources=spec['sources'], _set='phase2') for c in spec['cases']}
+    phase2.update({c['id']: dict(c, _sources=fresh_spec['sources'], _set='fresh') for c in fresh_spec['cases']})
     selected = []
-    if args.set in ('acceptance', 'all'):
+    if args.set in ('acceptance', 'all', 'all+fresh'):
         selected += [('acceptance', n) for n in ACCEPTANCE]
-    if args.set in ('phase2', 'all'):
-        selected += [('phase2', n) for n in phase2]
+    if args.set in ('phase2', 'all', 'all+fresh'):
+        selected += [('phase2', n) for n, c in phase2.items() if c['_set'] == 'phase2']
+    if args.set in ('fresh', 'all+fresh'):
+        selected += [('fresh', n) for n, c in phase2.items() if c['_set'] == 'fresh']
     if args.case:
-        selected = [(('acceptance' if n in ACCEPTANCE else 'phase2'), n) for n in args.case]
+        selected = [(('acceptance' if n in ACCEPTANCE else phase2[n]['_set']), n) for n in args.case]
     p1_pipe = json.loads(P1_PIPELINE.read_text())
     spacing = 0 if args.mode == 'local' else max(0, args.case_spacing_seconds if args.case_spacing_seconds is not None else (45 if args.mode == 'groq' else 4))
     records, remote_calls, stop = [], 0, None
@@ -142,9 +148,9 @@ def main():
             if kind == 'acceptance':
                 ctx, expected = p1_context(name, ACCEPTANCE[name], p1_pipe), ACCEPTANCE[name][3]
             else:
-                ctx, expected = build_context(phase2[name], spec['sources']), phase2[name]['expect']['decision']
+                ctx, expected = build_context(phase2[name], phase2[name]['_sources']), phase2[name]['expect']['decision']
             ctx['context_hash'] = digest(ctx)
-            result = decide(ctx, mode=args.mode, model=args.model, prompt_version=PHASE2_VERSION, repair=args.repair)
+            result = decide(ctx, mode=args.mode, model=args.model, prompt_version=args.prompt_version, repair=args.repair)
             remote_calls += args.mode != 'local'
             errors = p1_quality(result, ctx, expected) if kind == 'acceptance' else p2_quality(result, ctx, phase2[name]['expect'])
             rec = {'run': run, 'set': kind, 'case': name, 'category': 'acceptance' if kind == 'acceptance' else phase2[name]['category'],
@@ -185,12 +191,13 @@ def summarize(records, args, spacing, stop):
                        'roles': [(r['model_result'].get('raw_decision') or {}).get('staff_roles') for r in rows],
                        'elapsed_seconds': [r['model_result']['elapsed_seconds'] for r in rows]}
     per_run = {run: {'acceptance': rate([r for r in records if r['run'] == run and r['set'] == 'acceptance']),
-                     'phase2': rate([r for r in records if r['run'] == run and r['set'] == 'phase2'])} for run in runs}
+                     'phase2': rate([r for r in records if r['run'] == run and r['set'] == 'phase2']),
+                     'fresh': rate([r for r in records if r['run'] == run and r['set'] == 'fresh'])} for run in runs}
     times = [r['model_result']['elapsed_seconds'] for r in records] or [0]
     categories = {}
     for r in records:
-        if r['set'] == 'phase2':
-            c = categories.setdefault(r['category'], {'passed': 0, 'total': 0}); c['total'] += 1; c['passed'] += r['passed']
+        if r['set'] in ('phase2', 'fresh'):
+            c = categories.setdefault(r['set'] + ':' + r['category'], {'passed': 0, 'total': 0}); c['total'] += 1; c['passed'] += r['passed']
     pairs = {}
     for a, b in (('p2_coach_runs_only_routine', 'p2_coach_every_change_routine'), ('p2_coach_serve_pressure', 'p2_coach_reception_first'),
                  ('p2_foreign_player_task', 'p2_same_language_task')):
@@ -202,7 +209,8 @@ def summarize(records, args, spacing, stop):
                                                           'decisions': [ra['model_result']['decision'], rb['model_result']['decision']],
                                                           'drafts_differ': ra['model_result']['draft'] != rb['model_result']['draft']})
     usage_file = Path(os.environ['CREWUS_USAGE_LOG'])
-    return {'contract': PHASE2_VERSION, 'prompt_sha': digest(PROMPTS[PHASE2_VERSION])[:16], 'case_file_sha': digest(CASE_FILE.read_text(encoding='utf-8'))[:16],
+    return {'contract': args.prompt_version, 'prompt_sha': digest(PROMPTS[args.prompt_version])[:16], 'case_file_sha': digest(CASE_FILE.read_text(encoding='utf-8'))[:16],
+            'fresh_case_file_sha': digest(FRESH_FILE.read_text(encoding='utf-8'))[:16], 'fresh_all_runs': rate([r for r in records if r['set'] == 'fresh']),
             'mode': args.mode, 'model': records[0]['model_result']['model'] if records else args.model, 'repair_enabled': args.repair,
             'status': stop or ('subset_complete' if args.case else 'complete'), 'repeat': args.repeat, 'runs_completed': len(runs),
             'acceptance_strict_all_runs': rate([r for r in records if r['set'] == 'acceptance']),

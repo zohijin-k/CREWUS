@@ -9,13 +9,16 @@ from __future__ import annotations
 import json
 import time
 from typing import Any, Literal
-from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, create_model
 
 from . import decision as p1
 from .staff import ROLES, role_errors, interpreter_needed
 from .usage import record_usage
 
 PHASE2_VERSION = 'phase2-staff-v1'
+# v2 (added after v1 results): identical prompt text; the response schema is built per context so the
+# E/S/P reference arrays can only hold aliases that exist in this context (structural, not an answer hint).
+PHASE2_V2 = 'phase2-staff-v2'
 MAX_READS_PER_TOOL = 2  # A second read is redundant; a third is refused.
 PREFERENCE_SOURCES = ('explicit', 'revision_lesson', 'rejection_lesson')
 
@@ -44,7 +47,24 @@ Standing preferences include lessons from the coach's earlier revisions and reje
 Score displays do not show technique, tactics, rotation, player identity, causes or rally counts. An action may only propose review or further evidence collection; state that limit and never claim unseen technique.
 Roles: performance_analyst needs at least one stats ref; video_analyst needs at least one evidence ref; position_coach_assistant means the draft contains a task for the player; team_manager schedules follow-up observation; interpreter only when interpreter_needed is true and there is a player task (then it is required). Pick the smallest sufficient set.
 Output rules: for action, draft must include the exact explicit_focus phrase and the score-display limitation; copy exact E/S/P aliases; coach_focus equals explicit_focus. For silence/hold, draft and coach_focus are "" and all four lists are []. Free text (reason, draft) must contain no digits and no athlete names or numbers; use stats_refs for statistics. No approval or delivery claims.'''
-PROMPTS = {PHASE2_VERSION: PROMPT_P2}
+PROMPTS = {PHASE2_VERSION: PROMPT_P2, PHASE2_V2: PROMPT_P2}
+
+
+def _ref_list(values, description):
+    if not values:
+        return (list[str], Field(max_length=0, description=description + ' None exist in this context: must be [].'))
+    return (list[Literal[tuple(values)]], Field(description=description))
+
+
+def response_schema(prompt_version: str, aliases, stat_aliases, pref_aliases):
+    """v1: static StaffDecision. v2: same fields and name, reference arrays limited to existing aliases."""
+    if prompt_version != PHASE2_V2:
+        return StaffDecision
+    fields = {name: (f.annotation, f) for name, f in StaffDecision.model_fields.items()}
+    fields['evidence_refs'] = _ref_list(list(aliases), 'Exact E aliases from get_observation; empty unless action.')
+    fields['stats_refs'] = _ref_list(list(stat_aliases), 'Exact S aliases from get_observation; empty unless action.')
+    fields['applied_preference_refs'] = _ref_list(list(pref_aliases), 'Exact P aliases of standing preferences that shaped this action; empty unless action.')
+    return create_model('StaffDecision', __config__=ConfigDict(extra='forbid'), **fields)
 
 
 def scope(context: dict) -> tuple[dict, dict, dict[str, str], dict[str, str], dict[str, str]]:
@@ -133,6 +153,7 @@ def decide_staff(context: dict, *, mode: str = 'local', model: str | None = None
             raise RuntimeError('invalid_prompt_version')
         prompt = PROMPTS[prompt_version]
         observation, coach, _a, _s, _p = scope(context)
+        schema = response_schema(prompt_version, _a, _s, _p)
         if mode in p1.REMOTE_MODES | {'cloud'} and context.get('content_kind') not in ('synthetic', 'synthetic_event'):
             raise RuntimeError('cloud_consent_not_established')
         if model_instance is None:
@@ -171,7 +192,7 @@ def decide_staff(context: dict, *, mode: str = 'local', model: str | None = None
         import os
         os.environ['LANGSMITH_TRACING'] = 'false'
         agent = create_deep_agent(model=llm, tools=[get_observation, get_coach_context], system_prompt=prompt,
-                                  response_format=ToolStrategy(StaffDecision, handle_errors=False), checkpointer=InMemorySaver())
+                                  response_format=ToolStrategy(schema, handle_errors=False), checkpointer=InMemorySaver())
         config = {'configurable': {'thread_id': str(context['event_id'])}, 'recursion_limit': 16}
         user = 'Read the observation and the coach context, then submit StaffDecision.'
         if 'qwen3' in model_name.lower():
@@ -211,7 +232,7 @@ def decide_staff(context: dict, *, mode: str = 'local', model: str | None = None
                 native_user += ' /no_think'
             native_errors, native_state = [], {}
             try:
-                native = create_deep_agent(model=llm, tools=[], system_prompt=native_prompt, response_format=ProviderStrategy(StaffDecision), checkpointer=InMemorySaver())
+                native = create_deep_agent(model=llm, tools=[], system_prompt=native_prompt, response_format=ProviderStrategy(schema), checkpointer=InMemorySaver())
                 native_state = native.invoke({'messages': [{'role': 'user', 'content': native_user}]},
                                              config={'configurable': {'thread_id': str(context['event_id']) + '-native'}, 'recursion_limit': 8})
             except Exception as exc:
@@ -245,7 +266,7 @@ def decide_staff(context: dict, *, mode: str = 'local', model: str | None = None
                 repair_user += ' /no_think'
             repaired, repair_state, repair_errors = None, {}, []
             try:
-                agent_r = create_deep_agent(model=llm, tools=[], system_prompt=repair_prompt, response_format=ProviderStrategy(StaffDecision), checkpointer=InMemorySaver())
+                agent_r = create_deep_agent(model=llm, tools=[], system_prompt=repair_prompt, response_format=ProviderStrategy(schema), checkpointer=InMemorySaver())
                 repair_state = agent_r.invoke({'messages': [{'role': 'user', 'content': repair_user}]},
                                               config={'configurable': {'thread_id': str(context['event_id']) + '-repair'}, 'recursion_limit': 8})
                 repaired = repair_state.get('structured_response')

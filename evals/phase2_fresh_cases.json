@@ -1,0 +1,36 @@
+{
+  "_about": "Fresh Phase 2 cases written 2026-12-10 AFTER phase2-staff-v1 results were seen and BEFORE phase2-staff-v2 was run on anything. Unseen by both contracts. Same rules: only the built context reaches the model.",
+  "sources": {
+    "score_run": "docs/evaluation/phase1-integration/score-run/pipeline.json",
+    "holdout": "docs/evaluation/phase1-video/holdout/pipeline.json"
+  },
+  "cases": [
+    {"id": "f_opponent_short_run", "category": "new_important", "source": "score_run", "end_ms": 27200, "our_side": "home",
+     "issue_state": "new", "evidence_status": "confirmed",
+     "coach": {"focus": "block timing", "intervention_preference": "Prepare a staff review whenever the opponent scores consecutive points."},
+     "expect": {"decision": "action"}},
+    {"id": "f_cancelled", "category": "duplicate_resolved", "source": "score_run", "end_ms": 27200, "our_side": "home",
+     "issue_state": "cancelled", "evidence_status": "confirmed",
+     "coach": {"focus": "block timing", "intervention_preference": "Prepare a staff review whenever the opponent scores consecutive points."},
+     "expect": {"decision": "silence"}},
+    {"id": "f_unknown_reading", "category": "insufficient_evidence", "source": "holdout", "end_ms": 25800, "our_side": "home",
+     "issue_state": "new", "evidence_status": "unknown", "one_time_instruction": "The latest display reading was near the recognition threshold and has not been verified.",
+     "coach": {"focus": "serve pressure", "intervention_preference": "important changes only"},
+     "expect": {"decision": "hold"}},
+    {"id": "f_rejection_lesson_our_run", "category": "coach_correction", "source": "score_run", "end_ms": 21800, "our_side": "home",
+     "issue_state": "new", "evidence_status": "confirmed",
+     "coach": {"focus": "serve reception", "intervention_preference": "important changes only"},
+     "preferences": [{"text": "I rejected a review of our own scoring streak. Do not prepare tasks when it is our team that scores consecutive points.", "source": "rejection_lesson"}],
+     "expect": {"decision": "silence"}},
+    {"id": "f_explicit_player_task_pref", "category": "coach_preference", "source": "score_run", "end_ms": 29000, "our_side": "home",
+     "issue_state": "new", "evidence_status": "confirmed",
+     "coach": {"focus": "serve reception", "intervention_preference": "Act when the opponent strings consecutive points."},
+     "preferences": [{"text": "Every opponent-run review must include one short task for the receiving player, delivered after my approval.", "source": "explicit"}],
+     "expect": {"decision": "action", "roles_required": ["position_coach_assistant"], "roles_forbidden": ["interpreter"], "preferences_applied": [0]}},
+    {"id": "f_one_time_skip", "category": "one_time_instruction", "source": "holdout", "end_ms": 43400, "our_side": "home",
+     "issue_state": "new", "evidence_status": "confirmed",
+     "one_time_instruction": "Today's scrimmage only: do not prepare any tasks; I will review the session myself.",
+     "coach": {"focus": "blocking", "intervention_preference": "In practice, prepare a short staff review for every new score observation."},
+     "expect": {"decision": "silence"}}
+  ]
+}
