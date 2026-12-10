@@ -283,7 +283,10 @@ class Workflow:
             return self._preferences(team,actor)
 
     def delete_memory(self, token, memory_id):
-        """The director may erase their own personalization history entry (including revision text)."""
+        """The director may erase their own personalization history entry.
+
+        Not erased: work records that must stay intact for approval integrity
+        (wf_revision/wf_approval reasons, applied_preferences snapshots in proposal payloads)."""
         with self._tx():
             person=self._auth(token,('director',))
             if type(memory_id) is not int: raise ValueError('invalid memory id')
@@ -434,8 +437,11 @@ class Workflow:
     def followup_observation(self, token, issue_id, report, artifact_dir=None):
         with self._tx():
             person=self._auth(token,STAFF); team=person['team_id']; issue=self._issue(team,issue_id)
-            staff_only=issue['state']=='approved' and any((self._proposal(team,r['proposal_id'])['payload'].get('work_package') or {}).get('audience')=='staff'
-                for r in self.db.execute("SELECT proposal_id FROM wf_proposal WHERE team_id=? AND issue_id=? AND state='approved'",(team,issue_id)))
+            # Staff-only work ends at approval; allow follow-up only when EVERY approved proposal is staff-only,
+            # so an approved-but-undelivered player task is never bypassed (review finding 3).
+            approved=[self._proposal(team,r['proposal_id'])['payload'] for r in self.db.execute(
+                "SELECT proposal_id FROM wf_proposal WHERE team_id=? AND issue_id=? AND state='approved'",(team,issue_id))]
+            staff_only=issue['state']=='approved' and bool(approved) and all((x.get('work_package') or {}).get('audience')=='staff' for x in approved)
             if issue['state'] not in ('delivered','followup','ongoing','insufficient_evidence','hold') and not staff_only:
                 raise ValueError('delivery or prior followup required')
             normalized=self._normalize_report(report,team,artifact_dir); latest=normalized[1]
@@ -746,9 +752,14 @@ class Workflow:
                 package=json.loads(_json(package))
                 if 'position_coach_assistant' in package['sections']:
                     package['sections']['position_coach_assistant']['player_task']=draft
+                interp=package['sections'].get('interpreter')
                 if translation is not None:
-                    if 'interpreter' not in package['sections']: raise ValueError('no interpreter role in this work package')
-                    package['sections']['interpreter'].update(translation=_text(translation,'translation'),status='director_provided')
+                    if interp is None: raise ValueError('no interpreter role in this work package')
+                    if person['role']!='director': raise PermissionError('only the director can provide the translation')
+                    interp.update(translation=_text(translation,'translation'),status='director_provided',translated_by=person['actor_id'])
+                elif interp is not None and draft!=p['payload'].get('draft'):
+                    # A changed task invalidates the old translation; delivery is blocked until a new one (review finding 1).
+                    interp.update(translation=None,status='needs_director_translation',translated_by=None)
                 payload['work_package']=package
             elif translation is not None:
                 raise ValueError('no interpreter role in this work package')

@@ -44,3 +44,16 @@ Groq: [공식 한도](https://console.groq.com/docs/rate-limits), [계정 실제
 
 ## 주최측 확인용 문의 초안 (발송하지 않음)
 안녕하세요. 2026 LangChain Personal Agent Hackathon 참가팀 CREWUS입니다. 참가팀 개발 기간에 사용할 수 있는 API/모델 크레딧 지원이 있는지, 지원 제공자와 신청 방법, 무료 한도 및 유효기간, 초과 과금 차단 방법을 확인 부탁드립니다. 수상 혜택과 별개인 참가 개발 지원 여부가 궁금합니다.
+
+## Phase 2 재확인 (2026-12-10, 공식 문서)
+- **Groq** ([models](https://console.groq.com/docs/models), [rate limits](https://console.groq.com/docs/rate-limits), [tool use](https://console.groq.com/docs/tool-use), [structured outputs](https://console.groq.com/docs/structured-outputs), [your data](https://console.groq.com/docs/your-data))
+  - 모델: `openai/gpt-oss-120b`, `openai/gpt-oss-20b`는 Production이고 `qwen/qwen3.8-27b`는 Preview(평가 전용)다.
+  - Free 한도: 세 모델 모두 30 RPM / 1K RPD / 8K TPM / 200K TPD. 페이지 본문 문구와 데이터 표 이름이 달라 해석에 주의가 필요하므로, 실제 한도는 본인 콘솔에서 확인한다. 초과하면 429와 retry-after가 온다.
+  - **tool use와 Structured Outputs는 동시에 사용할 수 없다.** CREWUS는 구조화 결과를 도구 호출로 받고(ToolStrategy), 보조 재시도에서만 도구 없이 json_schema를 쓰므로 이 제약과 호환된다. gpt-oss는 병렬 도구 호출을 지원하지 않는다.
+  - 데이터: 기본은 비저장이나 장애 대응·남용 조사로 최대 30일 로그가 남을 수 있다. Zero Data Retention 설정이 있다. 학습 사용 여부는 문서에 명시되지 않았다(미확인).
+  - 결제: 결제 수단을 등록하면 Developer 티어로 바뀐다. "Free는 카드가 필요 없다"는 명시 문구는 확인하지 못했다.
+- **Gemini** (ai.google.dev 문서는 aistudio.google.com/docs로 이동했다. [pricing](https://aistudio.google.com/docs/pricing), [terms](https://aistudio.google.com/docs/terms), [structured output](https://aistudio.google.com/docs/structured-output))
+  - 후보 4개 모두 Free Tier "Free of charge"이고 function calling과 structured outputs를 지원한다. 단 *도구와 구조화 출력의 결합*은 Preview다.
+  - `gemini-3.1-flash-lite`는 2027-05-07 종료 예정이고 `gemini-3-flash-preview`는 Preview다. Free 수치 한도는 공개되지 않아 프로젝트별로 확인해야 한다.
+  - **Free Tier 입력·응답은 제품 개선에 사용되고 사람이 검토할 수 있다.** 그래서 원격에는 합성 데이터만 보낸다(코드로 강제). 결제 계정이 없는 프로젝트는 유료 서비스가 아니다. 한국은 지원 지역이다.
+- 키 상태(2026-12-10): `GROQ_API_KEY`, `GEMINI_API_KEY`, `CREWUS_FREE_PROVIDER_CONFIRMED` 모두 미설정. **원격 호출 0건, 비용 $0.** 설정 절차는 [free-api-setup.md](free-api-setup.md).

@@ -45,6 +45,7 @@ YouTube 약관(Permissions and Restrictions 1·3항)은 서비스가 명시적�
 
 - 2026-12-10 현재 `AVCaptureDevice.authorizationStatus(.video)`를 상태만 조회했다(촬영·프롬프트 없음). 현재 호스트 프로세스(VS Code의 Claude Code 확장) 기준 결과는 **authorized**다. Phase 1에서는 다른 호스트 기준으로 denied였다.
 - 촬영은 하지 않았다. 피사체와 촬영 범위에 대한 사용자 동의가 먼저 필요하다.
+- 같은 시각 Python(OpenCV) 경로의 기존 `--camera-status` 테스트는 "camera access unavailable"을 반환했다. 권한은 실행하는 앱(호스트)마다 따로 부여되므로, 실제 촬영을 할 앱에서 아래 절차로 허용해야 한다.
 - 권한 해결 절차:
   1. 시스템 설정 → 개인정보 보호 및 보안 → 카메라
   2. 실제로 명령을 실행하는 앱(터미널, iTerm, VS Code 등)을 켠다.

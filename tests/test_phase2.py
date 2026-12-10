@@ -406,3 +406,52 @@ class EvalHarnessTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class ReviewFindingRegressionTests(Phase2WorkflowTests):
+    """Regressions for the independent Phase 2 review findings."""
+    test_preference_crud_is_director_only_and_team_isolated = None
+    test_rejection_lesson_reaches_next_context_but_one_time_revision_does_not = None
+    test_applied_preference_snapshot_and_unknown_preference_blocked = None
+    test_server_rechecks_role_preconditions = None
+    test_staff_only_work_is_never_delivered_to_player = None
+    test_interpreter_translation_must_be_approved_before_delivery = None
+    test_same_objective_statistics_across_coach_philosophies = None
+    test_full_loop_timeline_and_restart_recovery = None
+    test_player_cannot_manage_personalization = None
+
+    def foreign_proposal(self, source):
+        issue, *_ = self.ingest(source, recipient='player2')
+        return issue, self.w.apply_decision(self.d, issue, self.decision(issue, ['position_coach_assistant', 'interpreter']))['proposal']
+
+    def test_changed_draft_invalidates_old_translation(self):
+        _, p = self.foreign_proposal('stale')
+        p = self.w.revise(self.d, p['proposal_id'], p['version'], p['payload_hash'], p['payload']['draft'], translation='TRANSLATION ONE')
+        p = self.w.revise(self.c, p['proposal_id'], p['version'], p['payload_hash'], 'A completely different task; score display cannot show technique.')
+        interp = p['payload']['work_package']['sections']['interpreter']
+        self.assertIsNone(interp['translation'])
+        with self.assertRaisesRegex(ValueError, 'translation required'):
+            self.deliver(self.approve(p))
+
+    def test_only_director_translates_and_is_recorded(self):
+        _, p = self.foreign_proposal('coach-tr')
+        with self.assertRaises(PermissionError):
+            self.w.revise(self.c, p['proposal_id'], p['version'], p['payload_hash'], p['payload']['draft'], translation='coach wrote this')
+        p = self.w.revise(self.d, p['proposal_id'], p['version'], p['payload_hash'], p['payload']['draft'], translation='director wrote this')
+        self.assertEqual(p['payload']['work_package']['sections']['interpreter']['translated_by'], 'director')
+
+    def test_followup_not_allowed_while_player_task_awaits_delivery(self):
+        issue, *_ = self.ingest('mixed')
+        a = self.approve(self.w.apply_decision(self.d, issue, self.decision(issue, ['video_analyst']))['proposal'])
+        self.assertEqual(a['payload']['work_package']['audience'], 'staff')
+        # Simulate a second approved player-audience proposal on the same issue.
+        self.w.db.execute("UPDATE wf_proposal SET payload=json_set(payload,'$.work_package.audience','player') WHERE proposal_id=?", (a['proposal_id'],))
+        follow = ScoreEvent('demo-team', 'm', 'mixed-f', 'replay', 'synthetic', 1300, 2, 0, 0.9, digest(['demo-team', 'mixed-f', 'clip']))
+        with self.assertRaisesRegex(ValueError, 'delivery or prior followup required'):
+            self.w.followup_observation(self.d, issue, {'events': [follow.to_dict()], 'evidence': [], 'unknown_observations': []})
+
+    def test_usage_log_failure_does_not_crash_decision(self):
+        with patch('crewus.staff_agent.record_usage', side_effect=OSError('disk')), \
+                patch('crewus.decision._provider', return_value=(scripted_staff(staff_action()), 'scripted-real-path')):
+            r = decide(ctx(), prompt_version=PHASE2_VERSION)
+        self.assertEqual(r['usage_log_error'], 'OSError')

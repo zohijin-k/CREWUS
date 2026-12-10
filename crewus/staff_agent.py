@@ -290,4 +290,7 @@ def decide_staff(context: dict, *, mode: str = 'local', model: str | None = None
         out['elapsed_seconds'] = round(time.perf_counter() - start, 3)
         out['tool_calls'] = dict(reads)
         if model_instance is None:
-            record_usage(out, label=usage_label)
+            try:
+                record_usage(out, label=usage_label)
+            except (OSError, RuntimeError) as exc:  # metering must not turn a finished decision into a crash
+                out['usage_log_error'] = type(exc).__name__
