@@ -1,0 +1,17 @@
+test_actual_controlled_video_pipeline_wiring (test_workflow.WorkflowTests.test_actual_controlled_video_pipeline_wiring) ... ok
+test_concurrent_delivery_is_one_row (test_workflow.WorkflowTests.test_concurrent_delivery_is_one_row) ... ok
+test_correction_invalidates_old_approval (test_workflow.WorkflowTests.test_correction_invalidates_old_approval) ... ok
+test_end_to_end_delivery_ack_followup_restart (test_workflow.WorkflowTests.test_end_to_end_delivery_ack_followup_restart) ... ok
+test_fresh_login_revoke_persist_restart (test_workflow.WorkflowTests.test_fresh_login_revoke_persist_restart) ... ok
+test_identity_and_team_isolation_and_unapproved (test_workflow.WorkflowTests.test_identity_and_team_isolation_and_unapproved) ... ok
+test_invalid_evidence_stats_and_trace_record_no_mutation (test_workflow.WorkflowTests.test_invalid_evidence_stats_and_trace_record_no_mutation) ... ok
+test_missing_or_altered_evidence_and_hold (test_workflow.WorkflowTests.test_missing_or_altered_evidence_and_hold) ... ok
+test_production_rejects_test_double_and_wrong_sdk_scope (test_workflow.WorkflowTests.test_production_rejects_test_double_and_wrong_sdk_scope) ... ok
+test_profile_version_and_one_time_vs_persistent (test_workflow.WorkflowTests.test_profile_version_and_one_time_vs_persistent) ... ok
+test_provenance_independent_stats_and_duplicate (test_workflow.WorkflowTests.test_provenance_independent_stats_and_duplicate) ... ok
+test_revision_invalidates_approval_and_rejection_not_replayed (test_workflow.WorkflowTests.test_revision_invalidates_approval_and_rejection_not_replayed) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 3.589s
+
+OK

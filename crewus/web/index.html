@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)">
+<title>CREWUS | 팀 업무 공간</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/app.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header><a class="brand" href="/">CREWUS <small>Phase 1</small></a><div class="header-controls"><span id="identity"></span><button id="theme" type="button">화면 모드</button><button id="logout" hidden>로그아웃</button></div></header>
+<main>
+<section id="login" hidden><h1>팀 업무 공간</h1><p>로컬 기술 검증 환경입니다. 실제 선수나 경기 데이터가 아닙니다.</p><div id="roles"></div><p>역할은 서버의 데모 계정으로 전환되며, 실제 서비스 인증과 구분됩니다.</p></section>
+<section id="workspace" hidden>
+<div class="intro"><div><p class="eyebrow" id="role-label"></p><h1 id="title"></h1><p id="subtitle"></p></div><button id="refresh">새로고침</button></div>
+<div id="notice" role="status" aria-live="polite"></div>
+<nav id="navigation" aria-label="업무 탭"></nav>
+<div id="content" aria-live="polite"></div>
+</section>
+</main>
+<footer>CREWUS · 로컬 Phase 1 기술 검증 · 최종 디자인 미확정</footer>
+</body>
+</html>

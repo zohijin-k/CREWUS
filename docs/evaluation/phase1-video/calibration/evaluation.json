@@ -1,0 +1,81 @@
+{
+  "labels": 7,
+  "tp": 7,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "media_detection_delay_ms_p50": 200.0,
+  "media_detection_delay_ms_p95": 200.0,
+  "window_ms": 1500,
+  "matched_labels": [
+    {
+      "label": {
+        "timestamp_ms": 0,
+        "home": 0,
+        "away": 0
+      },
+      "event_id": "11380b5e3cc15f42aba98c3f93e46804f1e7689e5aef9e0512b053bc98f8462d",
+      "delay_ms": 200
+    },
+    {
+      "label": {
+        "timestamp_ms": 1800,
+        "home": 1,
+        "away": 0
+      },
+      "event_id": "0edbca3db005a71bb42a92755786f50daf50141bca0f856a9a5366b89873978b",
+      "delay_ms": 200
+    },
+    {
+      "label": {
+        "timestamp_ms": 3600,
+        "home": 1,
+        "away": 1
+      },
+      "event_id": "0d8d26d52cb0fc88ed95b9e3be6c5180cd3183f59ec4c0452ad307a74fb2a609",
+      "delay_ms": 200
+    },
+    {
+      "label": {
+        "timestamp_ms": 5400,
+        "home": 2,
+        "away": 1
+      },
+      "event_id": "f3d76efaa43795901e31bfdfd1567ece74919a9b5c9790bb71caaf60ec5a9224",
+      "delay_ms": 200
+    },
+    {
+      "label": {
+        "timestamp_ms": 7200,
+        "home": 3,
+        "away": 1
+      },
+      "event_id": "1adb8ddac5f501490859b6d3ae43c549052ba2bf188efa5d4ff5ffda8b9c2292",
+      "delay_ms": 200
+    },
+    {
+      "label": {
+        "timestamp_ms": 9000,
+        "home": 3,
+        "away": 2
+      },
+      "event_id": "ee129f18232f475622ebb96e9ec9b6e81b78dadd5f2d37a400982b6d0d6e3991",
+      "delay_ms": 200
+    },
+    {
+      "label": {
+        "timestamp_ms": 10800,
+        "home": 4,
+        "away": 2
+      },
+      "event_id": "08222a723b524e3b576b778acf6069032d821fe060fc23f575de0f354167f739",
+      "delay_ms": 200
+    }
+  ],
+  "unmatched_labels": [],
+  "false_positive_events": [],
+  "unknown_reason_counts": {},
+  "note": "Media offset latency; independent of true live wall-clock delay. Label count includes baseline if supplied.",
+  "input_kind": "controlled_video"
+}

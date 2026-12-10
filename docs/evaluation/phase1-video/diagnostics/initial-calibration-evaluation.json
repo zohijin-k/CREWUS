@@ -1,0 +1,55 @@
+{
+  "labels": 7,
+  "tp": 0,
+  "fp": 0,
+  "fn": 7,
+  "precision": null,
+  "recall": 0.0,
+  "media_detection_delay_ms_p50": null,
+  "media_detection_delay_ms_p95": null,
+  "window_ms": 1500,
+  "matched_labels": [],
+  "unmatched_labels": [
+    {
+      "timestamp_ms": 0,
+      "home": 0,
+      "away": 0
+    },
+    {
+      "timestamp_ms": 1800,
+      "home": 1,
+      "away": 0
+    },
+    {
+      "timestamp_ms": 3600,
+      "home": 1,
+      "away": 1
+    },
+    {
+      "timestamp_ms": 5400,
+      "home": 2,
+      "away": 1
+    },
+    {
+      "timestamp_ms": 7200,
+      "home": 3,
+      "away": 1
+    },
+    {
+      "timestamp_ms": 9000,
+      "home": 3,
+      "away": 2
+    },
+    {
+      "timestamp_ms": 10800,
+      "home": 4,
+      "away": 2
+    }
+  ],
+  "false_positive_events": [],
+  "unknown_reason_counts": {
+    "home:low_confidence": 63
+  },
+  "note": "Media offset latency; independent of true live wall-clock delay. Label count includes baseline if supplied.",
+  "input_kind": "controlled_video"
+}

@@ -1,0 +1,21 @@
+test_occluded_roi_is_unknown (test_vision_phase1.OfflineOCR.test_occluded_roi_is_unknown) ... ok
+test_replay_holdout_clips_and_schema (test_vision_phase1.OfflineOCR.test_replay_holdout_clips_and_schema) ... ok
+test_camera_guard (test_vision_phase1.VisionContracts.test_camera_guard) ... ok
+test_denied_camera_does_not_open_device (test_vision_phase1.VisionContracts.test_denied_camera_does_not_open_device) ... usage: python -m unittest [-h] (--calibration | --holdout | --replay REPLAY |
+                          --controlled-replay CONTROLLED_REPLAY |
+                          --camera CAMERA | --camera-status) [--out OUT]
+                          [--home-roi HOME_ROI] [--away-roi AWAY_ROI]
+                          [--labels LABELS] [--ocr {tesseract,native}]
+                          [--sample-ms SAMPLE_MS] [--team-id TEAM_ID]
+                          [--match-id MATCH_ID] [--seconds SECONDS]
+                          [--consent]
+python -m unittest: error: camera access unavailable; grant app permission in System Settings > Privacy & Security > Camera
+ok
+test_one_to_one_labels (test_vision_phase1.VisionContracts.test_one_to_one_labels) ... ok
+test_roi_validation (test_vision_phase1.VisionContracts.test_roi_validation) ... ok
+test_weak_ambiguous_and_text_candidates (test_vision_phase1.VisionContracts.test_weak_ambiguous_and_text_candidates) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 11.328s
+
+OK

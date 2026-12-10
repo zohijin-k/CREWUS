@@ -1,0 +1,147 @@
+{
+  "labels": 25,
+  "tp": 0,
+  "fp": 0,
+  "fn": 25,
+  "precision": null,
+  "recall": 0.0,
+  "media_detection_delay_ms_p50": null,
+  "media_detection_delay_ms_p95": null,
+  "window_ms": 1500,
+  "matched_labels": [],
+  "unmatched_labels": [
+    {
+      "timestamp_ms": 0,
+      "home": 0,
+      "away": 0
+    },
+    {
+      "timestamp_ms": 1800,
+      "home": 1,
+      "away": 0
+    },
+    {
+      "timestamp_ms": 3600,
+      "home": 1,
+      "away": 1
+    },
+    {
+      "timestamp_ms": 5400,
+      "home": 2,
+      "away": 1
+    },
+    {
+      "timestamp_ms": 7200,
+      "home": 3,
+      "away": 1
+    },
+    {
+      "timestamp_ms": 9000,
+      "home": 3,
+      "away": 2
+    },
+    {
+      "timestamp_ms": 10800,
+      "home": 4,
+      "away": 2
+    },
+    {
+      "timestamp_ms": 12600,
+      "home": 4,
+      "away": 3
+    },
+    {
+      "timestamp_ms": 14400,
+      "home": 5,
+      "away": 3
+    },
+    {
+      "timestamp_ms": 16200,
+      "home": 6,
+      "away": 3
+    },
+    {
+      "timestamp_ms": 18000,
+      "home": 6,
+      "away": 4
+    },
+    {
+      "timestamp_ms": 19800,
+      "home": 7,
+      "away": 4
+    },
+    {
+      "timestamp_ms": 21600,
+      "home": 7,
+      "away": 5
+    },
+    {
+      "timestamp_ms": 23400,
+      "home": 8,
+      "away": 5
+    },
+    {
+      "timestamp_ms": 25200,
+      "home": 9,
+      "away": 5
+    },
+    {
+      "timestamp_ms": 27000,
+      "home": 9,
+      "away": 6
+    },
+    {
+      "timestamp_ms": 28800,
+      "home": 10,
+      "away": 6
+    },
+    {
+      "timestamp_ms": 30600,
+      "home": 10,
+      "away": 7
+    },
+    {
+      "timestamp_ms": 32400,
+      "home": 11,
+      "away": 7
+    },
+    {
+      "timestamp_ms": 34200,
+      "home": 12,
+      "away": 7
+    },
+    {
+      "timestamp_ms": 36000,
+      "home": 12,
+      "away": 8
+    },
+    {
+      "timestamp_ms": 37800,
+      "home": 13,
+      "away": 8
+    },
+    {
+      "timestamp_ms": 39600,
+      "home": 13,
+      "away": 9
+    },
+    {
+      "timestamp_ms": 41400,
+      "home": 14,
+      "away": 9
+    },
+    {
+      "timestamp_ms": 43200,
+      "home": 15,
+      "away": 9
+    }
+  ],
+  "false_positive_events": [],
+  "unknown_reason_counts": {
+    "home:low_confidence": 173,
+    "home:low_contrast_or_occlusion": 6,
+    "home:non_numeric_or_unbounded": 46
+  },
+  "note": "Media offset latency; independent of true live wall-clock delay. Label count includes baseline if supplied.",
+  "input_kind": "controlled_video"
+}

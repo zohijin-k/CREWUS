@@ -1,0 +1,119 @@
+"""HTTP integration tests, explicitly test-double decision (not agent-quality evidence)."""
+import http.client
+import json
+import tempfile
+import threading
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from crewus.server import Application, build_server
+
+
+def test_double(context, **kwargs):
+    eid = context["evidence"][-1]["evidence_id"]
+    analytics = context["analytics"]
+    focus = context.get("coach_profile", {}).get("focus", "")
+    return {
+        "context_hash": context["context_hash"], "decision": "action",
+        "reason": "WIRING TEST ONLY: score evidence cannot establish technique.",
+        "draft": "WIRING TEST ONLY: review additional footage for coach focus.",
+        "evidence_refs": [eid], "stats_refs": [],
+        "coach_focus": focus, "trace": [{"tool": "get_review_context", "result": "test-double"}],
+        "validation_errors": [], "model": "HTTP-test-double",
+        "raw_decision": {"decision": "action"}, "model_status": "wiring_only",
+        "resolved_statistics": {}, "elapsed_seconds": 0.0
+    }
+
+
+class HTTPIntegration(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.base = Path(self.tmp.name)
+        app = Application(self.base/"db.sqlite", self.base/"work", mode="local", model=None, demo=True, allow_test_decisions=True)
+        self.server = build_server(app, 0)
+        self.port = self.server.server_port
+        self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
+        self.thread.start()
+
+    def tearDown(self):
+        self.server.shutdown()
+        self.server.server_close()
+        self.thread.join(timeout=5)
+        self.tmp.cleanup()
+
+    def request(self, path, body=None, cookie=None, origin=None, raw=False):
+        conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=30)
+        headers = {}
+        if cookie:
+            headers["Cookie"] = cookie
+        if origin:
+            headers["Origin"] = origin
+        if body is not None:
+            headers["Content-Type"] = "application/json"
+        conn.request("GET" if body is None else "POST", path, None if body is None else json.dumps(body), headers)
+        res = conn.getresponse()
+        data = res.read()
+        cookie_out = res.getheader("Set-Cookie")
+        conn.close()
+        return res.status, data if raw else json.loads(data), cookie_out
+
+    def login(self, role):
+        status, data, cookie = self.request("/api/demo-login", {"role": role})
+        self.assertEqual(status, 200, data)
+        return cookie.split(";")[0]
+
+    def test_auth_shell_and_team_isolation(self):
+        status, shell, _ = self.request("/", raw=True)
+        self.assertEqual(status, 200)
+        self.assertIn(b"CREWUS", shell)
+        self.assertEqual(self.request("/api/issues")[0], 401)
+        self.assertEqual(self.request("/api/demo-login", {"role":"director"}, origin="https://other.invalid")[0],403)
+        d = self.login("director")
+        other = self.login("other_director")
+        p = self.login("player")
+        self.assertEqual(self.request("/api/me", cookie=d)[1]["team_id"], "demo-team")
+        self.assertEqual(self.request("/api/me", cookie=other)[1]["team_id"], "other-team")
+        self.assertEqual(self.request("/api/replay", {}, cookie=p)[0],403)
+        self.assertEqual(self.request("/api/inbox", cookie=p)[1],[])
+        self.assertEqual(self.request("/api/logout",{},cookie=p)[0],200)
+        self.assertEqual(self.request("/api/me",cookie=p)[0],401)
+
+    @patch("crewus.decision.decide", side_effect=test_double)
+    def test_replay_issue_proposal_approval_delivery(self, mocked):
+        d = self.login("director")
+        p = self.login("player")
+        p2 = self.login("player2")
+        other = self.login("other_director")
+        status, data, _ = self.request("/api/replay", {}, cookie=d)
+        self.assertEqual(status,200,data)
+        self.assertEqual(mocked.call_count,1)
+        issue_id = data["issue_id"]
+        status, proposals, _ = self.request("/api/proposals", cookie=d)
+        self.assertEqual(status,200,proposals)
+        self.assertEqual(len(proposals),1)
+        guarded=self.request("/api/decide",{"issue_id":issue_id},cookie=d)
+        self.assertEqual(guarded[1]["status"],"guarded_no_execution")
+        self.assertEqual(mocked.call_count,1)
+        proposal=proposals[0]
+        payload=proposal["payload"]
+        eid=payload["evidence_refs"][0]
+        base={k:proposal[k] for k in ("proposal_id","version","payload_hash")}
+        self.assertNotEqual(self.request("/api/evidence/"+eid,cookie=p,raw=True)[0],200)
+        self.assertNotEqual(self.request("/api/issues/"+issue_id,cookie=other)[0],200)
+        self.assertNotEqual(self.request("/api/deliver",base,cookie=d)[0],200)
+        self.assertNotEqual(self.request("/api/review",dict(base,decision="approved"),cookie=p)[0],200)
+        self.assertEqual(self.request("/api/review",dict(base,decision="approved"),cookie=d)[0],200)
+        self.assertEqual(self.request("/api/deliver",base,cookie=d)[0],200)
+        self.assertEqual(self.request("/api/deliver",base,cookie=d)[0],200)
+        status, inbox,_=self.request("/api/inbox",cookie=p)
+        self.assertEqual(status,200,inbox)
+        self.assertEqual(len(inbox),1)
+        self.assertEqual(self.request("/api/inbox",cookie=p2)[1],[])
+        self.assertEqual(self.request("/api/evidence/"+eid,cookie=p,raw=True)[0],200)
+        self.assertNotEqual(self.request("/api/evidence/"+eid,cookie=p2,raw=True)[0],200)
+        self.assertEqual(self.request("/api/ack",{"proposal_id":base["proposal_id"],"version":base["version"],"response":"확인"},cookie=p)[0],200)
+        self.assertEqual(self.request("/api/followup-replay",{"issue_id":issue_id},cookie=d)[0],200)
+        self.assertEqual(self.request("/api/followup",{"issue_id":issue_id,"outcome":"insufficient_evidence","notes":"실제 개선은 미확인"},cookie=d)[0],200)
+        self.assertEqual(self.request("/api/replay",{},cookie=d)[0],200)
+        self.assertEqual(mocked.call_count,1)

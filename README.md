@@ -1,4 +1,54 @@
-# CREWUS (크루스) — Phase 0
+# CREWUS (크루스) — Phase 1
+
+CREW + US. 감독의 전문 업무를 관찰에서 승인·전달·후속 확인까지 연결하는 Personal AI Staff. 로고·브랜드 포인트 컬러 및 최종 IA는 미확정.
+
+**유료 API 결제 보류. 로컬 우선, 무료 API opt-in만.** [무료 모델 전략](docs/free-model-strategy.md) · [Phase 1 계획](docs/phase1-plan.md) · [Phase 1 보고서](docs/phase1-report.md) · [Workflow ADR](docs/adr/0002-phase1-workflow.md) · [Phase 0 보고서](docs/phase0-report.md).
+
+## Phase 1 로컬 앱
+
+검증한 환경: macOS ARM64 / Python 3.14.6. 프로젝트 내 가상환경과 모델 디렉터리를 사용한다.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.lock
+.venv/bin/python -m pip check
+```
+
+[오프라인 OCR 설정](docs/evaluation/phase1-video/README.md)의 공식 Tesseract 영문 가중치(SHA256 검증)를 `.models/tesseract`에 준비. Ollama 모델 파일도 프로젝트 안에만 보관한다. 아래 명령은 로컬 가중치를 내려받으며 API 결제 없이 실행한다.
+
+```sh
+# Terminal 1 — 별도 loopback model server
+OLLAMA_HOST=127.0.0.1:11435 OLLAMA_MODELS="$PWD/.models" ollama serve
+# Terminal 2 — 모델 다운로드 및 앱 시작
+OLLAMA_HOST=127.0.0.1:11435 ollama pull qwen3:4b
+.venv/bin/python -m crewus.server --demo --mode local --model qwen3:4b
+```
+
+브라우저에서 http://127.0.0.1:8787 접속. 감독 데모 → 통제 영상 재생 및 Agent 판단 → 검토 및 승인 → 수정/승인 → 별도 전달 → 로그아웃 및 선수 데모 → 수신/응답 → 감독 후속 관찰. 검증에 실패한 모델은 초안을 만들지 않으며 사유/도구 결과를 기록한다. 데모 로그인은 명시적 `--demo`로만, loopback 한정. 실제 인증 서비스, 외부 메시징 및 실제 선수 데이터 운영 아님. PWA shell만 캐시하고 API/영상 캐시 금지.
+
+- 역할별 수신함, 기존 이슈, 승인·거절, 승인 버전/hash, 중복 전달 차단, 후속 관찰 및 감독 명시 선호를 SQLite에 보존.
+- 서버 재시작으로 DB 유지. `--db artifacts/phase1.sqlite` 및 `--work-dir artifacts/phase1-work`가 기본값. 두 위치를 함께 보존해야 근거 클립이 유지됨.
+- 영상의 `replay/synthetic/controlled_video` 표시는 실제 경기 인식을 뜻하지 않음. 카메라 권한 미해결. 사용자 권리 확인 후 [영상 CLI](docs/evaluation/phase1-video/README.md).
+- `--pipeline` CLI는 생성된 실제 OCR 파이프라인+동일 경로의 clip을 DB에 ingest한다: `.venv/bin/python -m scripts.phase1_run --pipeline artifacts/run-phase1-video-final/pipeline.json --mode local`.
+
+### 무료 모델 평가 및 교체
+
+```sh
+.venv/bin/python -m scripts.phase1_eval --mode local --model qwen3:4b --set all --out artifacts/phase1-qwen3-repro
+.venv/bin/python -m unittest discover -s tests -v
+node --check crewus/web/app.js
+```
+
+HTTP 통합 테스트는 localhost bind 권한 필요. 실제 모델의 별도 수직슬라이스 테스트는 `.venv/bin/python -m scripts.phase1_e2e --model qwen3:4b --out artifacts/phase1-e2e-repro`. 이는 모델을 모킹하지 않으며, 합성 계정의 명시적인 감독 검토를 테스트 동작으로 실행한다.
+
+동일 provider interface에서 `--mode gemini` 또는 `--mode groq`로 교체 가능. 사용자 선택은 현재 **로컬 우선**. Free 프로젝트/조직이 실제로 결제 미연결인지 확인한 후에만 `.env.example` 참고하여 `.env`에 키/모델과 `CREWUS_FREE_PROVIDER_CONFIRMED`를 설정; 키는 채팅·Git·프런트에 제공 금지. `local / gemini / groq` 외의 legacy paid cloud 경로 차단, 한도 초과/실패 시 paid/remote 자동 failover 금지. Free 티어에도 실제 선수 데이터 전송 금지.
+
+`.env` 파일을 shell-source하지 않는다. 서버는 승인된 변수만 안전하게 읽는다. CLI benchmark는 키 없는 로컬 실행이 기본이며 원격 실행 전 쉘 환경에 직접 설정이 필요하다. 외부 LangSmith tracing 비활성화. 실제 실행 결과 파일은 `docs/evaluation/phase1-*`, 원시 재생 파일은 로컬 `artifacts/`.
+
+---
+
+## Phase 0 원본 재현 (기존 기록 보존)
+
 
 CREW + US. 팀과 함께 일하고 성장하는 AI 전문 스태프. 제품명만 확정, 디자인 미정.
 
@@ -35,7 +85,7 @@ OLLAMA_HOST=127.0.0.1:11435 ollama pull qwen2.5:1.5b
 .venv/bin/python -m crewus.agent --mode local --out artifacts/run-local
 .venv/bin/python -m crewus.agent --mode local --compact --out artifacts/run-local-compact-v2
 ```
-Cloud는 선택. API 키/모델은 `.env.example`을 참고하여 로컬 셸 환경에만 설정한다. `.env`는 자동 로딩하지 않으며 키를 문서·프런트·로그에 기록하지 않는다. 키 입력은 예를 들어 zsh에서 공백 없이 `read -s 'OPENAI_API_KEY?API key: '` (화면에 표시되지 않음), `export OPENAI_API_KEY`, `export CREWUS_MODEL='사용 권한이 있는 tool-calling 모델 ID'`. `python -m crewus.agent --mode cloud --out artifacts/run-cloud`는 미설정 시 exit 2 및 blocked 기록. 검증 입력은 합성만.
+Phase 1의 사용자 결정에 따라 이 과거 Cloud(OpenAI) 경로는 현재 실행하지 않는다. Phase 0 원본 재현 설명에서 Cloud는 선택이었다. API 키/모델은 `.env.example`을 참고하여 로컬 셸 환경에만 설정한다. `.env`는 자동 로딩하지 않으며 키를 문서·프런트·로그에 기록하지 않는다. 키 입력은 예를 들어 zsh에서 공백 없이 `read -s 'OPENAI_API_KEY?API key: '` (화면에 표시되지 않음), `export OPENAI_API_KEY`, `export CREWUS_MODEL='사용 권한이 있는 tool-calling 모델 ID'`. `python -m crewus.agent --mode cloud --out artifacts/run-cloud`는 미설정 시 exit 2 및 blocked 기록. 검증 입력은 합성만.
 
 ## 결과 위치
 - `artifacts/run-video`: 이벤트/분석/근거 ID/클립/정답 비교

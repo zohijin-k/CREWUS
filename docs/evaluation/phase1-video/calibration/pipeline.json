@@ -1,0 +1,223 @@
+{
+  "metrics": {
+    "frames": 126,
+    "unknown_frames": 0,
+    "declared_fps": 10.0,
+    "elapsed_seconds": 0.30925091699464247,
+    "offline_frames_per_second": 407.4361402853426,
+    "recognition_ms_p50": 2.671916998224333,
+    "recognition_ms_p95": 3.877671089139767,
+    "source_kind": "replay",
+    "content_kind": "synthetic",
+    "input_kind": "controlled_video",
+    "ocr_engine": "tesseract_lstm",
+    "sample_interval_ms": 200,
+    "sampled_frames": 63,
+    "sampled_unknown_frames": 0,
+    "event_frame_processing_ms_p50": 6.830208003520966,
+    "event_frame_processing_ms_p95": 7.758112289593555,
+    "live_wall_clock_delay_measured": false,
+    "timestamp_basis": "constant_fps_media_offset",
+    "confidence_interpretation": "Tesseract text confidence / 100; not validated probability",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "roi_confirmed_manually": true,
+    "capture_rights_confirmed_by_operator": null
+  },
+  "events": [
+    {
+      "team_id": "demo-team",
+      "match_id": "demo-match",
+      "source_id": "086dfbac63f6f80ff0bdba22610b201e5838a5cf1b4e056b7201b1ffcc8bd822",
+      "source_kind": "replay",
+      "content_kind": "synthetic",
+      "timestamp_ms": 200,
+      "home": 0,
+      "away": 0,
+      "confidence": 0.95,
+      "evidence_id": "5f3e0e9d226ff17cfc4b9c7bf520d70f1169da2feea0dce2d26487b109bc1f69",
+      "observation_type": "score_change",
+      "event_id": "11380b5e3cc15f42aba98c3f93e46804f1e7689e5aef9e0512b053bc98f8462d"
+    },
+    {
+      "team_id": "demo-team",
+      "match_id": "demo-match",
+      "source_id": "086dfbac63f6f80ff0bdba22610b201e5838a5cf1b4e056b7201b1ffcc8bd822",
+      "source_kind": "replay",
+      "content_kind": "synthetic",
+      "timestamp_ms": 2000,
+      "home": 1,
+      "away": 0,
+      "confidence": 0.95,
+      "evidence_id": "dcabd78e3e1c009eae1ee3cfcce2d196e992e5c2d05dd504cbc86915b6fd5dfd",
+      "observation_type": "score_change",
+      "event_id": "0edbca3db005a71bb42a92755786f50daf50141bca0f856a9a5366b89873978b"
+    },
+    {
+      "team_id": "demo-team",
+      "match_id": "demo-match",
+      "source_id": "086dfbac63f6f80ff0bdba22610b201e5838a5cf1b4e056b7201b1ffcc8bd822",
+      "source_kind": "replay",
+      "content_kind": "synthetic",
+      "timestamp_ms": 3800,
+      "home": 1,
+      "away": 1,
+      "confidence": 0.96,
+      "evidence_id": "c28f5114c2261cad4f7ad448556ee3005a7e9ddc28c152a0427946f36f4d340e",
+      "observation_type": "score_change",
+      "event_id": "0d8d26d52cb0fc88ed95b9e3be6c5180cd3183f59ec4c0452ad307a74fb2a609"
+    },
+    {
+      "team_id": "demo-team",
+      "match_id": "demo-match",
+      "source_id": "086dfbac63f6f80ff0bdba22610b201e5838a5cf1b4e056b7201b1ffcc8bd822",
+      "source_kind": "replay",
+      "content_kind": "synthetic",
+      "timestamp_ms": 5600,
+      "home": 2,
+      "away": 1,
+      "confidence": 0.96,
+      "evidence_id": "dd6a0a744243d73d71b16893e633998e156637ed8b25901ec3ac22dd60b09b67",
+      "observation_type": "score_change",
+      "event_id": "f3d76efaa43795901e31bfdfd1567ece74919a9b5c9790bb71caaf60ec5a9224"
+    },
+    {
+      "team_id": "demo-team",
+      "match_id": "demo-match",
+      "source_id": "086dfbac63f6f80ff0bdba22610b201e5838a5cf1b4e056b7201b1ffcc8bd822",
+      "source_kind": "replay",
+      "content_kind": "synthetic",
+      "timestamp_ms": 7400,
+      "home": 3,
+      "away": 1,
+      "confidence": 0.96,
+      "evidence_id": "62808eb3f1d4f80afbbd811e53afaaecd0a57e3279ce7fc16ec03b24a9679bcc",
+      "observation_type": "score_change",
+      "event_id": "1adb8ddac5f501490859b6d3ae43c549052ba2bf188efa5d4ff5ffda8b9c2292"
+    },
+    {
+      "team_id": "demo-team",
+      "match_id": "demo-match",
+      "source_id": "086dfbac63f6f80ff0bdba22610b201e5838a5cf1b4e056b7201b1ffcc8bd822",
+      "source_kind": "replay",
+      "content_kind": "synthetic",
+      "timestamp_ms": 9200,
+      "home": 3,
+      "away": 2,
+      "confidence": 0.96,
+      "evidence_id": "d0eacfdad2e22a4969c3f855725646043b4b671901a245d8f02a140ce6e4b60d",
+      "observation_type": "score_change",
+      "event_id": "ee129f18232f475622ebb96e9ec9b6e81b78dadd5f2d37a400982b6d0d6e3991"
+    },
+    {
+      "team_id": "demo-team",
+      "match_id": "demo-match",
+      "source_id": "086dfbac63f6f80ff0bdba22610b201e5838a5cf1b4e056b7201b1ffcc8bd822",
+      "source_kind": "replay",
+      "content_kind": "synthetic",
+      "timestamp_ms": 11000,
+      "home": 4,
+      "away": 2,
+      "confidence": 0.96,
+      "evidence_id": "3dceab15e8cbb936d2db97c85a31855e47b8d9e0aaa0cf5d874362d5c5515150",
+      "observation_type": "score_change",
+      "event_id": "08222a723b524e3b576b778acf6069032d821fe060fc23f575de0f354167f739"
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "5f3e0e9d226ff17cfc4b9c7bf520d70f1169da2feea0dce2d26487b109bc1f69",
+      "file": "clips/5f3e0e9d226ff17c.mp4",
+      "first_ms": 0,
+      "last_ms": 700,
+      "frames": 8,
+      "sha256": "a5a16c609a1e20b48b893c44423875d4829ad1b10a2e8971392a9be284e845ca",
+      "decoded_frames": 8
+    },
+    {
+      "evidence_id": "dcabd78e3e1c009eae1ee3cfcce2d196e992e5c2d05dd504cbc86915b6fd5dfd",
+      "file": "clips/dcabd78e3e1c009e.mp4",
+      "first_ms": 1300,
+      "last_ms": 2500,
+      "frames": 13,
+      "sha256": "27a90a3d02e89108dc241870e4eafffeca2198320a0cbe4805590c75888b313b",
+      "decoded_frames": 13
+    },
+    {
+      "evidence_id": "c28f5114c2261cad4f7ad448556ee3005a7e9ddc28c152a0427946f36f4d340e",
+      "file": "clips/c28f5114c2261cad.mp4",
+      "first_ms": 3100,
+      "last_ms": 4300,
+      "frames": 13,
+      "sha256": "d66a23e7ec59e467abb7c6d7aa351ef37906bc218c42716893fad788829cb3cd",
+      "decoded_frames": 13
+    },
+    {
+      "evidence_id": "dd6a0a744243d73d71b16893e633998e156637ed8b25901ec3ac22dd60b09b67",
+      "file": "clips/dd6a0a744243d73d.mp4",
+      "first_ms": 4900,
+      "last_ms": 6100,
+      "frames": 13,
+      "sha256": "6d109e70e4ab8e0acd04760af86daa27265b51c9b1a8eda1935166c55a8eafc5",
+      "decoded_frames": 13
+    },
+    {
+      "evidence_id": "62808eb3f1d4f80afbbd811e53afaaecd0a57e3279ce7fc16ec03b24a9679bcc",
+      "file": "clips/62808eb3f1d4f80a.mp4",
+      "first_ms": 6700,
+      "last_ms": 7900,
+      "frames": 13,
+      "sha256": "d55c6738f8c8b92a1dfd14f013e9f014ffe35282af08568536cfdc3c351b5842",
+      "decoded_frames": 13
+    },
+    {
+      "evidence_id": "d0eacfdad2e22a4969c3f855725646043b4b671901a245d8f02a140ce6e4b60d",
+      "file": "clips/d0eacfdad2e22a49.mp4",
+      "first_ms": 8500,
+      "last_ms": 9700,
+      "frames": 13,
+      "sha256": "3f6b02e8d5f813ff0257b48cb15ef0233ec8a01cf1b677e20fb0aebccc4ae749",
+      "decoded_frames": 13
+    },
+    {
+      "evidence_id": "3dceab15e8cbb936d2db97c85a31855e47b8d9e0aaa0cf5d874362d5c5515150",
+      "file": "clips/3dceab15e8cbb936.mp4",
+      "first_ms": 10300,
+      "last_ms": 11500,
+      "frames": 13,
+      "sha256": "857394f278c3dbe6c12984adf9071da836f1d632ade7bd5d4cdb2c637614c1ea",
+      "decoded_frames": 13
+    }
+  ],
+  "unknown_observations": [],
+  "analytics": {
+    "observations": 7,
+    "last_display_score": [
+      4,
+      2
+    ],
+    "observed_single_point_transitions": {
+      "home": 4,
+      "away": 2,
+      "denominator": 6
+    },
+    "unknown_or_discontinuous_transitions": 0,
+    "set": null,
+    "rotation": null,
+    "player": null,
+    "rally_count": null,
+    "warnings": [
+      "Display score only, not official rally or set statistics.",
+      "Small sample."
+    ],
+    "evidence_refs": [
+      "5f3e0e9d226ff17cfc4b9c7bf520d70f1169da2feea0dce2d26487b109bc1f69",
+      "dcabd78e3e1c009eae1ee3cfcce2d196e992e5c2d05dd504cbc86915b6fd5dfd",
+      "c28f5114c2261cad4f7ad448556ee3005a7e9ddc28c152a0427946f36f4d340e",
+      "dd6a0a744243d73d71b16893e633998e156637ed8b25901ec3ac22dd60b09b67",
+      "62808eb3f1d4f80afbbd811e53afaaecd0a57e3279ce7fc16ec03b24a9679bcc",
+      "d0eacfdad2e22a4969c3f855725646043b4b671901a245d8f02a140ce6e4b60d",
+      "3dceab15e8cbb936d2db97c85a31855e47b8d9e0aaa0cf5d874362d5c5515150"
+    ],
+    "gap_refs": []
+  }
+}

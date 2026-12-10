@@ -1,0 +1,38 @@
+{
+  "frames": 450,
+  "unknown_frames": 51,
+  "declared_fps": 10.0,
+  "elapsed_seconds": 4.902487499988638,
+  "offline_frames_per_second": 91.79013714997599,
+  "recognition_ms_p50": 10.040124994702637,
+  "recognition_ms_p95": 44.569066981784864,
+  "source_kind": "replay",
+  "content_kind": "synthetic",
+  "input_kind": "controlled_video",
+  "ocr_engine": "tesseract_lstm",
+  "sample_interval_ms": 200,
+  "sampled_frames": 225,
+  "sampled_unknown_frames": 51,
+  "event_frame_processing_ms_p50": 25.750562504981644,
+  "event_frame_processing_ms_p95": 67.35216104716528,
+  "live_wall_clock_delay_measured": false,
+  "timestamp_basis": "constant_fps_media_offset",
+  "confidence_interpretation": "Tesseract text confidence / 100; not validated probability",
+  "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+  "roi_confirmed_manually": true,
+  "score_rois": [
+    {
+      "x": 0.145,
+      "y": 0.075,
+      "width": 0.22,
+      "height": 0.216
+    },
+    {
+      "x": 0.635,
+      "y": 0.075,
+      "width": 0.22,
+      "height": 0.216
+    }
+  ],
+  "capture_rights_confirmed_by_operator": null
+}

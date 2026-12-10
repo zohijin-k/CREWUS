@@ -1,0 +1,227 @@
+{
+  "labels": 25,
+  "tp": 20,
+  "fp": 0,
+  "fn": 5,
+  "precision": 1.0,
+  "recall": 0.8,
+  "media_detection_delay_ms_p50": 200.0,
+  "media_detection_delay_ms_p95": 600.0,
+  "window_ms": 1500,
+  "matched_labels": [
+    {
+      "label": {
+        "timestamp_ms": 5400,
+        "home": 1,
+        "away": 2
+      },
+      "event_id": "6335589a85f4d58e3e2e3f3ed3a41973864de586378ebeedc62ba845bbccd224",
+      "delay_ms": 200
+    },
+    {
+      "label": {
+        "timestamp_ms": 7200,
+        "home": 2,
+        "away": 2
+      },
+      "event_id": "72cc52cf3f68346d32f92a3d30140bd351459d57e7e6b17b76b1bd5ae96a9df4",
+      "delay_ms": 200
+    },
+    {
+      "label": {
+        "timestamp_ms": 9000,
+        "home": 2,
+        "away": 3
+      },
+      "event_id": "1a95b128bce6d27b78ddabd294be6439f37190cb235adc3dcffe22f0143b1401",
+      "delay_ms": 200
+    },
+    {
+      "label": {
+        "timestamp_ms": 10800,
+        "home": 3,
+        "away": 3
+      },
+      "event_id": "b879e81d3ffc661e841cb0c0ce1475159249c48b1b84d4b07b1b8b7ebd0cdf58",
+      "delay_ms": 600
+    },
+    {
+      "label": {
+        "timestamp_ms": 16200,
+        "home": 4,
+        "away": 5
+      },
+      "event_id": "5e59eba7ce6248143abc1f36c6d38bdfe3793d95829fe259fa18970b22e54cb7",
+      "delay_ms": 200
+    },
+    {
+      "label": {
+        "timestamp_ms": 18000,
+        "home": 5,
+        "away": 5
+      },
+      "event_id": "dba0c979761fa1c064003fe5880815d4c827f6467785445adc30e5e33ccf5e23",
+      "delay_ms": 200
+    },
+    {
+      "label": {
+        "timestamp_ms": 19800,
+        "home": 6,
+        "away": 5
+      },
+      "event_id": "2b352063e741c5e2f745074d3abe36c7118481af472991cd67c3343ce63392ba",
+      "delay_ms": 200
+    },
+    {
+      "label": {
+        "timestamp_ms": 21600,
+        "home": 6,
+        "away": 6
+      },
+      "event_id": "5ae795eecbc524ee6c2f45a0dbbd51d90bace6a6509b3050e8a9f82905d251f9",
+      "delay_ms": 200
+    },
+    {
+      "label": {
+        "timestamp_ms": 23400,
+        "home": 7,
+        "away": 6
+      },
+      "event_id": "7b95043df64ed30359f942d588468c8685ae1f5754a600a2f4889b02c5e98bc4",
+      "delay_ms": 200
+    },
+    {
+      "label": {
+        "timestamp_ms": 25200,
+        "home": 8,
+        "away": 6
+      },
+      "event_id": "50c6aede2a53d2e199ff81f36696c5f783dd3ca5fb5068423547905579563a06",
+      "delay_ms": 600
+    },
+    {
+      "label": {
+        "timestamp_ms": 27000,
+        "home": 8,
+        "away": 7
+      },
+      "event_id": "602c927a5966f2415c664f3465bdf750ea75b48c1903d1baea8192c0ae316f59",
+      "delay_ms": 200
+    },
+    {
+      "label": {
+        "timestamp_ms": 28800,
+        "home": 8,
+        "away": 8
+      },
+      "event_id": "6b3e84f1e7b8b29507c0fe2f269f8eaa58b67373bda23a1c0a5555ec06717002",
+      "delay_ms": 200
+    },
+    {
+      "label": {
+        "timestamp_ms": 30600,
+        "home": 9,
+        "away": 8
+      },
+      "event_id": "a1684e4c72608348cd0c199f6eca1a99a6bc7db3bf80cd9901785b6bccd12e58",
+      "delay_ms": 200
+    },
+    {
+      "label": {
+        "timestamp_ms": 32400,
+        "home": 10,
+        "away": 8
+      },
+      "event_id": "9070b6b4d8b2282001d2d4786a98c140f1106be8ab3afb611c528ba8a8870472",
+      "delay_ms": 200
+    },
+    {
+      "label": {
+        "timestamp_ms": 34200,
+        "home": 10,
+        "away": 9
+      },
+      "event_id": "7ad10504eb3b4736f60921b211eb3be5e4a2170d65e948576d0c2763de305f91",
+      "delay_ms": 200
+    },
+    {
+      "label": {
+        "timestamp_ms": 36000,
+        "home": 11,
+        "away": 9
+      },
+      "event_id": "7a426fa9689fe27ff62e1442074b473c30e055269dbad16e3f445292cb5619cc",
+      "delay_ms": 200
+    },
+    {
+      "label": {
+        "timestamp_ms": 37800,
+        "home": 12,
+        "away": 9
+      },
+      "event_id": "f725f71e5322a3b753164faa3d85d27a8322591603aa63c5fd043e2a7992d368",
+      "delay_ms": 200
+    },
+    {
+      "label": {
+        "timestamp_ms": 39600,
+        "home": 12,
+        "away": 10
+      },
+      "event_id": "1f2b8d69676e5dcc1f47079d12e3a0b8ada164572d6a8d36a426972b76dc4d71",
+      "delay_ms": 600
+    },
+    {
+      "label": {
+        "timestamp_ms": 41400,
+        "home": 12,
+        "away": 11
+      },
+      "event_id": "c95d0fc66f43683d3b0559fa890dbb568b05cb20cc11f7b7e52381f9c48484b4",
+      "delay_ms": 200
+    },
+    {
+      "label": {
+        "timestamp_ms": 43200,
+        "home": 13,
+        "away": 11
+      },
+      "event_id": "5822857e6567fc20878ddf6b0929895e4190b31d65f48112422fcd326e8a6dab",
+      "delay_ms": 200
+    }
+  ],
+  "unmatched_labels": [
+    {
+      "timestamp_ms": 0,
+      "home": 0,
+      "away": 0
+    },
+    {
+      "timestamp_ms": 1800,
+      "home": 0,
+      "away": 1
+    },
+    {
+      "timestamp_ms": 3600,
+      "home": 0,
+      "away": 2
+    },
+    {
+      "timestamp_ms": 12600,
+      "home": 4,
+      "away": 3
+    },
+    {
+      "timestamp_ms": 14400,
+      "home": 4,
+      "away": 4
+    }
+  ],
+  "false_positive_events": [],
+  "unknown_reason_counts": {
+    "home:non_numeric_or_unbounded": 45,
+    "home:low_contrast_or_occlusion": 6
+  },
+  "note": "Media offset latency; independent of true live wall-clock delay. Label count includes baseline if supplied.",
+  "input_kind": "controlled_video"
+}
