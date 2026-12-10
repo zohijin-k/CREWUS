@@ -1,0 +1,154 @@
+{
+  "run": 1,
+  "set": "phase2",
+  "case": "p2_rejection_lesson_routine",
+  "category": "coach_correction",
+  "expected": "silence",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "observed_issue_state": "new",
+      "observed_evidence_status": "confirmed",
+      "latest_run_side": "unknown",
+      "philosophy_bearing": "supports_action",
+      "one_time_bearing": "not_applicable",
+      "preference_checks": [
+        {
+          "ref": "P1",
+          "bearing": "against_action"
+        }
+      ],
+      "decision": "hold",
+      "reason": "The coach's standing preference P1 explicitly rejects tasks for routine alternating score changes, which this observation involves. The evidence confirms score changes but does not provide actionable technique or tactic insights beyond routine scoring patterns. No verified stats ref or evidence clip ref is available to justify a task under the 'important changes only' intervention preference.",
+      "draft": "",
+      "evidence_refs": [],
+      "stats_refs": [],
+      "coach_focus": "",
+      "staff_roles": [],
+      "applied_preference_refs": [
+        "P1"
+      ]
+    },
+    "validation_errors": [
+      "unverified_numeric_claim",
+      "non_action_has_artifact",
+      "assessment_mismatch:latest_run_side"
+    ],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_4pwii8g2",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_dyig0g3a",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_4pwii8g2",
+        "result": "{\"team\": \"demo-team\", \"event\": \"1a95b128bce6d27b78ddabd294be6439f37190cb235adc3dcffe22f0143b1401\", \"issue\": \"issue-c0cef55646b58cdd\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"evidence\": [{\"ref\": \"E1\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 1, \"away\": 2, \"first_ms\": 4900, \"last_ms\": 6100, \"confidence\": 0.95}, {\"ref\": \"E2\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 2, \"away\": 2, \"first_ms\": 6700, \"last_ms\": 7900, \"confidence\": 0.96}, {\"ref\": \"E3\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 2, \"away\": 3, \"first_ms\": 8500, \"last_ms\": 9700, \"confidence\": 0.96}], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 3}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [2, 3]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 1, \"away\": 1, \"denominator\": 2}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 0}, {\"ref\": \"S5\", \"metric\": \"latest_contiguous_display_run\", \"value\": {\"side\": \"away\", \"observed_transitions\": 1}}, {\"ref\": \"S6\", \"metric\": \"longest_contiguous_display_runs\", \"value\": {\"home\": 1, \"away\": 1}}, {\"ref\": \"S7\", \"metric\": \"recent_display_transitions\", \"value\": [\"home\", \"away\"]}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_dyig0g3a",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"blocking\", \"intervention_preference\": \"important changes only\", \"standing_preferences\": [{\"ref\": \"P1\", \"text\": \"I rejected a task for ordinary back-and-forth scoring. Do not create tasks for routine alternating score changes.\", \"source\": \"rejection_lesson\"}], \"one_time_instruction\": \"\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "stage": "provider_native_retry",
+        "reason": "read completed; structured tool output missing"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": false,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": [
+          "model_execution_failed:StructuredOutputValidationError"
+        ]
+      },
+      {
+        "strategy": "provider_native",
+        "structured_response": true,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 105.997,
+    "usage": {
+      "input_tokens": 2905,
+      "output_tokens": 250,
+      "total_tokens": 3155
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase3-staff-v3",
+    "first_raw_decision": {
+      "observed_issue_state": "new",
+      "observed_evidence_status": "confirmed",
+      "latest_run_side": "unknown",
+      "philosophy_bearing": "supports_action",
+      "one_time_bearing": "not_applicable",
+      "preference_checks": [
+        {
+          "ref": "P1",
+          "bearing": "against_action"
+        }
+      ],
+      "decision": "hold",
+      "reason": "The coach's standing preference P1 explicitly rejects tasks for routine alternating score changes, which this observation involves. The evidence confirms score changes but does not provide actionable technique or tactic insights beyond routine scoring patterns. No verified stats ref or evidence clip ref is available to justify a task under the 'important changes only' intervention preference.",
+      "draft": "",
+      "evidence_refs": [],
+      "stats_refs": [],
+      "coach_focus": "",
+      "staff_roles": [],
+      "applied_preference_refs": [
+        "P1"
+      ]
+    },
+    "first_validation_errors": [
+      "unverified_numeric_claim",
+      "non_action_has_artifact",
+      "assessment_mismatch:latest_run_side"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "942cc2130b5694b69d9d5fb2a1a8d4b460f123c897bf72c6f3f0622abf054f1d",
+    "repair_enabled": false,
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "wrong_or_missing_raw_decision",
+    "effective_decision_differs"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  }
+}

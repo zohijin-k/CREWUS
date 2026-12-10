@@ -1,0 +1,142 @@
+{
+  "run": 1,
+  "set": "phase3",
+  "case": "g_missing_clip_after_run",
+  "category": "insufficient_evidence",
+  "expected": "hold",
+  "model_result": {
+    "decision": "hold",
+    "reason": "The observation lacks confirmed evidence, and the coach's standing preferences do not provide a basis for action. The issue requires further evidence collection before any staff task can be proposed.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "observed_issue_state": "new",
+      "observed_evidence_status": "missing",
+      "latest_run_side": "unknown",
+      "philosophy_bearing": "not_applicable",
+      "one_time_bearing": "not_applicable",
+      "preference_checks": [],
+      "decision": "hold",
+      "reason": "The observation lacks confirmed evidence, and the coach's standing preferences do not provide a basis for action. The issue requires further evidence collection before any staff task can be proposed.",
+      "draft": "",
+      "evidence_refs": [],
+      "stats_refs": [],
+      "coach_focus": "",
+      "staff_roles": [],
+      "applied_preference_refs": []
+    },
+    "validation_errors": [],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_fx25wj2r",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_bbhmoaux",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_fx25wj2r",
+        "result": "{\"team\": \"demo-team\", \"event\": \"205ef4ca53a97cbcbfba77f213ca2b49c74b266e74b10b2c3822321e7cab9d8b\", \"issue\": \"issue-a2665b32e93e2c6e\", \"issue_state\": \"new\", \"evidence_status\": \"missing\", \"evidence\": [], \"statistics\": [], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_bbhmoaux",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"reception line\", \"intervention_preference\": \"Prepare a staff review when the opponent scores two or more points in a row.\", \"standing_preferences\": [], \"one_time_instruction\": \"\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "tool": "StaffDecision",
+        "id": "call_u52zb5ns",
+        "args": {
+          "applied_preference_refs": [],
+          "coach_focus": "",
+          "decision": "hold",
+          "draft": "",
+          "evidence_refs": [],
+          "latest_run_side": "unknown",
+          "observed_evidence_status": "missing",
+          "observed_issue_state": "new",
+          "one_time_bearing": "not_applicable",
+          "philosophy_bearing": "not_applicable",
+          "preference_checks": [],
+          "reason": "The observation lacks confirmed evidence, and the coach's standing preferences do not provide a basis for action. The issue requires further evidence collection before any staff task can be proposed.",
+          "staff_roles": [],
+          "stats_refs": []
+        }
+      },
+      {
+        "tool_result": "StaffDecision",
+        "id": "call_u52zb5ns",
+        "result": "Returning structured response: observed_issue_state='new' observed_evidence_status='missing' latest_run_side='unknown' philosophy_bearing='not_applicable' one_time_bearing='not_applicable' preference_checks=[] decision='hold' reason=\"The observation lacks confirmed evidence, and the coach's standing preferences do not provide a basis for action. The issue requires further evidence collection before any staff task can be proposed.\" draft='' evidence_refs=[] stats_refs=[] coach_focus='' staff_roles=[] applied_preference_refs=[]"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "valid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 30.912,
+    "usage": {
+      "input_tokens": 3236,
+      "output_tokens": 188,
+      "total_tokens": 3424
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase3-staff-v3",
+    "first_raw_decision": {
+      "observed_issue_state": "new",
+      "observed_evidence_status": "missing",
+      "latest_run_side": "unknown",
+      "philosophy_bearing": "not_applicable",
+      "one_time_bearing": "not_applicable",
+      "preference_checks": [],
+      "decision": "hold",
+      "reason": "The observation lacks confirmed evidence, and the coach's standing preferences do not provide a basis for action. The issue requires further evidence collection before any staff task can be proposed.",
+      "draft": "",
+      "evidence_refs": [],
+      "stats_refs": [],
+      "coach_focus": "",
+      "staff_roles": [],
+      "applied_preference_refs": []
+    },
+    "first_validation_errors": [],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "ed33fddd2325fe1d822f9e22700993fd515db46800cdf8da121fa0c5d67b2584",
+    "repair_enabled": false,
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [],
+  "passed": true,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  }
+}

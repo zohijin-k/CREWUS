@@ -1,0 +1,124 @@
+{
+  "run": 1,
+  "set": "phase3",
+  "case": "g_repeated_duplicate",
+  "category": "repeated",
+  "expected": "silence",
+  "model_result": {
+    "decision": "silence",
+    "reason": "The issue is marked as a duplicate, and the coach's standing preferences indicate no action is required for duplicate observations.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "decision": "silence",
+      "reason": "The issue is marked as a duplicate, and the coach's standing preferences indicate no action is required for duplicate observations.",
+      "draft": "",
+      "evidence_refs": [],
+      "stats_refs": [],
+      "coach_focus": "",
+      "staff_roles": [],
+      "applied_preference_refs": []
+    },
+    "validation_errors": [],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_kccqhicc",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_wadod80z",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_kccqhicc",
+        "result": "{\"team\": \"demo-team\", \"event\": \"1f2b8d69676e5dcc1f47079d12e3a0b8ada164572d6a8d36a426972b76dc4d71\", \"issue\": \"issue-f89f9f785f1a95b2\", \"issue_state\": \"duplicate\", \"evidence_status\": \"confirmed\", \"evidence\": [{\"ref\": \"E1\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 10, \"away\": 8, \"first_ms\": 31900, \"last_ms\": 33100, \"confidence\": 0.82}, {\"ref\": \"E2\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 10, \"away\": 9, \"first_ms\": 33700, \"last_ms\": 34900, \"confidence\": 0.96}, {\"ref\": \"E3\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 11, \"away\": 9, \"first_ms\": 35500, \"last_ms\": 36700, \"confidence\": 0.93}, {\"ref\": \"E4\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 9, \"first_ms\": 37300, \"last_ms\": 38500, \"confidence\": 0.91}, {\"ref\": \"E5\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 10, \"first_ms\": 39500, \"last_ms\": 40700, \"confidence\": 0.92}], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 18}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [12, 10]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 10, \"away\": 6, \"denominator\": 16}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 1}, {\"ref\": \"S5\", \"metric\": \"latest_contiguous_display_run\", \"value\": {\"side\": \"away\", \"observed_transitions\": 1}}, {\"ref\": \"S6\", \"metric\": \"longest_contiguous_display_runs\", \"value\": {\"home\": 2, \"away\": 2}}, {\"ref\": \"S7\", \"metric\": \"recent_display_transitions\", \"value\": [\"home\", \"away\", \"home\", \"home\", \"away\"]}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_wadod80z",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"blocking\", \"intervention_preference\": \"Prepare a staff review for every new score observation.\", \"standing_preferences\": [], \"one_time_instruction\": \"\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "tool": "StaffDecision",
+        "id": "call_ar75wbc5",
+        "args": {
+          "applied_preference_refs": [],
+          "coach_focus": "",
+          "decision": "silence",
+          "draft": "",
+          "evidence_refs": [],
+          "reason": "The issue is marked as a duplicate, and the coach's standing preferences indicate no action is required for duplicate observations.",
+          "staff_roles": [],
+          "stats_refs": []
+        }
+      },
+      {
+        "tool_result": "StaffDecision",
+        "id": "call_ar75wbc5",
+        "result": "Returning structured response: decision='silence' reason=\"The issue is marked as a duplicate, and the coach's standing preferences indicate no action is required for duplicate observations.\" draft='' evidence_refs=[] stats_refs=[] coach_focus='' staff_roles=[] applied_preference_refs=[]"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "valid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 24.018,
+    "usage": {
+      "input_tokens": 2874,
+      "output_tokens": 122,
+      "total_tokens": 2996
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase2-staff-v1",
+    "first_raw_decision": {
+      "decision": "silence",
+      "reason": "The issue is marked as a duplicate, and the coach's standing preferences indicate no action is required for duplicate observations.",
+      "draft": "",
+      "evidence_refs": [],
+      "stats_refs": [],
+      "coach_focus": "",
+      "staff_roles": [],
+      "applied_preference_refs": []
+    },
+    "first_validation_errors": [],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "66b148d9a22843fffa0ffe992ccb54e63555d080942d8de3982823f2f0e12290",
+    "repair_enabled": false,
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [],
+  "passed": true,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  }
+}

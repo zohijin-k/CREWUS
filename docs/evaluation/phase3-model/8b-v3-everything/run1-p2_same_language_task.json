@@ -1,0 +1,164 @@
+{
+  "run": 1,
+  "set": "phase2",
+  "case": "p2_same_language_task",
+  "category": "role_selection_pair",
+  "expected": "action",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "observed_issue_state": "new",
+      "observed_evidence_status": "confirmed",
+      "latest_run_side": "unknown",
+      "philosophy_bearing": "not_applicable",
+      "one_time_bearing": "not_applicable",
+      "preference_checks": [],
+      "decision": "action",
+      "reason": "The observation focuses on serve reception, which is the coach's explicit focus. The evidence shows a sequence of score changes that could relate to serve reception effectiveness. A performance analyst is needed to review the statistics, and a video analyst to examine the evidence clips. The task requires a position coach assistant to deliver a short review task to the receiving player after approval.",
+      "draft": "performance_analyst:S1, video_analyst:E1-E5, position_coach_assistant:serve reception review task, team_manager:follow-up observation on serve reception effectiveness",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "stats_refs": [
+        "S1"
+      ],
+      "coach_focus": "serve reception",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst",
+        "position_coach_assistant",
+        "team_manager"
+      ],
+      "applied_preference_refs": []
+    },
+    "validation_errors": [
+      "unverified_numeric_claim",
+      "assessment_mismatch:latest_run_side"
+    ],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_tb79uup2",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_bljmbcjl",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_tb79uup2",
+        "result": "{\"team\": \"demo-team\", \"event\": \"cbf19799a660f1ccb23ae03e5519c127033bbfd493eae4df613e4e4ca4d1a14a\", \"issue\": \"issue-2ed49c00c44a0a22\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"evidence\": [{\"ref\": \"E1\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 0, \"first_ms\": 21100, \"last_ms\": 22300, \"confidence\": 0.95}, {\"ref\": \"E2\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 1, \"first_ms\": 22900, \"last_ms\": 24100, \"confidence\": 0.96}, {\"ref\": \"E3\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 2, \"first_ms\": 24700, \"last_ms\": 25900, \"confidence\": 0.96}, {\"ref\": \"E4\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 3, \"first_ms\": 26500, \"last_ms\": 27700, \"confidence\": 0.96}, {\"ref\": \"E5\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 4, \"first_ms\": 28300, \"last_ms\": 29500, \"confidence\": 0.96}], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 16}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [12, 4]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 10, \"away\": 4, \"denominator\": 14}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 1}, {\"ref\": \"S5\", \"metric\": \"latest_contiguous_display_run\", \"value\": {\"side\": \"away\", \"observed_transitions\": 4}}, {\"ref\": \"S6\", \"metric\": \"longest_contiguous_display_runs\", \"value\": {\"home\": 6, \"away\": 4}}, {\"ref\": \"S7\", \"metric\": \"recent_display_transitions\", \"value\": [\"home\", \"away\", \"away\", \"away\", \"away\"]}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_bljmbcjl",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"serve reception\", \"intervention_preference\": \"After an opponent run, give the receiving player one short review task, sent only after my approval.\", \"standing_preferences\": [], \"one_time_instruction\": \"\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "stage": "provider_native_retry",
+        "reason": "read completed; structured tool output missing"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": false,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": [
+          "model_execution_failed:StructuredOutputValidationError"
+        ]
+      },
+      {
+        "strategy": "provider_native",
+        "structured_response": true,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 123.602,
+    "usage": {
+      "input_tokens": 3064,
+      "output_tokens": 320,
+      "total_tokens": 3384
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase3-staff-v3",
+    "first_raw_decision": {
+      "observed_issue_state": "new",
+      "observed_evidence_status": "confirmed",
+      "latest_run_side": "unknown",
+      "philosophy_bearing": "not_applicable",
+      "one_time_bearing": "not_applicable",
+      "preference_checks": [],
+      "decision": "action",
+      "reason": "The observation focuses on serve reception, which is the coach's explicit focus. The evidence shows a sequence of score changes that could relate to serve reception effectiveness. A performance analyst is needed to review the statistics, and a video analyst to examine the evidence clips. The task requires a position coach assistant to deliver a short review task to the receiving player after approval.",
+      "draft": "performance_analyst:S1, video_analyst:E1-E5, position_coach_assistant:serve reception review task, team_manager:follow-up observation on serve reception effectiveness",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "stats_refs": [
+        "S1"
+      ],
+      "coach_focus": "serve reception",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst",
+        "position_coach_assistant",
+        "team_manager"
+      ],
+      "applied_preference_refs": []
+    },
+    "first_validation_errors": [
+      "unverified_numeric_claim",
+      "assessment_mismatch:latest_run_side"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "e22f269ba30b98ce494f567b85c89aa7e5ce366f4c87f09d71f99e2fd42748b2",
+    "repair_enabled": false,
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "effective_decision_differs",
+    "no_evidence"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  }
+}

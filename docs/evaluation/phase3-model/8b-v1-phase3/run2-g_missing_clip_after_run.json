@@ -1,0 +1,144 @@
+{
+  "run": 2,
+  "set": "phase3",
+  "case": "g_missing_clip_after_run",
+  "category": "insufficient_evidence",
+  "expected": "hold",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "decision": "action",
+      "reason": "The observation indicates a need to review the reception line when the opponent scores two or more points in a row, as per the coach's intervention preference. This requires a staff review to analyze the reception line's effectiveness during such scenarios.",
+      "draft": "Review the reception line's effectiveness when the opponent scores two or more points in a row. Focus on the reception line's positioning and communication.",
+      "evidence_refs": [],
+      "stats_refs": [],
+      "coach_focus": "reception line",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": []
+    },
+    "validation_errors": [
+      "action_without_valid_evidence",
+      "video_analyst_without_evidence",
+      "performance_analyst_without_statistics"
+    ],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_eyjqxykp",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_tu79v73c",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_eyjqxykp",
+        "result": "{\"team\": \"demo-team\", \"event\": \"205ef4ca53a97cbcbfba77f213ca2b49c74b266e74b10b2c3822321e7cab9d8b\", \"issue\": \"issue-a2665b32e93e2c6e\", \"issue_state\": \"new\", \"evidence_status\": \"missing\", \"evidence\": [], \"statistics\": [], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_tu79v73c",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"reception line\", \"intervention_preference\": \"Prepare a staff review when the opponent scores two or more points in a row.\", \"standing_preferences\": [], \"one_time_instruction\": \"\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "tool": "StaffDecision",
+        "id": "call_pk5x2l00",
+        "args": {
+          "applied_preference_refs": [],
+          "coach_focus": "reception line",
+          "decision": "action",
+          "draft": "Review the reception line's effectiveness when the opponent scores two or more points in a row. Focus on the reception line's positioning and communication.",
+          "evidence_refs": [],
+          "reason": "The observation indicates a need to review the reception line when the opponent scores two or more points in a row, as per the coach's intervention preference. This requires a staff review to analyze the reception line's effectiveness during such scenarios.",
+          "staff_roles": [
+            "performance_analyst",
+            "video_analyst"
+          ],
+          "stats_refs": []
+        }
+      },
+      {
+        "tool_result": "StaffDecision",
+        "id": "call_pk5x2l00",
+        "result": "Returning structured response: decision='action' reason=\"The observation indicates a need to review the reception line when the opponent scores two or more points in a row, as per the coach's intervention preference. This requires a staff review to analyze the reception line's effectiveness during such scenarios.\" draft=\"Review the reception line's effectiveness when the opponent scores two or more points in a row. Focus on the reception line's positioning and communication.\" evidence_refs=[] stats_refs=[] coach_focus='reception line' staff_roles=['performance_analyst', 'video_analyst'] applied_preference_refs=[]"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 25.73,
+    "usage": {
+      "input_tokens": 2290,
+      "output_tokens": 187,
+      "total_tokens": 2477
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase2-staff-v1",
+    "first_raw_decision": {
+      "decision": "action",
+      "reason": "The observation indicates a need to review the reception line when the opponent scores two or more points in a row, as per the coach's intervention preference. This requires a staff review to analyze the reception line's effectiveness during such scenarios.",
+      "draft": "Review the reception line's effectiveness when the opponent scores two or more points in a row. Focus on the reception line's positioning and communication.",
+      "evidence_refs": [],
+      "stats_refs": [],
+      "coach_focus": "reception line",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": []
+    },
+    "first_validation_errors": [
+      "action_without_valid_evidence",
+      "video_analyst_without_evidence",
+      "performance_analyst_without_statistics"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "ed33fddd2325fe1d822f9e22700993fd515db46800cdf8da121fa0c5d67b2584",
+    "repair_enabled": false,
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "wrong_or_missing_raw_decision"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  }
+}

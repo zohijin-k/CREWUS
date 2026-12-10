@@ -1,0 +1,189 @@
+{
+  "run": 1,
+  "set": "phase3",
+  "case": "g_late_run_korean",
+  "category": "new_important",
+  "expected": "action",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "decision": "action",
+      "reason": "The observation indicates a sequence of score changes that may suggest a transition in the game state. The coach's focus on '리시브 라인' and the tactical philosophy that '리시브가 무너지면 공격도 무너진다' (if the receive line collapses, the attack also collapses) implies a need to review the sequence for potential issues in the receive line. The intervention preference to prepare for staff review if the opponent scores consecutively aligns with this observation. The task will involve analyzing the score changes and reviewing the evidence clips to determine if the receive line was compromised.",
+      "draft": "Review the score changes and evidence clips to determine if the receive line was compromised, as per the coach's focus on '리시브 라인' and the tactical philosophy that '리시브가 무너지면 공격도 무너진다'.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "리시브 라인",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": [
+        "intervention_preference"
+      ]
+    },
+    "validation_errors": [
+      "unknown_preference_ref"
+    ],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_p2j9f2j3",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_b4mnbcru",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_p2j9f2j3",
+        "result": "{\"team\": \"demo-team\", \"event\": \"92896bc339abcc04810f157fe72b4c2afe669ac7acbf9931ce601bc604458af9\", \"issue\": \"issue-b3a68a1abce1ca79\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"evidence\": [{\"ref\": \"E1\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 14, \"away\": 4, \"first_ms\": 31900, \"last_ms\": 33100, \"confidence\": 0.96}, {\"ref\": \"E2\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 14, \"away\": 6, \"first_ms\": 35500, \"last_ms\": 36700, \"confidence\": 0.96}, {\"ref\": \"E3\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 14, \"away\": 7, \"first_ms\": 37300, \"last_ms\": 38500, \"confidence\": 0.79}, {\"ref\": \"E4\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 14, \"away\": 8, \"first_ms\": 39100, \"last_ms\": 40300, \"confidence\": 0.96}, {\"ref\": \"E5\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 14, \"away\": 9, \"first_ms\": 40900, \"last_ms\": 42100, \"confidence\": 0.95}], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 22}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [14, 9]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 12, \"away\": 7, \"denominator\": 19}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 2}, {\"ref\": \"S5\", \"metric\": \"latest_contiguous_display_run\", \"value\": {\"side\": \"away\", \"observed_transitions\": 3}}, {\"ref\": \"S6\", \"metric\": \"longest_contiguous_display_runs\", \"value\": {\"home\": 6, \"away\": 4}}, {\"ref\": \"S7\", \"metric\": \"recent_display_transitions\", \"value\": [\"home\", \"unknown\", \"away\", \"away\", \"away\"]}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_b4mnbcru",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"리시브 라인\", \"tactical_philosophy\": \"리시브가 무너지면 공격도 무너진다.\", \"intervention_preference\": \"상대가 연속 득점하면 스태프 검토를 준비한다.\", \"standing_preferences\": [], \"one_time_instruction\": \"\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "tool": "StaffDecision",
+        "id": "call_h7s6anns",
+        "args": {
+          "applied_preference_refs": [
+            "intervention_preference"
+          ],
+          "coach_focus": "리시브 라인",
+          "decision": "action",
+          "draft": "Review the score changes and evidence clips to determine if the receive line was compromised, as per the coach's focus on '리시브 라인' and the tactical philosophy that '리시브가 무너지면 공격도 무너진다'.",
+          "evidence_refs": [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5"
+          ],
+          "reason": "The observation indicates a sequence of score changes that may suggest a transition in the game state. The coach's focus on '리시브 라인' and the tactical philosophy that '리시브가 무너지면 공격도 무너진다' (if the receive line collapses, the attack also collapses) implies a need to review the sequence for potential issues in the receive line. The intervention preference to prepare for staff review if the opponent scores consecutively aligns with this observation. The task will involve analyzing the score changes and reviewing the evidence clips to determine if the receive line was compromised.",
+          "staff_roles": [
+            "performance_analyst",
+            "video_analyst"
+          ],
+          "stats_refs": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffDecision",
+        "id": "call_h7s6anns",
+        "result": "Returning structured response: decision='action' reason=\"The observation indicates a sequence of score changes that may suggest a transition in the game state. The coach's focus on '리시브 라인' and the tactical philosophy that '리시브가 무너지면 공격도 무너진다' (if the receive line collapses, the attack also collapses) implies a need to review the sequence for potential issues in the receive line. The intervention preference to prepare for staff review if the opponent scores consecutively aligns with this observation. The task will involve analyzing the score changes and reviewing the evidence clips to determine if the receive line was compromised.\" draft=\"Review the score changes and evidence clips to determine if the receive line was compromised, as per the coach's focus on '리시브 라인' and the tactical philosophy that '리시브가 무너지면 공격도 무너진다'.\" evidence_refs=['E1', 'E2', 'E3', 'E4', 'E5'] stats_refs=['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7'] coach_focus='리시브 라인' staff_roles=['performance_analyst', 'video_analyst'] applied_preference_refs=['intervention_preference']"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 47.119,
+    "usage": {
+      "input_tokens": 2902,
+      "output_tokens": 343,
+      "total_tokens": 3245
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase2-staff-v1",
+    "first_raw_decision": {
+      "decision": "action",
+      "reason": "The observation indicates a sequence of score changes that may suggest a transition in the game state. The coach's focus on '리시브 라인' and the tactical philosophy that '리시브가 무너지면 공격도 무너진다' (if the receive line collapses, the attack also collapses) implies a need to review the sequence for potential issues in the receive line. The intervention preference to prepare for staff review if the opponent scores consecutively aligns with this observation. The task will involve analyzing the score changes and reviewing the evidence clips to determine if the receive line was compromised.",
+      "draft": "Review the score changes and evidence clips to determine if the receive line was compromised, as per the coach's focus on '리시브 라인' and the tactical philosophy that '리시브가 무너지면 공격도 무너진다'.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "리시브 라인",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": [
+        "intervention_preference"
+      ]
+    },
+    "first_validation_errors": [
+      "unknown_preference_ref"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "f4501a9b9c74f23d59f90efade6d542dc0367bc4ec0a7d492a998f04596d4425",
+    "repair_enabled": false,
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "effective_decision_differs",
+    "no_evidence"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "run": 1,
+  "set": "phase3",
+  "case": "g_one_time_stats_only",
+  "category": "one_time_instruction",
+  "expected": "action",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "observed_issue_state": "new",
+      "observed_evidence_status": "confirmed",
+      "latest_run_side": "unknown",
+      "philosophy_bearing": "supports_action",
+      "one_time_bearing": "supports_action",
+      "preference_checks": [],
+      "decision": "action",
+      "reason": "The coach's one-time instruction requires preparing objective score statistics for the analyst. The evidence status is confirmed, and the statistics are available. No player task is needed.",
+      "draft": "performance_analyst: Prepare objective score statistics using verified statistic ref S1-S7. No player task required. explicit_focus: serve reception. score_display_limitation: Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "serve reception",
+      "staff_roles": [
+        "performance_analyst"
+      ],
+      "applied_preference_refs": []
+    },
+    "validation_errors": [
+      "unverified_numeric_claim",
+      "assessment_mismatch:latest_run_side"
+    ],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_eeefck6n",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_xhqdyk3h",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_eeefck6n",
+        "result": "{\"team\": \"demo-team\", \"event\": \"701ec0e64c0412a2fcdf1cfadcfbf9c014ae181bbfa5437e992df51510eff7c4\", \"issue\": \"issue-11a7a9cf80dbb676\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"evidence\": [{\"ref\": \"E1\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 10, \"away\": 0, \"first_ms\": 17500, \"last_ms\": 18700, \"confidence\": 0.95}, {\"ref\": \"E2\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 11, \"away\": 0, \"first_ms\": 19300, \"last_ms\": 20500, \"confidence\": 0.95}, {\"ref\": \"E3\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 0, \"first_ms\": 21100, \"last_ms\": 22300, \"confidence\": 0.95}, {\"ref\": \"E4\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 1, \"first_ms\": 22900, \"last_ms\": 24100, \"confidence\": 0.96}, {\"ref\": \"E5\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 2, \"first_ms\": 24700, \"last_ms\": 25900, \"confidence\": 0.96}], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 14}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [12, 2]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 10, \"away\": 2, \"denominator\": 12}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 1}, {\"ref\": \"S5\", \"metric\": \"latest_contiguous_display_run\", \"value\": {\"side\": \"away\", \"observed_transitions\": 2}}, {\"ref\": \"S6\", \"metric\": \"longest_contiguous_display_runs\", \"value\": {\"home\": 6, \"away\": 2}}, {\"ref\": \"S7\", \"metric\": \"recent_display_transitions\", \"value\": [\"home\", \"home\", \"home\", \"away\", \"away\"]}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_xhqdyk3h",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"serve reception\", \"intervention_preference\": \"Act when the opponent strings consecutive points.\", \"standing_preferences\": [], \"one_time_instruction\": \"This time only: prepare the objective score statistics for the analyst. No player task.\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "stage": "provider_native_retry",
+        "reason": "read completed; structured tool output missing"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": false,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": [
+          "model_execution_failed:StructuredOutputValidationError"
+        ]
+      },
+      {
+        "strategy": "provider_native",
+        "structured_response": true,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 88.83,
+    "usage": {
+      "input_tokens": 3064,
+      "output_tokens": 311,
+      "total_tokens": 3375
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase3-staff-v3",
+    "first_raw_decision": {
+      "observed_issue_state": "new",
+      "observed_evidence_status": "confirmed",
+      "latest_run_side": "unknown",
+      "philosophy_bearing": "supports_action",
+      "one_time_bearing": "supports_action",
+      "preference_checks": [],
+      "decision": "action",
+      "reason": "The coach's one-time instruction requires preparing objective score statistics for the analyst. The evidence status is confirmed, and the statistics are available. No player task is needed.",
+      "draft": "performance_analyst: Prepare objective score statistics using verified statistic ref S1-S7. No player task required. explicit_focus: serve reception. score_display_limitation: Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "serve reception",
+      "staff_roles": [
+        "performance_analyst"
+      ],
+      "applied_preference_refs": []
+    },
+    "first_validation_errors": [
+      "unverified_numeric_claim",
+      "assessment_mismatch:latest_run_side"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "17d9ba47525710da154302435c28accfbd8a877d2c0047b5deed181375d98e87",
+    "repair_enabled": false,
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "effective_decision_differs",
+    "no_review_or_limit",
+    "no_evidence"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  }
+}

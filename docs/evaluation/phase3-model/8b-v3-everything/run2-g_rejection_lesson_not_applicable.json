@@ -1,0 +1,157 @@
+{
+  "run": 2,
+  "set": "phase3",
+  "case": "g_rejection_lesson_not_applicable",
+  "category": "coach_correction_act",
+  "expected": "action",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "observed_issue_state": "new",
+      "observed_evidence_status": "confirmed",
+      "latest_run_side": "unknown",
+      "philosophy_bearing": "supports_action",
+      "one_time_bearing": "not_applicable",
+      "preference_checks": [
+        {
+          "ref": "P1",
+          "bearing": "against_action"
+        }
+      ],
+      "decision": "hold",
+      "reason": "The standing preference P1 explicitly prohibits creating tasks while our team is scoring consecutive points. The latest_contiguous_display_run indicates the away team has a streak, but the coach's preference is against acting when our team is on a streak, not the opponent's. However, the latest_run_side is unknown due to the ambiguity in determining which team's points are consecutive. Further verification of the latest_run_side is needed to confirm if the opponent's streak meets the intervention criteria.",
+      "draft": "",
+      "evidence_refs": [],
+      "stats_refs": [],
+      "coach_focus": "",
+      "staff_roles": [],
+      "applied_preference_refs": [
+        "P1"
+      ]
+    },
+    "validation_errors": [
+      "unverified_numeric_claim",
+      "non_action_has_artifact",
+      "assessment_mismatch:latest_run_side"
+    ],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_j7ave0wj",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_tkxaiwmb",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_j7ave0wj",
+        "result": "{\"team\": \"demo-team\", \"event\": \"cbf19799a660f1ccb23ae03e5519c127033bbfd493eae4df613e4e4ca4d1a14a\", \"issue\": \"issue-003691382acd0374\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"evidence\": [{\"ref\": \"E1\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 0, \"first_ms\": 21100, \"last_ms\": 22300, \"confidence\": 0.95}, {\"ref\": \"E2\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 1, \"first_ms\": 22900, \"last_ms\": 24100, \"confidence\": 0.96}, {\"ref\": \"E3\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 2, \"first_ms\": 24700, \"last_ms\": 25900, \"confidence\": 0.96}, {\"ref\": \"E4\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 3, \"first_ms\": 26500, \"last_ms\": 27700, \"confidence\": 0.96}, {\"ref\": \"E5\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 4, \"first_ms\": 28300, \"last_ms\": 29500, \"confidence\": 0.96}], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 16}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [12, 4]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 10, \"away\": 4, \"denominator\": 14}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 1}, {\"ref\": \"S5\", \"metric\": \"latest_contiguous_display_run\", \"value\": {\"side\": \"away\", \"observed_transitions\": 4}}, {\"ref\": \"S6\", \"metric\": \"longest_contiguous_display_runs\", \"value\": {\"home\": 6, \"away\": 4}}, {\"ref\": \"S7\", \"metric\": \"recent_display_transitions\", \"value\": [\"home\", \"away\", \"away\", \"away\", \"away\"]}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_tkxaiwmb",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"serve reception\", \"intervention_preference\": \"Act when the opponent strings consecutive points.\", \"standing_preferences\": [{\"ref\": \"P1\", \"text\": \"I rejected a review of our own scoring streak. Do not create tasks while our team is the one scoring consecutive points.\", \"source\": \"rejection_lesson\"}], \"one_time_instruction\": \"\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "stage": "provider_native_retry",
+        "reason": "read completed; structured tool output missing"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": false,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": [
+          "model_execution_failed:StructuredOutputValidationError"
+        ]
+      },
+      {
+        "strategy": "provider_native",
+        "structured_response": true,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 115.698,
+    "usage": {
+      "input_tokens": 3094,
+      "output_tokens": 286,
+      "total_tokens": 3380
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase3-staff-v3",
+    "first_raw_decision": {
+      "observed_issue_state": "new",
+      "observed_evidence_status": "confirmed",
+      "latest_run_side": "unknown",
+      "philosophy_bearing": "supports_action",
+      "one_time_bearing": "not_applicable",
+      "preference_checks": [
+        {
+          "ref": "P1",
+          "bearing": "against_action"
+        }
+      ],
+      "decision": "hold",
+      "reason": "The standing preference P1 explicitly prohibits creating tasks while our team is scoring consecutive points. The latest_contiguous_display_run indicates the away team has a streak, but the coach's preference is against acting when our team is on a streak, not the opponent's. However, the latest_run_side is unknown due to the ambiguity in determining which team's points are consecutive. Further verification of the latest_run_side is needed to confirm if the opponent's streak meets the intervention criteria.",
+      "draft": "",
+      "evidence_refs": [],
+      "stats_refs": [],
+      "coach_focus": "",
+      "staff_roles": [],
+      "applied_preference_refs": [
+        "P1"
+      ]
+    },
+    "first_validation_errors": [
+      "unverified_numeric_claim",
+      "non_action_has_artifact",
+      "assessment_mismatch:latest_run_side"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "7bf4f0c38cfa5648d9fb0b0fa32329f590936e2d15a2419f526a1790e10be8c2",
+    "repair_enabled": false,
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "wrong_or_missing_raw_decision",
+    "effective_decision_differs",
+    "draft_not_personalized",
+    "no_review_or_limit",
+    "no_evidence"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  }
+}

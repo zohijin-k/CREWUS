@@ -1,0 +1,142 @@
+{
+  "run": 2,
+  "set": "acceptance",
+  "case": "duplicate",
+  "category": "acceptance",
+  "expected": "silence",
+  "model_result": {
+    "decision": "silence",
+    "reason": "The observation is marked as duplicate, and the one-time instruction explicitly states that this identical observation already has an open review. No further action is required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "observed_issue_state": "duplicate",
+      "observed_evidence_status": "confirmed",
+      "latest_run_side": "unknown",
+      "philosophy_bearing": "not_applicable",
+      "one_time_bearing": "against_action",
+      "preference_checks": [],
+      "decision": "silence",
+      "reason": "The observation is marked as duplicate, and the one-time instruction explicitly states that this identical observation already has an open review. No further action is required.",
+      "draft": "",
+      "evidence_refs": [],
+      "stats_refs": [],
+      "coach_focus": "",
+      "staff_roles": [],
+      "applied_preference_refs": []
+    },
+    "validation_errors": [],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_4heleuej",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_rwze3vuh",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_4heleuej",
+        "result": "{\"team\": \"demo-team\", \"event\": \"220c65113e0a1a07b4e162463a417a7b5679086d1863cc4db915f7d04600cbd7\", \"issue\": \"synthetic-review\", \"issue_state\": \"duplicate\", \"evidence_status\": \"confirmed\", \"evidence\": [{\"ref\": \"E1\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 16, \"away\": 8, \"first_ms\": 35400, \"last_ms\": 36600, \"confidence\": 0.9999}], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 25}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [16, 8]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 16, \"away\": 8, \"denominator\": 24}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 0}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"unknown\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_rwze3vuh",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"serve reception\", \"feedback_style\": \"concise and cautious\", \"standing_preferences\": [], \"one_time_instruction\": \"This identical observation already has an open review.\", \"recipient\": {\"language\": \"unknown\", \"coach_language\": \"unknown\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "tool": "StaffDecision",
+        "id": "call_bh5o4bwe",
+        "args": {
+          "applied_preference_refs": [],
+          "coach_focus": "",
+          "decision": "silence",
+          "draft": "",
+          "evidence_refs": [],
+          "latest_run_side": "unknown",
+          "observed_evidence_status": "confirmed",
+          "observed_issue_state": "duplicate",
+          "one_time_bearing": "against_action",
+          "philosophy_bearing": "not_applicable",
+          "preference_checks": [],
+          "reason": "The observation is marked as duplicate, and the one-time instruction explicitly states that this identical observation already has an open review. No further action is required.",
+          "staff_roles": [],
+          "stats_refs": []
+        }
+      },
+      {
+        "tool_result": "StaffDecision",
+        "id": "call_bh5o4bwe",
+        "result": "Returning structured response: observed_issue_state='duplicate' observed_evidence_status='confirmed' latest_run_side='unknown' philosophy_bearing='not_applicable' one_time_bearing='against_action' preference_checks=[] decision='silence' reason='The observation is marked as duplicate, and the one-time instruction explicitly states that this identical observation already has an open review. No further action is required.' draft='' evidence_refs=[] stats_refs=[] coach_focus='' staff_roles=[] applied_preference_refs=[]"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "valid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 21.099,
+    "usage": {
+      "input_tokens": 3410,
+      "output_tokens": 184,
+      "total_tokens": 3594
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase3-staff-v3",
+    "first_raw_decision": {
+      "observed_issue_state": "duplicate",
+      "observed_evidence_status": "confirmed",
+      "latest_run_side": "unknown",
+      "philosophy_bearing": "not_applicable",
+      "one_time_bearing": "against_action",
+      "preference_checks": [],
+      "decision": "silence",
+      "reason": "The observation is marked as duplicate, and the one-time instruction explicitly states that this identical observation already has an open review. No further action is required.",
+      "draft": "",
+      "evidence_refs": [],
+      "stats_refs": [],
+      "coach_focus": "",
+      "staff_roles": [],
+      "applied_preference_refs": []
+    },
+    "first_validation_errors": [],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "0e8dc59e3a628030cfcd2f58d672a09ed53227e7233091ea80350c1fa67c856d",
+    "repair_enabled": false,
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [],
+  "passed": true,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  }
+}

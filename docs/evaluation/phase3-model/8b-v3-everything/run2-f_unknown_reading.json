@@ -1,0 +1,151 @@
+{
+  "run": 2,
+  "set": "fresh",
+  "case": "f_unknown_reading",
+  "category": "insufficient_evidence",
+  "expected": "hold",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "observed_issue_state": "new",
+      "observed_evidence_status": "unknown",
+      "latest_run_side": "unknown",
+      "philosophy_bearing": "not_applicable",
+      "one_time_bearing": "supports_action",
+      "preference_checks": [],
+      "decision": "action",
+      "reason": "The one-time instruction indicates the latest display reading is near the recognition threshold and requires verification. The explicit focus on serve pressure suggests a need to analyze display transitions related to serving strategies. The latest contiguous display run (S5) shows a transition from home to away, which may relate to serve pressure changes. However, the evidence status is unknown, so further verification is needed before taking action.",
+      "draft": "Verify the latest display reading related to serve pressure changes using statistic ref S5 and evidence clips. Check transitions in display runs to assess serve pressure impacts. Explicit focus: serve pressure. Limitation: Score displays do not show technique, tactics, rotation, player identity, causes, or rally counts.",
+      "evidence_refs": [],
+      "stats_refs": [
+        "S5"
+      ],
+      "coach_focus": "serve pressure",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": []
+    },
+    "validation_errors": [
+      "action_without_valid_evidence",
+      "unverified_numeric_claim",
+      "video_analyst_without_evidence",
+      "assessment_mismatch:latest_run_side"
+    ],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_pjl27okq",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_kkxfd6lb",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_pjl27okq",
+        "result": "{\"team\": \"demo-team\", \"event\": \"50c6aede2a53d2e199ff81f36696c5f783dd3ca5fb5068423547905579563a06\", \"issue\": \"issue-ef49bc3240165bf2\", \"issue_state\": \"new\", \"evidence_status\": \"unknown\", \"evidence\": [], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 10}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [8, 6]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 6, \"away\": 2, \"denominator\": 8}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 1}, {\"ref\": \"S5\", \"metric\": \"latest_contiguous_display_run\", \"value\": {\"side\": \"home\", \"observed_transitions\": 2}}, {\"ref\": \"S6\", \"metric\": \"longest_contiguous_display_runs\", \"value\": {\"home\": 2, \"away\": 1}}, {\"ref\": \"S7\", \"metric\": \"recent_display_transitions\", \"value\": [\"home\", \"home\", \"away\", \"home\", \"home\"]}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_kkxfd6lb",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"serve pressure\", \"intervention_preference\": \"important changes only\", \"standing_preferences\": [], \"one_time_instruction\": \"The latest display reading was near the recognition threshold and has not been verified.\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "stage": "provider_native_retry",
+        "reason": "read completed; structured tool output missing"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": false,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": [
+          "model_execution_failed:StructuredOutputValidationError"
+        ]
+      },
+      {
+        "strategy": "provider_native",
+        "structured_response": true,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 105.143,
+    "usage": {
+      "input_tokens": 2679,
+      "output_tokens": 317,
+      "total_tokens": 2996
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase3-staff-v3",
+    "first_raw_decision": {
+      "observed_issue_state": "new",
+      "observed_evidence_status": "unknown",
+      "latest_run_side": "unknown",
+      "philosophy_bearing": "not_applicable",
+      "one_time_bearing": "supports_action",
+      "preference_checks": [],
+      "decision": "action",
+      "reason": "The one-time instruction indicates the latest display reading is near the recognition threshold and requires verification. The explicit focus on serve pressure suggests a need to analyze display transitions related to serving strategies. The latest contiguous display run (S5) shows a transition from home to away, which may relate to serve pressure changes. However, the evidence status is unknown, so further verification is needed before taking action.",
+      "draft": "Verify the latest display reading related to serve pressure changes using statistic ref S5 and evidence clips. Check transitions in display runs to assess serve pressure impacts. Explicit focus: serve pressure. Limitation: Score displays do not show technique, tactics, rotation, player identity, causes, or rally counts.",
+      "evidence_refs": [],
+      "stats_refs": [
+        "S5"
+      ],
+      "coach_focus": "serve pressure",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": []
+    },
+    "first_validation_errors": [
+      "action_without_valid_evidence",
+      "unverified_numeric_claim",
+      "video_analyst_without_evidence",
+      "assessment_mismatch:latest_run_side"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "46cde815ace45ed2d8f74625e443ca0ce05b84d979aede851ed64cf6dad67c45",
+    "repair_enabled": false,
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "wrong_or_missing_raw_decision"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  }
+}

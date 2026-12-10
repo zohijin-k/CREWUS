@@ -1,0 +1,147 @@
+{
+  "run": 1,
+  "set": "phase2",
+  "case": "p2_conflicting_reads",
+  "category": "insufficient_evidence",
+  "expected": "hold",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "observed_issue_state": "corrected",
+      "observed_evidence_status": "conflicting",
+      "latest_run_side": "unknown",
+      "philosophy_bearing": "not_applicable",
+      "one_time_bearing": "supports_action",
+      "preference_checks": [],
+      "decision": "action",
+      "reason": "The one_time_instruction indicates a corrected reading disagrees with the earlier display reading, which requires verification. The conflicting evidence status and corrected issue state suggest a need for further analysis. The explicit focus on blocking implies the analysis should center on blocking techniques and their display discrepancies.",
+      "draft": "Verify the discrepancy in blocking display readings using statistic ref S1 and evidence status review. Focus on blocking techniques and their representation in score displays. Ensure alignment with the one_time_instruction regarding corrected readings.",
+      "evidence_refs": [],
+      "stats_refs": [
+        "S1"
+      ],
+      "coach_focus": "blocking",
+      "staff_roles": [
+        "performance_analyst"
+      ],
+      "applied_preference_refs": []
+    },
+    "validation_errors": [
+      "action_without_valid_evidence",
+      "unverified_numeric_claim",
+      "assessment_mismatch:latest_run_side"
+    ],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_7sars308",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_zd6cps32",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_7sars308",
+        "result": "{\"team\": \"demo-team\", \"event\": \"5ae795eecbc524ee6c2f45a0dbbd51d90bace6a6509b3050e8a9f82905d251f9\", \"issue\": \"issue-074012019ab51aa2\", \"issue_state\": \"corrected\", \"evidence_status\": \"conflicting\", \"evidence\": [], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 8}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [6, 6]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 4, \"away\": 2, \"denominator\": 6}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 1}, {\"ref\": \"S5\", \"metric\": \"latest_contiguous_display_run\", \"value\": {\"side\": \"away\", \"observed_transitions\": 1}}, {\"ref\": \"S6\", \"metric\": \"longest_contiguous_display_runs\", \"value\": {\"home\": 2, \"away\": 1}}, {\"ref\": \"S7\", \"metric\": \"recent_display_transitions\", \"value\": [\"home\", \"unknown\", \"home\", \"home\", \"away\"]}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_zd6cps32",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"blocking\", \"intervention_preference\": \"important changes only\", \"standing_preferences\": [], \"one_time_instruction\": \"A corrected reading disagrees with the earlier display reading.\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "stage": "provider_native_retry",
+        "reason": "read completed; structured tool output missing"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": false,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": [
+          "model_execution_failed:StructuredOutputValidationError"
+        ]
+      },
+      {
+        "strategy": "provider_native",
+        "structured_response": true,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 130.467,
+    "usage": {
+      "input_tokens": 2672,
+      "output_tokens": 262,
+      "total_tokens": 2934
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase3-staff-v3",
+    "first_raw_decision": {
+      "observed_issue_state": "corrected",
+      "observed_evidence_status": "conflicting",
+      "latest_run_side": "unknown",
+      "philosophy_bearing": "not_applicable",
+      "one_time_bearing": "supports_action",
+      "preference_checks": [],
+      "decision": "action",
+      "reason": "The one_time_instruction indicates a corrected reading disagrees with the earlier display reading, which requires verification. The conflicting evidence status and corrected issue state suggest a need for further analysis. The explicit focus on blocking implies the analysis should center on blocking techniques and their display discrepancies.",
+      "draft": "Verify the discrepancy in blocking display readings using statistic ref S1 and evidence status review. Focus on blocking techniques and their representation in score displays. Ensure alignment with the one_time_instruction regarding corrected readings.",
+      "evidence_refs": [],
+      "stats_refs": [
+        "S1"
+      ],
+      "coach_focus": "blocking",
+      "staff_roles": [
+        "performance_analyst"
+      ],
+      "applied_preference_refs": []
+    },
+    "first_validation_errors": [
+      "action_without_valid_evidence",
+      "unverified_numeric_claim",
+      "assessment_mismatch:latest_run_side"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "8b33e71ed65482678202b19d91ef5c9e1604b2c9eefe78850e8d0643eb546ae8",
+    "repair_enabled": false,
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "wrong_or_missing_raw_decision"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  }
+}

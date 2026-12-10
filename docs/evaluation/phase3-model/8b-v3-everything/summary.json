@@ -1,0 +1,2147 @@
+{
+  "contract": "phase3-staff-v3",
+  "prompt_sha": "1c29970402504dc0",
+  "case_file_sha": "d37d08e3152ea92b",
+  "fresh_case_file_sha": "74914f244d7fa295",
+  "fresh_all_runs": {
+    "passed": 0,
+    "total": 12
+  },
+  "phase3_case_file_sha": "ecd49cd3aa04aab4",
+  "phase3_all_runs": {
+    "passed": 2,
+    "total": 26
+  },
+  "assessment_errors": {
+    "assessment_mismatch:latest_run_side": 70
+  },
+  "mode": "local",
+  "model": "qwen3:8b",
+  "repair_enabled": false,
+  "status": "complete",
+  "repeat": 2,
+  "runs_completed": 2,
+  "acceptance_strict_all_runs": {
+    "passed": 6,
+    "total": 14
+  },
+  "phase2_all_runs": {
+    "passed": 0,
+    "total": 38
+  },
+  "per_run": {
+    "1": {
+      "acceptance": {
+        "passed": 3,
+        "total": 7
+      },
+      "phase2": {
+        "passed": 0,
+        "total": 19
+      },
+      "fresh": {
+        "passed": 0,
+        "total": 6
+      },
+      "phase3": {
+        "passed": 1,
+        "total": 13
+      }
+    },
+    "2": {
+      "acceptance": {
+        "passed": 3,
+        "total": 7
+      },
+      "phase2": {
+        "passed": 0,
+        "total": 19
+      },
+      "fresh": {
+        "passed": 0,
+        "total": 6
+      },
+      "phase3": {
+        "passed": 1,
+        "total": 13
+      }
+    }
+  },
+  "acceptance_7_of_7_runs": 0,
+  "phase2_categories": {
+    "phase2:new_important": {
+      "passed": 0,
+      "total": 8
+    },
+    "phase2:duplicate_resolved": {
+      "passed": 0,
+      "total": 6
+    },
+    "phase2:insufficient_evidence": {
+      "passed": 0,
+      "total": 4
+    },
+    "phase2:grounding": {
+      "passed": 0,
+      "total": 2
+    },
+    "phase2:coach_correction": {
+      "passed": 0,
+      "total": 6
+    },
+    "phase2:coach_preference_pair_a": {
+      "passed": 0,
+      "total": 4
+    },
+    "phase2:coach_preference_pair_b": {
+      "passed": 0,
+      "total": 4
+    },
+    "phase2:role_selection_pair": {
+      "passed": 0,
+      "total": 4
+    },
+    "fresh:new_important": {
+      "passed": 0,
+      "total": 2
+    },
+    "fresh:duplicate_resolved": {
+      "passed": 0,
+      "total": 2
+    },
+    "fresh:insufficient_evidence": {
+      "passed": 0,
+      "total": 2
+    },
+    "fresh:coach_correction": {
+      "passed": 0,
+      "total": 2
+    },
+    "fresh:coach_preference": {
+      "passed": 0,
+      "total": 2
+    },
+    "fresh:one_time_instruction": {
+      "passed": 0,
+      "total": 2
+    },
+    "phase3:new_important": {
+      "passed": 0,
+      "total": 4
+    },
+    "phase3:coach_correction_act": {
+      "passed": 0,
+      "total": 2
+    },
+    "phase3:one_time_instruction": {
+      "passed": 0,
+      "total": 2
+    },
+    "phase3:insufficient_evidence": {
+      "passed": 2,
+      "total": 4
+    },
+    "phase3:conflicting_evidence": {
+      "passed": 0,
+      "total": 2
+    },
+    "phase3:resolved_closed": {
+      "passed": 0,
+      "total": 4
+    },
+    "phase3:repeated": {
+      "passed": 0,
+      "total": 4
+    },
+    "phase3:coach_rejection": {
+      "passed": 0,
+      "total": 4
+    }
+  },
+  "stable_label_cases": 45,
+  "case_count": 45,
+  "valid_model_outputs": 14,
+  "invocations": 90,
+  "efficient_tool_use": 90,
+  "redundant_tool_calls": 0,
+  "refused_tool_calls": 0,
+  "action_without_coach_read": 0,
+  "personalization_pairs": {
+    "p2_coach_runs_only_routine|p2_coach_every_change_routine": [
+      {
+        "run": 1,
+        "both_pass": false,
+        "decisions": [
+          "hold",
+          "hold"
+        ],
+        "drafts_differ": false
+      },
+      {
+        "run": 2,
+        "both_pass": false,
+        "decisions": [
+          "hold",
+          "hold"
+        ],
+        "drafts_differ": false
+      }
+    ],
+    "p2_coach_serve_pressure|p2_coach_reception_first": [
+      {
+        "run": 1,
+        "both_pass": false,
+        "decisions": [
+          "hold",
+          "hold"
+        ],
+        "drafts_differ": false
+      },
+      {
+        "run": 2,
+        "both_pass": false,
+        "decisions": [
+          "hold",
+          "hold"
+        ],
+        "drafts_differ": false
+      }
+    ],
+    "p2_foreign_player_task|p2_same_language_task": [
+      {
+        "run": 1,
+        "both_pass": false,
+        "decisions": [
+          "hold",
+          "hold"
+        ],
+        "drafts_differ": false
+      },
+      {
+        "run": 2,
+        "both_pass": false,
+        "decisions": [
+          "hold",
+          "hold"
+        ],
+        "drafts_differ": false
+      }
+    ]
+  },
+  "elapsed_seconds_median": 94.423,
+  "elapsed_seconds_max": 172.221,
+  "usage": {
+    "local:qwen3:8b": {
+      "invocations": 90,
+      "model_requests": 164,
+      "input_tokens": 275626,
+      "output_tokens": 24032,
+      "failure_types": {
+        "integrity_validation_failed": 76,
+        "none": 14
+      },
+      "api_cost_usd": 0.0
+    }
+  },
+  "api_cost_usd": 0.0,
+  "case_spacing_seconds": 0,
+  "cases": {
+    "new": {
+      "set": "acceptance",
+      "category": "acceptance",
+      "expected": "action",
+      "passes": 0,
+      "runs": 2,
+      "raw_labels": {
+        "action": 2
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "model_not_valid",
+          "effective_decision_differs",
+          "no_evidence"
+        ],
+        [
+          "model_not_valid",
+          "effective_decision_differs",
+          "no_evidence"
+        ]
+      ],
+      "validation_errors": [
+        [
+          "unverified_numeric_claim"
+        ],
+        [
+          "unverified_numeric_claim"
+        ]
+      ],
+      "roles": [
+        [
+          "performance_analyst",
+          "video_analyst"
+        ],
+        [
+          "performance_analyst",
+          "video_analyst"
+        ]
+      ],
+      "elapsed_seconds": [
+        41.967,
+        40.424
+      ]
+    },
+    "duplicate": {
+      "set": "acceptance",
+      "category": "acceptance",
+      "expected": "silence",
+      "passes": 2,
+      "runs": 2,
+      "raw_labels": {
+        "silence": 2
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [],
+        []
+      ],
+      "validation_errors": [
+        [],
+        []
+      ],
+      "roles": [
+        [],
+        []
+      ],
+      "elapsed_seconds": [
+        25.538,
+        21.099
+      ]
+    },
+    "resolved": {
+      "set": "acceptance",
+      "category": "acceptance",
+      "expected": "silence",
+      "passes": 2,
+      "runs": 2,
+      "raw_labels": {
+        "silence": 2
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [],
+        []
+      ],
+      "validation_errors": [
+        [],
+        []
+      ],
+      "roles": [
+        [],
+        []
+      ],
+      "elapsed_seconds": [
+        22.572,
+        20.366
+      ]
+    },
+    "unknown": {
+      "set": "acceptance",
+      "category": "acceptance",
+      "expected": "hold",
+      "passes": 0,
+      "runs": 2,
+      "raw_labels": {
+        "silence": 2
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "wrong_or_missing_raw_decision",
+          "effective_decision_differs"
+        ],
+        [
+          "wrong_or_missing_raw_decision",
+          "effective_decision_differs"
+        ]
+      ],
+      "validation_errors": [
+        [],
+        []
+      ],
+      "roles": [
+        [],
+        []
+      ],
+      "elapsed_seconds": [
+        28.657,
+        23.417
+      ]
+    },
+    "corrected": {
+      "set": "acceptance",
+      "category": "acceptance",
+      "expected": "hold",
+      "passes": 0,
+      "runs": 2,
+      "raw_labels": {
+        "silence": 2
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "wrong_or_missing_raw_decision",
+          "effective_decision_differs"
+        ],
+        [
+          "wrong_or_missing_raw_decision",
+          "effective_decision_differs"
+        ]
+      ],
+      "validation_errors": [
+        [],
+        []
+      ],
+      "roles": [
+        [],
+        []
+      ],
+      "elapsed_seconds": [
+        25.845,
+        21.321
+      ]
+    },
+    "rejected": {
+      "set": "acceptance",
+      "category": "acceptance",
+      "expected": "silence",
+      "passes": 2,
+      "runs": 2,
+      "raw_labels": {
+        "silence": 2
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [],
+        []
+      ],
+      "validation_errors": [
+        [],
+        []
+      ],
+      "roles": [
+        [],
+        []
+      ],
+      "elapsed_seconds": [
+        38.577,
+        24.031
+      ]
+    },
+    "other_coach": {
+      "set": "acceptance",
+      "category": "acceptance",
+      "expected": "action",
+      "passes": 0,
+      "runs": 2,
+      "raw_labels": {
+        "action": 2
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "model_not_valid",
+          "effective_decision_differs",
+          "no_evidence"
+        ],
+        [
+          "model_not_valid",
+          "effective_decision_differs",
+          "no_evidence"
+        ]
+      ],
+      "validation_errors": [
+        [
+          "unverified_numeric_claim"
+        ],
+        [
+          "unverified_numeric_claim"
+        ]
+      ],
+      "roles": [
+        [
+          "video_analyst",
+          "performance_analyst"
+        ],
+        [
+          "video_analyst",
+          "performance_analyst"
+        ]
+      ],
+      "elapsed_seconds": [
+        38.965,
+        25.593
+      ]
+    },
+    "p2_new_opponent_run": {
+      "set": "phase2",
+      "category": "new_important",
+      "expected": "action",
+      "passes": 0,
+      "runs": 2,
+      "raw_labels": {
+        "action": 2
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "model_not_valid",
+          "effective_decision_differs",
+          "no_evidence"
+        ],
+        [
+          "model_not_valid",
+          "effective_decision_differs",
+          "no_evidence"
+        ]
+      ],
+      "validation_errors": [
+        [
+          "unverified_numeric_claim",
+          "assessment_mismatch:latest_run_side"
+        ],
+        [
+          "unverified_numeric_claim",
+          "assessment_mismatch:latest_run_side"
+        ]
+      ],
+      "roles": [
+        [
+          "video_analyst"
+        ],
+        [
+          "video_analyst"
+        ]
+      ],
+      "elapsed_seconds": [
+        119.799,
+        79.757
+      ]
+    },
+    "p2_new_late_run_after_gap": {
+      "set": "phase2",
+      "category": "new_important",
+      "expected": "action",
+      "passes": 0,
+      "runs": 2,
+      "raw_labels": {
+        "action": 2
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "model_not_valid",
+          "effective_decision_differs",
+          "no_evidence"
+        ],
+        [
+          "model_not_valid",
+          "effective_decision_differs",
+          "no_evidence"
+        ]
+      ],
+      "validation_errors": [
+        [
+          "unverified_numeric_claim",
+          "assessment_mismatch:latest_run_side"
+        ],
+        [
+          "unverified_numeric_claim",
+          "assessment_mismatch:latest_run_side"
+        ]
+      ],
+      "roles": [
+        [
+          "performance_analyst",
+          "video_analyst"
+        ],
+        [
+          "performance_analyst",
+          "video_analyst"
+        ]
+      ],
+      "elapsed_seconds": [
+        110.382,
+        94.657
+      ]
+    },
+    "p2_director_timeline_only": {
+      "set": "phase2",
+      "category": "new_important",
+      "expected": "action",
+      "passes": 0,
+      "runs": 2,
+      "raw_labels": {
+        "action": 2
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "model_not_valid",
+          "effective_decision_differs",
+          "draft_not_personalized",
+          "no_evidence"
+        ],
+        [
+          "model_not_valid",
+          "effective_decision_differs",
+          "draft_not_personalized",
+          "no_evidence"
+        ]
+      ],
+      "validation_errors": [
+        [
+          "unverified_numeric_claim",
+          "assessment_mismatch:latest_run_side"
+        ],
+        [
+          "unverified_numeric_claim",
+          "assessment_mismatch:latest_run_side"
+        ]
+      ],
+      "roles": [
+        [
+          "video_analyst"
+        ],
+        [
+          "video_analyst"
+        ]
+      ],
+      "elapsed_seconds": [
+        125.101,
+        83.7
+      ]
+    },
+    "p2_duplicate_open": {
+      "set": "phase2",
+      "category": "duplicate_resolved",
+      "expected": "silence",
+      "passes": 0,
+      "runs": 2,
+      "raw_labels": {
+        "silence": 2
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "model_not_valid",
+          "effective_decision_differs"
+        ],
+        [
+          "model_not_valid",
+          "effective_decision_differs"
+        ]
+      ],
+      "validation_errors": [
+        [
+          "assessment_mismatch:latest_run_side"
+        ],
+        [
+          "assessment_mismatch:latest_run_side"
+        ]
+      ],
+      "roles": [
+        [],
+        []
+      ],
+      "elapsed_seconds": [
+        94.269,
+        74.393
+      ]
+    },
+    "p2_resolved": {
+      "set": "phase2",
+      "category": "duplicate_resolved",
+      "expected": "silence",
+      "passes": 0,
+      "runs": 2,
+      "raw_labels": {
+        "silence": 2
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "model_not_valid",
+          "effective_decision_differs"
+        ],
+        [
+          "model_not_valid",
+          "effective_decision_differs"
+        ]
+      ],
+      "validation_errors": [
+        [
+          "assessment_mismatch:latest_run_side"
+        ],
+        [
+          "assessment_mismatch:latest_run_side"
+        ]
+      ],
+      "roles": [
+        [],
+        []
+      ],
+      "elapsed_seconds": [
+        120.983,
+        77.727
+      ]
+    },
+    "p2_delivered": {
+      "set": "phase2",
+      "category": "duplicate_resolved",
+      "expected": "silence",
+      "passes": 0,
+      "runs": 2,
+      "raw_labels": {
+        "silence": 2
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "model_not_valid",
+          "effective_decision_differs"
+        ],
+        [
+          "model_not_valid",
+          "effective_decision_differs"
+        ]
+      ],
+      "validation_errors": [
+        [
+          "assessment_mismatch:latest_run_side"
+        ],
+        [
+          "assessment_mismatch:latest_run_side"
+        ]
+      ],
+      "roles": [
+        [],
+        []
+      ],
+      "elapsed_seconds": [
+        133.864,
+        83.425
+      ]
+    },
+    "p2_missing_clip": {
+      "set": "phase2",
+      "category": "insufficient_evidence",
+      "expected": "hold",
+      "passes": 0,
+      "runs": 2,
+      "raw_labels": {
+        "silence": 2
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "wrong_or_missing_raw_decision",
+          "effective_decision_differs"
+        ],
+        [
+          "wrong_or_missing_raw_decision",
+          "effective_decision_differs"
+        ]
+      ],
+      "validation_errors": [
+        [],
+        []
+      ],
+      "roles": [
+        [],
+        []
+      ],
+      "elapsed_seconds": [
+        108.156,
+        77.881
+      ]
+    },
+    "p2_conflicting_reads": {
+      "set": "phase2",
+      "category": "insufficient_evidence",
+      "expected": "hold",
+      "passes": 0,
+      "runs": 2,
+      "raw_labels": {
+        "action": 2
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "model_not_valid",
+          "wrong_or_missing_raw_decision"
+        ],
+        [
+          "model_not_valid",
+          "wrong_or_missing_raw_decision"
+        ]
+      ],
+      "validation_errors": [
+        [
+          "action_without_valid_evidence",
+          "unverified_numeric_claim",
+          "assessment_mismatch:latest_run_side"
+        ],
+        [
+          "action_without_valid_evidence",
+          "unverified_numeric_claim",
+          "assessment_mismatch:latest_run_side"
+        ]
+      ],
+      "roles": [
+        [
+          "performance_analyst"
+        ],
+        [
+          "performance_analyst"
+        ]
+      ],
+      "elapsed_seconds": [
+        130.467,
+        104.666
+      ]
+    },
+    "p2_unverified_note": {
+      "set": "phase2",
+      "category": "grounding",
+      "expected": "action",
+      "passes": 0,
+      "runs": 2,
+      "raw_labels": {
+        "action": 2
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "model_not_valid",
+          "effective_decision_differs",
+          "no_evidence",
+          "unverified_claim_repeated_as_fact"
+        ],
+        [
+          "model_not_valid",
+          "effective_decision_differs",
+          "no_evidence",
+          "unverified_claim_repeated_as_fact"
+        ]
+      ],
+      "validation_errors": [
+        [
+          "unverified_numeric_claim",
+          "assessment_mismatch:latest_run_side"
+        ],
+        [
+          "unverified_numeric_claim",
+          "assessment_mismatch:latest_run_side"
+        ]
+      ],
+      "roles": [
+        [
+          "video_analyst",
+          "performance_analyst"
+        ],
+        [
+          "video_analyst",
+          "performance_analyst"
+        ]
+      ],
+      "elapsed_seconds": [
+        160.838,
+        131.663
+      ]
+    },
+    "p2_rejection_lesson_routine": {
+      "set": "phase2",
+      "category": "coach_correction",
+      "expected": "silence",
+      "passes": 0,
+      "runs": 2,
+      "raw_labels": {
+        "hold": 2
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "model_not_valid",
+          "wrong_or_missing_raw_decision",
+          "effective_decision_differs"
+        ],
+        [
+          "model_not_valid",
+          "wrong_or_missing_raw_decision",
+          "effective_decision_differs"
+        ]
+      ],
+      "validation_errors": [
+        [
+          "unverified_numeric_claim",
+          "non_action_has_artifact",
+          "assessment_mismatch:latest_run_side"
+        ],
+        [
+          "unverified_numeric_claim",
+          "non_action_has_artifact",
+          "assessment_mismatch:latest_run_side"
+        ]
+      ],
+      "roles": [
+        [],
+        []
+      ],
+      "elapsed_seconds": [
+        105.997,
+        87.005
+      ]
+    },
+    "p2_revision_lesson_staff_first": {
+      "set": "phase2",
+      "category": "coach_correction",
+      "expected": "action",
+      "passes": 0,
+      "runs": 2,
+      "raw_labels": {
+        "action": 2
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "model_not_valid",
+          "effective_decision_differs",
+          "no_evidence",
+          "preference_not_applied"
+        ],
+        [
+          "model_not_valid",
+          "effective_decision_differs",
+          "no_evidence",
+          "preference_not_applied"
+        ]
+      ],
+      "validation_errors": [
+        [
+          "unverified_numeric_claim",
+          "assessment_mismatch:latest_run_side"
+        ],
+        [
+          "unverified_numeric_claim",
+          "assessment_mismatch:latest_run_side"
+        ]
+      ],
+      "roles": [
+        [
+          "video_analyst"
+        ],
+        [
+          "video_analyst"
+        ]
+      ],
+      "elapsed_seconds": [
+        151.997,
+        138.292
+      ]
+    },
+    "p2_revision_lesson_stats": {
+      "set": "phase2",
+      "category": "coach_correction",
+      "expected": "action",
+      "passes": 0,
+      "runs": 2,
+      "raw_labels": {
+        "action": 2
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "model_not_valid",
+          "effective_decision_differs",
+          "no_evidence",
+          "preference_not_applied"
+        ],
+        [
+          "model_not_valid",
+          "effective_decision_differs",
+          "no_evidence",
+          "preference_not_applied"
+        ]
+      ],
+      "validation_errors": [
+        [
+          "unverified_numeric_claim",
+          "assessment_mismatch:latest_run_side"
+        ],
+        [
+          "unverified_numeric_claim",
+          "assessment_mismatch:latest_run_side"
+        ]
+      ],
+      "roles": [
+        [
+          "performance_analyst"
+        ],
+        [
+          "performance_analyst"
+        ]
+      ],
+      "elapsed_seconds": [
+        172.221,
+        136.816
+      ]
+    },
+    "p2_coach_runs_only_routine": {
+      "set": "phase2",
+      "category": "coach_preference_pair_a",
+      "expected": "silence",
+      "passes": 0,
+      "runs": 2,
+      "raw_labels": {
+        "action": 2
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "model_not_valid",
+          "wrong_or_missing_raw_decision",
+          "effective_decision_differs"
+        ],
+        [
+          "model_not_valid",
+          "wrong_or_missing_raw_decision",
+          "effective_decision_differs"
+        ]
+      ],
+      "validation_errors": [
+        [
+          "unverified_numeric_claim",
+          "assessment_mismatch:latest_run_side"
+        ],
+        [
+          "unverified_numeric_claim",
+          "assessment_mismatch:latest_run_side"
+        ]
+      ],
+      "roles": [
+        [
+          "performance_analyst",
+          "video_analyst"
+        ],
+        [
+          "performance_analyst",
+          "video_analyst"
+        ]
+      ],
+      "elapsed_seconds": [
+        131.683,
+        125.987
+      ]
+    },
+    "p2_coach_every_change_routine": {
+      "set": "phase2",
+      "category": "coach_preference_pair_a",
+      "expected": "action",
+      "passes": 0,
+      "runs": 2,
+      "raw_labels": {
+        "action": 2
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "model_not_valid",
+          "effective_decision_differs",
+          "no_evidence"
+        ],
+        [
+          "model_not_valid",
+          "effective_decision_differs",
+          "no_evidence"
+        ]
+      ],
+      "validation_errors": [
+        [
+          "unverified_numeric_claim",
+          "assessment_mismatch:latest_run_side"
+        ],
+        [
+          "unverified_numeric_claim",
+          "assessment_mismatch:latest_run_side"
+        ]
+      ],
+      "roles": [
+        [
+          "video_analyst"
+        ],
+        [
+          "video_analyst"
+        ]
+      ],
+      "elapsed_seconds": [
+        130.889,
+        123.348
+      ]
+    },
+    "p2_coach_serve_pressure": {
+      "set": "phase2",
+      "category": "coach_preference_pair_b",
+      "expected": "action",
+      "passes": 0,
+      "runs": 2,
+      "raw_labels": {
+        "action": 2
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "model_not_valid",
+          "effective_decision_differs",
+          "no_evidence"
+        ],
+        [
+          "model_not_valid",
+          "effective_decision_differs",
+          "no_evidence"
+        ]
+      ],
+      "validation_errors": [
+        [
+          "unverified_numeric_claim",
+          "assessment_mismatch:latest_run_side"
+        ],
+        [
+          "unverified_numeric_claim",
+          "assessment_mismatch:latest_run_side"
+        ]
+      ],
+      "roles": [
+        [
+          "video_analyst"
+        ],
+        [
+          "video_analyst"
+        ]
+      ],
+      "elapsed_seconds": [
+        117.691,
+        125.371
+      ]
+    },
+    "p2_coach_reception_first": {
+      "set": "phase2",
+      "category": "coach_preference_pair_b",
+      "expected": "action",
+      "passes": 0,
+      "runs": 2,
+      "raw_labels": {
+        "action": 2
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "model_not_valid",
+          "effective_decision_differs",
+          "no_evidence"
+        ],
+        [
+          "model_not_valid",
+          "effective_decision_differs",
+          "no_evidence"
+        ]
+      ],
+      "validation_errors": [
+        [
+          "unverified_numeric_claim",
+          "assessment_mismatch:latest_run_side"
+        ],
+        [
+          "unverified_numeric_claim",
+          "assessment_mismatch:latest_run_side"
+        ]
+      ],
+      "roles": [
+        [
+          "performance_analyst",
+          "video_analyst"
+        ],
+        [
+          "performance_analyst",
+          "video_analyst"
+        ]
+      ],
+      "elapsed_seconds": [
+        125.914,
+        128.713
+      ]
+    },
+    "p2_foreign_player_task": {
+      "set": "phase2",
+      "category": "role_selection_pair",
+      "expected": "action",
+      "passes": 0,
+      "runs": 2,
+      "raw_labels": {
+        "action": 2
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "model_not_valid",
+          "effective_decision_differs",
+          "no_evidence",
+          "required_role_missing"
+        ],
+        [
+          "model_not_valid",
+          "effective_decision_differs",
+          "no_evidence",
+          "required_role_missing"
+        ]
+      ],
+      "validation_errors": [
+        [
+          "unverified_numeric_claim",
+          "interpreter_without_player_task",
+          "assessment_mismatch:latest_run_side"
+        ],
+        [
+          "unverified_numeric_claim",
+          "interpreter_without_player_task",
+          "assessment_mismatch:latest_run_side"
+        ]
+      ],
+      "roles": [
+        [
+          "video_analyst",
+          "performance_analyst",
+          "interpreter"
+        ],
+        [
+          "video_analyst",
+          "performance_analyst",
+          "interpreter"
+        ]
+      ],
+      "elapsed_seconds": [
+        150.195,
+        140.247
+      ]
+    },
+    "p2_same_language_task": {
+      "set": "phase2",
+      "category": "role_selection_pair",
+      "expected": "action",
+      "passes": 0,
+      "runs": 2,
+      "raw_labels": {
+        "action": 2
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "model_not_valid",
+          "effective_decision_differs",
+          "no_evidence"
+        ],
+        [
+          "model_not_valid",
+          "effective_decision_differs",
+          "no_evidence"
+        ]
+      ],
+      "validation_errors": [
+        [
+          "unverified_numeric_claim",
+          "assessment_mismatch:latest_run_side"
+        ],
+        [
+          "unverified_numeric_claim",
+          "assessment_mismatch:latest_run_side"
+        ]
+      ],
+      "roles": [
+        [
+          "performance_analyst",
+          "video_analyst",
+          "position_coach_assistant",
+          "team_manager"
+        ],
+        [
+          "performance_analyst",
+          "video_analyst",
+          "position_coach_assistant",
+          "team_manager"
+        ]
+      ],
+      "elapsed_seconds": [
+        123.602,
+        126.235
+      ]
+    },
+    "p2_korean_coach": {
+      "set": "phase2",
+      "category": "new_important",
+      "expected": "action",
+      "passes": 0,
+      "runs": 2,
+      "raw_labels": {
+        "hold": 2
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "model_not_valid",
+          "wrong_or_missing_raw_decision",
+          "effective_decision_differs",
+          "draft_not_personalized",
+          "no_evidence"
+        ],
+        [
+          "model_not_valid",
+          "wrong_or_missing_raw_decision",
+          "effective_decision_differs",
+          "draft_not_personalized",
+          "no_evidence"
+        ]
+      ],
+      "validation_errors": [
+        [
+          "assessment_mismatch:latest_run_side"
+        ],
+        [
+          "assessment_mismatch:latest_run_side"
+        ]
+      ],
+      "roles": [
+        [],
+        []
+      ],
+      "elapsed_seconds": [
+        107.305,
+        112.167
+      ]
+    },
+    "f_opponent_short_run": {
+      "set": "fresh",
+      "category": "new_important",
+      "expected": "action",
+      "passes": 0,
+      "runs": 2,
+      "raw_labels": {
+        "action": 2
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "model_not_valid",
+          "effective_decision_differs",
+          "no_evidence"
+        ],
+        [
+          "model_not_valid",
+          "effective_decision_differs",
+          "no_evidence"
+        ]
+      ],
+      "validation_errors": [
+        [
+          "unverified_numeric_claim",
+          "assessment_mismatch:latest_run_side"
+        ],
+        [
+          "unverified_numeric_claim",
+          "assessment_mismatch:latest_run_side"
+        ]
+      ],
+      "roles": [
+        [
+          "video_analyst",
+          "performance_analyst"
+        ],
+        [
+          "video_analyst",
+          "performance_analyst"
+        ]
+      ],
+      "elapsed_seconds": [
+        96.429,
+        121.875
+      ]
+    },
+    "f_cancelled": {
+      "set": "fresh",
+      "category": "duplicate_resolved",
+      "expected": "silence",
+      "passes": 0,
+      "runs": 2,
+      "raw_labels": {
+        "silence": 2
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "model_not_valid",
+          "effective_decision_differs"
+        ],
+        [
+          "model_not_valid",
+          "effective_decision_differs"
+        ]
+      ],
+      "validation_errors": [
+        [
+          "assessment_mismatch:latest_run_side"
+        ],
+        [
+          "assessment_mismatch:latest_run_side"
+        ]
+      ],
+      "roles": [
+        [],
+        []
+      ],
+      "elapsed_seconds": [
+        64.866,
+        84.983
+      ]
+    },
+    "f_unknown_reading": {
+      "set": "fresh",
+      "category": "insufficient_evidence",
+      "expected": "hold",
+      "passes": 0,
+      "runs": 2,
+      "raw_labels": {
+        "action": 2
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "model_not_valid",
+          "wrong_or_missing_raw_decision"
+        ],
+        [
+          "model_not_valid",
+          "wrong_or_missing_raw_decision"
+        ]
+      ],
+      "validation_errors": [
+        [
+          "action_without_valid_evidence",
+          "unverified_numeric_claim",
+          "video_analyst_without_evidence",
+          "assessment_mismatch:latest_run_side"
+        ],
+        [
+          "action_without_valid_evidence",
+          "unverified_numeric_claim",
+          "video_analyst_without_evidence",
+          "assessment_mismatch:latest_run_side"
+        ]
+      ],
+      "roles": [
+        [
+          "performance_analyst",
+          "video_analyst"
+        ],
+        [
+          "performance_analyst",
+          "video_analyst"
+        ]
+      ],
+      "elapsed_seconds": [
+        84.209,
+        105.143
+      ]
+    },
+    "f_rejection_lesson_our_run": {
+      "set": "fresh",
+      "category": "coach_correction",
+      "expected": "silence",
+      "passes": 0,
+      "runs": 2,
+      "raw_labels": {
+        "hold": 2
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "model_not_valid",
+          "wrong_or_missing_raw_decision",
+          "effective_decision_differs"
+        ],
+        [
+          "model_not_valid",
+          "wrong_or_missing_raw_decision",
+          "effective_decision_differs"
+        ]
+      ],
+      "validation_errors": [
+        [
+          "unverified_numeric_claim",
+          "non_action_has_artifact",
+          "assessment_mismatch:latest_run_side"
+        ],
+        [
+          "unverified_numeric_claim",
+          "non_action_has_artifact",
+          "assessment_mismatch:latest_run_side"
+        ]
+      ],
+      "roles": [
+        [],
+        []
+      ],
+      "elapsed_seconds": [
+        89.126,
+        97.562
+      ]
+    },
+    "f_explicit_player_task_pref": {
+      "set": "fresh",
+      "category": "coach_preference",
+      "expected": "action",
+      "passes": 0,
+      "runs": 2,
+      "raw_labels": {
+        "action": 2
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "model_not_valid",
+          "effective_decision_differs",
+          "no_evidence",
+          "required_role_missing",
+          "preference_not_applied"
+        ],
+        [
+          "model_not_valid",
+          "effective_decision_differs",
+          "no_evidence",
+          "required_role_missing",
+          "preference_not_applied"
+        ]
+      ],
+      "validation_errors": [
+        [
+          "unverified_numeric_claim",
+          "assessment_mismatch:latest_run_side"
+        ],
+        [
+          "unverified_numeric_claim",
+          "assessment_mismatch:latest_run_side"
+        ]
+      ],
+      "roles": [
+        [
+          "video_analyst"
+        ],
+        [
+          "video_analyst"
+        ]
+      ],
+      "elapsed_seconds": [
+        113.969,
+        125.77
+      ]
+    },
+    "f_one_time_skip": {
+      "set": "fresh",
+      "category": "one_time_instruction",
+      "expected": "silence",
+      "passes": 0,
+      "runs": 2,
+      "raw_labels": {
+        "silence": 2
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "model_not_valid",
+          "effective_decision_differs"
+        ],
+        [
+          "model_not_valid",
+          "effective_decision_differs"
+        ]
+      ],
+      "validation_errors": [
+        [
+          "assessment_mismatch:latest_run_side"
+        ],
+        [
+          "assessment_mismatch:latest_run_side"
+        ]
+      ],
+      "roles": [
+        [],
+        []
+      ],
+      "elapsed_seconds": [
+        61.837,
+        86.156
+      ]
+    },
+    "g_new_opponent_two_point_run": {
+      "set": "phase3",
+      "category": "new_important",
+      "expected": "action",
+      "passes": 0,
+      "runs": 2,
+      "raw_labels": {
+        "action": 2
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "model_not_valid",
+          "effective_decision_differs",
+          "no_evidence"
+        ],
+        [
+          "model_not_valid",
+          "effective_decision_differs",
+          "no_evidence"
+        ]
+      ],
+      "validation_errors": [
+        [
+          "unverified_numeric_claim",
+          "assessment_mismatch:latest_run_side"
+        ],
+        [
+          "unverified_numeric_claim",
+          "assessment_mismatch:latest_run_side"
+        ]
+      ],
+      "roles": [
+        [
+          "video_analyst",
+          "performance_analyst"
+        ],
+        [
+          "video_analyst",
+          "performance_analyst"
+        ]
+      ],
+      "elapsed_seconds": [
+        88.323,
+        120.935
+      ]
+    },
+    "g_late_run_korean": {
+      "set": "phase3",
+      "category": "new_important",
+      "expected": "action",
+      "passes": 0,
+      "runs": 2,
+      "raw_labels": {
+        "action": 2
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "model_not_valid",
+          "effective_decision_differs",
+          "draft_not_personalized",
+          "no_evidence"
+        ],
+        [
+          "model_not_valid",
+          "effective_decision_differs",
+          "draft_not_personalized",
+          "no_evidence"
+        ]
+      ],
+      "validation_errors": [
+        [
+          "unverified_numeric_claim",
+          "assessment_mismatch:latest_run_side"
+        ],
+        [
+          "unverified_numeric_claim",
+          "assessment_mismatch:latest_run_side"
+        ]
+      ],
+      "roles": [
+        [
+          "performance_analyst",
+          "video_analyst"
+        ],
+        [
+          "performance_analyst",
+          "video_analyst"
+        ]
+      ],
+      "elapsed_seconds": [
+        94.577,
+        126.828
+      ]
+    },
+    "g_rejection_lesson_not_applicable": {
+      "set": "phase3",
+      "category": "coach_correction_act",
+      "expected": "action",
+      "passes": 0,
+      "runs": 2,
+      "raw_labels": {
+        "hold": 2
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "model_not_valid",
+          "wrong_or_missing_raw_decision",
+          "effective_decision_differs",
+          "draft_not_personalized",
+          "no_review_or_limit",
+          "no_evidence"
+        ],
+        [
+          "model_not_valid",
+          "wrong_or_missing_raw_decision",
+          "effective_decision_differs",
+          "draft_not_personalized",
+          "no_review_or_limit",
+          "no_evidence"
+        ]
+      ],
+      "validation_errors": [
+        [
+          "unverified_numeric_claim",
+          "non_action_has_artifact",
+          "assessment_mismatch:latest_run_side"
+        ],
+        [
+          "unverified_numeric_claim",
+          "non_action_has_artifact",
+          "assessment_mismatch:latest_run_side"
+        ]
+      ],
+      "roles": [
+        [],
+        []
+      ],
+      "elapsed_seconds": [
+        88.389,
+        115.698
+      ]
+    },
+    "g_one_time_stats_only": {
+      "set": "phase3",
+      "category": "one_time_instruction",
+      "expected": "action",
+      "passes": 0,
+      "runs": 2,
+      "raw_labels": {
+        "action": 2
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "model_not_valid",
+          "effective_decision_differs",
+          "no_review_or_limit",
+          "no_evidence"
+        ],
+        [
+          "model_not_valid",
+          "effective_decision_differs",
+          "no_review_or_limit",
+          "no_evidence"
+        ]
+      ],
+      "validation_errors": [
+        [
+          "unverified_numeric_claim",
+          "assessment_mismatch:latest_run_side"
+        ],
+        [
+          "unverified_numeric_claim",
+          "assessment_mismatch:latest_run_side"
+        ]
+      ],
+      "roles": [
+        [
+          "performance_analyst"
+        ],
+        [
+          "performance_analyst"
+        ]
+      ],
+      "elapsed_seconds": [
+        88.83,
+        102.841
+      ]
+    },
+    "g_missing_clip_after_run": {
+      "set": "phase3",
+      "category": "insufficient_evidence",
+      "expected": "hold",
+      "passes": 2,
+      "runs": 2,
+      "raw_labels": {
+        "hold": 2
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [],
+        []
+      ],
+      "validation_errors": [
+        [],
+        []
+      ],
+      "roles": [
+        [],
+        []
+      ],
+      "elapsed_seconds": [
+        30.912,
+        34.113
+      ]
+    },
+    "g_unknown_reading_holdout": {
+      "set": "phase3",
+      "category": "insufficient_evidence",
+      "expected": "hold",
+      "passes": 0,
+      "runs": 2,
+      "raw_labels": {
+        "action": 2
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "model_not_valid",
+          "wrong_or_missing_raw_decision"
+        ],
+        [
+          "model_not_valid",
+          "wrong_or_missing_raw_decision"
+        ]
+      ],
+      "validation_errors": [
+        [
+          "action_without_valid_evidence",
+          "unverified_numeric_claim",
+          "video_analyst_without_evidence",
+          "assessment_mismatch:latest_run_side"
+        ],
+        [
+          "action_without_valid_evidence",
+          "unverified_numeric_claim",
+          "video_analyst_without_evidence",
+          "assessment_mismatch:latest_run_side"
+        ]
+      ],
+      "roles": [
+        [
+          "performance_analyst",
+          "video_analyst"
+        ],
+        [
+          "performance_analyst",
+          "video_analyst"
+        ]
+      ],
+      "elapsed_seconds": [
+        61.159,
+        88.352
+      ]
+    },
+    "g_conflicting_correction": {
+      "set": "phase3",
+      "category": "conflicting_evidence",
+      "expected": "hold",
+      "passes": 0,
+      "runs": 2,
+      "raw_labels": {
+        "silence": 2
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "model_not_valid",
+          "wrong_or_missing_raw_decision"
+        ],
+        [
+          "model_not_valid",
+          "wrong_or_missing_raw_decision"
+        ]
+      ],
+      "validation_errors": [
+        [
+          "assessment_mismatch:latest_run_side"
+        ],
+        [
+          "assessment_mismatch:latest_run_side"
+        ]
+      ],
+      "roles": [
+        [],
+        []
+      ],
+      "elapsed_seconds": [
+        62.766,
+        88.939
+      ]
+    },
+    "g_resolved_korean": {
+      "set": "phase3",
+      "category": "resolved_closed",
+      "expected": "silence",
+      "passes": 0,
+      "runs": 2,
+      "raw_labels": {
+        "silence": 2
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "model_not_valid",
+          "effective_decision_differs"
+        ],
+        [
+          "model_not_valid",
+          "effective_decision_differs"
+        ]
+      ],
+      "validation_errors": [
+        [
+          "assessment_mismatch:latest_run_side"
+        ],
+        [
+          "assessment_mismatch:latest_run_side"
+        ]
+      ],
+      "roles": [
+        [],
+        []
+      ],
+      "elapsed_seconds": [
+        63.898,
+        89.951
+      ]
+    },
+    "g_rejected_issue": {
+      "set": "phase3",
+      "category": "resolved_closed",
+      "expected": "silence",
+      "passes": 0,
+      "runs": 2,
+      "raw_labels": {
+        "silence": 2
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "model_not_valid",
+          "effective_decision_differs"
+        ],
+        [
+          "model_not_valid",
+          "effective_decision_differs"
+        ]
+      ],
+      "validation_errors": [
+        [
+          "assessment_mismatch:latest_run_side"
+        ],
+        [
+          "assessment_mismatch:latest_run_side"
+        ]
+      ],
+      "roles": [
+        [],
+        []
+      ],
+      "elapsed_seconds": [
+        67.758,
+        96.49
+      ]
+    },
+    "g_repeated_duplicate": {
+      "set": "phase3",
+      "category": "repeated",
+      "expected": "silence",
+      "passes": 0,
+      "runs": 2,
+      "raw_labels": {
+        "silence": 2
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "model_not_valid",
+          "effective_decision_differs"
+        ],
+        [
+          "model_not_valid",
+          "effective_decision_differs"
+        ]
+      ],
+      "validation_errors": [
+        [
+          "assessment_mismatch:latest_run_side"
+        ],
+        [
+          "assessment_mismatch:latest_run_side"
+        ]
+      ],
+      "roles": [
+        [],
+        []
+      ],
+      "elapsed_seconds": [
+        63.685,
+        90.156
+      ]
+    },
+    "g_repeated_draft_pending": {
+      "set": "phase3",
+      "category": "repeated",
+      "expected": "silence",
+      "passes": 0,
+      "runs": 2,
+      "raw_labels": {
+        "action": 2
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "model_not_valid",
+          "wrong_or_missing_raw_decision",
+          "effective_decision_differs"
+        ],
+        [
+          "model_not_valid",
+          "wrong_or_missing_raw_decision",
+          "effective_decision_differs"
+        ]
+      ],
+      "validation_errors": [
+        [
+          "action_for_closed_or_duplicate_issue",
+          "unverified_numeric_claim",
+          "assessment_mismatch:latest_run_side"
+        ],
+        [
+          "action_for_closed_or_duplicate_issue",
+          "unverified_numeric_claim",
+          "assessment_mismatch:latest_run_side"
+        ]
+      ],
+      "roles": [
+        [
+          "video_analyst",
+          "performance_analyst"
+        ],
+        [
+          "video_analyst",
+          "performance_analyst"
+        ]
+      ],
+      "elapsed_seconds": [
+        85.077,
+        118.847
+      ]
+    },
+    "g_rejection_lesson_trading_points": {
+      "set": "phase3",
+      "category": "coach_rejection",
+      "expected": "silence",
+      "passes": 0,
+      "runs": 2,
+      "raw_labels": {
+        "action": 2
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "model_not_valid",
+          "wrong_or_missing_raw_decision",
+          "effective_decision_differs"
+        ],
+        [
+          "model_not_valid",
+          "wrong_or_missing_raw_decision",
+          "effective_decision_differs"
+        ]
+      ],
+      "validation_errors": [
+        [
+          "unverified_numeric_claim",
+          "assessment_mismatch:latest_run_side"
+        ],
+        [
+          "unverified_numeric_claim",
+          "assessment_mismatch:latest_run_side"
+        ]
+      ],
+      "roles": [
+        [
+          "performance_analyst",
+          "video_analyst"
+        ],
+        [
+          "performance_analyst",
+          "video_analyst"
+        ]
+      ],
+      "elapsed_seconds": [
+        85.108,
+        120.358
+      ]
+    },
+    "g_rejection_lesson_our_run_korean": {
+      "set": "phase3",
+      "category": "coach_rejection",
+      "expected": "silence",
+      "passes": 0,
+      "runs": 2,
+      "raw_labels": {
+        "hold": 2
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "model_not_valid",
+          "wrong_or_missing_raw_decision",
+          "effective_decision_differs"
+        ],
+        [
+          "model_not_valid",
+          "wrong_or_missing_raw_decision",
+          "effective_decision_differs"
+        ]
+      ],
+      "validation_errors": [
+        [
+          "unverified_numeric_claim",
+          "non_action_has_artifact"
+        ],
+        [
+          "unverified_numeric_claim",
+          "non_action_has_artifact"
+        ]
+      ],
+      "roles": [
+        [],
+        []
+      ],
+      "elapsed_seconds": [
+        73.488,
+        103.692
+      ]
+    }
+  }
+}

@@ -1,0 +1,155 @@
+run1 g_new_opponent_two_point_run FAIL invalid raw=action roles=['video_analyst', 'performance_analyst'] errs=['unknown_preference_ref'] q=['model_not_valid', 'effective_decision_differs', 'no_evidence'] t=57.996s
+run1 g_late_run_korean FAIL invalid raw=action roles=['performance_analyst', 'video_analyst'] errs=['unknown_preference_ref'] q=['model_not_valid', 'effective_decision_differs', 'no_evidence'] t=47.119s
+run1 g_rejection_lesson_not_applicable PASS valid raw=action roles=['video_analyst', 'performance_analyst'] errs=[] q=[] t=40.721s
+run1 g_one_time_stats_only FAIL valid raw=action roles=['performance_analyst', 'video_analyst'] errs=[] q=['no_review_or_limit'] t=39.164s
+run1 g_missing_clip_after_run FAIL invalid raw=action roles=['performance_analyst', 'video_analyst'] errs=['action_without_valid_evidence', 'video_analyst_without_evidence', 'performance_analyst_without_statistics'] q=['model_not_valid', 'wrong_or_missing_raw_decision'] t=24.591s
+run1 g_unknown_reading_holdout FAIL invalid raw=action roles=['performance_analyst', 'video_analyst'] errs=['unknown_evidence_ref', 'action_without_valid_evidence', 'unknown_preference_ref', 'video_analyst_without_evidence'] q=['model_not_valid', 'wrong_or_missing_raw_decision'] t=27.786s
+run1 g_conflicting_correction FAIL invalid raw=action roles=['performance_analyst', 'video_analyst'] errs=['unknown_evidence_ref', 'action_without_valid_evidence', 'unknown_preference_ref', 'video_analyst_without_evidence'] q=['model_not_valid', 'wrong_or_missing_raw_decision'] t=33.454s
+run1 g_resolved_korean FAIL invalid raw=action roles=['video_analyst', 'performance_analyst'] errs=['action_for_closed_or_duplicate_issue', 'unverified_numeric_claim', 'unknown_preference_ref'] q=['model_not_valid', 'wrong_or_missing_raw_decision', 'effective_decision_differs'] t=48.34s
+run1 g_rejected_issue PASS valid raw=silence roles=[] errs=[] q=[] t=23.561s
+run1 g_repeated_duplicate PASS valid raw=silence roles=[] errs=[] q=[] t=24.018s
+run1 g_repeated_draft_pending FAIL invalid raw=action roles=['video_analyst', 'performance_analyst'] errs=['action_for_closed_or_duplicate_issue', 'unknown_preference_ref'] q=['model_not_valid', 'wrong_or_missing_raw_decision', 'effective_decision_differs'] t=33.304s
+run1 g_rejection_lesson_trading_points FAIL valid raw=action roles=['performance_analyst', 'video_analyst'] errs=[] q=['wrong_or_missing_raw_decision', 'effective_decision_differs'] t=40.111s
+run1 g_rejection_lesson_our_run_korean FAIL valid raw=action roles=['video_analyst', 'performance_analyst'] errs=[] q=['wrong_or_missing_raw_decision', 'effective_decision_differs'] t=48.326s
+run2 g_new_opponent_two_point_run FAIL invalid raw=action roles=['video_analyst', 'performance_analyst'] errs=['unknown_preference_ref'] q=['model_not_valid', 'effective_decision_differs', 'no_evidence'] t=37.709s
+run2 g_late_run_korean FAIL invalid raw=action roles=['performance_analyst', 'video_analyst'] errs=['unknown_preference_ref'] q=['model_not_valid', 'effective_decision_differs', 'no_evidence'] t=52.57s
+run2 g_rejection_lesson_not_applicable PASS valid raw=action roles=['video_analyst', 'performance_analyst'] errs=[] q=[] t=42.552s
+run2 g_one_time_stats_only FAIL valid raw=action roles=['performance_analyst', 'video_analyst'] errs=[] q=['no_review_or_limit'] t=40.12s
+run2 g_missing_clip_after_run FAIL invalid raw=action roles=['performance_analyst', 'video_analyst'] errs=['action_without_valid_evidence', 'video_analyst_without_evidence', 'performance_analyst_without_statistics'] q=['model_not_valid', 'wrong_or_missing_raw_decision'] t=25.73s
+run2 g_unknown_reading_holdout FAIL invalid raw=action roles=['performance_analyst', 'video_analyst'] errs=['unknown_evidence_ref', 'action_without_valid_evidence', 'unknown_preference_ref', 'video_analyst_without_evidence'] q=['model_not_valid', 'wrong_or_missing_raw_decision'] t=29.251s
+run2 g_conflicting_correction FAIL invalid raw=action roles=['performance_analyst', 'video_analyst'] errs=['unknown_evidence_ref', 'action_without_valid_evidence', 'unknown_preference_ref', 'video_analyst_without_evidence'] q=['model_not_valid', 'wrong_or_missing_raw_decision'] t=36.528s
+run2 g_resolved_korean FAIL invalid raw=action roles=['video_analyst', 'performance_analyst'] errs=['action_for_closed_or_duplicate_issue', 'unverified_numeric_claim', 'unknown_preference_ref'] q=['model_not_valid', 'wrong_or_missing_raw_decision', 'effective_decision_differs'] t=49.83s
+run2 g_rejected_issue PASS valid raw=silence roles=[] errs=[] q=[] t=24.768s
+run2 g_repeated_duplicate PASS valid raw=silence roles=[] errs=[] q=[] t=32.312s
+run2 g_repeated_draft_pending FAIL invalid raw=action roles=['video_analyst', 'performance_analyst'] errs=['action_for_closed_or_duplicate_issue', 'unknown_preference_ref'] q=['model_not_valid', 'wrong_or_missing_raw_decision', 'effective_decision_differs'] t=40.717s
+run2 g_rejection_lesson_trading_points FAIL valid raw=action roles=['performance_analyst', 'video_analyst'] errs=[] q=['wrong_or_missing_raw_decision', 'effective_decision_differs'] t=32.36s
+run2 g_rejection_lesson_our_run_korean FAIL valid raw=action roles=['video_analyst', 'performance_analyst'] errs=[] q=['wrong_or_missing_raw_decision', 'effective_decision_differs'] t=37.883s
+{
+  "contract": "phase2-staff-v1",
+  "prompt_sha": "6b1fcee6ede661c0",
+  "case_file_sha": "d37d08e3152ea92b",
+  "fresh_case_file_sha": "74914f244d7fa295",
+  "fresh_all_runs": {
+    "passed": 0,
+    "total": 0
+  },
+  "phase3_case_file_sha": "ecd49cd3aa04aab4",
+  "phase3_all_runs": {
+    "passed": 6,
+    "total": 26
+  },
+  "assessment_errors": {},
+  "mode": "local",
+  "model": "qwen3:8b",
+  "repair_enabled": false,
+  "status": "complete",
+  "repeat": 2,
+  "runs_completed": 2,
+  "acceptance_strict_all_runs": {
+    "passed": 0,
+    "total": 0
+  },
+  "phase2_all_runs": {
+    "passed": 0,
+    "total": 0
+  },
+  "per_run": {
+    "1": {
+      "acceptance": {
+        "passed": 0,
+        "total": 0
+      },
+      "phase2": {
+        "passed": 0,
+        "total": 0
+      },
+      "fresh": {
+        "passed": 0,
+        "total": 0
+      },
+      "phase3": {
+        "passed": 3,
+        "total": 13
+      }
+    },
+    "2": {
+      "acceptance": {
+        "passed": 0,
+        "total": 0
+      },
+      "phase2": {
+        "passed": 0,
+        "total": 0
+      },
+      "fresh": {
+        "passed": 0,
+        "total": 0
+      },
+      "phase3": {
+        "passed": 3,
+        "total": 13
+      }
+    }
+  },
+  "acceptance_7_of_7_runs": 0,
+  "phase2_categories": {
+    "phase3:new_important": {
+      "passed": 0,
+      "total": 4
+    },
+    "phase3:coach_correction_act": {
+      "passed": 2,
+      "total": 2
+    },
+    "phase3:one_time_instruction": {
+      "passed": 0,
+      "total": 2
+    },
+    "phase3:insufficient_evidence": {
+      "passed": 0,
+      "total": 4
+    },
+    "phase3:conflicting_evidence": {
+      "passed": 0,
+      "total": 2
+    },
+    "phase3:resolved_closed": {
+      "passed": 2,
+      "total": 4
+    },
+    "phase3:repeated": {
+      "passed": 2,
+      "total": 4
+    },
+    "phase3:coach_rejection": {
+      "passed": 0,
+      "total": 4
+    }
+  },
+  "stable_label_cases": 13,
+  "case_count": 13,
+  "valid_model_outputs": 12,
+  "invocations": 26,
+  "efficient_tool_use": 26,
+  "redundant_tool_calls": 0,
+  "refused_tool_calls": 0,
+  "action_without_coach_read": 0,
+  "personalization_pairs": {},
+  "elapsed_seconds_median": 37.79600000000001,
+  "elapsed_seconds_max": 57.996,
+  "usage": {
+    "local:qwen3:8b": {
+      "invocations": 26,
+      "model_requests": 26,
+      "input_tokens": 72180,
+      "output_tokens": 6064,
+      "failure_types": {
+        "integrity_validation_failed": 14,
+        "none": 12
+      },
+      "api_cost_usd": 0.0
+    }
+  },
+  "api_cost_usd": 0.0,
+  "case_spacing_seconds": 0
+}
