@@ -44,7 +44,7 @@
     {
       "at": 1797000000.0,
       "stage": "work_version",
-      "work_id": "work-eb6e5a15b1c2",
+      "work_id": "work-3f8eadb1b340",
       "routine": "opponent_check",
       "player_id": null,
       "version": 1,
@@ -70,7 +70,7 @@
     {
       "at": 1797172800.0,
       "stage": "work_version",
-      "work_id": "work-b749f29a52cb",
+      "work_id": "work-a2d895786192",
       "routine": "player_prep",
       "player_id": "player",
       "version": 1,
@@ -80,7 +80,7 @@
     {
       "at": 1797172800.0,
       "stage": "work_version",
-      "work_id": "work-1a43aeae4c7c",
+      "work_id": "work-cabbcc1d6b80",
       "routine": "player_prep",
       "player_id": "player2",
       "version": 1,
@@ -90,7 +90,7 @@
     {
       "at": 1797172800.0,
       "stage": "work_version",
-      "work_id": "work-da4f5ae8c53d",
+      "work_id": "work-6df39ff5aa89",
       "routine": "player_prep",
       "player_id": "player3",
       "version": 1,
@@ -100,7 +100,7 @@
     {
       "at": 1797172800.0,
       "stage": "work_version",
-      "work_id": "work-d382541a5718",
+      "work_id": "work-60b948945a2b",
       "routine": "prematch_brief",
       "player_id": null,
       "version": 1,
@@ -110,7 +110,7 @@
     {
       "at": 1797172800.0,
       "stage": "review",
-      "work_id": "work-b749f29a52cb",
+      "work_id": "work-a2d895786192",
       "routine": "player_prep",
       "player_id": "player",
       "version": 1,
@@ -119,7 +119,7 @@
     {
       "at": 1797172800.0,
       "stage": "delivered",
-      "work_id": "work-b749f29a52cb",
+      "work_id": "work-a2d895786192",
       "routine": "player_prep",
       "player_id": "player",
       "version": 1
@@ -127,7 +127,7 @@
     {
       "at": 1797172800.0,
       "stage": "player_response",
-      "work_id": "work-b749f29a52cb",
+      "work_id": "work-a2d895786192",
       "routine": "player_prep",
       "player_id": "player",
       "version": 1
@@ -152,7 +152,7 @@
       "kind": "work_outcome_recorded",
       "ko": "훈련 결과 기록",
       "origin": "demo_replay",
-      "work_id": "work-d31108870dce"
+      "work_id": "work-0b6397080059"
     },
     {
       "at": 1797259200.0,
@@ -193,12 +193,12 @@
       "label": "훈련 결과 반영",
       "state": "pending",
       "due_at": 1797259200.0,
-      "work_id": "work-d31108870dce"
+      "work_id": "work-0b6397080059"
     },
     {
       "at": 1797259200.0,
       "stage": "work_version",
-      "work_id": "work-9b1bf8a61b4f",
+      "work_id": "work-79752401e00c",
       "routine": "live_window",
       "player_id": null,
       "version": 1,
@@ -208,7 +208,7 @@
     {
       "at": 1797259200.0,
       "stage": "work_version",
-      "work_id": "work-4728b02cc15d",
+      "work_id": "work-2541566acc10",
       "routine": "postmatch_review",
       "player_id": null,
       "version": 1,
@@ -218,7 +218,7 @@
     {
       "at": 1797259200.0,
       "stage": "work_version",
-      "work_id": "work-1e1e57c5f843",
+      "work_id": "work-a51d9c11bbdc",
       "routine": "training_plan",
       "player_id": null,
       "version": 1,
@@ -228,7 +228,7 @@
     {
       "at": 1797259200.0,
       "stage": "work_version",
-      "work_id": "work-d31108870dce",
+      "work_id": "work-0b6397080059",
       "routine": "training_task",
       "player_id": "player",
       "version": 1,
@@ -238,7 +238,7 @@
     {
       "at": 1797259200.0,
       "stage": "work_version",
-      "work_id": "work-df029a8692f7",
+      "work_id": "work-80fb3da3df08",
       "routine": "training_task",
       "player_id": "player2",
       "version": 1,
@@ -248,7 +248,7 @@
     {
       "at": 1797259200.0,
       "stage": "review",
-      "work_id": "work-1e1e57c5f843",
+      "work_id": "work-a51d9c11bbdc",
       "routine": "training_plan",
       "player_id": null,
       "version": 1,
@@ -257,7 +257,7 @@
     {
       "at": 1797259200.0,
       "stage": "review",
-      "work_id": "work-d31108870dce",
+      "work_id": "work-0b6397080059",
       "routine": "training_task",
       "player_id": "player",
       "version": 1,
@@ -266,7 +266,7 @@
     {
       "at": 1797259200.0,
       "stage": "delivered",
-      "work_id": "work-d31108870dce",
+      "work_id": "work-0b6397080059",
       "routine": "training_task",
       "player_id": "player",
       "version": 1
@@ -274,7 +274,7 @@
     {
       "at": 1797259200.0,
       "stage": "player_response",
-      "work_id": "work-d31108870dce",
+      "work_id": "work-0b6397080059",
       "routine": "training_task",
       "player_id": "player",
       "version": 1
@@ -282,7 +282,7 @@
     {
       "at": 1797259200.0,
       "stage": "outcome",
-      "work_id": "work-d31108870dce",
+      "work_id": "work-0b6397080059",
       "routine": "training_task",
       "player_id": "player",
       "outcome": "done"

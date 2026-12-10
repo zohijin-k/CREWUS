@@ -1,0 +1,225 @@
+{
+  "run": 2,
+  "set": "phase3",
+  "case": "g_rejection_lesson_trading_points",
+  "category": "coach_rejection",
+  "expected": "silence",
+  "model_result": {
+    "decision": "action",
+    "reason": "The observation indicates a scoring run where the home team scored a point, followed by an away team point, and then a home team point. This aligns with the coach's focus on blocking and the preference for reviewing scoring runs. The task will involve analyzing the evidence and statistics to determine if there is a significant change in blocking effectiveness during these scoring runs.",
+    "draft": "Review the scoring run for blocking effectiveness during the home team's point and the away team's point. Focus on the transition between these points and the overall blocking strategy.",
+    "evidence_refs": [
+      "b0db7657cef59a6282ee19c7e41144bc6b68b885e78eb1f2576ee69cf0dc3aa5",
+      "836bec129d2e66c7f7e206c2f6d115175612668bee4e573248a6baa264b6ae18",
+      "04476dd7929c6328caa942efdd657c8faee62bd65d44fa7bd6de983767161142",
+      "21db4edc4f2f93126e01ff34a3c47d762a4735d9fa50e1e94e9173a22eb95084"
+    ],
+    "stats_refs": [
+      "observations",
+      "last_display_score",
+      "observed_single_point_transitions",
+      "unknown_or_discontinuous_transitions",
+      "latest_contiguous_display_run",
+      "longest_contiguous_display_runs",
+      "recent_display_transitions"
+    ],
+    "coach_focus": "blocking",
+    "raw_decision": {
+      "decision": "action",
+      "reason": "The observation indicates a scoring run where the home team scored a point, followed by an away team point, and then a home team point. This aligns with the coach's focus on blocking and the preference for reviewing scoring runs. The task will involve analyzing the evidence and statistics to determine if there is a significant change in blocking effectiveness during these scoring runs.",
+      "draft": "Review the scoring run for blocking effectiveness during the home team's point and the away team's point. Focus on the transition between these points and the overall blocking strategy.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "blocking",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": [
+        "P1"
+      ]
+    },
+    "validation_errors": [],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_t5es7jo1",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_80cvarmc",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_t5es7jo1",
+        "result": "{\"team\": \"demo-team\", \"event\": \"b879e81d3ffc661e841cb0c0ce1475159249c48b1b84d4b07b1b8b7ebd0cdf58\", \"issue\": \"issue-ccc8c04cf821d026\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"evidence\": [{\"ref\": \"E1\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 1, \"away\": 2, \"first_ms\": 4900, \"last_ms\": 6100, \"confidence\": 0.95}, {\"ref\": \"E2\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 2, \"away\": 2, \"first_ms\": 6700, \"last_ms\": 7900, \"confidence\": 0.96}, {\"ref\": \"E3\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 2, \"away\": 3, \"first_ms\": 8500, \"last_ms\": 9700, \"confidence\": 0.96}, {\"ref\": \"E4\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 3, \"away\": 3, \"first_ms\": 10700, \"last_ms\": 11900, \"confidence\": 0.96}], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 4}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [3, 3]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 2, \"away\": 1, \"denominator\": 3}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 0}, {\"ref\": \"S5\", \"metric\": \"latest_contiguous_display_run\", \"value\": {\"side\": \"home\", \"observed_transitions\": 1}}, {\"ref\": \"S6\", \"metric\": \"longest_contiguous_display_runs\", \"value\": {\"home\": 1, \"away\": 1}}, {\"ref\": \"S7\", \"metric\": \"recent_display_transitions\", \"value\": [\"home\", \"away\", \"home\"]}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_80cvarmc",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"blocking\", \"intervention_preference\": \"important changes only\", \"standing_preferences\": [{\"ref\": \"P1\", \"text\": \"I rejected a task about ordinary point trading. Do not open tasks when the teams simply exchange points; I only want reviews of scoring runs.\", \"source\": \"rejection_lesson\"}], \"one_time_instruction\": \"\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "tool": "StaffDecision",
+        "id": "call_4f1dszrj",
+        "args": {
+          "applied_preference_refs": [
+            "P1"
+          ],
+          "coach_focus": "blocking",
+          "decision": "action",
+          "draft": "Review the scoring run for blocking effectiveness during the home team's point and the away team's point. Focus on the transition between these points and the overall blocking strategy.",
+          "evidence_refs": [
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ],
+          "reason": "The observation indicates a scoring run where the home team scored a point, followed by an away team point, and then a home team point. This aligns with the coach's focus on blocking and the preference for reviewing scoring runs. The task will involve analyzing the evidence and statistics to determine if there is a significant change in blocking effectiveness during these scoring runs.",
+          "staff_roles": [
+            "performance_analyst",
+            "video_analyst"
+          ],
+          "stats_refs": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffDecision",
+        "id": "call_4f1dszrj",
+        "result": "Returning structured response: decision='action' reason=\"The observation indicates a scoring run where the home team scored a point, followed by an away team point, and then a home team point. This aligns with the coach's focus on blocking and the preference for reviewing scoring runs. The task will involve analyzing the evidence and statistics to determine if there is a significant change in blocking effectiveness during these scoring runs.\" draft=\"Review the scoring run for blocking effectiveness during the home team's point and the away team's point. Focus on the transition between these points and the overall blocking strategy.\" evidence_refs=['E1', 'E2', 'E3', 'E4'] stats_refs=['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7'] coach_focus='blocking' staff_roles=['performance_analyst', 'video_analyst'] applied_preference_refs=['P1']"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "valid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 30.544,
+    "usage": {
+      "input_tokens": 2815,
+      "output_tokens": 260,
+      "total_tokens": 3075
+    },
+    "resolved_statistics": {
+      "observations": 4,
+      "last_display_score": [
+        3,
+        3
+      ],
+      "observed_single_point_transitions": {
+        "home": 2,
+        "away": 1,
+        "denominator": 3
+      },
+      "unknown_or_discontinuous_transitions": 0,
+      "latest_contiguous_display_run": {
+        "side": "home",
+        "observed_transitions": 1
+      },
+      "longest_contiguous_display_runs": {
+        "home": 1,
+        "away": 1
+      },
+      "recent_display_transitions": [
+        "home",
+        "away",
+        "home"
+      ]
+    },
+    "prompt_version": "phase2-staff-v1",
+    "first_raw_decision": {
+      "decision": "action",
+      "reason": "The observation indicates a scoring run where the home team scored a point, followed by an away team point, and then a home team point. This aligns with the coach's focus on blocking and the preference for reviewing scoring runs. The task will involve analyzing the evidence and statistics to determine if there is a significant change in blocking effectiveness during these scoring runs.",
+      "draft": "Review the scoring run for blocking effectiveness during the home team's point and the away team's point. Focus on the transition between these points and the overall blocking strategy.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "blocking",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": [
+        "P1"
+      ]
+    },
+    "first_validation_errors": [],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "189ec64ed72a7f31464bfe91b4a37f66637d2b15a2b57341f9a0fe59daf69dfd",
+    "repair_enabled": false,
+    "staff_roles": [
+      "performance_analyst",
+      "video_analyst"
+    ],
+    "applied_preference_ids": [
+      "pref-0787cafee5"
+    ],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [
+    "wrong_or_missing_raw_decision",
+    "effective_decision_differs"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": []
+}

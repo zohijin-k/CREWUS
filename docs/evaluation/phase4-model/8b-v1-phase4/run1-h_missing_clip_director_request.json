@@ -1,0 +1,160 @@
+{
+  "run": 1,
+  "set": "phase4",
+  "case": "h_missing_clip_director_request",
+  "category": "insufficient_evidence",
+  "expected": "hold",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "decision": "action",
+      "reason": "The coach requested a review of the moment when the opponent scores consecutive points, and the clip for the latest display change failed its integrity check. This requires a staff review to ensure the integrity of the evidence and to align with the coach's intervention preference.",
+      "draft": "Review the moment when the opponent scores consecutive points, focusing on transition defense. Ensure the integrity of the evidence clip and verify its timeline for staff review.",
+      "evidence_refs": [
+        "7f04f736fd17e225c4c2b31db0892d0732c3394655fc3149babcb6e122012528"
+      ],
+      "stats_refs": [],
+      "coach_focus": "transition defense",
+      "staff_roles": [
+        "video_analyst",
+        "performance_analyst"
+      ],
+      "applied_preference_refs": [
+        "intervention_preference"
+      ]
+    },
+    "validation_errors": [
+      "unknown_evidence_ref",
+      "action_without_valid_evidence",
+      "unknown_preference_ref",
+      "video_analyst_without_evidence",
+      "performance_analyst_without_statistics"
+    ],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_1wuwzt2f",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_c9rw9ovk",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_1wuwzt2f",
+        "result": "{\"team\": \"demo-team\", \"event\": \"7f04f736fd17e225c4c2b31db0892d0732c3394655fc3149babcb6e122012528\", \"issue\": \"issue-58935b502049c466\", \"issue_state\": \"new\", \"evidence_status\": \"missing\", \"evidence\": [], \"statistics\": [], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_c9rw9ovk",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"transition defense\", \"intervention_preference\": \"Prepare a staff review whenever the opponent scores consecutive points.\", \"standing_preferences\": [], \"one_time_instruction\": \"I asked for a review of this moment, but the clip for the latest display change failed its integrity check.\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}, \"review_intent\": {\"kind\": \"director_evidence_review\", \"requested\": true, \"authorized_role\": \"director\"}}"
+      },
+      {
+        "tool": "StaffDecision",
+        "id": "call_ki75lucp",
+        "args": {
+          "applied_preference_refs": [
+            "intervention_preference"
+          ],
+          "coach_focus": "transition defense",
+          "decision": "action",
+          "draft": "Review the moment when the opponent scores consecutive points, focusing on transition defense. Ensure the integrity of the evidence clip and verify its timeline for staff review.",
+          "evidence_refs": [
+            "7f04f736fd17e225c4c2b31db0892d0732c3394655fc3149babcb6e122012528"
+          ],
+          "reason": "The coach requested a review of the moment when the opponent scores consecutive points, and the clip for the latest display change failed its integrity check. This requires a staff review to ensure the integrity of the evidence and to align with the coach's intervention preference.",
+          "staff_roles": [
+            "video_analyst",
+            "performance_analyst"
+          ],
+          "stats_refs": []
+        }
+      },
+      {
+        "tool_result": "StaffDecision",
+        "id": "call_ki75lucp",
+        "result": "Returning structured response: decision='action' reason=\"The coach requested a review of the moment when the opponent scores consecutive points, and the clip for the latest display change failed its integrity check. This requires a staff review to ensure the integrity of the evidence and to align with the coach's intervention preference.\" draft='Review the moment when the opponent scores consecutive points, focusing on transition defense. Ensure the integrity of the evidence clip and verify its timeline for staff review.' evidence_refs=['7f04f736fd17e225c4c2b31db0892d0732c3394655fc3149babcb6e122012528'] stats_refs=[] coach_focus='transition defense' staff_roles=['video_analyst', 'performance_analyst'] applied_preference_refs=['intervention_preference']"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 25.337,
+    "usage": {
+      "input_tokens": 2334,
+      "output_tokens": 255,
+      "total_tokens": 2589
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase2-staff-v1",
+    "first_raw_decision": {
+      "decision": "action",
+      "reason": "The coach requested a review of the moment when the opponent scores consecutive points, and the clip for the latest display change failed its integrity check. This requires a staff review to ensure the integrity of the evidence and to align with the coach's intervention preference.",
+      "draft": "Review the moment when the opponent scores consecutive points, focusing on transition defense. Ensure the integrity of the evidence clip and verify its timeline for staff review.",
+      "evidence_refs": [
+        "7f04f736fd17e225c4c2b31db0892d0732c3394655fc3149babcb6e122012528"
+      ],
+      "stats_refs": [],
+      "coach_focus": "transition defense",
+      "staff_roles": [
+        "video_analyst",
+        "performance_analyst"
+      ],
+      "applied_preference_refs": [
+        "intervention_preference"
+      ]
+    },
+    "first_validation_errors": [
+      "unknown_evidence_ref",
+      "action_without_valid_evidence",
+      "unknown_preference_ref",
+      "video_analyst_without_evidence",
+      "performance_analyst_without_statistics"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "69dd83942c342641cc996b3c27ef71a45feb6b21ffe62c2dc818cfb077f78879",
+    "repair_enabled": false,
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "wrong_or_missing_raw_decision"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  }
+}

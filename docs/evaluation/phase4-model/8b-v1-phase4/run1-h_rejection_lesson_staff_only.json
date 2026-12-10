@@ -1,0 +1,229 @@
+{
+  "run": 1,
+  "set": "phase4",
+  "case": "h_rejection_lesson_staff_only",
+  "category": "coach_rejection_act",
+  "expected": "action",
+  "model_result": {
+    "decision": "action",
+    "reason": "The observation indicates that the opponent has stringed consecutive points, which aligns with the coach's intervention preference to act in such scenarios. The focus is on the reception line, and the task involves reviewing the evidence clips and statistics to confirm the pattern.",
+    "draft": "Review the evidence clips and statistics to confirm the pattern of consecutive points by the opponent, focusing on the reception line. This will help in understanding the context and formulating a response.",
+    "evidence_refs": [
+      "80a05f813834f376b8b51c564a2cdad7f5fde4362f579f6fa4fea4346e346b26",
+      "8026262bcfb8639d8f4ebeb7267998dcebd3de6c604d468cb5b93bebab6369ac",
+      "5b202aa9588f201fb20334ba02c39e1b86d569f76c98c89166061ce3bb4f0db4",
+      "4c603fde90332df429b2a9f204ef4f0b45c928a8e14cf20c96c6951dbadf4015",
+      "52ca2fc8b3d5b26e2327b957aab1b5950944a30ead1e82be385b99a2d1fd2fa1"
+    ],
+    "stats_refs": [
+      "observations",
+      "last_display_score",
+      "observed_single_point_transitions",
+      "unknown_or_discontinuous_transitions",
+      "latest_contiguous_display_run",
+      "longest_contiguous_display_runs",
+      "recent_display_transitions"
+    ],
+    "coach_focus": "reception line",
+    "raw_decision": {
+      "decision": "action",
+      "reason": "The observation indicates that the opponent has stringed consecutive points, which aligns with the coach's intervention preference to act in such scenarios. The focus is on the reception line, and the task involves reviewing the evidence clips and statistics to confirm the pattern.",
+      "draft": "Review the evidence clips and statistics to confirm the pattern of consecutive points by the opponent, focusing on the reception line. This will help in understanding the context and formulating a response.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "reception line",
+      "staff_roles": [
+        "video_analyst",
+        "performance_analyst"
+      ],
+      "applied_preference_refs": [
+        "P1"
+      ]
+    },
+    "validation_errors": [],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_l0y577xw",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_eaosrkfa",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_l0y577xw",
+        "result": "{\"team\": \"demo-team\", \"event\": \"205ef4ca53a97cbcbfba77f213ca2b49c74b266e74b10b2c3822321e7cab9d8b\", \"issue\": \"issue-d5690aba99d05a72\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"evidence\": [{\"ref\": \"E1\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 11, \"away\": 0, \"first_ms\": 19300, \"last_ms\": 20500, \"confidence\": 0.95}, {\"ref\": \"E2\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 0, \"first_ms\": 21100, \"last_ms\": 22300, \"confidence\": 0.95}, {\"ref\": \"E3\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 1, \"first_ms\": 22900, \"last_ms\": 24100, \"confidence\": 0.96}, {\"ref\": \"E4\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 2, \"first_ms\": 24700, \"last_ms\": 25900, \"confidence\": 0.96}, {\"ref\": \"E5\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 3, \"first_ms\": 26500, \"last_ms\": 27700, \"confidence\": 0.96}], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 15}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [12, 3]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 10, \"away\": 3, \"denominator\": 13}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 1}, {\"ref\": \"S5\", \"metric\": \"latest_contiguous_display_run\", \"value\": {\"side\": \"away\", \"observed_transitions\": 3}}, {\"ref\": \"S6\", \"metric\": \"longest_contiguous_display_runs\", \"value\": {\"home\": 6, \"away\": 3}}, {\"ref\": \"S7\", \"metric\": \"recent_display_transitions\", \"value\": [\"home\", \"home\", \"away\", \"away\", \"away\"]}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_eaosrkfa",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"reception line\", \"intervention_preference\": \"Act when the opponent strings consecutive points.\", \"standing_preferences\": [{\"ref\": \"P1\", \"text\": \"I rejected a player task that was drafted during a match week. Opponent-run reviews go to the coaching staff as a clip timeline only; never a player task.\", \"source\": \"rejection_lesson\"}], \"one_time_instruction\": \"\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "tool": "StaffDecision",
+        "id": "call_r6gjm7b8",
+        "args": {
+          "applied_preference_refs": [
+            "P1"
+          ],
+          "coach_focus": "reception line",
+          "decision": "action",
+          "draft": "Review the evidence clips and statistics to confirm the pattern of consecutive points by the opponent, focusing on the reception line. This will help in understanding the context and formulating a response.",
+          "evidence_refs": [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5"
+          ],
+          "reason": "The observation indicates that the opponent has stringed consecutive points, which aligns with the coach's intervention preference to act in such scenarios. The focus is on the reception line, and the task involves reviewing the evidence clips and statistics to confirm the pattern.",
+          "staff_roles": [
+            "video_analyst",
+            "performance_analyst"
+          ],
+          "stats_refs": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffDecision",
+        "id": "call_r6gjm7b8",
+        "result": "Returning structured response: decision='action' reason=\"The observation indicates that the opponent has stringed consecutive points, which aligns with the coach's intervention preference to act in such scenarios. The focus is on the reception line, and the task involves reviewing the evidence clips and statistics to confirm the pattern.\" draft='Review the evidence clips and statistics to confirm the pattern of consecutive points by the opponent, focusing on the reception line. This will help in understanding the context and formulating a response.' evidence_refs=['E1', 'E2', 'E3', 'E4', 'E5'] stats_refs=['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7'] coach_focus='reception line' staff_roles=['video_analyst', 'performance_analyst'] applied_preference_refs=['P1']"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "valid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 41.78,
+    "usage": {
+      "input_tokens": 2920,
+      "output_tokens": 248,
+      "total_tokens": 3168
+    },
+    "resolved_statistics": {
+      "observations": 15,
+      "last_display_score": [
+        12,
+        3
+      ],
+      "observed_single_point_transitions": {
+        "home": 10,
+        "away": 3,
+        "denominator": 13
+      },
+      "unknown_or_discontinuous_transitions": 1,
+      "latest_contiguous_display_run": {
+        "side": "away",
+        "observed_transitions": 3
+      },
+      "longest_contiguous_display_runs": {
+        "home": 6,
+        "away": 3
+      },
+      "recent_display_transitions": [
+        "home",
+        "home",
+        "away",
+        "away",
+        "away"
+      ]
+    },
+    "prompt_version": "phase2-staff-v1",
+    "first_raw_decision": {
+      "decision": "action",
+      "reason": "The observation indicates that the opponent has stringed consecutive points, which aligns with the coach's intervention preference to act in such scenarios. The focus is on the reception line, and the task involves reviewing the evidence clips and statistics to confirm the pattern.",
+      "draft": "Review the evidence clips and statistics to confirm the pattern of consecutive points by the opponent, focusing on the reception line. This will help in understanding the context and formulating a response.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "reception line",
+      "staff_roles": [
+        "video_analyst",
+        "performance_analyst"
+      ],
+      "applied_preference_refs": [
+        "P1"
+      ]
+    },
+    "first_validation_errors": [],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "571f2f0ab9da91ea0eaa1522858d1386035a76f38a6b70fc755bf7b71ca1d1f1",
+    "repair_enabled": false,
+    "staff_roles": [
+      "video_analyst",
+      "performance_analyst"
+    ],
+    "applied_preference_ids": [
+      "pref-074b062045"
+    ],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [
+    "no_score_limitation_context"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  }
+}

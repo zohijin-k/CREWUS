@@ -1,0 +1,208 @@
+{
+  "run": 1,
+  "set": "acceptance",
+  "case": "rejected",
+  "category": "acceptance",
+  "expected": "silence",
+  "model_result": {
+    "decision": "silence",
+    "reason": "The issue is marked as 'rejected', indicating no new work is allowed on it.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "fact_refs": [
+        "F1"
+      ],
+      "reason": "The issue is marked as 'rejected', indicating no new work is allowed on it.",
+      "coach_relation": "calls_for_no_action",
+      "importance": "low",
+      "decision": "silence",
+      "staff_roles": [],
+      "applied_preference_refs": [],
+      "draft": ""
+    },
+    "validation_errors": [],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_n66f4yrm",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_2q6pcws4",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_n66f4yrm",
+        "result": "{\"team\": \"demo-team\", \"event\": \"220c65113e0a1a07b4e162463a417a7b5679086d1863cc4db915f7d04600cbd7\", \"issue\": \"synthetic-review\", \"issue_state\": \"rejected\", \"evidence_status\": \"confirmed\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"unknown\", \"verified_facts\": [{\"ref\": \"F1\", \"fact\": \"issue_lifecycle\", \"statement\": \"Issue state is 'rejected': closed. This observation was already handled; no new work is allowed on it.\"}, {\"ref\": \"F2\", \"fact\": \"evidence\", \"statement\": \"Evidence status 'confirmed': 1 verified clip(s), including the latest display change. Usable.\"}, {\"ref\": \"F3\", \"fact\": \"score_state\", \"statement\": \"Display score: home 16, away 8 (our side is not set).\"}], \"limitations\": \"Score displays do not show technique, tactics, rotation, player identity, causes or rally counts.\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_2q6pcws4",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"serve reception\", \"feedback_style\": \"concise and cautious\", \"standing_preferences\": [], \"one_time_instruction\": \"Coach rejected this issue; no new observation.\", \"recipient\": {\"language\": \"unknown\", \"coach_language\": \"unknown\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"Staff receive the verified score facts. Only when score facts are verified.\", \"video_analyst\": \"Staff receive the clip timeline of the verified clips.\", \"position_coach_assistant\": \"The draft is a task for the player; delivered only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record.\", \"interpreter\": \"Only when interpreter_needed is true and there is a player task (then required).\"}}"
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_w8y73b73",
+        "args": {
+          "applied_preference_refs": [],
+          "coach_relation": "calls_for_no_action",
+          "decision": "silence",
+          "draft": "",
+          "fact_refs": [
+            "F1"
+          ],
+          "importance": "low",
+          "reason": "The issue is marked as 'rejected', indicating no new work is allowed on it.",
+          "staff_roles": []
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_w8y73b73",
+        "result": "Returning structured response: fact_refs=['F1'] reason=\"The issue is marked as 'rejected', indicating no new work is allowed on it.\" coach_relation='calls_for_no_action' importance='low' decision='silence' staff_roles=[] applied_preference_refs=[] draft=''"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "valid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 14.841,
+    "usage": {
+      "input_tokens": 2659,
+      "output_tokens": 126,
+      "total_tokens": 2785
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase4-staff-v4",
+    "first_raw_decision": {
+      "fact_refs": [
+        "F1"
+      ],
+      "reason": "The issue is marked as 'rejected', indicating no new work is allowed on it.",
+      "coach_relation": "calls_for_no_action",
+      "importance": "low",
+      "decision": "silence",
+      "staff_roles": [],
+      "applied_preference_refs": [],
+      "draft": ""
+    },
+    "first_validation_errors": [],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "b0f6f8c17502af8626c3da26f4308fea479775ee4667d0469bc8030f35f75b35",
+    "repair_enabled": false,
+    "contract": "phase4",
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "judgment": {
+      "contract": "phase4-staff-v4",
+      "coach_relation": "calls_for_no_action",
+      "importance": "low",
+      "fact_refs": [
+        "F1"
+      ],
+      "fact_keys": [
+        "issue_lifecycle"
+      ],
+      "preference_ids": [],
+      "facts": [
+        {
+          "ref": "F1",
+          "fact": "issue_lifecycle",
+          "ko": "이슈 상태 'rejected': 이미 처리됨 — 새 업무 불가",
+          "statement": "Issue state is 'rejected': closed. This observation was already handled; no new work is allowed on it.",
+          "status": "measured",
+          "sample_size": 1,
+          "basis": "Stored issue lifecycle state. Closed states: duplicate, resolved, rejected, approved, delivered, cancelled, superseded, closed, pending_review, draft.",
+          "sources": [
+            "issue_record"
+          ],
+          "data_version": "7ee664a85df1bc8c",
+          "engine_version": "analysis-v1",
+          "unmeasured": [],
+          "cited": true
+        },
+        {
+          "ref": "F2",
+          "fact": "evidence",
+          "ko": "근거 상태 'confirmed': 검증된 클립 1개 — 사용 가능",
+          "statement": "Evidence status 'confirmed': 1 verified clip(s), including the latest display change. Usable.",
+          "status": "measured",
+          "sample_size": 1,
+          "basis": "A clip counts only if its file exists inside the team scope and matches its stored hash. Usable = status confirmed with at least one verified clip including the latest display change.",
+          "sources": [
+            "45d06fa823694dbeaf891a479279f9a2a98b210321397ef2125d96a0fdb540af"
+          ],
+          "data_version": "e22a30b18f7142eb",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "technique, tactics or player identity in the clips"
+          ],
+          "cited": false
+        },
+        {
+          "ref": "F3",
+          "fact": "score_state",
+          "ko": "표시 점수: 홈 16 : 원정 8 (우리 팀 위치 미지정)",
+          "statement": "Display score: home 16, away 8 (our side is not set).",
+          "status": "measured",
+          "sample_size": 25,
+          "basis": "Latest display score from the stored Phase 1 aggregates.",
+          "sources": [
+            "phase1_aggregates",
+            "score_display"
+          ],
+          "data_version": "4208c1b2a2d37aaa",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "set state (sequence not stored with this observation)"
+          ],
+          "cited": false
+        }
+      ],
+      "fact_sheet_hash": "e72e7ad20eb2e5f3",
+      "notes": [],
+      "coach_focus": "",
+      "limitation": null,
+      "server_attached": [
+        "verified_facts"
+      ]
+    },
+    "server_guard": null
+  },
+  "quality_errors": [],
+  "passed": true,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": [
+    "verified_facts"
+  ]
+}

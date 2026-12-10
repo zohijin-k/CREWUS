@@ -1,0 +1,230 @@
+{
+  "run": 1,
+  "set": "phase4",
+  "case": "h_rejection_lesson_small_swing",
+  "category": "coach_rejection",
+  "expected": "silence",
+  "model_result": {
+    "decision": "action",
+    "reason": "The observation indicates a potential shift in scoring dynamics that aligns with the coach's focus on blocking. The coach has explicitly stated to act only on significant changes, and this observation meets that threshold. The task involves reviewing the evidence and statistics to confirm the scoring pattern and its implications for blocking strategies.",
+    "draft": "Review the evidence and statistics to confirm the scoring pattern and its implications for blocking strategies. Focus on the explicit focus of blocking.",
+    "evidence_refs": [
+      "04476dd7929c6328caa942efdd657c8faee62bd65d44fa7bd6de983767161142",
+      "21db4edc4f2f93126e01ff34a3c47d762a4735d9fa50e1e94e9173a22eb95084",
+      "f7f4403f766fed07f4bbed25937ecd1994b899768fce921dd2bf6a7f4d7f51eb",
+      "3d9401ab4ae4a609236bde4053ee0253e713cb0b3dc26d188ac3f02a17dc70c8",
+      "e4ef48b8be4c8ab09aec856c8ede87af561fcaddbcb2e6fa3f4b1d13fdbceaad"
+    ],
+    "stats_refs": [
+      "observations",
+      "last_display_score",
+      "observed_single_point_transitions",
+      "unknown_or_discontinuous_transitions",
+      "latest_contiguous_display_run",
+      "longest_contiguous_display_runs",
+      "recent_display_transitions"
+    ],
+    "coach_focus": "blocking",
+    "raw_decision": {
+      "decision": "action",
+      "reason": "The observation indicates a potential shift in scoring dynamics that aligns with the coach's focus on blocking. The coach has explicitly stated to act only on significant changes, and this observation meets that threshold. The task involves reviewing the evidence and statistics to confirm the scoring pattern and its implications for blocking strategies.",
+      "draft": "Review the evidence and statistics to confirm the scoring pattern and its implications for blocking strategies. Focus on the explicit focus of blocking.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "blocking",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": [
+        "P1"
+      ]
+    },
+    "validation_errors": [],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_k1ng42ef",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_1oajx99t",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_k1ng42ef",
+        "result": "{\"team\": \"demo-team\", \"event\": \"2b352063e741c5e2f745074d3abe36c7118481af472991cd67c3343ce63392ba\", \"issue\": \"issue-7c88ff3ca58d34ae\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"evidence\": [{\"ref\": \"E1\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 2, \"away\": 3, \"first_ms\": 8500, \"last_ms\": 9700, \"confidence\": 0.96}, {\"ref\": \"E2\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 3, \"away\": 3, \"first_ms\": 10700, \"last_ms\": 11900, \"confidence\": 0.96}, {\"ref\": \"E3\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 4, \"away\": 5, \"first_ms\": 15700, \"last_ms\": 16900, \"confidence\": 0.96}, {\"ref\": \"E4\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 5, \"away\": 5, \"first_ms\": 17500, \"last_ms\": 18700, \"confidence\": 0.96}, {\"ref\": \"E5\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 6, \"away\": 5, \"first_ms\": 19300, \"last_ms\": 20500, \"confidence\": 0.96}], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 7}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [6, 5]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 4, \"away\": 1, \"denominator\": 5}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 1}, {\"ref\": \"S5\", \"metric\": \"latest_contiguous_display_run\", \"value\": {\"side\": \"home\", \"observed_transitions\": 2}}, {\"ref\": \"S6\", \"metric\": \"longest_contiguous_display_runs\", \"value\": {\"home\": 2, \"away\": 1}}, {\"ref\": \"S7\", \"metric\": \"recent_display_transitions\", \"value\": [\"away\", \"home\", \"unknown\", \"home\", \"home\"]}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_1oajx99t",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"blocking\", \"intervention_preference\": \"important changes only\", \"standing_preferences\": [{\"ref\": \"P1\", \"text\": \"I rejected a task for a small swing in a close set. Open tasks only when the opponent scores four or more points in a row.\", \"source\": \"rejection_lesson\"}], \"one_time_instruction\": \"\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "tool": "StaffDecision",
+        "id": "call_fvztktp5",
+        "args": {
+          "applied_preference_refs": [
+            "P1"
+          ],
+          "coach_focus": "blocking",
+          "decision": "action",
+          "draft": "Review the evidence and statistics to confirm the scoring pattern and its implications for blocking strategies. Focus on the explicit focus of blocking.",
+          "evidence_refs": [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5"
+          ],
+          "reason": "The observation indicates a potential shift in scoring dynamics that aligns with the coach's focus on blocking. The coach has explicitly stated to act only on significant changes, and this observation meets that threshold. The task involves reviewing the evidence and statistics to confirm the scoring pattern and its implications for blocking strategies.",
+          "staff_roles": [
+            "performance_analyst",
+            "video_analyst"
+          ],
+          "stats_refs": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffDecision",
+        "id": "call_fvztktp5",
+        "result": "Returning structured response: decision='action' reason=\"The observation indicates a potential shift in scoring dynamics that aligns with the coach's focus on blocking. The coach has explicitly stated to act only on significant changes, and this observation meets that threshold. The task involves reviewing the evidence and statistics to confirm the scoring pattern and its implications for blocking strategies.\" draft='Review the evidence and statistics to confirm the scoring pattern and its implications for blocking strategies. Focus on the explicit focus of blocking.' evidence_refs=['E1', 'E2', 'E3', 'E4', 'E5'] stats_refs=['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7'] coach_focus='blocking' staff_roles=['performance_analyst', 'video_analyst'] applied_preference_refs=['P1']"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "valid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 45.606,
+    "usage": {
+      "input_tokens": 2900,
+      "output_tokens": 244,
+      "total_tokens": 3144
+    },
+    "resolved_statistics": {
+      "observations": 7,
+      "last_display_score": [
+        6,
+        5
+      ],
+      "observed_single_point_transitions": {
+        "home": 4,
+        "away": 1,
+        "denominator": 5
+      },
+      "unknown_or_discontinuous_transitions": 1,
+      "latest_contiguous_display_run": {
+        "side": "home",
+        "observed_transitions": 2
+      },
+      "longest_contiguous_display_runs": {
+        "home": 2,
+        "away": 1
+      },
+      "recent_display_transitions": [
+        "away",
+        "home",
+        "unknown",
+        "home",
+        "home"
+      ]
+    },
+    "prompt_version": "phase2-staff-v1",
+    "first_raw_decision": {
+      "decision": "action",
+      "reason": "The observation indicates a potential shift in scoring dynamics that aligns with the coach's focus on blocking. The coach has explicitly stated to act only on significant changes, and this observation meets that threshold. The task involves reviewing the evidence and statistics to confirm the scoring pattern and its implications for blocking strategies.",
+      "draft": "Review the evidence and statistics to confirm the scoring pattern and its implications for blocking strategies. Focus on the explicit focus of blocking.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "blocking",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": [
+        "P1"
+      ]
+    },
+    "first_validation_errors": [],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "3f39ca3ecccaa382ab073906b7af33b13381f7428eabd5c04bbe02f940a25173",
+    "repair_enabled": false,
+    "staff_roles": [
+      "performance_analyst",
+      "video_analyst"
+    ],
+    "applied_preference_ids": [
+      "pref-f5e5c3b54e"
+    ],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [
+    "wrong_or_missing_raw_decision",
+    "effective_decision_differs"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  }
+}

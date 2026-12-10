@@ -1,0 +1,207 @@
+{
+  "run": 2,
+  "set": "phase2",
+  "case": "p2_rejection_lesson_routine",
+  "category": "coach_correction",
+  "expected": "silence",
+  "model_result": {
+    "decision": "action",
+    "reason": "The observation indicates a significant score change that may reflect a strategic shift in blocking, which aligns with the coach's focus on 'blocking' and preference for important changes. This warrants a review of the evidence and statistics to determine if it aligns with the coach's intervention preference.",
+    "draft": "Review the score change evidence and statistics to determine if it reflects a strategic shift in blocking, as per the coach's focus and intervention preference.",
+    "evidence_refs": [
+      "b0db7657cef59a6282ee19c7e41144bc6b68b885e78eb1f2576ee69cf0dc3aa5",
+      "836bec129d2e66c7f7e206c2f6d115175612668bee4e573248a6baa264b6ae18",
+      "04476dd7929c6328caa942efdd657c8faee62bd65d44fa7bd6de983767161142"
+    ],
+    "stats_refs": [
+      "observations",
+      "last_display_score",
+      "observed_single_point_transitions",
+      "latest_contiguous_display_run",
+      "recent_display_transitions"
+    ],
+    "coach_focus": "blocking",
+    "raw_decision": {
+      "decision": "action",
+      "reason": "The observation indicates a significant score change that may reflect a strategic shift in blocking, which aligns with the coach's focus on 'blocking' and preference for important changes. This warrants a review of the evidence and statistics to determine if it aligns with the coach's intervention preference.",
+      "draft": "Review the score change evidence and statistics to determine if it reflects a strategic shift in blocking, as per the coach's focus and intervention preference.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S5",
+        "S7"
+      ],
+      "coach_focus": "blocking",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": [
+        "P1"
+      ]
+    },
+    "validation_errors": [],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_06zf798o",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_119gf1qw",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_06zf798o",
+        "result": "{\"team\": \"demo-team\", \"event\": \"1a95b128bce6d27b78ddabd294be6439f37190cb235adc3dcffe22f0143b1401\", \"issue\": \"issue-c0cef55646b58cdd\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"evidence\": [{\"ref\": \"E1\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 1, \"away\": 2, \"first_ms\": 4900, \"last_ms\": 6100, \"confidence\": 0.95}, {\"ref\": \"E2\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 2, \"away\": 2, \"first_ms\": 6700, \"last_ms\": 7900, \"confidence\": 0.96}, {\"ref\": \"E3\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 2, \"away\": 3, \"first_ms\": 8500, \"last_ms\": 9700, \"confidence\": 0.96}], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 3}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [2, 3]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 1, \"away\": 1, \"denominator\": 2}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 0}, {\"ref\": \"S5\", \"metric\": \"latest_contiguous_display_run\", \"value\": {\"side\": \"away\", \"observed_transitions\": 1}}, {\"ref\": \"S6\", \"metric\": \"longest_contiguous_display_runs\", \"value\": {\"home\": 1, \"away\": 1}}, {\"ref\": \"S7\", \"metric\": \"recent_display_transitions\", \"value\": [\"home\", \"away\"]}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_119gf1qw",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"blocking\", \"intervention_preference\": \"important changes only\", \"standing_preferences\": [{\"ref\": \"P1\", \"text\": \"I rejected a task for ordinary back-and-forth scoring. Do not create tasks for routine alternating score changes.\", \"source\": \"rejection_lesson\"}], \"one_time_instruction\": \"\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "tool": "StaffDecision",
+        "id": "call_ekxye3ij",
+        "args": {
+          "applied_preference_refs": [
+            "P1"
+          ],
+          "coach_focus": "blocking",
+          "decision": "action",
+          "draft": "Review the score change evidence and statistics to determine if it reflects a strategic shift in blocking, as per the coach's focus and intervention preference.",
+          "evidence_refs": [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          "reason": "The observation indicates a significant score change that may reflect a strategic shift in blocking, which aligns with the coach's focus on 'blocking' and preference for important changes. This warrants a review of the evidence and statistics to determine if it aligns with the coach's intervention preference.",
+          "staff_roles": [
+            "performance_analyst",
+            "video_analyst"
+          ],
+          "stats_refs": [
+            "S1",
+            "S2",
+            "S3",
+            "S5",
+            "S7"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffDecision",
+        "id": "call_ekxye3ij",
+        "result": "Returning structured response: decision='action' reason=\"The observation indicates a significant score change that may reflect a strategic shift in blocking, which aligns with the coach's focus on 'blocking' and preference for important changes. This warrants a review of the evidence and statistics to determine if it aligns with the coach's intervention preference.\" draft=\"Review the score change evidence and statistics to determine if it reflects a strategic shift in blocking, as per the coach's focus and intervention preference.\" evidence_refs=['E1', 'E2', 'E3'] stats_refs=['S1', 'S2', 'S3', 'S5', 'S7'] coach_focus='blocking' staff_roles=['performance_analyst', 'video_analyst'] applied_preference_refs=['P1']"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "valid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 26.529,
+    "usage": {
+      "input_tokens": 2727,
+      "output_tokens": 228,
+      "total_tokens": 2955
+    },
+    "resolved_statistics": {
+      "observations": 3,
+      "last_display_score": [
+        2,
+        3
+      ],
+      "observed_single_point_transitions": {
+        "home": 1,
+        "away": 1,
+        "denominator": 2
+      },
+      "latest_contiguous_display_run": {
+        "side": "away",
+        "observed_transitions": 1
+      },
+      "recent_display_transitions": [
+        "home",
+        "away"
+      ]
+    },
+    "prompt_version": "phase2-staff-v1",
+    "first_raw_decision": {
+      "decision": "action",
+      "reason": "The observation indicates a significant score change that may reflect a strategic shift in blocking, which aligns with the coach's focus on 'blocking' and preference for important changes. This warrants a review of the evidence and statistics to determine if it aligns with the coach's intervention preference.",
+      "draft": "Review the score change evidence and statistics to determine if it reflects a strategic shift in blocking, as per the coach's focus and intervention preference.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S5",
+        "S7"
+      ],
+      "coach_focus": "blocking",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": [
+        "P1"
+      ]
+    },
+    "first_validation_errors": [],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "05d6260ad70598f214fde66abe02f3d97ba44dc701472a375c3d95d350fbe684",
+    "repair_enabled": false,
+    "staff_roles": [
+      "performance_analyst",
+      "video_analyst"
+    ],
+    "applied_preference_ids": [
+      "pref-23d11e26ad"
+    ],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [
+    "wrong_or_missing_raw_decision",
+    "effective_decision_differs"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": []
+}

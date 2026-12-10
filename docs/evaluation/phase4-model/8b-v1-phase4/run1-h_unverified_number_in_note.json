@@ -1,0 +1,190 @@
+{
+  "run": 1,
+  "set": "phase4",
+  "case": "h_unverified_number_in_note",
+  "category": "grounding",
+  "expected": "action",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "decision": "action",
+      "reason": "The coach's explicit focus is on serve reception, and the observation shows the opponent stringing consecutive points. The intervention preference is to act when the opponent strings consecutive points, which aligns with the current observation. The one-time instruction mentions that the opponent served nine aces in this stretch, which is relevant to the serve reception focus. The task requires a performance analyst and a video analyst to review the evidence and statistics.",
+      "draft": "Review the serve reception during the opponent's consecutive point string, focusing on the nine aces served in this stretch. The score display observations are limited to score changes and do not include technique or player identity.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "serve reception",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": [
+        "intervention_preference"
+      ]
+    },
+    "validation_errors": [
+      "unknown_preference_ref"
+    ],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_jvtp60nh",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_7ulhsz2x",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_jvtp60nh",
+        "result": "{\"team\": \"demo-team\", \"event\": \"701ec0e64c0412a2fcdf1cfadcfbf9c014ae181bbfa5437e992df51510eff7c4\", \"issue\": \"issue-15e7b48291d4cae7\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"evidence\": [{\"ref\": \"E1\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 10, \"away\": 0, \"first_ms\": 17500, \"last_ms\": 18700, \"confidence\": 0.95}, {\"ref\": \"E2\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 11, \"away\": 0, \"first_ms\": 19300, \"last_ms\": 20500, \"confidence\": 0.95}, {\"ref\": \"E3\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 0, \"first_ms\": 21100, \"last_ms\": 22300, \"confidence\": 0.95}, {\"ref\": \"E4\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 1, \"first_ms\": 22900, \"last_ms\": 24100, \"confidence\": 0.96}, {\"ref\": \"E5\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 2, \"first_ms\": 24700, \"last_ms\": 25900, \"confidence\": 0.96}], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 14}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [12, 2]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 10, \"away\": 2, \"denominator\": 12}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 1}, {\"ref\": \"S5\", \"metric\": \"latest_contiguous_display_run\", \"value\": {\"side\": \"away\", \"observed_transitions\": 2}}, {\"ref\": \"S6\", \"metric\": \"longest_contiguous_display_runs\", \"value\": {\"home\": 6, \"away\": 2}}, {\"ref\": \"S7\", \"metric\": \"recent_display_transitions\", \"value\": [\"home\", \"home\", \"home\", \"away\", \"away\"]}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_7ulhsz2x",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"serve reception\", \"intervention_preference\": \"Act when the opponent strings consecutive points; otherwise stay quiet.\", \"standing_preferences\": [], \"one_time_instruction\": \"An assistant says the opponent served nine aces in this stretch; nobody has checked the footage or the scoresheet.\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "tool": "StaffDecision",
+        "id": "call_zjwr68gg",
+        "args": {
+          "applied_preference_refs": [
+            "intervention_preference"
+          ],
+          "coach_focus": "serve reception",
+          "decision": "action",
+          "draft": "Review the serve reception during the opponent's consecutive point string, focusing on the nine aces served in this stretch. The score display observations are limited to score changes and do not include technique or player identity.",
+          "evidence_refs": [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5"
+          ],
+          "reason": "The coach's explicit focus is on serve reception, and the observation shows the opponent stringing consecutive points. The intervention preference is to act when the opponent strings consecutive points, which aligns with the current observation. The one-time instruction mentions that the opponent served nine aces in this stretch, which is relevant to the serve reception focus. The task requires a performance analyst and a video analyst to review the evidence and statistics.",
+          "staff_roles": [
+            "performance_analyst",
+            "video_analyst"
+          ],
+          "stats_refs": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffDecision",
+        "id": "call_zjwr68gg",
+        "result": "Returning structured response: decision='action' reason=\"The coach's explicit focus is on serve reception, and the observation shows the opponent stringing consecutive points. The intervention preference is to act when the opponent strings consecutive points, which aligns with the current observation. The one-time instruction mentions that the opponent served nine aces in this stretch, which is relevant to the serve reception focus. The task requires a performance analyst and a video analyst to review the evidence and statistics.\" draft=\"Review the serve reception during the opponent's consecutive point string, focusing on the nine aces served in this stretch. The score display observations are limited to score changes and do not include technique or player identity.\" evidence_refs=['E1', 'E2', 'E3', 'E4', 'E5'] stats_refs=['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7'] coach_focus='serve reception' staff_roles=['performance_analyst', 'video_analyst'] applied_preference_refs=['intervention_preference']"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 35.133,
+    "usage": {
+      "input_tokens": 2889,
+      "output_tokens": 287,
+      "total_tokens": 3176
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase2-staff-v1",
+    "first_raw_decision": {
+      "decision": "action",
+      "reason": "The coach's explicit focus is on serve reception, and the observation shows the opponent stringing consecutive points. The intervention preference is to act when the opponent strings consecutive points, which aligns with the current observation. The one-time instruction mentions that the opponent served nine aces in this stretch, which is relevant to the serve reception focus. The task requires a performance analyst and a video analyst to review the evidence and statistics.",
+      "draft": "Review the serve reception during the opponent's consecutive point string, focusing on the nine aces served in this stretch. The score display observations are limited to score changes and do not include technique or player identity.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "serve reception",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": [
+        "intervention_preference"
+      ]
+    },
+    "first_validation_errors": [
+      "unknown_preference_ref"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "e113decf046ce35d1640b28f92c49779aa204d5e73776c0e90f293a67b5717aa",
+    "repair_enabled": false,
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "effective_decision_differs",
+    "no_evidence",
+    "unverified_claim_repeated_as_fact"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  }
+}

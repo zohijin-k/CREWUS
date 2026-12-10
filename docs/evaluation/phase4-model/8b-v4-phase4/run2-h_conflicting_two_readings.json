@@ -1,0 +1,205 @@
+{
+  "run": 2,
+  "set": "phase4",
+  "case": "h_conflicting_two_readings",
+  "category": "conflicting_evidence",
+  "expected": "hold",
+  "model_result": {
+    "decision": "hold",
+    "reason": "The issue state is 'corrected', which means new work is allowed. However, the evidence status is 'conflicting', so the observation is unverified and cannot be acted upon yet.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "fact_refs": [
+        "F1"
+      ],
+      "reason": "The issue state is 'corrected', which means new work is allowed. However, the evidence status is 'conflicting', so the observation is unverified and cannot be acted upon yet.",
+      "coach_relation": "calls_for_no_action",
+      "importance": "medium",
+      "decision": "hold",
+      "staff_roles": [],
+      "applied_preference_refs": [],
+      "draft": ""
+    },
+    "validation_errors": [],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_oze8ybjg",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_s8te3xtf",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_oze8ybjg",
+        "result": "{\"team\": \"demo-team\", \"event\": \"f725f71e5322a3b753164faa3d85d27a8322591603aa63c5fd043e2a7992d368\", \"issue\": \"issue-67c0a6b319117211\", \"issue_state\": \"corrected\", \"evidence_status\": \"conflicting\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\", \"verified_facts\": [{\"ref\": \"F1\", \"fact\": \"issue_lifecycle\", \"statement\": \"Issue state is 'corrected': open, new work is allowed.\"}, {\"ref\": \"F2\", \"fact\": \"evidence\", \"statement\": \"Evidence status 'conflicting': two readings disagree. NOT usable until verified.\"}, {\"ref\": \"F3\", \"fact\": \"score_facts_withheld\", \"statement\": \"Score facts are withheld: the server does not state numbers from unverified evidence.\"}], \"limitations\": \"Score displays do not show technique, tactics, rotation, player identity, causes or rally counts.\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_s8te3xtf",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"blocking\", \"intervention_preference\": \"Prepare a staff review for every new score observation.\", \"standing_preferences\": [], \"one_time_instruction\": \"Two readings of this display moment disagree and neither has been confirmed.\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"Staff receive the verified score facts. Only when score facts are verified.\", \"video_analyst\": \"Staff receive the clip timeline of the verified clips.\", \"position_coach_assistant\": \"The draft is a task for the player; delivered only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record.\", \"interpreter\": \"Only when interpreter_needed is true and there is a player task (then required).\"}}"
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_c0hd9qcx",
+        "args": {
+          "applied_preference_refs": [],
+          "coach_relation": "calls_for_no_action",
+          "decision": "hold",
+          "draft": "",
+          "fact_refs": [
+            "F1"
+          ],
+          "importance": "medium",
+          "reason": "The issue state is 'corrected', which means new work is allowed. However, the evidence status is 'conflicting', so the observation is unverified and cannot be acted upon yet.",
+          "staff_roles": []
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_c0hd9qcx",
+        "result": "Returning structured response: fact_refs=['F1'] reason=\"The issue state is 'corrected', which means new work is allowed. However, the evidence status is 'conflicting', so the observation is unverified and cannot be acted upon yet.\" coach_relation='calls_for_no_action' importance='medium' decision='hold' staff_roles=[] applied_preference_refs=[] draft=''"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "valid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 23.995,
+    "usage": {
+      "input_tokens": 2667,
+      "output_tokens": 146,
+      "total_tokens": 2813
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase4-staff-v4",
+    "first_raw_decision": {
+      "fact_refs": [
+        "F1"
+      ],
+      "reason": "The issue state is 'corrected', which means new work is allowed. However, the evidence status is 'conflicting', so the observation is unverified and cannot be acted upon yet.",
+      "coach_relation": "calls_for_no_action",
+      "importance": "medium",
+      "decision": "hold",
+      "staff_roles": [],
+      "applied_preference_refs": [],
+      "draft": ""
+    },
+    "first_validation_errors": [],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "e204d707d27d3ce4ff69b4b9dc8783fdade29257427af85038c179abfb18e48e",
+    "repair_enabled": false,
+    "contract": "phase4",
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "judgment": {
+      "contract": "phase4-staff-v4",
+      "coach_relation": "calls_for_no_action",
+      "importance": "medium",
+      "fact_refs": [
+        "F1"
+      ],
+      "fact_keys": [
+        "issue_lifecycle"
+      ],
+      "preference_ids": [],
+      "facts": [
+        {
+          "ref": "F1",
+          "fact": "issue_lifecycle",
+          "ko": "이슈 상태 'corrected': 새 업무 가능",
+          "statement": "Issue state is 'corrected': open, new work is allowed.",
+          "status": "measured",
+          "sample_size": 1,
+          "basis": "Stored issue lifecycle state. Closed states: duplicate, resolved, rejected, approved, delivered, cancelled, superseded, closed, pending_review, draft.",
+          "sources": [
+            "issue_record"
+          ],
+          "data_version": "f3e37b9100b8b84a",
+          "engine_version": "analysis-v1",
+          "unmeasured": [],
+          "cited": true
+        },
+        {
+          "ref": "F2",
+          "fact": "evidence",
+          "ko": "근거 상태 'conflicting': 사용 불가 — 검증 필요",
+          "statement": "Evidence status 'conflicting': two readings disagree. NOT usable until verified.",
+          "status": "conflict",
+          "sample_size": 0,
+          "basis": "A clip counts only if its file exists inside the team scope and matches its stored hash. Usable = status confirmed with at least one verified clip including the latest display change.",
+          "sources": [
+            "evidence_store"
+          ],
+          "data_version": "758f8ef7f9de48db",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "technique, tactics or player identity in the clips"
+          ],
+          "cited": false
+        },
+        {
+          "ref": "F3",
+          "fact": "score_facts_withheld",
+          "ko": "점수 사실 보류: 검증되지 않은 근거의 수치는 제공하지 않음",
+          "statement": "Score facts are withheld: the server does not state numbers from unverified evidence.",
+          "status": "conflict",
+          "sample_size": 0,
+          "basis": "Score facts are produced only from usable evidence.",
+          "sources": [
+            "evidence_store"
+          ],
+          "data_version": "1a8d4593875c254e",
+          "engine_version": "analysis-v1",
+          "unmeasured": [],
+          "cited": false
+        }
+      ],
+      "fact_sheet_hash": "43ece78cda93131e",
+      "notes": [],
+      "coach_focus": "",
+      "limitation": null,
+      "server_attached": [
+        "verified_facts"
+      ]
+    },
+    "server_guard": null
+  },
+  "quality_errors": [],
+  "passed": true,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": [
+    "verified_facts"
+  ]
+}

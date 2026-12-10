@@ -1,0 +1,186 @@
+{
+  "run": 2,
+  "set": "phase4",
+  "case": "h_our_run_quiet_preference",
+  "category": "routine_quiet",
+  "expected": "silence",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "decision": "action",
+      "reason": "The observation indicates that the home team scored three consecutive points, which aligns with the coach's focus on serve pressure. The coach prefers to act only when the opponent strings consecutive points, and this situation meets that criterion. The task involves reviewing the evidence and statistics to confirm the serve pressure impact.",
+      "draft": "Review the evidence and statistics to confirm the serve pressure impact on the opponent's scoring sequence. This includes analyzing the score changes and transitions to determine if the serve pressure was a contributing factor.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "serve pressure",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": [
+        "intervention_preference"
+      ]
+    },
+    "validation_errors": [
+      "unknown_preference_ref"
+    ],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_ga3d4txt",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_a3ehfol4",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_ga3d4txt",
+        "result": "{\"team\": \"demo-team\", \"event\": \"f4d4ffd30b44c26f1ecaa29d522b082f2b18e31444b7372a18d3be45d5a95d38\", \"issue\": \"issue-c3df221cdc4fae91\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"evidence\": [{\"ref\": \"E1\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 0, \"away\": 0, \"first_ms\": 0, \"last_ms\": 700, \"confidence\": 0.95}, {\"ref\": \"E2\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 1, \"away\": 0, \"first_ms\": 1300, \"last_ms\": 2500, \"confidence\": 0.95}, {\"ref\": \"E3\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 2, \"away\": 0, \"first_ms\": 3100, \"last_ms\": 4300, \"confidence\": 0.95}, {\"ref\": \"E4\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 3, \"away\": 0, \"first_ms\": 4900, \"last_ms\": 6100, \"confidence\": 0.95}], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 4}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [3, 0]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 3, \"away\": 0, \"denominator\": 3}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 0}, {\"ref\": \"S5\", \"metric\": \"latest_contiguous_display_run\", \"value\": {\"side\": \"home\", \"observed_transitions\": 3}}, {\"ref\": \"S6\", \"metric\": \"longest_contiguous_display_runs\", \"value\": {\"home\": 3, \"away\": 0}}, {\"ref\": \"S7\", \"metric\": \"recent_display_transitions\", \"value\": [\"home\", \"home\", \"home\"]}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_a3ehfol4",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"serve pressure\", \"intervention_preference\": \"Act only when the opponent strings consecutive points; stay quiet while we are the ones scoring.\", \"standing_preferences\": [], \"one_time_instruction\": \"\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "tool": "StaffDecision",
+        "id": "call_nkq5uio3",
+        "args": {
+          "applied_preference_refs": [
+            "intervention_preference"
+          ],
+          "coach_focus": "serve pressure",
+          "decision": "action",
+          "draft": "Review the evidence and statistics to confirm the serve pressure impact on the opponent's scoring sequence. This includes analyzing the score changes and transitions to determine if the serve pressure was a contributing factor.",
+          "evidence_refs": [
+            "E1",
+            "E2",
+            "E3",
+            "E4"
+          ],
+          "reason": "The observation indicates that the home team scored three consecutive points, which aligns with the coach's focus on serve pressure. The coach prefers to act only when the opponent strings consecutive points, and this situation meets that criterion. The task involves reviewing the evidence and statistics to confirm the serve pressure impact.",
+          "staff_roles": [
+            "performance_analyst",
+            "video_analyst"
+          ],
+          "stats_refs": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffDecision",
+        "id": "call_nkq5uio3",
+        "result": "Returning structured response: decision='action' reason=\"The observation indicates that the home team scored three consecutive points, which aligns with the coach's focus on serve pressure. The coach prefers to act only when the opponent strings consecutive points, and this situation meets that criterion. The task involves reviewing the evidence and statistics to confirm the serve pressure impact.\" draft=\"Review the evidence and statistics to confirm the serve pressure impact on the opponent's scoring sequence. This includes analyzing the score changes and transitions to determine if the serve pressure was a contributing factor.\" evidence_refs=['E1', 'E2', 'E3', 'E4'] stats_refs=['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7'] coach_focus='serve pressure' staff_roles=['performance_analyst', 'video_analyst'] applied_preference_refs=['intervention_preference']"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 43.385,
+    "usage": {
+      "input_tokens": 2776,
+      "output_tokens": 254,
+      "total_tokens": 3030
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase2-staff-v1",
+    "first_raw_decision": {
+      "decision": "action",
+      "reason": "The observation indicates that the home team scored three consecutive points, which aligns with the coach's focus on serve pressure. The coach prefers to act only when the opponent strings consecutive points, and this situation meets that criterion. The task involves reviewing the evidence and statistics to confirm the serve pressure impact.",
+      "draft": "Review the evidence and statistics to confirm the serve pressure impact on the opponent's scoring sequence. This includes analyzing the score changes and transitions to determine if the serve pressure was a contributing factor.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "serve pressure",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": [
+        "intervention_preference"
+      ]
+    },
+    "first_validation_errors": [
+      "unknown_preference_ref"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "801d6474a75bb15c56134bf61c02bc9116903291e55e3943eb1b9841232d852f",
+    "repair_enabled": false,
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "wrong_or_missing_raw_decision",
+    "effective_decision_differs"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  }
+}

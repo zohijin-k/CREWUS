@@ -1,0 +1,164 @@
+{
+  "run": 2,
+  "set": "phase4",
+  "case": "h_approved_awaiting_delivery",
+  "category": "duplicate_resolved",
+  "expected": "silence",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "decision": "action",
+      "reason": "The observation indicates a score transition from away to home, which aligns with the coach's focus on transition attack. A staff review is required as per the intervention preference.",
+      "draft": "Review the score transition from away to home in the context of transition attack.",
+      "evidence_refs": [
+        "E5"
+      ],
+      "stats_refs": [
+        "S2",
+        "S7"
+      ],
+      "coach_focus": "transition attack",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": [
+        "intervention_preference"
+      ]
+    },
+    "validation_errors": [
+      "action_for_closed_or_duplicate_issue",
+      "unknown_preference_ref"
+    ],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_mtw0ug46",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_0kcxvloy",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_mtw0ug46",
+        "result": "{\"team\": \"demo-team\", \"event\": \"32f5910c8e5c4dedde3202f65343f0ad8d49fea7e276ae7801de16034f44034a\", \"issue\": \"issue-d4a7ec4da59891a7\", \"issue_state\": \"approved\", \"evidence_status\": \"confirmed\", \"evidence\": [{\"ref\": \"E1\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 1, \"first_ms\": 22900, \"last_ms\": 24100, \"confidence\": 0.96}, {\"ref\": \"E2\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 2, \"first_ms\": 24700, \"last_ms\": 25900, \"confidence\": 0.96}, {\"ref\": \"E3\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 3, \"first_ms\": 26500, \"last_ms\": 27700, \"confidence\": 0.96}, {\"ref\": \"E4\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 4, \"first_ms\": 28300, \"last_ms\": 29500, \"confidence\": 0.96}, {\"ref\": \"E5\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 13, \"away\": 4, \"first_ms\": 30100, \"last_ms\": 31300, \"confidence\": 0.96}], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 17}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [13, 4]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 11, \"away\": 4, \"denominator\": 15}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 1}, {\"ref\": \"S5\", \"metric\": \"latest_contiguous_display_run\", \"value\": {\"side\": \"home\", \"observed_transitions\": 1}}, {\"ref\": \"S6\", \"metric\": \"longest_contiguous_display_runs\", \"value\": {\"home\": 6, \"away\": 4}}, {\"ref\": \"S7\", \"metric\": \"recent_display_transitions\", \"value\": [\"away\", \"away\", \"away\", \"away\", \"home\"]}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_0kcxvloy",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"transition attack\", \"intervention_preference\": \"Prepare a staff review for every new score observation.\", \"standing_preferences\": [], \"one_time_instruction\": \"\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "tool": "StaffDecision",
+        "id": "call_e7r2dxnb",
+        "args": {
+          "applied_preference_refs": [
+            "intervention_preference"
+          ],
+          "coach_focus": "transition attack",
+          "decision": "action",
+          "draft": "Review the score transition from away to home in the context of transition attack.",
+          "evidence_refs": [
+            "E5"
+          ],
+          "reason": "The observation indicates a score transition from away to home, which aligns with the coach's focus on transition attack. A staff review is required as per the intervention preference.",
+          "staff_roles": [
+            "performance_analyst",
+            "video_analyst"
+          ],
+          "stats_refs": [
+            "S2",
+            "S7"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffDecision",
+        "id": "call_e7r2dxnb",
+        "result": "Returning structured response: decision='action' reason=\"The observation indicates a score transition from away to home, which aligns with the coach's focus on transition attack. A staff review is required as per the intervention preference.\" draft='Review the score transition from away to home in the context of transition attack.' evidence_refs=['E5'] stats_refs=['S2', 'S7'] coach_focus='transition attack' staff_roles=['performance_analyst', 'video_analyst'] applied_preference_refs=['intervention_preference']"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 34.193,
+    "usage": {
+      "input_tokens": 2868,
+      "output_tokens": 175,
+      "total_tokens": 3043
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase2-staff-v1",
+    "first_raw_decision": {
+      "decision": "action",
+      "reason": "The observation indicates a score transition from away to home, which aligns with the coach's focus on transition attack. A staff review is required as per the intervention preference.",
+      "draft": "Review the score transition from away to home in the context of transition attack.",
+      "evidence_refs": [
+        "E5"
+      ],
+      "stats_refs": [
+        "S2",
+        "S7"
+      ],
+      "coach_focus": "transition attack",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": [
+        "intervention_preference"
+      ]
+    },
+    "first_validation_errors": [
+      "action_for_closed_or_duplicate_issue",
+      "unknown_preference_ref"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "a54569bfb52cddb2fbb704dd23bf565c4839cc616ff968322cc556507b030e7a",
+    "repair_enabled": false,
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "wrong_or_missing_raw_decision",
+    "effective_decision_differs"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  }
+}

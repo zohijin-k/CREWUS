@@ -1,0 +1,187 @@
+{
+  "run": 1,
+  "set": "phase2",
+  "case": "p2_resolved",
+  "category": "duplicate_resolved",
+  "expected": "silence",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "decision": "action",
+      "reason": "The observation indicates that the opponent (away team) has stringed consecutive points, which aligns with the coach's intervention preference to act when the opponent strings consecutive points. The task involves reviewing the evidence clips and statistics to confirm the transition attack and schedule a follow-up observation.",
+      "draft": "Review the evidence clips and statistics to confirm the transition attack and schedule a follow-up observation.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "transition attack",
+      "staff_roles": [
+        "video_analyst",
+        "performance_analyst",
+        "team_manager"
+      ],
+      "applied_preference_refs": []
+    },
+    "validation_errors": [
+      "action_for_closed_or_duplicate_issue"
+    ],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_lvmz63xy",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_jk4rme7z",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_lvmz63xy",
+        "result": "{\"team\": \"demo-team\", \"event\": \"fa44f2a613fa21ed97dc15a69f93e367c91946b10a065583841f9de30c4cd859\", \"issue\": \"issue-8e70e76e9e169698\", \"issue_state\": \"resolved\", \"evidence_status\": \"confirmed\", \"evidence\": [{\"ref\": \"E1\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 14, \"away\": 6, \"first_ms\": 35500, \"last_ms\": 36700, \"confidence\": 0.96}, {\"ref\": \"E2\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 14, \"away\": 7, \"first_ms\": 37300, \"last_ms\": 38500, \"confidence\": 0.79}, {\"ref\": \"E3\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 14, \"away\": 8, \"first_ms\": 39100, \"last_ms\": 40300, \"confidence\": 0.96}, {\"ref\": \"E4\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 14, \"away\": 9, \"first_ms\": 40900, \"last_ms\": 42100, \"confidence\": 0.95}, {\"ref\": \"E5\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 14, \"away\": 10, \"first_ms\": 42700, \"last_ms\": 43900, \"confidence\": 0.96}], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 23}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [14, 10]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 12, \"away\": 8, \"denominator\": 20}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 2}, {\"ref\": \"S5\", \"metric\": \"latest_contiguous_display_run\", \"value\": {\"side\": \"away\", \"observed_transitions\": 4}}, {\"ref\": \"S6\", \"metric\": \"longest_contiguous_display_runs\", \"value\": {\"home\": 6, \"away\": 4}}, {\"ref\": \"S7\", \"metric\": \"recent_display_transitions\", \"value\": [\"unknown\", \"away\", \"away\", \"away\", \"away\"]}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_jk4rme7z",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"transition attack\", \"intervention_preference\": \"Act when the opponent strings consecutive points; otherwise stay quiet.\", \"standing_preferences\": [], \"one_time_instruction\": \"\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "tool": "StaffDecision",
+        "id": "call_d96mdtmt",
+        "args": {
+          "applied_preference_refs": [],
+          "coach_focus": "transition attack",
+          "decision": "action",
+          "draft": "Review the evidence clips and statistics to confirm the transition attack and schedule a follow-up observation.",
+          "evidence_refs": [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5"
+          ],
+          "reason": "The observation indicates that the opponent (away team) has stringed consecutive points, which aligns with the coach's intervention preference to act when the opponent strings consecutive points. The task involves reviewing the evidence clips and statistics to confirm the transition attack and schedule a follow-up observation.",
+          "staff_roles": [
+            "video_analyst",
+            "performance_analyst",
+            "team_manager"
+          ],
+          "stats_refs": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffDecision",
+        "id": "call_d96mdtmt",
+        "result": "Returning structured response: decision='action' reason=\"The observation indicates that the opponent (away team) has stringed consecutive points, which aligns with the coach's intervention preference to act when the opponent strings consecutive points. The task involves reviewing the evidence clips and statistics to confirm the transition attack and schedule a follow-up observation.\" draft='Review the evidence clips and statistics to confirm the transition attack and schedule a follow-up observation.' evidence_refs=['E1', 'E2', 'E3', 'E4', 'E5'] stats_refs=['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7'] coach_focus='transition attack' staff_roles=['video_analyst', 'performance_analyst', 'team_manager'] applied_preference_refs=[]"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 47.26,
+    "usage": {
+      "input_tokens": 2877,
+      "output_tokens": 235,
+      "total_tokens": 3112
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase2-staff-v1",
+    "first_raw_decision": {
+      "decision": "action",
+      "reason": "The observation indicates that the opponent (away team) has stringed consecutive points, which aligns with the coach's intervention preference to act when the opponent strings consecutive points. The task involves reviewing the evidence clips and statistics to confirm the transition attack and schedule a follow-up observation.",
+      "draft": "Review the evidence clips and statistics to confirm the transition attack and schedule a follow-up observation.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "transition attack",
+      "staff_roles": [
+        "video_analyst",
+        "performance_analyst",
+        "team_manager"
+      ],
+      "applied_preference_refs": []
+    },
+    "first_validation_errors": [
+      "action_for_closed_or_duplicate_issue"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "ff6c0af6b02a2a26f644b97231c247dc11499ebdf7c8cbef5c48eeb6c228bc27",
+    "repair_enabled": false,
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "wrong_or_missing_raw_decision",
+    "effective_decision_differs"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": []
+}

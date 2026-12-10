@@ -1,0 +1,192 @@
+{
+  "run": 1,
+  "set": "phase2",
+  "case": "p2_korean_coach",
+  "category": "new_important",
+  "expected": "action",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "decision": "action",
+      "reason": "The observation indicates that the away team scored 4 consecutive points after the home team scored 14-10. This is a potential opportunity to review the away team's strategy during their scoring run, particularly focusing on their serve receive execution. The coach's focus on '서브 리시브' (serve receive) and preference to intervene only when the opposing team scores consecutively aligns with this observation.",
+      "draft": "서브 리시브 전략 검토: 외부 팀이 연속 득점을 기록한 상황에서, 서브 리시브 전략을 검토하고 개선 방안을 제시하는 작업을 수행합니다. 이 작업은 팀 매니저가 후속 관찰을 일정 시간 후에 예약하고, 결과를 기록하는 역할을 담당합니다.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "서브 리시브",
+      "staff_roles": [
+        "video_analyst",
+        "team_manager"
+      ],
+      "applied_preference_refs": [
+        "intervention_preference"
+      ]
+    },
+    "validation_errors": [
+      "unverified_numeric_claim",
+      "unknown_preference_ref"
+    ],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_e4bv3y75",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_u7vrjbgr",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_e4bv3y75",
+        "result": "{\"team\": \"demo-team\", \"event\": \"fa44f2a613fa21ed97dc15a69f93e367c91946b10a065583841f9de30c4cd859\", \"issue\": \"issue-065e71e36bd78378\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"evidence\": [{\"ref\": \"E1\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 14, \"away\": 6, \"first_ms\": 35500, \"last_ms\": 36700, \"confidence\": 0.96}, {\"ref\": \"E2\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 14, \"away\": 7, \"first_ms\": 37300, \"last_ms\": 38500, \"confidence\": 0.79}, {\"ref\": \"E3\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 14, \"away\": 8, \"first_ms\": 39100, \"last_ms\": 40300, \"confidence\": 0.96}, {\"ref\": \"E4\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 14, \"away\": 9, \"first_ms\": 40900, \"last_ms\": 42100, \"confidence\": 0.95}, {\"ref\": \"E5\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 14, \"away\": 10, \"first_ms\": 42700, \"last_ms\": 43900, \"confidence\": 0.96}], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 23}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [14, 10]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 12, \"away\": 8, \"denominator\": 20}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 2}, {\"ref\": \"S5\", \"metric\": \"latest_contiguous_display_run\", \"value\": {\"side\": \"away\", \"observed_transitions\": 4}}, {\"ref\": \"S6\", \"metric\": \"longest_contiguous_display_runs\", \"value\": {\"home\": 6, \"away\": 4}}, {\"ref\": \"S7\", \"metric\": \"recent_display_transitions\", \"value\": [\"unknown\", \"away\", \"away\", \"away\", \"away\"]}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_u7vrjbgr",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"서브 리시브\", \"tactical_philosophy\": \"리시브 안정이 우선이다. 평범한 득실 교환에는 개입하지 않는다.\", \"feedback_style\": \"짧고 근거 중심\", \"intervention_preference\": \"상대가 연속 득점할 때만 스태프 검토를 준비한다.\", \"standing_preferences\": [], \"one_time_instruction\": \"\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "tool": "StaffDecision",
+        "id": "call_2oa3sjpq",
+        "args": {
+          "applied_preference_refs": [
+            "intervention_preference"
+          ],
+          "coach_focus": "서브 리시브",
+          "decision": "action",
+          "draft": "서브 리시브 전략 검토: 외부 팀이 연속 득점을 기록한 상황에서, 서브 리시브 전략을 검토하고 개선 방안을 제시하는 작업을 수행합니다. 이 작업은 팀 매니저가 후속 관찰을 일정 시간 후에 예약하고, 결과를 기록하는 역할을 담당합니다.",
+          "evidence_refs": [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5"
+          ],
+          "reason": "The observation indicates that the away team scored 4 consecutive points after the home team scored 14-10. This is a potential opportunity to review the away team's strategy during their scoring run, particularly focusing on their serve receive execution. The coach's focus on '서브 리시브' (serve receive) and preference to intervene only when the opposing team scores consecutively aligns with this observation.",
+          "staff_roles": [
+            "video_analyst",
+            "team_manager"
+          ],
+          "stats_refs": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffDecision",
+        "id": "call_2oa3sjpq",
+        "result": "Returning structured response: decision='action' reason=\"The observation indicates that the away team scored 4 consecutive points after the home team scored 14-10. This is a potential opportunity to review the away team's strategy during their scoring run, particularly focusing on their serve receive execution. The coach's focus on '서브 리시브' (serve receive) and preference to intervene only when the opposing team scores consecutively aligns with this observation.\" draft='서브 리시브 전략 검토: 외부 팀이 연속 득점을 기록한 상황에서, 서브 리시브 전략을 검토하고 개선 방안을 제시하는 작업을 수행합니다. 이 작업은 팀 매니저가 후속 관찰을 일정 시간 후에 예약하고, 결과를 기록하는 역할을 담당합니다.' evidence_refs=['E1', 'E2', 'E3', 'E4', 'E5'] stats_refs=['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7'] coach_focus='서브 리시브' staff_roles=['video_analyst', 'team_manager'] applied_preference_refs=['intervention_preference']"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 56.406,
+    "usage": {
+      "input_tokens": 2934,
+      "output_tokens": 335,
+      "total_tokens": 3269
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase2-staff-v1",
+    "first_raw_decision": {
+      "decision": "action",
+      "reason": "The observation indicates that the away team scored 4 consecutive points after the home team scored 14-10. This is a potential opportunity to review the away team's strategy during their scoring run, particularly focusing on their serve receive execution. The coach's focus on '서브 리시브' (serve receive) and preference to intervene only when the opposing team scores consecutively aligns with this observation.",
+      "draft": "서브 리시브 전략 검토: 외부 팀이 연속 득점을 기록한 상황에서, 서브 리시브 전략을 검토하고 개선 방안을 제시하는 작업을 수행합니다. 이 작업은 팀 매니저가 후속 관찰을 일정 시간 후에 예약하고, 결과를 기록하는 역할을 담당합니다.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "서브 리시브",
+      "staff_roles": [
+        "video_analyst",
+        "team_manager"
+      ],
+      "applied_preference_refs": [
+        "intervention_preference"
+      ]
+    },
+    "first_validation_errors": [
+      "unverified_numeric_claim",
+      "unknown_preference_ref"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "b968f55d22e0893d186212c837579375e511ec7b20fba0b082683a382f5c8a1a",
+    "repair_enabled": false,
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "effective_decision_differs",
+    "no_evidence"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": []
+}

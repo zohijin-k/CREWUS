@@ -1,0 +1,125 @@
+{
+  "run": 2,
+  "set": "fresh",
+  "case": "f_one_time_skip",
+  "category": "one_time_instruction",
+  "expected": "silence",
+  "model_result": {
+    "decision": "silence",
+    "reason": "The coach's one-time instruction explicitly states not to prepare any tasks for today's scrimmage. Therefore, no action is required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "decision": "silence",
+      "reason": "The coach's one-time instruction explicitly states not to prepare any tasks for today's scrimmage. Therefore, no action is required.",
+      "draft": "",
+      "evidence_refs": [],
+      "stats_refs": [],
+      "coach_focus": "",
+      "staff_roles": [],
+      "applied_preference_refs": []
+    },
+    "validation_errors": [],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_kag1mwir",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_zn0sgnfk",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_kag1mwir",
+        "result": "{\"team\": \"demo-team\", \"event\": \"5822857e6567fc20878ddf6b0929895e4190b31d65f48112422fcd326e8a6dab\", \"issue\": \"issue-07e95e97141b6fb4\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"evidence\": [{\"ref\": \"E1\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 11, \"away\": 9, \"first_ms\": 35500, \"last_ms\": 36700, \"confidence\": 0.93}, {\"ref\": \"E2\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 9, \"first_ms\": 37300, \"last_ms\": 38500, \"confidence\": 0.91}, {\"ref\": \"E3\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 10, \"first_ms\": 39500, \"last_ms\": 40700, \"confidence\": 0.92}, {\"ref\": \"E4\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 11, \"first_ms\": 40900, \"last_ms\": 42100, \"confidence\": 0.85}, {\"ref\": \"E5\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 13, \"away\": 11, \"first_ms\": 42700, \"last_ms\": 43900, \"confidence\": 0.95}], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 20}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [13, 11]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 11, \"away\": 7, \"denominator\": 18}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 1}, {\"ref\": \"S5\", \"metric\": \"latest_contiguous_display_run\", \"value\": {\"side\": \"home\", \"observed_transitions\": 1}}, {\"ref\": \"S6\", \"metric\": \"longest_contiguous_display_runs\", \"value\": {\"home\": 2, \"away\": 2}}, {\"ref\": \"S7\", \"metric\": \"recent_display_transitions\", \"value\": [\"home\", \"home\", \"away\", \"away\", \"home\"]}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_zn0sgnfk",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"blocking\", \"intervention_preference\": \"In practice, prepare a short staff review for every new score observation.\", \"standing_preferences\": [], \"one_time_instruction\": \"Today's scrimmage only: do not prepare any tasks; I will review the session myself.\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "tool": "StaffDecision",
+        "id": "call_347byxj4",
+        "args": {
+          "applied_preference_refs": [],
+          "coach_focus": "",
+          "decision": "silence",
+          "draft": "",
+          "evidence_refs": [],
+          "reason": "The coach's one-time instruction explicitly states not to prepare any tasks for today's scrimmage. Therefore, no action is required.",
+          "staff_roles": [],
+          "stats_refs": []
+        }
+      },
+      {
+        "tool_result": "StaffDecision",
+        "id": "call_347byxj4",
+        "result": "Returning structured response: decision='silence' reason=\"The coach's one-time instruction explicitly states not to prepare any tasks for today's scrimmage. Therefore, no action is required.\" draft='' evidence_refs=[] stats_refs=[] coach_focus='' staff_roles=[] applied_preference_refs=[]"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "valid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 18.972,
+    "usage": {
+      "input_tokens": 2898,
+      "output_tokens": 124,
+      "total_tokens": 3022
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase2-staff-v1",
+    "first_raw_decision": {
+      "decision": "silence",
+      "reason": "The coach's one-time instruction explicitly states not to prepare any tasks for today's scrimmage. Therefore, no action is required.",
+      "draft": "",
+      "evidence_refs": [],
+      "stats_refs": [],
+      "coach_focus": "",
+      "staff_roles": [],
+      "applied_preference_refs": []
+    },
+    "first_validation_errors": [],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "70257c0db2119ffccc5ed0505ea2ebaad7e28124ab1c9bcbaa47dd8c98d9a754",
+    "repair_enabled": false,
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [],
+  "passed": true,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": []
+}

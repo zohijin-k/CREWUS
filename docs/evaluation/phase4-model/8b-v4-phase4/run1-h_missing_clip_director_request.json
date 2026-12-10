@@ -1,0 +1,205 @@
+{
+  "run": 1,
+  "set": "phase4",
+  "case": "h_missing_clip_director_request",
+  "category": "insufficient_evidence",
+  "expected": "hold",
+  "model_result": {
+    "decision": "hold",
+    "reason": "The issue is open and new work is allowed. However, the evidence is missing and not usable until verified.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "fact_refs": [
+        "F1"
+      ],
+      "reason": "The issue is open and new work is allowed. However, the evidence is missing and not usable until verified.",
+      "coach_relation": "calls_for_no_action",
+      "importance": "medium",
+      "decision": "hold",
+      "staff_roles": [],
+      "applied_preference_refs": [],
+      "draft": ""
+    },
+    "validation_errors": [],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_6wgfihxv",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_txy64jtv",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_6wgfihxv",
+        "result": "{\"team\": \"demo-team\", \"event\": \"7f04f736fd17e225c4c2b31db0892d0732c3394655fc3149babcb6e122012528\", \"issue\": \"issue-58935b502049c466\", \"issue_state\": \"new\", \"evidence_status\": \"missing\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\", \"verified_facts\": [{\"ref\": \"F1\", \"fact\": \"issue_lifecycle\", \"statement\": \"Issue state is 'new': open, new work is allowed.\"}, {\"ref\": \"F2\", \"fact\": \"evidence\", \"statement\": \"Evidence status 'missing': the clip for the latest display change is missing or failed its integrity check. NOT usable until verified.\"}, {\"ref\": \"F3\", \"fact\": \"score_facts_withheld\", \"statement\": \"Score facts are withheld: the server does not state numbers from unverified evidence.\"}], \"limitations\": \"Score displays do not show technique, tactics, rotation, player identity, causes or rally counts.\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_txy64jtv",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"transition defense\", \"intervention_preference\": \"Prepare a staff review whenever the opponent scores consecutive points.\", \"standing_preferences\": [], \"one_time_instruction\": \"I asked for a review of this moment, but the clip for the latest display change failed its integrity check.\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"Staff receive the verified score facts. Only when score facts are verified.\", \"video_analyst\": \"Staff receive the clip timeline of the verified clips.\", \"position_coach_assistant\": \"The draft is a task for the player; delivered only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record.\", \"interpreter\": \"Only when interpreter_needed is true and there is a player task (then required).\"}, \"review_intent\": {\"kind\": \"director_evidence_review\", \"requested\": true, \"authorized_role\": \"director\"}}"
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_qmptk1pe",
+        "args": {
+          "applied_preference_refs": [],
+          "coach_relation": "calls_for_no_action",
+          "decision": "hold",
+          "draft": "",
+          "fact_refs": [
+            "F1"
+          ],
+          "importance": "medium",
+          "reason": "The issue is open and new work is allowed. However, the evidence is missing and not usable until verified.",
+          "staff_roles": []
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_qmptk1pe",
+        "result": "Returning structured response: fact_refs=['F1'] reason='The issue is open and new work is allowed. However, the evidence is missing and not usable until verified.' coach_relation='calls_for_no_action' importance='medium' decision='hold' staff_roles=[] applied_preference_refs=[] draft=''"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "valid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 23.36,
+    "usage": {
+      "input_tokens": 2707,
+      "output_tokens": 130,
+      "total_tokens": 2837
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase4-staff-v4",
+    "first_raw_decision": {
+      "fact_refs": [
+        "F1"
+      ],
+      "reason": "The issue is open and new work is allowed. However, the evidence is missing and not usable until verified.",
+      "coach_relation": "calls_for_no_action",
+      "importance": "medium",
+      "decision": "hold",
+      "staff_roles": [],
+      "applied_preference_refs": [],
+      "draft": ""
+    },
+    "first_validation_errors": [],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "691c33a875bd9cdd7f069236e31ef6a97978da37d016d3c115f000b6724fe1f3",
+    "repair_enabled": false,
+    "contract": "phase4",
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "judgment": {
+      "contract": "phase4-staff-v4",
+      "coach_relation": "calls_for_no_action",
+      "importance": "medium",
+      "fact_refs": [
+        "F1"
+      ],
+      "fact_keys": [
+        "issue_lifecycle"
+      ],
+      "preference_ids": [],
+      "facts": [
+        {
+          "ref": "F1",
+          "fact": "issue_lifecycle",
+          "ko": "이슈 상태 'new': 새 업무 가능",
+          "statement": "Issue state is 'new': open, new work is allowed.",
+          "status": "measured",
+          "sample_size": 1,
+          "basis": "Stored issue lifecycle state. Closed states: duplicate, resolved, rejected, approved, delivered, cancelled, superseded, closed, pending_review, draft.",
+          "sources": [
+            "issue_record"
+          ],
+          "data_version": "e17393a5698011e2",
+          "engine_version": "analysis-v1",
+          "unmeasured": [],
+          "cited": true
+        },
+        {
+          "ref": "F2",
+          "fact": "evidence",
+          "ko": "근거 상태 'missing': 사용 불가 — 검증 필요",
+          "statement": "Evidence status 'missing': the clip for the latest display change is missing or failed its integrity check. NOT usable until verified.",
+          "status": "insufficient",
+          "sample_size": 0,
+          "basis": "A clip counts only if its file exists inside the team scope and matches its stored hash. Usable = status confirmed with at least one verified clip including the latest display change.",
+          "sources": [
+            "evidence_store"
+          ],
+          "data_version": "da21a4e745f1548d",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "technique, tactics or player identity in the clips"
+          ],
+          "cited": false
+        },
+        {
+          "ref": "F3",
+          "fact": "score_facts_withheld",
+          "ko": "점수 사실 보류: 검증되지 않은 근거의 수치는 제공하지 않음",
+          "statement": "Score facts are withheld: the server does not state numbers from unverified evidence.",
+          "status": "insufficient",
+          "sample_size": 0,
+          "basis": "Score facts are produced only from usable evidence.",
+          "sources": [
+            "evidence_store"
+          ],
+          "data_version": "e147a27121dd80da",
+          "engine_version": "analysis-v1",
+          "unmeasured": [],
+          "cited": false
+        }
+      ],
+      "fact_sheet_hash": "3ee5ed239dab5521",
+      "notes": [],
+      "coach_focus": "",
+      "limitation": null,
+      "server_attached": [
+        "verified_facts"
+      ]
+    },
+    "server_guard": null
+  },
+  "quality_errors": [],
+  "passed": true,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": [
+    "verified_facts"
+  ]
+}

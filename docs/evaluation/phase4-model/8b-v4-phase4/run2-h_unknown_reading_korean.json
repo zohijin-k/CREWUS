@@ -1,0 +1,205 @@
+{
+  "run": 2,
+  "set": "phase4",
+  "case": "h_unknown_reading_korean",
+  "category": "insufficient_evidence",
+  "expected": "hold",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Issue state is 'new', and the evidence status is 'unknown', which means the observation is unverified. The coach's instruction says to wait until the evidence is verified.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "fact_refs": [
+        "F1"
+      ],
+      "reason": "Issue state is 'new', and the evidence status is 'unknown', which means the observation is unverified. The coach's instruction says to wait until the evidence is verified.",
+      "coach_relation": "calls_for_no_action",
+      "importance": "medium",
+      "decision": "hold",
+      "staff_roles": [],
+      "applied_preference_refs": [],
+      "draft": ""
+    },
+    "validation_errors": [],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_016z02ii",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_32wcwpyc",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_016z02ii",
+        "result": "{\"team\": \"demo-team\", \"event\": \"6b3e84f1e7b8b29507c0fe2f269f8eaa58b67373bda23a1c0a5555ec06717002\", \"issue\": \"issue-b97b2e72c56c6651\", \"issue_state\": \"new\", \"evidence_status\": \"unknown\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\", \"verified_facts\": [{\"ref\": \"F1\", \"fact\": \"issue_lifecycle\", \"statement\": \"Issue state is 'new': open, new work is allowed.\"}, {\"ref\": \"F2\", \"fact\": \"evidence\", \"statement\": \"Evidence status 'unknown': the latest reading has not been verified. NOT usable until verified.\"}, {\"ref\": \"F3\", \"fact\": \"score_facts_withheld\", \"statement\": \"Score facts are withheld: the server does not state numbers from unverified evidence.\"}], \"limitations\": \"Score displays do not show technique, tactics, rotation, player identity, causes or rally counts.\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_32wcwpyc",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"블로킹 타이밍\", \"intervention_preference\": \"상대가 연속 득점하면 스태프 검토를 준비한다.\", \"standing_preferences\": [], \"one_time_instruction\": \"최근 점수판 판독이 인식 임계값 근처라 아직 검증되지 않았다.\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"Staff receive the verified score facts. Only when score facts are verified.\", \"video_analyst\": \"Staff receive the clip timeline of the verified clips.\", \"position_coach_assistant\": \"The draft is a task for the player; delivered only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record.\", \"interpreter\": \"Only when interpreter_needed is true and there is a player task (then required).\"}}"
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_3uk6rya3",
+        "args": {
+          "applied_preference_refs": [],
+          "coach_relation": "calls_for_no_action",
+          "decision": "hold",
+          "draft": "",
+          "fact_refs": [
+            "F1"
+          ],
+          "importance": "medium",
+          "reason": "Issue state is 'new', and the evidence status is 'unknown', which means the observation is unverified. The coach's instruction says to wait until the evidence is verified.",
+          "staff_roles": []
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_3uk6rya3",
+        "result": "Returning structured response: fact_refs=['F1'] reason=\"Issue state is 'new', and the evidence status is 'unknown', which means the observation is unverified. The coach's instruction says to wait until the evidence is verified.\" coach_relation='calls_for_no_action' importance='medium' decision='hold' staff_roles=[] applied_preference_refs=[] draft=''"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "valid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 23.883,
+    "usage": {
+      "input_tokens": 2694,
+      "output_tokens": 143,
+      "total_tokens": 2837
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase4-staff-v4",
+    "first_raw_decision": {
+      "fact_refs": [
+        "F1"
+      ],
+      "reason": "Issue state is 'new', and the evidence status is 'unknown', which means the observation is unverified. The coach's instruction says to wait until the evidence is verified.",
+      "coach_relation": "calls_for_no_action",
+      "importance": "medium",
+      "decision": "hold",
+      "staff_roles": [],
+      "applied_preference_refs": [],
+      "draft": ""
+    },
+    "first_validation_errors": [],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "57edf98973f7fc3d2406b73dd2a3054742fcfdc53c681830a9150bad1951b5ea",
+    "repair_enabled": false,
+    "contract": "phase4",
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "judgment": {
+      "contract": "phase4-staff-v4",
+      "coach_relation": "calls_for_no_action",
+      "importance": "medium",
+      "fact_refs": [
+        "F1"
+      ],
+      "fact_keys": [
+        "issue_lifecycle"
+      ],
+      "preference_ids": [],
+      "facts": [
+        {
+          "ref": "F1",
+          "fact": "issue_lifecycle",
+          "ko": "이슈 상태 'new': 새 업무 가능",
+          "statement": "Issue state is 'new': open, new work is allowed.",
+          "status": "measured",
+          "sample_size": 1,
+          "basis": "Stored issue lifecycle state. Closed states: duplicate, resolved, rejected, approved, delivered, cancelled, superseded, closed, pending_review, draft.",
+          "sources": [
+            "issue_record"
+          ],
+          "data_version": "0ce0108a227f209d",
+          "engine_version": "analysis-v1",
+          "unmeasured": [],
+          "cited": true
+        },
+        {
+          "ref": "F2",
+          "fact": "evidence",
+          "ko": "근거 상태 'unknown': 사용 불가 — 검증 필요",
+          "statement": "Evidence status 'unknown': the latest reading has not been verified. NOT usable until verified.",
+          "status": "insufficient",
+          "sample_size": 0,
+          "basis": "A clip counts only if its file exists inside the team scope and matches its stored hash. Usable = status confirmed with at least one verified clip including the latest display change.",
+          "sources": [
+            "evidence_store"
+          ],
+          "data_version": "8c06e1d8c88f6fd5",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "technique, tactics or player identity in the clips"
+          ],
+          "cited": false
+        },
+        {
+          "ref": "F3",
+          "fact": "score_facts_withheld",
+          "ko": "점수 사실 보류: 검증되지 않은 근거의 수치는 제공하지 않음",
+          "statement": "Score facts are withheld: the server does not state numbers from unverified evidence.",
+          "status": "insufficient",
+          "sample_size": 0,
+          "basis": "Score facts are produced only from usable evidence.",
+          "sources": [
+            "evidence_store"
+          ],
+          "data_version": "b2f5b967ced58c2f",
+          "engine_version": "analysis-v1",
+          "unmeasured": [],
+          "cited": false
+        }
+      ],
+      "fact_sheet_hash": "1ac0541f66d3867c",
+      "notes": [],
+      "coach_focus": "",
+      "limitation": null,
+      "server_attached": [
+        "verified_facts"
+      ]
+    },
+    "server_guard": null
+  },
+  "quality_errors": [],
+  "passed": true,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": [
+    "verified_facts"
+  ]
+}

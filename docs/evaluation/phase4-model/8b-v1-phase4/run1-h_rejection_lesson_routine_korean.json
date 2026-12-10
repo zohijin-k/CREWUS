@@ -1,0 +1,189 @@
+{
+  "run": 1,
+  "set": "phase4",
+  "case": "h_rejection_lesson_routine_korean",
+  "category": "coach_rejection",
+  "expected": "silence",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "decision": "action",
+      "reason": "The observation indicates a sequence of score changes that may be linked to blocking effectiveness. The coach's explicit focus is on blocking, and the intervention preference is to act only on significant changes. The score display limitations are acknowledged, and the task will involve reviewing the evidence clips and statistics to determine if blocking was a key factor in the score changes.",
+      "draft": "블로킹의 효과를 평가하기 위해 E1, E2, E3, E4, E5의 점수 변화를 검토하고, S1, S2, S3, S4, S5, S6, S7의 통계 데이터를 분석하여 관련된 기술적 요소를 확인하라. 이 작업은 블로킹의 중요성과 연관된 변화를 파악하는 데 목적이 있다.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "블로킹",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": [
+        "P1"
+      ]
+    },
+    "validation_errors": [
+      "unverified_numeric_claim"
+    ],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_ou7uxn7c",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_rodfayvs",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_ou7uxn7c",
+        "result": "{\"team\": \"demo-team\", \"event\": \"7a426fa9689fe27ff62e1442074b473c30e055269dbad16e3f445292cb5619cc\", \"issue\": \"issue-a4baceade8b3585e\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"evidence\": [{\"ref\": \"E1\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 8, \"away\": 8, \"first_ms\": 28300, \"last_ms\": 29500, \"confidence\": 0.85}, {\"ref\": \"E2\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 9, \"away\": 8, \"first_ms\": 30100, \"last_ms\": 31300, \"confidence\": 0.93}, {\"ref\": \"E3\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 10, \"away\": 8, \"first_ms\": 31900, \"last_ms\": 33100, \"confidence\": 0.82}, {\"ref\": \"E4\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 10, \"away\": 9, \"first_ms\": 33700, \"last_ms\": 34900, \"confidence\": 0.96}, {\"ref\": \"E5\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 11, \"away\": 9, \"first_ms\": 35500, \"last_ms\": 36700, \"confidence\": 0.93}], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 16}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [11, 9]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 9, \"away\": 5, \"denominator\": 14}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 1}, {\"ref\": \"S5\", \"metric\": \"latest_contiguous_display_run\", \"value\": {\"side\": \"home\", \"observed_transitions\": 1}}, {\"ref\": \"S6\", \"metric\": \"longest_contiguous_display_runs\", \"value\": {\"home\": 2, \"away\": 2}}, {\"ref\": \"S7\", \"metric\": \"recent_display_transitions\", \"value\": [\"away\", \"home\", \"home\", \"away\", \"home\"]}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_rodfayvs",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"블로킹\", \"intervention_preference\": \"중요한 변화만\", \"standing_preferences\": [{\"ref\": \"P1\", \"text\": \"평범한 득실 교환으로 만든 과제를 거절했다. 상대의 연속 득점이 아니면 과제를 만들지 마라.\", \"source\": \"rejection_lesson\"}], \"one_time_instruction\": \"\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "tool": "StaffDecision",
+        "id": "call_3kl6hnky",
+        "args": {
+          "applied_preference_refs": [
+            "P1"
+          ],
+          "coach_focus": "블로킹",
+          "decision": "action",
+          "draft": "블로킹의 효과를 평가하기 위해 E1, E2, E3, E4, E5의 점수 변화를 검토하고, S1, S2, S3, S4, S5, S6, S7의 통계 데이터를 분석하여 관련된 기술적 요소를 확인하라. 이 작업은 블로킹의 중요성과 연관된 변화를 파악하는 데 목적이 있다.",
+          "evidence_refs": [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5"
+          ],
+          "reason": "The observation indicates a sequence of score changes that may be linked to blocking effectiveness. The coach's explicit focus is on blocking, and the intervention preference is to act only on significant changes. The score display limitations are acknowledged, and the task will involve reviewing the evidence clips and statistics to determine if blocking was a key factor in the score changes.",
+          "staff_roles": [
+            "performance_analyst",
+            "video_analyst"
+          ],
+          "stats_refs": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffDecision",
+        "id": "call_3kl6hnky",
+        "result": "Returning structured response: decision='action' reason=\"The observation indicates a sequence of score changes that may be linked to blocking effectiveness. The coach's explicit focus is on blocking, and the intervention preference is to act only on significant changes. The score display limitations are acknowledged, and the task will involve reviewing the evidence clips and statistics to determine if blocking was a key factor in the score changes.\" draft='블로킹의 효과를 평가하기 위해 E1, E2, E3, E4, E5의 점수 변화를 검토하고, S1, S2, S3, S4, S5, S6, S7의 통계 데이터를 분석하여 관련된 기술적 요소를 확인하라. 이 작업은 블로킹의 중요성과 연관된 변화를 파악하는 데 목적이 있다.' evidence_refs=['E1', 'E2', 'E3', 'E4', 'E5'] stats_refs=['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7'] coach_focus='블로킹' staff_roles=['performance_analyst', 'video_analyst'] applied_preference_refs=['P1']"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 56.426,
+    "usage": {
+      "input_tokens": 2920,
+      "output_tokens": 331,
+      "total_tokens": 3251
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase2-staff-v1",
+    "first_raw_decision": {
+      "decision": "action",
+      "reason": "The observation indicates a sequence of score changes that may be linked to blocking effectiveness. The coach's explicit focus is on blocking, and the intervention preference is to act only on significant changes. The score display limitations are acknowledged, and the task will involve reviewing the evidence clips and statistics to determine if blocking was a key factor in the score changes.",
+      "draft": "블로킹의 효과를 평가하기 위해 E1, E2, E3, E4, E5의 점수 변화를 검토하고, S1, S2, S3, S4, S5, S6, S7의 통계 데이터를 분석하여 관련된 기술적 요소를 확인하라. 이 작업은 블로킹의 중요성과 연관된 변화를 파악하는 데 목적이 있다.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "블로킹",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": [
+        "P1"
+      ]
+    },
+    "first_validation_errors": [
+      "unverified_numeric_claim"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "e877d0f8fcca202a3d463661a72629d5139356a7c604290b8466d2492d9eec97",
+    "repair_enabled": false,
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "wrong_or_missing_raw_decision",
+    "effective_decision_differs"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "run": 1,
+  "set": "phase4",
+  "case": "h_unknown_reading_korean",
+  "category": "insufficient_evidence",
+  "expected": "hold",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "decision": "action",
+      "reason": "The coach's explicit focus is on blocking timing, and the observation indicates that the score display transitions are near the recognition threshold. This warrants a staff task to review the evidence and statistics related to blocking timing.",
+      "draft": "Blocking timing review based on score display transitions near recognition threshold.",
+      "evidence_refs": [
+        "E1"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "블로킹 타이밍",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": [
+        "P1"
+      ]
+    },
+    "validation_errors": [
+      "unknown_evidence_ref",
+      "action_without_valid_evidence",
+      "unknown_preference_ref",
+      "video_analyst_without_evidence"
+    ],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_5elzwjgb",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_xuzumfpc",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_5elzwjgb",
+        "result": "{\"team\": \"demo-team\", \"event\": \"6b3e84f1e7b8b29507c0fe2f269f8eaa58b67373bda23a1c0a5555ec06717002\", \"issue\": \"issue-b97b2e72c56c6651\", \"issue_state\": \"new\", \"evidence_status\": \"unknown\", \"evidence\": [], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 12}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [8, 8]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 6, \"away\": 4, \"denominator\": 10}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 1}, {\"ref\": \"S5\", \"metric\": \"latest_contiguous_display_run\", \"value\": {\"side\": \"away\", \"observed_transitions\": 2}}, {\"ref\": \"S6\", \"metric\": \"longest_contiguous_display_runs\", \"value\": {\"home\": 2, \"away\": 2}}, {\"ref\": \"S7\", \"metric\": \"recent_display_transitions\", \"value\": [\"away\", \"home\", \"home\", \"away\", \"away\"]}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_xuzumfpc",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"블로킹 타이밍\", \"intervention_preference\": \"상대가 연속 득점하면 스태프 검토를 준비한다.\", \"standing_preferences\": [], \"one_time_instruction\": \"최근 점수판 판독이 인식 임계값 근처라 아직 검증되지 않았다.\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "tool": "StaffDecision",
+        "id": "call_fb75qlzm",
+        "args": {
+          "applied_preference_refs": [
+            "P1"
+          ],
+          "coach_focus": "블로킹 타이밍",
+          "decision": "action",
+          "draft": "Blocking timing review based on score display transitions near recognition threshold.",
+          "evidence_refs": [
+            "E1"
+          ],
+          "reason": "The coach's explicit focus is on blocking timing, and the observation indicates that the score display transitions are near the recognition threshold. This warrants a staff task to review the evidence and statistics related to blocking timing.",
+          "staff_roles": [
+            "performance_analyst",
+            "video_analyst"
+          ],
+          "stats_refs": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffDecision",
+        "id": "call_fb75qlzm",
+        "result": "Returning structured response: decision='action' reason=\"The coach's explicit focus is on blocking timing, and the observation indicates that the score display transitions are near the recognition threshold. This warrants a staff task to review the evidence and statistics related to blocking timing.\" draft='Blocking timing review based on score display transitions near recognition threshold.' evidence_refs=['E1'] stats_refs=['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7'] coach_focus='블로킹 타이밍' staff_roles=['performance_analyst', 'video_analyst'] applied_preference_refs=['P1']"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 21.315,
+    "usage": {
+      "input_tokens": 2539,
+      "output_tokens": 203,
+      "total_tokens": 2742
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase2-staff-v1",
+    "first_raw_decision": {
+      "decision": "action",
+      "reason": "The coach's explicit focus is on blocking timing, and the observation indicates that the score display transitions are near the recognition threshold. This warrants a staff task to review the evidence and statistics related to blocking timing.",
+      "draft": "Blocking timing review based on score display transitions near recognition threshold.",
+      "evidence_refs": [
+        "E1"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "블로킹 타이밍",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": [
+        "P1"
+      ]
+    },
+    "first_validation_errors": [
+      "unknown_evidence_ref",
+      "action_without_valid_evidence",
+      "unknown_preference_ref",
+      "video_analyst_without_evidence"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "0df4b717c43c76eea3754dda50b4dc0bc44ce119a29f90e4723a6cfdd6de952f",
+    "repair_enabled": false,
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "wrong_or_missing_raw_decision"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  }
+}

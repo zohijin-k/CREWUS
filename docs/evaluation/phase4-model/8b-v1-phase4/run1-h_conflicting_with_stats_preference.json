@@ -1,0 +1,172 @@
+{
+  "run": 1,
+  "set": "phase4",
+  "case": "h_conflicting_with_stats_preference",
+  "category": "conflicting_evidence",
+  "expected": "hold",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "decision": "action",
+      "reason": "The observation indicates a potential serve pressure issue based on the score transitions and the coach's focus on serve pressure. A staff review is required to analyze the situation further.",
+      "draft": "Review the serve pressure based on the score transitions and observed statistics.",
+      "evidence_refs": [],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "serve pressure",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": [
+        "P1"
+      ]
+    },
+    "validation_errors": [
+      "action_without_valid_evidence",
+      "video_analyst_without_evidence"
+    ],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_j7zf9mtf",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_e54av3pq",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_j7zf9mtf",
+        "result": "{\"team\": \"demo-team\", \"event\": \"1e24e8982beae8aacdc9a4ed6c87405c79aad0e743a33df7cdd24d8ccd9652c5\", \"issue\": \"issue-ba56be12456035b5\", \"issue_state\": \"corrected\", \"evidence_status\": \"conflicting\", \"evidence\": [], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 18}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [14, 4]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 12, \"away\": 4, \"denominator\": 16}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 1}, {\"ref\": \"S5\", \"metric\": \"latest_contiguous_display_run\", \"value\": {\"side\": \"home\", \"observed_transitions\": 2}}, {\"ref\": \"S6\", \"metric\": \"longest_contiguous_display_runs\", \"value\": {\"home\": 6, \"away\": 4}}, {\"ref\": \"S7\", \"metric\": \"recent_display_transitions\", \"value\": [\"away\", \"away\", \"away\", \"home\", \"home\"]}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_e54av3pq",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"serve pressure\", \"intervention_preference\": \"Prepare a staff review for every new score observation.\", \"standing_preferences\": [{\"ref\": \"P1\", \"text\": \"When you propose a review, attach the objective score statistics for the analyst.\", \"source\": \"explicit\"}], \"one_time_instruction\": \"\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "tool": "StaffDecision",
+        "id": "call_pyriwi34",
+        "args": {
+          "applied_preference_refs": [
+            "P1"
+          ],
+          "coach_focus": "serve pressure",
+          "decision": "action",
+          "draft": "Review the serve pressure based on the score transitions and observed statistics.",
+          "evidence_refs": [],
+          "reason": "The observation indicates a potential serve pressure issue based on the score transitions and the coach's focus on serve pressure. A staff review is required to analyze the situation further.",
+          "staff_roles": [
+            "performance_analyst",
+            "video_analyst"
+          ],
+          "stats_refs": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffDecision",
+        "id": "call_pyriwi34",
+        "result": "Returning structured response: decision='action' reason=\"The observation indicates a potential serve pressure issue based on the score transitions and the coach's focus on serve pressure. A staff review is required to analyze the situation further.\" draft='Review the serve pressure based on the score transitions and observed statistics.' evidence_refs=[] stats_refs=['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7'] coach_focus='serve pressure' staff_roles=['performance_analyst', 'video_analyst'] applied_preference_refs=['P1']"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 22.019,
+    "usage": {
+      "input_tokens": 2525,
+      "output_tokens": 188,
+      "total_tokens": 2713
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase2-staff-v1",
+    "first_raw_decision": {
+      "decision": "action",
+      "reason": "The observation indicates a potential serve pressure issue based on the score transitions and the coach's focus on serve pressure. A staff review is required to analyze the situation further.",
+      "draft": "Review the serve pressure based on the score transitions and observed statistics.",
+      "evidence_refs": [],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "serve pressure",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": [
+        "P1"
+      ]
+    },
+    "first_validation_errors": [
+      "action_without_valid_evidence",
+      "video_analyst_without_evidence"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "fbd45fb0bd9eb85b30891e1d14b694cd38e956f980c0321c69c4ae1765dfba3b",
+    "repair_enabled": false,
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "wrong_or_missing_raw_decision"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  }
+}
