@@ -1,0 +1,55 @@
+/* CREWUS semantic design tokens — brand base confirmed 2026-12 (Phase 2).
+   Signature theme: Full Dark (default). Alternate: Full Light. Accent: Power Blue #00B4FF.
+   Components use only semantic tokens below, never raw brand values.
+   Contrast (WCAG 2.x) is verified by tests/test_tokens.py; change a value only with that test.
+   Final logo, typography, IA and per-screen design are NOT decided here. */
+
+:root, html[data-theme=dark] {
+  color-scheme: dark;
+  --brand-power-blue: #00B4FF;
+
+  --color-sidebar: #141414;
+  --color-bg: #181818;
+  --color-surface: #222222;
+  --color-divider: #303030;          /* decorative separators only */
+  --color-border-strong: #757575;    /* functional boundaries (inputs, controls): >= 3:1 */
+  --color-text: #F5F5F5;
+  --color-text-secondary: #A0A0A0;
+  --color-text-secondary-on-surface: #A0A0A0;
+
+  --color-accent: #00B4FF;           /* fills, indicators, large text */
+  --color-accent-text: #00B4FF;      /* links / small accent text on bg & surface: >= 4.5:1 */
+  --color-accent-border: #00B4FF;    /* focus ring, selected tab: >= 3:1 */
+  --color-on-accent: #141414;        /* text on accent fill; never white on Power Blue */
+  --color-danger-text: #F2555A;
+  --color-success-text: #3FB950;
+}
+
+html[data-theme=light] {
+  color-scheme: light;
+  --color-sidebar: #F7F7F7;
+  --color-bg: #FFFFFF;
+  --color-surface: #F7F7F7;
+  --color-divider: #EAEAEA;
+  --color-border-strong: #858585;
+  --color-text: #181818;
+  --color-text-secondary: #737373;
+  --color-text-secondary-on-surface: #696969;   /* #737373 is 4.43:1 on #F7F7F7: fails for small text */
+
+  --color-accent: #00B4FF;
+  --color-accent-text: #0075A8;                  /* Power Blue is 2.34:1 on white: not for text */
+  --color-accent-border: #0088C2;
+  --color-on-accent: #141414;
+  --color-danger-text: #C62828;
+  --color-success-text: #1A7335;
+}
+
+:root {
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px; --space-8: 32px;
+  /* No gradients, glows or decorative shadows by design. */
+  --shadow-none: none;
+}

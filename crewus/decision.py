@@ -282,7 +282,10 @@ def _provider(mode: str, model: str | None):
         else:
             # Groq's official OpenAI-compatible endpoint; no extra SDK dependency.
             # All calls use the standard chat-completions path, not paid batch/flex.
-            llm = ChatOpenAI(model=model_name, base_url='https://api.groq.com/openai/v1', api_key=os.environ['GROQ_API_KEY'], temperature=0, max_tokens=900, timeout=90, max_retries=0, use_responses_api=False)
+            # gpt-oss is a reasoning model: hidden reasoning counts toward the output cap, so use low
+            # effort and a larger cap (Phase 2; unverified until a free-key run). Still max_retries=0.
+            extra = {'reasoning_effort': 'low', 'max_tokens': 2048} if model_name.startswith('openai/gpt-oss') else {'max_tokens': 900}
+            llm = ChatOpenAI(model=model_name, base_url='https://api.groq.com/openai/v1', api_key=os.environ['GROQ_API_KEY'], temperature=0, timeout=90, max_retries=0, use_responses_api=False, **extra)
     return llm, model_name
 
 
@@ -299,6 +302,10 @@ def decide(context: dict, *, mode: str='local', model: str | None=None, model_in
 
     `model_instance` is explicit dependency injection for wiring tests only. It is never counted as actual model quality.
     """
+    if prompt_version.startswith('phase2-'):
+        from .staff_agent import decide_staff
+        return decide_staff(context, mode=mode, model=model, model_instance=model_instance, native_retry=native_retry,
+                            prompt_version=prompt_version, repair=repair)
     start = time.perf_counter()
     out = _base_result(_model_name(mode, model), mode)
     out['context_hash']=context.get('context_hash')

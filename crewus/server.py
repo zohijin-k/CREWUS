@@ -20,7 +20,7 @@ from .vision import ReplayAdapter
 WEB = Path(__file__).parent / "web"
 MAX_BODY = 64 * 1024
 STATIC = {
-    "/": "index.html", "/app.css": "app.css", "/app.js": "app.js",
+    "/": "index.html", "/tokens.css": "tokens.css", "/app.css": "app.css", "/app.js": "app.js",
     "/manifest.webmanifest": "manifest.webmanifest", "/sw.js": "sw.js"
 }
 DEMO_ROLES = {"director", "coach", "player", "player2", "other_director"}
@@ -100,7 +100,7 @@ class Application:
             response["repair_validation_errors"] = result.get("repair_validation_errors")
         return response
 
-    def process_replay(self, wf, token, *, issue_id=None, observation_notes="", review_requested=False):
+    def process_replay(self, wf, token, *, issue_id=None, observation_notes="", review_requested=False, our_side=None):
         identity = wf.authenticate(token)
         if identity["role"] != "director":
             raise PermissionError("감독 권한이 필요합니다.")
@@ -116,7 +116,7 @@ class Application:
         if issue_id:
             res = wf.followup_observation(token, issue_id, report, artifact_dir=output)
             return {"issue_id": issue_id, "status": "후속 관찰 기록 (개선 판정 아님)", "result": res}
-        ingest = wf.ingest(report, token, artifact_dir=output, observation_notes=observation_notes, review_requested=review_requested)
+        ingest = wf.ingest(report, token, artifact_dir=output, observation_notes=observation_notes, review_requested=review_requested, our_side=our_side)
         if ingest.get("duplicate"):
             return {"issue_id": ingest.get("issue_id"), "status": "중복 이벤트 차단", "result": ingest}
         result = self.run_decision(wf, token, ingest["issue_id"])
@@ -267,6 +267,8 @@ class Handler(BaseHTTPRequestHandler):
                     data = identity
                 elif route == "issues":
                     data = wf.list_issues(token)
+                elif route.startswith("issues/") and route.endswith("/timeline"):
+                    data = wf.timeline(token, unquote(route[7:-9]))
                 elif route.startswith("issues/"):
                     data = wf.get_issue(token, unquote(route[7:]))
                 elif route == "proposals":
@@ -282,7 +284,7 @@ class Handler(BaseHTTPRequestHandler):
             else:
                 # Identity and role are derived exclusively from opaque server-issued token.
                 if route == "replay":
-                    data = self.app.process_replay(wf, token, observation_notes=body.get("observation_notes", ""), review_requested=body.get("review_requested", False))
+                    data = self.app.process_replay(wf, token, observation_notes=body.get("observation_notes", ""), review_requested=body.get("review_requested", False), our_side=body.get("our_side"))
                 elif route == "followup-replay":
                     data = self.app.process_replay(wf, token, issue_id=body["issue_id"])
                 elif route == "decide":
@@ -290,9 +292,9 @@ class Handler(BaseHTTPRequestHandler):
                         raise PermissionError("감독 권한이 필요합니다.")
                     data = self.app.run_decision(wf, token, body["issue_id"])
                 elif route == "revise":
-                    data = wf.revise(token, body["proposal_id"], body["version"], body["payload_hash"], body["draft"], reason=body.get("reason", ""), persistent_preference=body.get("persistent_preference"))
+                    data = wf.revise(token, body["proposal_id"], body["version"], body["payload_hash"], body["draft"], reason=body.get("reason", ""), persistent_preference=body.get("persistent_preference"), remember_reason=body.get("remember_reason", False), translation=body.get("translation"))
                 elif route == "review":
-                    data = wf.review(token, body["proposal_id"], body["version"], body["payload_hash"], body["decision"], body.get("reason", ""))
+                    data = wf.review(token, body["proposal_id"], body["version"], body["payload_hash"], body["decision"], body.get("reason", ""), remember_reason=body.get("remember_reason", False))
                 elif route == "deliver":
                     data = wf.deliver(token, body["proposal_id"], body["version"], body["payload_hash"])
                 elif route == "ack":
@@ -301,6 +303,14 @@ class Handler(BaseHTTPRequestHandler):
                     data = wf.followup(token, body["issue_id"], body["outcome"], body.get("notes", ""))
                 elif route == "profile":
                     data = wf.update_profile(token, body["changes"], body.get("reason", ""))
+                elif route == "preferences":
+                    data = wf.add_preference(token, body["text"])
+                elif route == "preferences/update":
+                    data = wf.update_preference(token, body["preference_id"], body["text"])
+                elif route == "preferences/delete":
+                    data = wf.delete_preference(token, body["preference_id"])
+                elif route == "memory/delete":
+                    data = wf.delete_memory(token, body["memory_id"])
                 else:
                     return self._json(404, {"error": "찾을 수 없습니다."})
             return self._json(200, data)
@@ -340,7 +350,7 @@ def main():
     p.add_argument("--port", type=int, default=8787)
     p.add_argument("--mode", choices=["local", "gemini", "groq"], default="local")
     p.add_argument("--model")
-    p.add_argument("--prompt-version", choices=["phase1-review-v1", "phase1-review-v2", "phase1-review-v3"])
+    p.add_argument("--prompt-version", choices=["phase1-review-v1", "phase1-review-v2", "phase1-review-v3", "phase2-staff-v1"])
     p.add_argument("--repair", action="store_true", help="Experimental one bounded local repair, only on invalid structured output.")
     p.add_argument("--demo", action="store_true", help="Explicitly enable local synthetic demo accounts.")
     a = p.parse_args()

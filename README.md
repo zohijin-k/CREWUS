@@ -1,6 +1,30 @@
-# CREWUS (크루스) — Phase 1
+# CREWUS (크루스)
 
-CREW + US. 감독의 전문 업무를 관찰에서 승인·전달·후속 확인까지 연결하는 Personal AI Staff. 로고·브랜드 포인트 컬러 및 최종 IA는 미확정.
+CREW + US. **One app, one staff, your philosophy.** 감독과 함께 일하는 AI 전문 스태프. 관찰부터 승인, 전달, 후속 확인까지 이어지는 업무를 수행한다. 브랜드 기본: Full Dark 시그니처 테마, Power Blue `#00B4FF`. 최종 로고, 타이포그래피, IA는 미확정이다.
+
+## Phase 2 (현재)
+
+[Phase 2 보고서](docs/phase2-report.md) · [ADR 0003](docs/adr/0003-phase2-staff-contract.md) · [무료 API 키 설정](docs/free-api-setup.md) · [실제 영상 검증](docs/evaluation/phase2-video/README.md)
+
+- 판단 계약 `phase2-staff-v1`: 관찰 조회 → 감독 철학 조회 → 필요한 직무만 선택한다(전력분석, 영상분석, 포지션 코칭 보조, 매니징, 통역). 직무별 결과물은 서버가 검증된 데이터로만 만든다.
+- 개인화: 지속 선호와 수정·거절 교훈을 감독이 확인, 수정, 삭제할 수 있다. 다음 초안에 어떤 선호가 반영됐는지 표시된다. 일회성 지시는 해당 관찰에만 적용된다.
+- 업무 완결 기록: `GET /api/issues/<id>/timeline`.
+
+```sh
+# 앱 (Phase 2 계약)
+.venv/bin/python -m crewus.server --demo --mode local --model qwen3:8b --prompt-version phase2-staff-v1
+# 모델 평가: 기존 7 + 미공개 19, 반복 실행
+.venv/bin/python -m scripts.phase2_eval --mode local --model qwen3:4b-instruct --set all --repeat 3 --out artifacts/phase2-eval-4b
+# 실제 모델 업무 루프 (합성 영상, 가상 감독/선수)
+.venv/bin/python -m scripts.phase2_e2e --model qwen3:8b --out artifacts/phase2-e2e-8b
+# 무료 원격 모델: docs/free-api-setup.md 순서대로 (키 → probe → 1건 → 전체)
+.venv/bin/python -m scripts.phase2_provider_probe --provider groq
+.venv/bin/python -m unittest discover -s tests
+```
+
+---
+
+## Phase 1 (기록 보존)
 
 **유료 API 결제 보류. 로컬 우선, 무료 API opt-in만.** [무료 모델 전략](docs/free-model-strategy.md) · [Phase 1 계획](docs/phase1-plan.md) · [Phase 1 보고서](docs/phase1-report.md) · [Workflow ADR](docs/adr/0002-phase1-workflow.md) · [Phase 0 보고서](docs/phase0-report.md).
 

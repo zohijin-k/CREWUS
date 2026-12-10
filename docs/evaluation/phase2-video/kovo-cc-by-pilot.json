@@ -1,0 +1,71 @@
+{
+  "content_kind": "real_broadcast_compilation",
+  "is_target_domain": false,
+  "note": "KOVO V-League pro highlight compilation, NOT 실업배구; not a full match. Used only because its download/analysis permission is explicit.",
+  "license": {
+    "name": "CC BY 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0",
+    "reviewed_on_commons": true,
+    "file_page": "https://commons.wikimedia.org/wiki/File:(위클립)_코트를_뒤집어_놓으셨다!_2019~2020시즌_남자부_서브에이스_모음.webm",
+    "attribution": "KOVO (YouTube @KOVOvolley), via Wikimedia Commons, CC BY 3.0",
+    "commons_sha1": "4268345d1d4aec765374b0956f20e756ac913f3c",
+    "sha1_verified": true
+  },
+  "storage": "Local artifacts/ only (gitignored). Not redistributed. No frames committed.",
+  "video": {
+    "duration_s": 388.3,
+    "resolution": "1920x1080",
+    "fps": 29.97,
+    "decoded_frames": 11636
+  },
+  "finding": "Publisher blurred the scoreboard graphic (and bottom caption) in every sampled frame where it appears; digits are illegible to a human. Ground-truth labels are impossible, so recognition accuracy (TP/FN) cannot be measured on this file.",
+  "roi": "Manual ROIs on the two blurred score cells (x 255/365px, y 40px, 55x55px at 1080p); estimated from one frame, not a confirmed layout.",
+  "recognizer_level": {
+    "sampled_seconds": 388,
+    "roi_reads": 776,
+    "outcomes": {
+      "non_numeric_or_unbounded": 385,
+      "foreground_occupancy_out_of_range": 206,
+      "numeric_read": 107,
+      "low_contrast_or_occlusion": 70,
+      "low_confidence": 8
+    },
+    "false_numeric_reads": 107,
+    "false_numeric_read_rate": 0.138,
+    "false_read_confidence_range": [
+      0.55,
+      0.89
+    ],
+    "interpretation": "Every numeric read is a false positive by construction. The 0.55 confidence gate does not reject them."
+  },
+  "pipeline_level": {
+    "sample_interval_ms": 200,
+    "sampled_frames": 1940,
+    "unknown_frames": 1939,
+    "score_events": 0,
+    "false_score_events": 0,
+    "recognition_ms_p50": 2.49,
+    "recognition_ms_p95": 15.49,
+    "offline_fps": 241.5,
+    "interpretation": "Two-sided stabilization blocked all single-ROI false reads: zero fabricated score events; illegible frames stay Unknown (fail-closed)."
+  },
+  "sharpness_gate_study": {
+    "real_false_read_laplacian_var": [
+      1.9,
+      35.5,
+      63.8
+    ],
+    "synthetic_holdout_true_read_min_p5": [
+      15.4,
+      23.0
+    ],
+    "decision": "Not adopted: ranges overlap, a Laplacian gate would cut synthetic holdout recall. Needs a legibility check at ROI setup on real footage instead."
+  },
+  "not_measured": [
+    "real score recognition precision/recall",
+    "rally boundaries",
+    "lighting/camera-angle changes on a legible broadcast",
+    "실업배구 footage",
+    "live camera"
+  ]
+}

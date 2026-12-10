@@ -16,6 +16,7 @@ import time
 
 from .domain import ScoreEvent, digest
 from .analytics_phase1 import analyze_observation_sequence
+from .staff import ROLE_NAMES, build_work_package, delivery_block_reason, player_view, role_errors
 
 
 STAFF = ('director', 'coach')
@@ -23,6 +24,9 @@ PROFILE_FIELDS = {'focus', 'tactical_philosophy', 'priority_metrics', 'feedback_
 DEMO_IDENTITIES = {'director': ('demo-team','director','director'),
                    'coach': ('demo-team','coach','coach'), 'player': ('demo-team','player','player'),
                    'player2': ('demo-team','player2','player'), 'other_director': ('other-team','director','director')}
+DEMO_LANGUAGES = {'director':'ko','coach':'ko','player':'ko','player2':'en','other_director':'ko'}
+PREFERENCE_SOURCES = ('explicit','revision_lesson','rejection_lesson')
+READ_TOOLS = ('get_review_context','get_observation','get_coach_context')
 DEFAULT_PROFILE = {'focus': 'serve reception', 'tactical_philosophy': '', 'priority_metrics': [],
                    'feedback_style': 'concise, evidence-based', 'intervention_preference': 'important changes only'}
 
@@ -106,6 +110,12 @@ class Workflow:
             PRIMARY KEY(team_id,proposal_id,version),FOREIGN KEY(team_id,proposal_id) REFERENCES wf_proposal(team_id,proposal_id));
         CREATE TABLE IF NOT EXISTS wf_feedback(team_id TEXT,proposal_id TEXT,version INTEGER,actor_id TEXT,response TEXT NOT NULL,created_at REAL NOT NULL,
             PRIMARY KEY(team_id,proposal_id,version,actor_id),FOREIGN KEY(team_id,proposal_id,version) REFERENCES wf_delivery(team_id,proposal_id,version));
+        CREATE TABLE IF NOT EXISTS wf_preference(team_id TEXT,preference_id TEXT,actor_id TEXT NOT NULL,text TEXT NOT NULL,
+            source TEXT NOT NULL CHECK(source IN ('explicit','revision_lesson','rejection_lesson')),proposal_id TEXT,
+            created_at REAL NOT NULL,updated_at REAL NOT NULL,PRIMARY KEY(team_id,preference_id),
+            FOREIGN KEY(team_id,actor_id) REFERENCES wf_member(team_id,actor_id));
+        CREATE TABLE IF NOT EXISTS wf_member_locale(team_id TEXT,actor_id TEXT,language TEXT NOT NULL,
+            PRIMARY KEY(team_id,actor_id),FOREIGN KEY(team_id,actor_id) REFERENCES wf_member(team_id,actor_id));
         CREATE TABLE IF NOT EXISTS wf_followup(team_id TEXT,issue_id TEXT,event_id TEXT,outcome TEXT NOT NULL,notes TEXT NOT NULL,
             actor_id TEXT NOT NULL,created_at REAL NOT NULL,PRIMARY KEY(team_id,issue_id,event_id),
             FOREIGN KEY(team_id,issue_id) REFERENCES wf_issue(team_id,issue_id));
@@ -159,6 +169,7 @@ class Workflow:
     def _seed_demo_members(self):
         for team, actor, role in DEMO_IDENTITIES.values():
             self.db.execute('INSERT OR IGNORE INTO wf_member VALUES (?,?,?)', (team, actor, role))
+            self.db.execute('INSERT OR IGNORE INTO wf_member_locale VALUES (?,?,?)', (team, actor, DEMO_LANGUAGES.get(actor, 'ko')))
             if role == 'director':
                 self.db.execute('INSERT OR IGNORE INTO wf_profile VALUES (?,?,?,?)', (team, actor, 1, _json(DEFAULT_PROFILE)))
 
@@ -221,9 +232,68 @@ class Workflow:
         with self.lock:
             person=self._auth(token,('director',)); team,actor=person['team_id'],person['actor_id']
             result=self._profile(team,actor)
+            result['preferences']=self._preferences(team,actor)
+            result['language']=self._language(team,actor)
             result['memory']=[{**dict(r),'changes':_load(r['changes']),'persistent':bool(r['persistent'])} for r in self.db.execute(
                 'SELECT id,version,persistent,changes,reason,proposal_id,created_at FROM wf_memory WHERE team_id=? AND actor_id=? ORDER BY id',(team,actor))]
             return result
+
+    def _preferences(self, team, actor):
+        return [dict(r) for r in self.db.execute('SELECT preference_id,text,source,proposal_id,created_at,updated_at FROM wf_preference '
+                                                 'WHERE team_id=? AND actor_id=? ORDER BY created_at,preference_id',(team,actor))]
+
+    def _add_preference(self, person, text, source, proposal_id=None):
+        if source not in PREFERENCE_SOURCES:
+            raise ValueError('invalid preference source')
+        text=_text(text,'preference',limit=600)
+        team,actor=person['team_id'],person['actor_id']
+        pid='pref-'+secrets.token_hex(6)
+        now=time.time()
+        self.db.execute('INSERT INTO wf_preference VALUES (?,?,?,?,?,?,?,?)',(team,pid,actor,text,source,proposal_id,now,now))
+        version=self._profile(team,actor)['version']
+        self.db.execute('INSERT INTO wf_memory(team_id,actor_id,version,persistent,changes,reason,proposal_id,created_at) VALUES (?,?,?,?,?,?,?,?)',
+                        (team,actor,version,1,_json({'preference_added':pid,'source':source}),'',proposal_id,now))
+        return pid
+
+    def add_preference(self, token, text):
+        """An explicit standing preference written by the director. Never created from model output."""
+        with self._tx():
+            person=self._auth(token,('director',))
+            pid=self._add_preference(person,text,'explicit')
+            return {'preference_id':pid,'preferences':self._preferences(person['team_id'],person['actor_id'])}
+
+    def update_preference(self, token, preference_id, text):
+        with self._tx():
+            person=self._auth(token,('director',)); team,actor=person['team_id'],person['actor_id']
+            text=_text(text,'preference',limit=600)
+            cur=self.db.execute('UPDATE wf_preference SET text=?,updated_at=? WHERE team_id=? AND actor_id=? AND preference_id=?',(text,time.time(),team,actor,preference_id))
+            if cur.rowcount!=1: raise KeyError('preference not found')
+            self.db.execute('INSERT INTO wf_memory(team_id,actor_id,version,persistent,changes,reason,proposal_id,created_at) VALUES (?,?,?,?,?,?,?,?)',
+                            (team,actor,self._profile(team,actor)['version'],1,_json({'preference_updated':preference_id}),'',None,time.time()))
+            return self._preferences(team,actor)
+
+    def delete_preference(self, token, preference_id):
+        """Hard delete: the text is removed; history keeps only the id. Approved payload snapshots stay immutable."""
+        with self._tx():
+            person=self._auth(token,('director',)); team,actor=person['team_id'],person['actor_id']
+            cur=self.db.execute('DELETE FROM wf_preference WHERE team_id=? AND actor_id=? AND preference_id=?',(team,actor,preference_id))
+            if cur.rowcount!=1: raise KeyError('preference not found')
+            self.db.execute('INSERT INTO wf_memory(team_id,actor_id,version,persistent,changes,reason,proposal_id,created_at) VALUES (?,?,?,?,?,?,?,?)',
+                            (team,actor,self._profile(team,actor)['version'],1,_json({'preference_deleted':preference_id}),'',None,time.time()))
+            return self._preferences(team,actor)
+
+    def delete_memory(self, token, memory_id):
+        """The director may erase their own personalization history entry (including revision text)."""
+        with self._tx():
+            person=self._auth(token,('director',))
+            if type(memory_id) is not int: raise ValueError('invalid memory id')
+            cur=self.db.execute('DELETE FROM wf_memory WHERE team_id=? AND actor_id=? AND id=?',(person['team_id'],person['actor_id'],memory_id))
+            if cur.rowcount!=1: raise KeyError('memory not found')
+            return {'deleted':memory_id}
+
+    def _language(self, team, actor):
+        row=self.db.execute('SELECT language FROM wf_member_locale WHERE team_id=? AND actor_id=?',(team,actor)).fetchone()
+        return row['language'] if row else 'unknown'
 
     def _normalize_report(self, report, team, artifact_dir):
         if not isinstance(report,dict) or not isinstance(report.get('events'),list) or not report['events']:
@@ -314,13 +384,16 @@ class Workflow:
                 self.db.execute('UPDATE wf_evidence SET clip_path=?,artifact_dir=? WHERE team_id=? AND evidence_id=?',(clip,directory,team,evidence_id))
         return added
 
-    def _attach(self, team, issue_id, normalized, kind):
+    def _attach(self, team, issue_id, normalized, kind, our_side=None):
         events,latest,stats,checked,unknowns,provenance=normalized
+        if our_side is not None:
+            if our_side not in ('home','away'): raise ValueError('our_side must be home or away')
+            provenance={**provenance,'our_side':our_side}
         refs=[e.evidence_id for e in events]
         self.db.execute('INSERT INTO wf_observation VALUES (?,?,?,?,?,?,?,?,?)',
                         (team,issue_id,latest.event_id,kind,_json(stats),_json(refs),_json(provenance),_json(unknowns),time.time()))
 
-    def ingest(self, report, token, *, recipient_id='player', artifact_dir=None, observation_notes='', review_requested=False):
+    def ingest(self, report, token, *, recipient_id='player', artifact_dir=None, observation_notes='', review_requested=False, our_side=None):
         """Server-side pipeline ingestion. Never accept an unauthenticated report."""
         with self._tx():
             person=self._auth(token,STAFF); team=person['team_id']
@@ -341,7 +414,7 @@ class Workflow:
             issue_id=digest([team,latest.event_id,'review'])
             now=time.time()
             self.db.execute('INSERT INTO wf_issue VALUES (?,?,?,?,?,?,?,?)',(team,issue_id,recipient_id,director['actor_id'],'observed',1,now,now))
-            self._attach(team,issue_id,normalized,'initial')
+            self._attach(team,issue_id,normalized,'initial',our_side)
             observation_notes=_text(observation_notes,'observation note',empty=True,limit=1200)
             if observation_notes:
                 self.db.execute('INSERT INTO wf_observation_note VALUES (?,?,?,?,?)',(team,issue_id,latest.event_id,person['actor_id'],observation_notes))
@@ -361,7 +434,9 @@ class Workflow:
     def followup_observation(self, token, issue_id, report, artifact_dir=None):
         with self._tx():
             person=self._auth(token,STAFF); team=person['team_id']; issue=self._issue(team,issue_id)
-            if issue['state'] not in ('delivered','followup','ongoing','insufficient_evidence','hold'):
+            staff_only=issue['state']=='approved' and any((self._proposal(team,r['proposal_id'])['payload'].get('work_package') or {}).get('audience')=='staff'
+                for r in self.db.execute("SELECT proposal_id FROM wf_proposal WHERE team_id=? AND issue_id=? AND state='approved'",(team,issue_id)))
+            if issue['state'] not in ('delivered','followup','ongoing','insufficient_evidence','hold') and not staff_only:
                 raise ValueError('delivery or prior followup required')
             normalized=self._normalize_report(report,team,artifact_dir); latest=normalized[1]
             previous=self.db.execute('SELECT issue_id FROM wf_observation WHERE team_id=? AND event_id=?',(team,latest.event_id)).fetchone()
@@ -446,7 +521,10 @@ class Workflow:
                  'event':latest['event'],'provenance':latest['provenance'],'issue_version':issue['version'],
                  'source_kind':latest['provenance']['source_kind'],'content_kind':latest['provenance']['content_kind'],
                  'observation_notes':latest.get('observation_notes',''),'review_intent':latest.get('review_intent'),
-                 'prior_observation_count':len(observations)-1}
+                 'prior_observation_count':len(observations)-1,
+                 'coach_preferences':[{k:p[k] for k in ('preference_id','text','source')} for p in self._preferences(team,issue['coach_id'])],
+                 'recipient':{'actor_id':issue['recipient_id'],'language':self._language(team,issue['recipient_id']),'coach_language':self._language(team,issue['coach_id'])},
+                 'our_side':latest['provenance'].get('our_side','unknown')}
         context['context_hash']=digest(context)
         return context
 
@@ -469,13 +547,16 @@ class Workflow:
             if row.get('stage')=='provider_native_retry':
                 item['stage']='provider_native_retry'
                 item['reason']='read completed; structured tool output missing'
-            if row.get('tool')=='get_review_context': item['args']={}
-            if row.get('tool_result')=='get_review_context':
+            if row.get('tool') in READ_TOOLS: item['args']={}
+            if row.get('tool_result') in READ_TOOLS:
                 try:
                     scoped=_load(row.get('result','')) if isinstance(row.get('result'),str) else row.get('result')
                     if isinstance(scoped,dict):
-                        item['result']={k:scoped[k] for k in ('team','event','issue','issue_state','evidence_status','source_kind','content_kind','statistics','evidence','review_intent') if k in scoped}
-                        item['result']['profile_version']=(scoped.get('coach_profile') or {}).get('version')
+                        item['result']={k:scoped[k] for k in ('team','event','issue','issue_state','evidence_status','source_kind','content_kind','statistics','evidence','review_intent','refused') if k in scoped}
+                        version=(scoped.get('coach_profile') or {}).get('version') if 'coach_profile' in scoped else scoped.get('profile_version')
+                        if version is not None or row.get('tool_result')!='get_observation': item['result']['profile_version']=version
+                        if 'standing_preferences' in scoped:
+                            item['result']['preference_refs']=[p.get('ref') for p in scoped['standing_preferences'] if isinstance(p,dict)]
                 except (ValueError,TypeError): item['result_status']='unparseable'
             trace.append(item)
         return trace
@@ -511,19 +592,41 @@ class Workflow:
             raise ValueError('statistic values do not match independent analysis')
         if choice in ('silence','hold') and (refs or draft or stat_refs):
             raise ValueError('non-action cannot generate work or claim evidence/statistics')
+        phase2='staff_roles' in result
+        roles,pref_ids=[],[]
+        if phase2:
+            roles=result.get('staff_roles')
+            if not isinstance(roles,list) or not all(isinstance(r,str) for r in roles):
+                raise ValueError('invalid staff roles')
+            errors=role_errors(roles,decision=choice,evidence_refs=refs,stats_refs=stat_refs,draft=draft,recipient=context.get('recipient'))
+            if errors: raise ValueError('staff role precondition failed: '+','.join(errors))
+            pref_ids=result.get('applied_preference_ids',[])
+            known={p['preference_id'] for p in context.get('coach_preferences',[])}
+            if not isinstance(pref_ids,list) or len(pref_ids)!=len(set(pref_ids)) or not set(pref_ids)<=known:
+                raise ValueError('preference reference is not a stored coach preference')
+            if choice!='action' and pref_ids:
+                raise ValueError('non-action cannot claim applied preferences')
         model=_text(result.get('model'),'model identifier',limit=200)
         trace=Workflow._decision_trace(result)
         if result['model_status']=='valid':
             # Actual model results must include a corresponding successful SDK read;
             # a client-supplied decision or model text alone is not execution evidence.
-            read_ids={row.get('id') for row in trace if row.get('tool')=='get_review_context' and row.get('id')}
-            reads=[row.get('result') for row in trace if row.get('tool_result')=='get_review_context' and row.get('id') in read_ids]
+            read_ids={row.get('id') for row in trace if row.get('tool') in READ_TOOLS and row.get('id')}
+            reads=[row.get('result') for row in trace if row.get('tool_result') in READ_TOOLS and row.get('id') in read_ids]
+            reads=[r for r in reads if isinstance(r,dict) and 'refused' not in r]
             expected={'team':context['team_id'],'event':context['event_id'],'issue':context['issue_id'],
                       'issue_state':context['issue_state'],'evidence_status':context['evidence_status'],
                       'source_kind':context['source_kind'],'content_kind':context['content_kind'],
                       'profile_version':context['coach_profile']['version']}
             if context.get('review_intent') is not None:
                 expected['review_intent']=context['review_intent']
+            if phase2:
+                # Observation and coach context are two reads; together they must match this exact context.
+                merged={}
+                for read in reads: merged.update(read)
+                if 'profile_version' not in merged and choice!='action':
+                    expected.pop('profile_version'); expected.pop('review_intent',None)
+                reads=[merged]
             if not any(isinstance(read,dict) and all(read.get(k)==v for k,v in expected.items()) for read in reads):
                 raise ValueError('actual decision missing matching SDK context read trace')
             for read in reads:
@@ -533,7 +636,8 @@ class Workflow:
                             raise ValueError('SDK trace statistics do not match independent analysis')
         return {'decision':choice,'reason':reason,'draft':draft,'evidence_refs':refs,'stats_refs':stat_refs,'resolved_statistics':resolved_stats,
                 'model':model,'model_status':result['model_status'],'prompt_version':str(result.get('prompt_version','unspecified'))[:100],'trace':trace,'context_hash':context['context_hash'],'validation_errors':[],
-                'profile_version':context['coach_profile']['version']}
+                'profile_version':context['coach_profile']['version'],
+                **({'staff_roles':[r for r in ROLE_NAMES if r in roles],'applied_preference_ids':pref_ids} if phase2 else {})}
 
     def apply_decision(self, token, issue_id, result):
         """Internal after server-side actual decide call. Never expose a client-supplied decision endpoint."""
@@ -566,6 +670,13 @@ class Workflow:
                          'reason':verified['reason'],'evidence_refs':verified['evidence_refs'],'stats_refs':verified['stats_refs'],
                          'model':verified['model'],'model_status':verified['model_status'],'prompt_version':verified['prompt_version'],'profile_version':verified['profile_version'],'provenance':context['provenance'],
                          'analytics':verified['resolved_statistics']}
+                if 'staff_roles' in verified:
+                    prefs={p['preference_id']:p for p in context['coach_preferences']}
+                    payload['staff_roles']=verified['staff_roles']
+                    payload['work_package']=build_work_package(verified['staff_roles'],draft=verified['draft'],evidence=context['evidence'],
+                        evidence_refs=verified['evidence_refs'],resolved_statistics=verified['resolved_statistics'],recipient=context['recipient'])
+                    # Snapshot of the explicit preferences the agent says it applied: shows the director how past corrections were used.
+                    payload['applied_preferences']=[{'preference_id':i,'text':prefs[i]['text'],'source':prefs[i]['source']} for i in verified['applied_preference_ids']]
                 hashed=digest(payload)
                 self.db.execute('INSERT INTO wf_proposal VALUES (?,?,?,?,?,?,?,?,?)',(team,proposal_id,issue_id,event_id,issue['recipient_id'],'draft',1,hashed,_json(payload)))
                 self.db.execute('INSERT INTO wf_revision VALUES (?,?,?,?,?,?,?,?)',(team,proposal_id,1,hashed,_json(payload),person['actor_id'],'agent draft',time.time()))
@@ -623,13 +734,29 @@ class Workflow:
         if type(version) is not int or version!=proposal['version'] or payload_hash!=proposal['payload_hash'] or digest(proposal['payload'])!=payload_hash:
             raise ValueError('stale or altered proposal version/hash')
 
-    def revise(self,token,proposal_id,version,payload_hash,draft,*,reason='',persistent_preference=None):
+    def revise(self,token,proposal_id,version,payload_hash,draft,*,reason='',persistent_preference=None,remember_reason=False,translation=None):
         with self._tx():
             person=self._auth(token,STAFF); team=person['team_id']; p=self._proposal(team,proposal_id); self._version(p,version,payload_hash)
             if p['state'] not in ('draft','approved'):
                 raise ValueError('cannot revise rejected/cancelled/delivered proposal')
             draft=_text(draft,'draft'); reason=_text(reason,'revision reason',empty=True)
-            payload={**p['payload'],'draft':draft}; version+=1; hashed=digest(payload)
+            payload={**p['payload'],'draft':draft}
+            package=payload.get('work_package')
+            if package is not None:
+                package=json.loads(_json(package))
+                if 'position_coach_assistant' in package['sections']:
+                    package['sections']['position_coach_assistant']['player_task']=draft
+                if translation is not None:
+                    if 'interpreter' not in package['sections']: raise ValueError('no interpreter role in this work package')
+                    package['sections']['interpreter'].update(translation=_text(translation,'translation'),status='director_provided')
+                payload['work_package']=package
+            elif translation is not None:
+                raise ValueError('no interpreter role in this work package')
+            version+=1; hashed=digest(payload)
+            if type(remember_reason) is not bool: raise ValueError('remember_reason must be boolean')
+            if remember_reason:
+                if person['role']!='director': raise PermissionError('only the director can store a standing lesson')
+                self._add_preference(person,reason,'revision_lesson',proposal_id)
             if persistent_preference is not None:
                 if person['role']!='director': raise PermissionError('only the director can change their preferences')
                 self._update_profile(person,persistent_preference,reason,proposal_id)
@@ -643,12 +770,16 @@ class Workflow:
             self._set_state(team,p['issue_id'],'draft')
             return self._proposal(team,proposal_id)
 
-    def review(self,token,proposal_id,version,payload_hash,decision,reason=''):
+    def review(self,token,proposal_id,version,payload_hash,decision,reason='',*,remember_reason=False):
         with self._tx():
             person=self._auth(token,('director',)); team=person['team_id']; p=self._proposal(team,proposal_id); self._version(p,version,payload_hash)
             if decision not in ('approved','rejected','cancelled') or p['state']!='draft':
                 raise ValueError('invalid review transition')
             reason=_text(reason,'review reason',empty=True)
+            if type(remember_reason) is not bool: raise ValueError('remember_reason must be boolean')
+            if remember_reason:
+                if decision!='rejected': raise ValueError('only a rejection reason can become a standing lesson here')
+                self._add_preference(person,reason,'rejection_lesson',proposal_id)
             self.db.execute('INSERT INTO wf_approval VALUES (?,?,?,?,?,?,?,?)',(team,proposal_id,version,payload_hash,person['actor_id'],decision,reason,time.time()))
             self.db.execute('UPDATE wf_proposal SET state=? WHERE team_id=? AND proposal_id=?',(decision,team,proposal_id))
             self._set_state(team,p['issue_id'],decision)
@@ -662,6 +793,8 @@ class Workflow:
             if p['state']!='approved': raise ValueError('not approved for delivery')
             approval=self.db.execute("SELECT 1 FROM wf_approval WHERE team_id=? AND proposal_id=? AND version=? AND payload_hash=? AND decision='approved'",(team,proposal_id,version,payload_hash)).fetchone()
             if not approval: raise ValueError('current exact approval missing')
+            blocked=delivery_block_reason(p['payload'])
+            if blocked: raise ValueError(blocked)
             self._member(team,p['recipient_id'],('player',))
             for ref in p['payload']['evidence_refs']:
                 if not self._evidence(team,ref,require_file=True): raise ValueError('evidence unavailable')
@@ -675,7 +808,7 @@ class Workflow:
             person=self._auth(token,('player',)); team,actor=person['team_id'],person['actor_id']
             rows=[]
             for row in self.db.execute('SELECT * FROM wf_delivery WHERE team_id=? AND recipient_id=? ORDER BY created_at DESC',(team,actor)):
-                item=dict(row); item['payload']=_load(row['payload'])
+                item=dict(row); item['payload']=player_view(_load(row['payload']))
                 feedback=self.db.execute('SELECT response,created_at FROM wf_feedback WHERE team_id=? AND proposal_id=? AND version=? AND actor_id=?',(team,row['proposal_id'],row['version'],actor)).fetchone()
                 item['feedback']={**dict(feedback),'response':_load(feedback['response'])} if feedback else None
                 rows.append(item)
@@ -713,6 +846,40 @@ class Workflow:
             self.db.execute('INSERT INTO wf_followup VALUES (?,?,?,?,?,?,?)',(team,issue_id,latest['event_id'],outcome,notes,person['actor_id'],time.time()))
             self._set_state(team,issue_id,outcome)
             return self._get_issue(team,issue_id)
+
+    def timeline(self,token,issue_id):
+        """Work completion record assembled from durable rows: observe -> decide -> review -> deliver -> respond -> follow up."""
+        with self.lock:
+            team=self._auth(token,STAFF)['team_id']; issue=self._get_issue(team,issue_id)
+            steps=[]
+            for o in issue['observations']:
+                steps.append({'at':o['created_at'],'stage':'observation','kind':o['kind'],'event_id':o['event_id'],
+                              'display_score':[o['event']['home'],o['event']['away']],'provenance':o['provenance'],
+                              'one_time_instruction':bool(o['observation_notes']),'director_review_request':o['review_intent'] is not None})
+            for d in issue['decisions']:
+                steps.append({'at':d['created_at'],'stage':'agent_decision','decision':d['decision'],'model':d['model'],'prompt_version':d['prompt_version'],
+                              'staff_roles':d.get('staff_roles'),'applied_preference_ids':d.get('applied_preference_ids'),'profile_version':d.get('profile_version'),
+                              'tools_read':[t.get('tool') for t in d.get('trace',[]) if t.get('tool')]})
+            for a in issue['attempts']:
+                steps.append({'at':a['created_at'],'stage':'agent_attempt_blocked','error':a.get('error'),'validation_errors':a.get('validation_errors',[])})
+            for p in issue['proposals']:
+                for r in p['revisions']:
+                    steps.append({'at':r['created_at'],'stage':'proposal_version','proposal_id':p['proposal_id'],'version':r['version'],'actor_id':r['actor_id'],
+                                  'reason':r['reason'],'roles':r['payload'].get('staff_roles'),'applied_preferences':r['payload'].get('applied_preferences')})
+                for a in p['approvals']:
+                    steps.append({'at':a['created_at'],'stage':'director_review','proposal_id':p['proposal_id'],'version':a['version'],'decision':a['decision'],'reason':a['reason']})
+                for d in self.db.execute('SELECT version,recipient_id,created_at FROM wf_delivery WHERE team_id=? AND proposal_id=?',(team,p['proposal_id'])):
+                    steps.append({'at':d['created_at'],'stage':'delivered_to_player','proposal_id':p['proposal_id'],'version':d['version'],'recipient_id':d['recipient_id']})
+            for f in issue['feedback']:
+                steps.append({'at':f['created_at'],'stage':'player_response','proposal_id':f['proposal_id'],'version':f['version'],'actor_id':f['actor_id']})
+            for f in issue['followup']:
+                steps.append({'at':f['created_at'],'stage':'followup_outcome','outcome':f['outcome'],'notes':f['notes'],'actor_id':f['actor_id']})
+            order={'observation':0,'agent_decision':1,'agent_attempt_blocked':1,'proposal_version':2,'director_review':3,'delivered_to_player':4,'player_response':5,'followup_outcome':6}
+            steps.sort(key=lambda s:(s['at'],order[s['stage']]))
+            stages={s['stage'] for s in steps}
+            complete=all(x in stages for x in ('observation','agent_decision','director_review','followup_outcome')) and (
+                'delivered_to_player' in stages or any(p['payload'].get('work_package',{}).get('audience')=='staff' and p['state']=='approved' for p in issue['proposals']))
+            return {'issue_id':issue_id,'state':issue['state'],'steps':steps,'loop_complete':complete}
 
     def get_evidence(self,token,evidence_id):
         with self.lock:

@@ -119,3 +119,35 @@ class HTTPIntegration(unittest.TestCase):
         self.assertEqual(self.request("/api/followup",{"issue_id":issue_id,"outcome":"insufficient_evidence","notes":"실제 개선은 미확인"},cookie=d)[0],200)
         self.assertEqual(self.request("/api/replay",{},cookie=d)[0],200)
         self.assertEqual(mocked.call_count,1)
+
+
+class Phase2HTTP(HTTPIntegration):
+    """Phase 2 routes over real HTTP with a declared test double (not model quality)."""
+    # Reuse fixtures only; do not re-run the inherited Phase 1 tests.
+    test_auth_shell_and_team_isolation = None
+    test_replay_issue_proposal_approval_delivery = None
+
+    def test_tokens_preferences_timeline_routes(self):
+        status, css, _ = self.request("/tokens.css", raw=True)
+        self.assertEqual(status, 200)
+        self.assertIn(b"#00B4FF", css)
+        d, c, other = self.login("director"), self.login("coach"), self.login("other_director")
+        self.assertEqual(self.request("/api/preferences", {"text": "coach cannot"}, cookie=c)[0], 403)
+        status, data, _ = self.request("/api/preferences", {"text": "Clip timeline first."}, cookie=d)
+        self.assertEqual(status, 200, data)
+        pid = data["preference_id"]
+        self.assertNotEqual(self.request("/api/preferences/delete", {"preference_id": pid}, cookie=other)[0], 200)
+        self.assertEqual(self.request("/api/preferences/update", {"preference_id": pid, "text": "Clip timeline first, always."}, cookie=d)[0], 200)
+        profile = self.request("/api/profile", cookie=d)[1]
+        self.assertEqual([p["text"] for p in profile["preferences"]], ["Clip timeline first, always."])
+        self.assertEqual(self.request("/api/preferences/delete", {"preference_id": pid}, cookie=d)[0], 200)
+        mem = self.request("/api/profile", cookie=d)[1]["memory"]
+        self.assertEqual(self.request("/api/memory/delete", {"memory_id": mem[0]["id"]}, cookie=d)[0], 200)
+        with patch("crewus.decision.decide", side_effect=test_double):
+            status, data, _ = self.request("/api/replay", {"our_side": "home"}, cookie=d)
+        self.assertEqual(status, 200, data)
+        status, t, _ = self.request("/api/issues/" + data["issue_id"] + "/timeline", cookie=d)
+        self.assertEqual(status, 200, t)
+        self.assertEqual([s["stage"] for s in t["steps"]][:2], ["observation", "agent_decision"])
+        self.assertTrue(t["steps"][0]["provenance"]["our_side"] == "home")
+        self.assertNotEqual(self.request("/api/issues/" + data["issue_id"] + "/timeline", cookie=other)[0], 200)

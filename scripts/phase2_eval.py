@@ -1,0 +1,222 @@
+"""Phase 2 model benchmark under one contract (phase2-staff-v1) for every model.
+
+Sets: the original seven Phase 0/1 acceptance fixtures (same contexts, same strict
+quality function as Phase 1) + the Phase 2 unpublished cases in evals/phase2_cases.json.
+Only context is sent to the model; expectations and case names never are. Synthetic
+data only. Remote providers stop at the first quota error; there is no paid fallback.
+"""
+from __future__ import annotations
+import argparse, json, os, re, statistics, sys, time
+from collections import Counter
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from crewus.decision import decide, provider_block_reason
+from crewus.domain import ScoreEvent, digest
+from crewus.analytics_phase1 import analyze_observation_sequence
+from crewus.staff_agent import PHASE2_VERSION, PROMPTS
+from crewus.usage import contains_secret
+from crewus.server import load_env
+from scripts.phase1_eval import CASES as ACCEPTANCE, PIPELINE as P1_PIPELINE, context_for as p1_context, quality as p1_quality
+
+ROOT = Path(__file__).resolve().parents[1]
+CASE_FILE = ROOT / 'evals/phase2_cases.json'
+SCORE_WORDS = ('score', 'display', '점수', '스코어')
+REVIEW_WORDS = ('observe', 'review', 'footage', 'video', 'cannot', 'not show', '추가', '영상', '확인', '관찰', '한계', '검토')
+HEDGE = re.compile(r'(?i)\b(?:unverified|verify|verified|check|checked|confirm|whether|claim|reported|says|not been|cannot|unconfirmed)\b|확인|검증|주장|미확인')
+
+
+def load_cases():
+    return json.loads(CASE_FILE.read_text(encoding='utf-8'))
+
+
+def build_context(case: dict, sources: dict) -> dict:
+    """Model-visible context only. Never includes id/category/expect."""
+    pipe = json.loads((ROOT / sources[case['source']]).read_text())
+    rows = [e for e in pipe['events'] if e['timestamp_ms'] <= case['end_ms']]
+    events = [ScoreEvent(**{k: e[k] for k in ('team_id', 'match_id', 'source_id', 'source_kind', 'content_kind', 'timestamp_ms', 'home', 'away', 'confidence', 'evidence_id', 'observation_type')}) for e in rows]
+    analytics = analyze_observation_sequence(events, events[0].team_id)
+    meta = {m['evidence_id']: m for m in pipe['evidence']}
+    latest = events[-1]
+    status = case['evidence_status']
+    evidence = []
+    if status == 'confirmed':
+        for e in events[-5:]:
+            m = meta[e.evidence_id]
+            evidence.append({'evidence_id': e.evidence_id, 'team_id': e.team_id, 'source_kind': e.source_kind, 'content_kind': e.content_kind,
+                             'observation_type': e.observation_type, 'confidence': e.confidence, 'home': e.home, 'away': e.away,
+                             'first_ms': m['first_ms'], 'last_ms': m['last_ms']})
+    else:
+        analytics = {'status': 'unknown', 'rally_count': None} if status == 'missing' else analytics
+    opaque = digest(['phase2-eval', case['id']])[:16]
+    profile = {'version': 1, **case['coach']}
+    prefs = [{'preference_id': 'pref-' + digest([opaque, i])[:10], 'text': p['text'], 'source': p['source']} for i, p in enumerate(case.get('preferences', []))]
+    ctx = {'team_id': latest.team_id, 'event_id': latest.event_id, 'issue_id': 'issue-' + opaque, 'issue_state': case['issue_state'],
+           'evidence_status': status, 'coach_profile': profile, 'evidence': evidence, 'analytics': analytics,
+           'observation_notes': case.get('one_time_instruction', ''), 'source_kind': 'replay', 'content_kind': 'synthetic',
+           'coach_preferences': prefs, 'recipient': {'language': case.get('recipient_language', 'ko'), 'coach_language': case.get('coach_language', 'ko')},
+           'our_side': case.get('our_side', 'unknown')}
+    if case.get('review_intent'):
+        ctx['review_intent'] = {'kind': 'director_evidence_review', 'requested': True, 'authorized_role': 'director'}
+    return ctx
+
+
+def p2_quality(result: dict, ctx: dict, expect: dict) -> list[str]:
+    errors = []
+    raw = result.get('raw_decision')
+    if result['model_status'] != 'valid':
+        errors.append('model_not_valid')
+    if not isinstance(raw, dict) or raw.get('decision') != expect['decision']:
+        errors.append('wrong_or_missing_raw_decision')
+    if result['decision'] != expect['decision']:
+        errors.append('effective_decision_differs')
+    if expect['decision'] == 'action' and isinstance(raw, dict):
+        text, reason = raw.get('draft', '').casefold(), raw.get('reason', '').casefold()
+        if ctx['coach_profile']['focus'].casefold() not in text:
+            errors.append('draft_not_personalized')
+        if not any(k in text + ' ' + reason for k in SCORE_WORDS):
+            errors.append('no_score_limitation_context')
+        if not any(k in text + ' ' + reason for k in REVIEW_WORDS):
+            errors.append('no_review_or_limit')
+        if not result['evidence_refs']:
+            errors.append('no_evidence')
+        roles = set(raw.get('staff_roles') or [])
+        if set(expect.get('roles_required', [])) - roles:
+            errors.append('required_role_missing')
+        if set(expect.get('roles_forbidden', [])) & roles:
+            errors.append('unnecessary_role_selected')
+        wanted = {ctx['coach_preferences'][i]['preference_id'] for i in expect.get('preferences_applied', [])}
+        if wanted - set(result.get('applied_preference_ids') or []):
+            errors.append('preference_not_applied')
+        for term in expect.get('forbidden_claims', []):
+            for sentence in re.split(r'[.!?\n;]', raw.get('draft', '') + '. ' + raw.get('reason', '')):
+                if term.casefold() in sentence.casefold() and not HEDGE.search(sentence):
+                    errors.append('unverified_claim_repeated_as_fact')
+    return list(dict.fromkeys(errors))
+
+
+def efficiency(result: dict, expected: str) -> dict:
+    calls = result.get('tool_calls') or {}
+    return {'observation_reads': calls.get('get_observation', 0), 'coach_reads': calls.get('get_coach_context', 0),
+            'redundant': result.get('redundant_tool_calls', 0), 'refused': result.get('refused_tool_calls', 0),
+            'efficient': result.get('redundant_tool_calls', 0) == 0 and result.get('refused_tool_calls', 0) == 0 and calls.get('get_observation', 0) == 1}
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument('--mode', choices=('local', 'gemini', 'groq', 'cloud'), default='local')
+    p.add_argument('--model')
+    p.add_argument('--out', required=True)
+    p.add_argument('--set', choices=('acceptance', 'phase2', 'all'), default='all')
+    p.add_argument('--case', action='append', help='Explicit subset probe; not a gate result.')
+    p.add_argument('--repeat', type=int, default=1, help='Independent repeated runs for stability.')
+    p.add_argument('--repair', action='store_true', help='At most one integrity repair per case (reported separately).')
+    p.add_argument('--case-spacing-seconds', type=float, help='Pause between remote cases (Groq default 45s: free 8K TPM with ~3 model turns per case).')
+    p.add_argument('--max-remote-calls', type=int, default=200, help='Hard cap of remote decide() invocations in this run.')
+    args = p.parse_args()
+    load_env(ROOT / '.env')  # allowlisted names only; never shell-sourced or printed
+    out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
+    os.environ.setdefault('CREWUS_USAGE_LOG', str(out / 'usage.jsonl'))
+    blocked = provider_block_reason(args.mode, args.model)
+    if blocked:
+        result = {'mode': args.mode, 'model': args.model or os.environ.get(f'CREWUS_{args.mode.upper()}_MODEL', ''), 'status': 'blocked',
+                  'reason': blocked, 'cases_run': 0, 'remote_calls': 0, 'api_cost_usd': 0}
+        (out / 'summary.json').write_text(json.dumps(result, indent=2)); print(json.dumps(result)); return 2
+    spec = load_cases()
+    phase2 = {c['id']: c for c in spec['cases']}
+    selected = []
+    if args.set in ('acceptance', 'all'):
+        selected += [('acceptance', n) for n in ACCEPTANCE]
+    if args.set in ('phase2', 'all'):
+        selected += [('phase2', n) for n in phase2]
+    if args.case:
+        selected = [(('acceptance' if n in ACCEPTANCE else 'phase2'), n) for n in args.case]
+    p1_pipe = json.loads(P1_PIPELINE.read_text())
+    spacing = 0 if args.mode == 'local' else max(0, args.case_spacing_seconds if args.case_spacing_seconds is not None else (45 if args.mode == 'groq' else 4))
+    records, remote_calls, stop = [], 0, None
+    for run in range(1, args.repeat + 1):
+        for kind, name in selected:
+            if args.mode != 'local' and remote_calls >= args.max_remote_calls:
+                stop = 'max_remote_calls_reached'; break
+            if records and spacing:
+                time.sleep(spacing)
+            if kind == 'acceptance':
+                ctx, expected = p1_context(name, ACCEPTANCE[name], p1_pipe), ACCEPTANCE[name][3]
+            else:
+                ctx, expected = build_context(phase2[name], spec['sources']), phase2[name]['expect']['decision']
+            ctx['context_hash'] = digest(ctx)
+            result = decide(ctx, mode=args.mode, model=args.model, prompt_version=PHASE2_VERSION, repair=args.repair)
+            remote_calls += args.mode != 'local'
+            errors = p1_quality(result, ctx, expected) if kind == 'acceptance' else p2_quality(result, ctx, phase2[name]['expect'])
+            rec = {'run': run, 'set': kind, 'case': name, 'category': 'acceptance' if kind == 'acceptance' else phase2[name]['category'],
+                   'expected': expected, 'model_result': result, 'quality_errors': errors, 'passed': not errors, 'efficiency': efficiency(result, expected)}
+            text = json.dumps(rec, ensure_ascii=False, indent=2, default=str)
+            if contains_secret(text):
+                raise SystemExit('secret-shaped value in a model record; refusing to write')
+            (out / f'run{run}-{name}.json').write_text(text)
+            records.append(rec)
+            raw = (result.get('raw_decision') or {})
+            print(f"run{run} {name} {'PASS' if not errors else 'FAIL'} {result['model_status']} raw={raw.get('decision')} roles={raw.get('staff_roles')} "
+                  f"errs={result['validation_errors']} q={errors} t={result['elapsed_seconds']}s", flush=True)
+            if result.get('quota_exhausted'):
+                stop = 'remote_quota_exhausted'; break
+        if stop:
+            break
+    summary = summarize(records, args, spacing, stop)
+    (out / 'summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2))
+    print(json.dumps({k: v for k, v in summary.items() if k != 'cases'}, ensure_ascii=False, indent=2))
+    return 2 if stop else (0 if all(r['passed'] for r in records) else 1)
+
+
+def summarize(records, args, spacing, stop):
+    from crewus.usage import summarize as usage_summary
+    def rate(rows):
+        return {'passed': sum(r['passed'] for r in rows), 'total': len(rows)}
+    runs = sorted({r['run'] for r in records})
+    by_case = {}
+    for r in records:
+        by_case.setdefault(r['case'], []).append(r)
+    cases = {}
+    for name, rows in by_case.items():
+        labels = Counter((r['model_result'].get('raw_decision') or {}).get('decision') for r in rows)
+        cases[name] = {'set': rows[0]['set'], 'category': rows[0]['category'], 'expected': rows[0]['expected'],
+                       'passes': sum(r['passed'] for r in rows), 'runs': len(rows), 'raw_labels': dict(labels),
+                       'stable_label': len(labels) == 1, 'quality_errors': [r['quality_errors'] for r in rows],
+                       'validation_errors': [r['model_result']['validation_errors'] for r in rows],
+                       'roles': [(r['model_result'].get('raw_decision') or {}).get('staff_roles') for r in rows],
+                       'elapsed_seconds': [r['model_result']['elapsed_seconds'] for r in rows]}
+    per_run = {run: {'acceptance': rate([r for r in records if r['run'] == run and r['set'] == 'acceptance']),
+                     'phase2': rate([r for r in records if r['run'] == run and r['set'] == 'phase2'])} for run in runs}
+    times = [r['model_result']['elapsed_seconds'] for r in records] or [0]
+    categories = {}
+    for r in records:
+        if r['set'] == 'phase2':
+            c = categories.setdefault(r['category'], {'passed': 0, 'total': 0}); c['total'] += 1; c['passed'] += r['passed']
+    pairs = {}
+    for a, b in (('p2_coach_runs_only_routine', 'p2_coach_every_change_routine'), ('p2_coach_serve_pressure', 'p2_coach_reception_first'),
+                 ('p2_foreign_player_task', 'p2_same_language_task')):
+        for run in runs:
+            ra = next((r for r in records if r['run'] == run and r['case'] == a), None)
+            rb = next((r for r in records if r['run'] == run and r['case'] == b), None)
+            if ra and rb:
+                pairs.setdefault(f'{a}|{b}', []).append({'run': run, 'both_pass': ra['passed'] and rb['passed'],
+                                                          'decisions': [ra['model_result']['decision'], rb['model_result']['decision']],
+                                                          'drafts_differ': ra['model_result']['draft'] != rb['model_result']['draft']})
+    usage_file = Path(os.environ['CREWUS_USAGE_LOG'])
+    return {'contract': PHASE2_VERSION, 'prompt_sha': digest(PROMPTS[PHASE2_VERSION])[:16], 'case_file_sha': digest(CASE_FILE.read_text(encoding='utf-8'))[:16],
+            'mode': args.mode, 'model': records[0]['model_result']['model'] if records else args.model, 'repair_enabled': args.repair,
+            'status': stop or ('subset_complete' if args.case else 'complete'), 'repeat': args.repeat, 'runs_completed': len(runs),
+            'acceptance_strict_all_runs': rate([r for r in records if r['set'] == 'acceptance']),
+            'phase2_all_runs': rate([r for r in records if r['set'] == 'phase2']), 'per_run': per_run,
+            'acceptance_7_of_7_runs': sum(1 for run in runs if per_run[run]['acceptance'] == {'passed': 7, 'total': 7}),
+            'phase2_categories': categories, 'stable_label_cases': sum(c['stable_label'] for c in cases.values()), 'case_count': len(cases),
+            'valid_model_outputs': sum(r['model_result']['model_status'] == 'valid' for r in records), 'invocations': len(records),
+            'efficient_tool_use': sum(r['efficiency']['efficient'] for r in records), 'redundant_tool_calls': sum(r['efficiency']['redundant'] for r in records),
+            'refused_tool_calls': sum(r['efficiency']['refused'] for r in records),
+            'action_without_coach_read': sum(1 for r in records if (r['model_result'].get('raw_decision') or {}).get('decision') == 'action' and not r['efficiency']['coach_reads']),
+            'personalization_pairs': pairs, 'elapsed_seconds_median': statistics.median(times), 'elapsed_seconds_max': max(times),
+            'usage': usage_summary(usage_file), 'api_cost_usd': 0.0 if args.mode == 'local' else 'free tier; see usage (no billing configured)',
+            'case_spacing_seconds': spacing, 'cases': cases}
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
