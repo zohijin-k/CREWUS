@@ -1,16 +1,30 @@
 "use strict";
+/* CREWUS Phase 3 app shell. Six role menus over one server, one agent.
+   Common components: summary card (conclusion first, <=3 points, details folded), chips, empty states,
+   line chart with table view. Final visual design, logo and typography are NOT decided here. */
 const $=id=>document.getElementById(id);
 const node=(tag,text,cls)=>{const x=document.createElement(tag);if(text!=null)x.textContent=text;if(cls)x.className=cls;return x};
-const btn=(label,fn,primary=false)=>{const b=node('button',label,primary?'primary':'');b.type='button';b.onclick=()=>perform(fn,b);return b};
-const state={identity:null,tab:'issues',selected:null,busy:false};
-const labels={director:'감독',coach:'코치',player:'선수',player2:'선수 2',other_director:'다른 팀 감독'};
-const statusLabel={observed:'관찰됨',draft:'검토 대기',approved:'승인',rejected:'거절',cancelled:'취소',delivered:'전달 완료',followup:'후속 확인',followup_observed:'후속 관찰됨',resolved:'해결',ongoing:'진행 중',insufficient_evidence:'근거 부족',hold:'판단 보류',silent:'침묵',silence:'침묵',action:'개입'};
+const svgNode=(tag,attrs)=>{const x=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs||{}))x.setAttribute(k,v);return x};
+const btn=(label,fn,kind='')=>{const b=node('button',label,kind);b.type='button';b.onclick=()=>perform(fn,b);return b};
+const clear=x=>x.replaceChildren();
+const state={identity:null,tab:'home',sub:null,selected:null,player:null,match:null,busy:false,boardMetric:'attack_efficiency'};
+const labels={director:'감독',coach:'리시브·수비 코치',coach2:'공격 코치',player:'선수 A',player2:'선수 B',player3:'선수 C',other_director:'다른 팀 감독'};
+const roleWord={director:'감독',coach:'코치',player:'선수'};
+const statusLabel={observed:'관찰됨',draft:'검토 대기',approved:'승인',rejected:'거절',cancelled:'취소',delivered:'전달 완료',acknowledged:'선수 확인',completed:'완료',stale:'재생성 필요',followup:'후속 확인',followup_observed:'후속 관찰됨',resolved:'해결',ongoing:'진행 중',insufficient_evidence:'근거 부족',hold:'판단 보류',silent:'침묵',silence:'침묵',action:'개입',scheduled:'예정',live:'경기 중',final:'종료',ended:'종료',pending:'대기',running:'실행 중',done:'완료',failed:'실패',open:'검토 필요'};
 const status=s=>statusLabel[s]||s||'확인 중';
 const roleLabel={performance_analyst:'전력분석',video_analyst:'영상분석',position_coach_assistant:'포지션 코칭 보조',team_manager:'매니징',interpreter:'통역'};
 const sourceLabel={explicit:'감독 직접 입력',revision_lesson:'초안 수정 교훈',rejection_lesson:'거절 교훈'};
-const stageLabel={observation:'관찰',agent_decision:'Agent 판단',agent_attempt_blocked:'검증 차단',proposal_version:'초안 버전',director_review:'감독 검토',delivered_to_player:'선수 전달',player_response:'선수 응답',followup_outcome:'후속 결과'};
-function checkbox(parent,label){const l=node('label',null,'inline'),c=node('input');c.type='checkbox';l.append(c,document.createTextNode(label));parent.append(l);return c}
-const clear=x=>x.replaceChildren();
+const stageLabel={observation:'관찰',agent_decision:'Agent 판단',agent_attempt_blocked:'검증 차단',proposal_version:'초안 버전',director_review:'감독 검토',delivered_to_player:'선수 전달',player_response:'선수 응답',followup_outcome:'후속 결과',
+ trigger:'이벤트',job:'루틴',work_version:'업무 버전',review:'검토',delivered:'선수 전달',outcome:'결과 기록'};
+const kindLabel={philosophy:'감독 철학',coaching_method:'지도 방식',player_note:'선수 메모',team_principle:'팀 원칙',opponent_note:'상대 분석'};
+const scopeLabel={team:'팀 전체',position:'포지션',player:'선수',opponent:'상대 팀',match:'이번 경기'};
+const MENUS={staff:[['home','홈'],['squad','선수단'],['games','경기'],['training','훈련'],['schedule','일정'],['staff','스태프']],
+ player:[['home','홈'],['me','내 기량'],['games','경기'],['training','훈련'],['schedule','일정'],['staff','스태프']]};
+const MOBILE_MAIN=['home','games','schedule','staff'];
+const isStaff=()=>state.identity&&state.identity.role!=='player';
+const isDirector=()=>state.identity&&state.identity.role==='director';
+const kst=ts=>new Date(ts*1000).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit'});
+const pct=v=>v==null?'—':(v*100).toFixed(1)+'%';
 function notice(t){$('notice').textContent=t||''}
 async function api(path,body){
  const response=await fetch('/api/'+path,{method:body===undefined?'GET':'POST',credentials:'same-origin',headers:body===undefined?{}:{'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),cache:'no-store'});
@@ -20,98 +34,356 @@ async function perform(fn,button){
  if(state.busy)return;state.busy=true;if(button)button.disabled=true;notice('');
  try{await fn()}catch(e){notice(e.message||String(e))}finally{state.busy=false;if(button)button.disabled=false}
 }
-function sub(head,text){const x=node('div');x.append(node('h3',head),node('p',text,'meta'));return x}
-function details(parent,title,data){const d=node('details');d.append(node('summary',title),node('pre',JSON.stringify(data,null,2),'data'));parent.append(d)}
-function block(title){const section=node('section',null,'row');section.append(node('h2',title));return section}
-function rowActions(...buttons){const x=node('div',null,'button-row');x.append(...buttons);return x}
-function input(parent,label,v=''){const l=node('label',label),t=node('textarea');t.value=v||'';l.append(t);parent.append(l);return t}
+
+/* ---------- common components ---------- */
+function block(title){const s=node('section',null,'block');if(title)s.append(node('h2',title));return s}
+function rowActions(...buttons){const x=node('div',null,'button-row');x.append(...buttons.filter(Boolean));return x}
+function chip(text,cls=''){return node('span',text,'state '+cls)}
+const put=(parent,...items)=>{parent.append(...items.filter(Boolean));return parent};
+const metricKo={reception_perfect_rate:'리시브 정확률',reception_positive_rate:'리시브 효율',reception_error_rate:'리시브 범실률',attack_kill_rate:'공격 성공률',attack_efficiency:'공격 효율',serve_ace_rate:'서브 에이스율',serve_error_rate:'서브 범실률',block_point_rate:'블로킹 득점률',dig_success_rate:'디그 성공률'};
+function empty(text){return node('p',text,'empty')}
+function input(parent,label,v='',multi=true){const l=node('label',label),t=node(multi?'textarea':'input');t.value=v||'';l.append(t);parent.append(l);return t}
+function select(parent,label,options,value){const l=node('label',label),s=node('select');for(const [v,t] of options){const o=node('option',t);o.value=v;if(v===value)o.selected=true;s.append(o)}l.append(s);parent.append(l);return s}
+function checkbox(parent,label){const l=node('label',null,'inline'),c=node('input');c.type='checkbox';l.append(c,document.createTextNode(label));parent.append(l);return c}
+function details(parent,title,data){const d=node('details');d.append(node('summary',title),node('pre',JSON.stringify(data,null,2),'data'));parent.append(d);return d}
+function originChip(origin){return origin==='demo_replay'?chip('시연 데이터 · 가상 시간','muted'):origin==='operational'?chip('실제 운영 기록','muted'):null}
+/** Summary card: conclusion first, at most three points, everything else folded. */
+function summaryCard(s,opts={}){
+ const card=node('article',null,'card');
+ const head=node('div',null,'card-head');if(opts.title)head.append(node('p',opts.title,'meta'));
+ head.append(node('h3',s?.conclusion||'요약 없음','conclusion'));card.append(head);
+ const chips=node('div',null,'chips');for(const c of opts.chips||[])if(c)chips.append(c);if(chips.childNodes.length)card.append(chips);
+ const ol=node('ol',null,'points');for(const p of (s?.points||[]).slice(0,3))ol.append(node('li',p.text));if(ol.childNodes.length)card.append(ol);
+ if(opts.body)card.append(opts.body);
+ if(opts.details){const d=node('details',null,'fold');d.append(node('summary',opts.detailsTitle||'자세히 보기'));d.append(opts.details);card.append(d)}
+ if(opts.actions)card.append(opts.actions);
+ return card;
+}
+
+/* Line chart: one metric over matches. Per-series fixed colour slots, 2px lines, >=8px markers,
+   gaps for unmeasured matches, end labels, crosshair tooltip, and a table view. Text never wears series colour. */
+function lineChart(series,{title,format=pct}={}){
+ const wrap=node('figure',null,'chart');if(title)wrap.append(node('figcaption',title));
+ const xs=series[0]?.points.map(p=>p.label)||[];const W=560,H=200,L=44,R=96,T=12,B=28;
+ const vals=series.flatMap(s=>s.points.map(p=>p.value)).filter(v=>v!=null);
+ if(!vals.length){wrap.append(empty('측정된 기록이 없습니다.'));return wrap}
+ let lo=Math.min(0,...vals),hi=Math.max(...vals);if(hi-lo<0.05)hi=lo+0.05;const pad=(hi-lo)*0.08;lo=Math.max(-1,lo-(lo<0?pad:0));hi=hi+pad;
+ const x=i=>L+(xs.length<2?(W-L-R)/2:i*(W-L-R)/(xs.length-1)),y=v=>T+(hi-v)*(H-T-B)/(hi-lo);
+ const svg=svgNode('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':(title||'기량 추이')+' 그래프. 아래 표에서 같은 값을 확인할 수 있습니다.'});
+ for(const t of [lo,(lo+hi)/2,hi]){svg.append(svgNode('line',{x1:L,x2:W-R,y1:y(t),y2:y(t),class:'grid'}));const lab=svgNode('text',{x:L-6,y:y(t)+4,class:'axis','text-anchor':'end'});lab.textContent=format(t);svg.append(lab)}
+ if(lo<0&&hi>0)svg.append(svgNode('line',{x1:L,x2:W-R,y1:y(0),y2:y(0),class:'zero'}));
+ xs.forEach((l,i)=>{const t=svgNode('text',{x:x(i),y:H-8,class:'axis','text-anchor':'middle'});t.textContent=l;svg.append(t)});
+ const ends=[];
+ series.forEach((s,si)=>{let d='';s.points.forEach((p,i)=>{if(p.value==null){d+=' ';return}d+=(d.endsWith(' ')||!d?'M':'L')+x(i)+' '+y(p.value)});
+  svg.append(svgNode('path',{d:d.trim().replace(/ M/g,' M'),class:'series s'+(si+1)}));
+  s.points.forEach((p,i)=>{if(p.value!=null)svg.append(svgNode('circle',{cx:x(i),cy:y(p.value),r:4.5,class:'dot s'+(si+1)+(p.small_sample?' hollow':'')}))});
+  const last=[...s.points].reverse().find(p=>p.value!=null);if(last)ends.push({y:y(last.value),text:(series.length>1?s.name+' ':'')+format(last.value),si});
+ });
+ ends.sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<14)ends[i].y=ends[i-1].y+14;
+ for(const e of ends){const t=svgNode('text',{x:W-R+8,y:e.y+4,class:'end-label'});t.textContent=e.text;svg.append(t)}
+ const cross=svgNode('line',{y1:T,y2:H-B,class:'crosshair',visibility:'hidden'});svg.append(cross);
+ const tip=node('div',null,'tooltip');tip.hidden=true;
+ const hit=svgNode('rect',{x:L-10,y:0,width:W-L-R+20,height:H,class:'hit'});svg.append(hit);
+ const show=evt=>{const box=svg.getBoundingClientRect();const px=(evt.clientX-box.left)*W/box.width;let i=xs.length<2?0:Math.round((px-L)/((W-L-R)/(xs.length-1)));i=Math.max(0,Math.min(xs.length-1,i));
+  cross.setAttribute('x1',x(i));cross.setAttribute('x2',x(i));cross.setAttribute('visibility','visible');clear(tip);tip.append(node('strong',xs[i]));
+  for(const s of series){const p=s.points[i];const line=node('div');const key=node('span',null,'key s'+(series.indexOf(s)+1));line.append(key,document.createTextNode((series.length>1?s.name+' · ':'')+(p.value==null?'측정 안 됨':format(p.value)+' ('+p.numerator+'/'+p.denominator+')'+(p.small_sample?' · 표본 적음':''))));tip.append(line)}
+  tip.hidden=false;tip.style.left=Math.min(box.width-170,Math.max(0,(x(i)/W)*box.width+10))+'px'};
+ hit.addEventListener('pointermove',show);hit.addEventListener('pointerleave',()=>{tip.hidden=true;cross.setAttribute('visibility','hidden')});
+ const plot=node('div',null,'plot');plot.append(svg,tip);wrap.append(plot);
+ if(series.length>1){const lg=node('div',null,'legend');series.forEach((s,i)=>{const it=node('span');it.append(node('span',null,'key s'+(i+1)),document.createTextNode(s.name));lg.append(it)});wrap.append(lg)}
+ const tv=node('details',null,'fold');tv.append(node('summary','표로 보기'));const table=node('table');const hr=node('tr');hr.append(node('th','경기'));for(const s of series)hr.append(node('th',s.name||'값'));table.append(hr);
+ xs.forEach((l,i)=>{const r=node('tr');r.append(node('td',l));for(const s of series){const p=s.points[i];r.append(node('td',p.value==null?'측정 안 됨':format(p.value)+' ('+p.numerator+'/'+p.denominator+')'+(p.small_sample?' 표본 적음':'')))}table.append(r)});
+ tv.append(table);wrap.append(tv);wrap.append(node('p','속이 빈 점: 표본 10회 미만. 빈 구간: 측정 기록 없음.','meta'));
+ return wrap;
+}
+
+/* ---------- shell ---------- */
 function showLogin(){
- $('login').hidden=false;$('workspace').hidden=true;$('logout').hidden=true;$('identity').textContent='';
- clear($('roles'));['director','coach','player','player2','other_director'].forEach(role=>$('roles').append(btn(labels[role]+' 데모',async()=>{await api('demo-login',{role});await initialize()})));
+ $('login').hidden=false;$('workspace').hidden=true;$('logout').hidden=true;$('identity').textContent='';$('menu').hidden=true;
+ clear($('roles'));for(const role of ['director','coach','coach2','player','player2','player3','other_director'])$('roles').append(btn(labels[role]+' 데모',async()=>{await api('demo-login',{role});await initialize()}));
 }
 async function initialize(){
- try{state.identity=await api('me');}
- catch(e){showLogin();return}
- $('login').hidden=true;$('workspace').hidden=false;$('logout').hidden=false;
- const r=state.identity.role;$('identity').textContent=(labels[r]||r)+' · '+state.identity.team_id;
- $('role-label').textContent=(labels[r]||r)+' 업무 공간';$('title').textContent=r==='player'?'내 업무':'팀 컨트롤타워';
- $('subtitle').textContent=r==='player'?'승인된 개인 과제와 근거를 확인하고 응답합니다.':'관찰된 변화, 근거, 검토 및 승인 대기 업무를 관리합니다.';
- state.tab=r==='player'?'inbox':'issues';state.selected=null;buildNav();await render();
+ try{state.identity=await api('me')}catch(e){showLogin();return}
+ $('login').hidden=true;$('workspace').hidden=false;$('logout').hidden=false;$('menu').hidden=false;
+ const r=state.identity.role;$('identity').textContent=(labels[state.identity.actor_id]||roleWord[r]||r)+' · '+state.identity.team_id;
+ state.tab='home';state.sub=null;state.selected=null;buildNav();await render();
 }
-function buildNav(){const n=$('navigation');clear(n);const items=state.identity.role==='player'?[['inbox','내 과제']]:[['issues','관찰 및 이슈'],['proposals','검토 및 승인'],['profile','감독 개인화']];for(const [id,label] of items){if(id==='profile'&&state.identity.role!=='director')continue;const b=btn(label,async()=>{state.tab=id;state.selected=null;buildNav();await render()});b.classList.toggle('active',state.tab===id);n.append(b)}}
-async function render(){clear($('content'));if(state.tab==='issues')await issues();else if(state.tab==='proposals')await proposals();else if(state.tab==='profile')await profile();else await inbox()}
+function buildNav(){
+ const items=MENUS[isStaff()?'staff':'player'];const top=$('navigation'),bottom=$('bottom-nav'),sheet=$('all-menu');clear(top);clear(bottom);clear(sheet);
+ const go=id=>async()=>{state.tab=id;state.sub=null;state.selected=null;$('all-menu').hidden=true;buildNav();await render()};
+ for(const [id,label] of items){const b=btn(label,go(id));b.classList.toggle('active',state.tab===id);b.setAttribute('aria-current',state.tab===id?'page':'false');top.append(b);
+  const s=btn(label,go(id),'menu-item');sheet.append(s);
+  if(MOBILE_MAIN.includes(id)){const m=btn(label,go(id));m.classList.toggle('active',state.tab===id);bottom.append(m)}}
+ const all=btn('전체',async()=>{$('all-menu').hidden=!$('all-menu').hidden});all.setAttribute('aria-controls','all-menu');bottom.append(all);
+}
+function subNav(items){const n=node('div',null,'subnav');for(const [id,label] of items){const b=btn(label,async()=>{state.sub=id;state.selected=null;await render()});b.classList.toggle('active',state.sub===id);n.append(b)}$('content').append(n)}
+async function render(){
+ clear($('content'));notice('');
+ const pages=isStaff()?{home:staffHome,squad,games,training,schedule,staff:staffPage}:{home:playerHome,me:myStats,games:playerGames,training:playerTraining,schedule,staff:playerStaff};
+ $('title').textContent=(MENUS[isStaff()?'staff':'player'].find(m=>m[0]===state.tab)||[0,''])[1];
+ await pages[state.tab]();
+}
+
+/* ---------- home ---------- */
+async function staffHome(){
+ const h=await api('home');const c=$('content');
+ c.append(summaryCard(h.summary,{title:'오늘의 결론',chips:[originChip(h.origin),h.next_match?chip('다음 경기 '+h.next_match.opponent+' · '+kst(h.next_match.starts_at)):null]}));
+ const acts=rowActions(btn('업무 루틴 실행',async()=>{const r=await api('routines/run',{});notice('실행한 루틴 '+r.ran.length+'건');await render()}),
+  isDirector()&&h.origin==='demo_replay'?btn('가상 시간 +24시간',async()=>{const r=await api('clock/advance',{hours:24});notice('가상 시간 이동 · 실행한 루틴 '+r.ran.length+'건');await render()}):null);
+ c.append(acts);
+ const top=block('먼저 볼 업무');if(!h.top_work?.length)top.append(empty('검토 대기 업무가 없습니다.'));
+ for(const w of h.top_work||[])top.append(summaryCard(w.summary,{title:w.title,chips:[chip(status(w.state))],actions:rowActions(btn('검토하기',async()=>{state.tab='staff';state.sub='work';state.selected=w.work_id;buildNav();await render()},'primary'))}));
+ c.append(top);
+}
+async function playerHome(){
+ const h=await api('home');const c=$('content');
+ c.append(summaryCard(h.summary,{title:'오늘의 결론',chips:[originChip(h.origin)]}));
+ const list=block('받은 자료');if(!h.pending.length)list.append(empty('확인할 새 자료가 없습니다.'));
+ for(const item of h.pending)list.append(deliveredCard(item));
+ c.append(list);
+ const old=await api('inbox');if(old.length){const b=block('Agent 판단 과제');for(const p of old)b.append(legacyInboxCard(p));c.append(b)}
+}
+function deliveredCard(item){
+ const p=item.payload;const body=node('div');
+ if(p.translation)body.append(node('p','번역 ('+p.translation.language+'): '+p.translation.text));
+ const det=node('div');if(p.metrics){for(const m of p.metrics.filter(m=>m.status==='measured').slice(0,2))det.append(lineChart([{name:m.ko,points:m.series}],{title:m.ko}))}
+ if(p.goals?.length)det.append(node('p','승인된 목표: '+p.goals.map(g=>g.text).join(', '),'meta'));if(p.usage_policy)det.append(node('p','기록은 성장 피드백용입니다. 선수 기용·계약·징계 평가에 쓰지 않습니다.','meta'));
+ let actions=null;
+ if(item.ack)body.append(node('p','확인 완료: '+(item.ack.response?.message||''),'meta'));
+ else{const t=input(body,'확인 메모 (선택)','',false);actions=rowActions(btn('확인했어요',async()=>{await api('work/ack',{work_id:item.work_id,version:item.version,message:t.value});await render()},'primary'))}
+ return summaryCard(p.summary,{title:p.title,chips:[chip(p.domain_ko||''),originChip(p.origin)],body,details:det,detailsTitle:'근거 기록 보기',actions});
+}
+
+/* ---------- squad & stats ---------- */
+async function squad(){
+ if(!state.sub)state.sub='players';subNav([['players','선수'],['board','기량 비교']]);
+ if(state.sub==='board')return board();
+ const r=await api('roster');const c=$('content');const split=node('div',null,'split');const left=node('section'),right=node('section',null,'detail');
+ left.append(node('h2','선수단'));
+ for(const p of r.players){const row=node('div',null,'row');row.append(node('strong',p.display_name),chip(p.position_ko||p.position||'포지션 미정'),node('p',p.focus_metric?'중점: '+(metricKo[p.focus_metric]||p.focus_metric)+(p.focus_reason==='approved_goal'?' (승인 목표)':' (최근 하락)'):'측정된 하락 지표 없음','meta'),btn('기량 보기',async()=>{state.player=p.actor_id;await render()}));left.append(row)}
+ const st=node('div');st.append(node('h3','스태프'));for(const s of r.staff)st.append(node('p',s.display_name+(s.assigned.length?' · 담당 '+s.assigned.map(a=>labels[a]||a).join(', '):''),'meta'));left.append(st);
+ if(state.player)await playerDetail(right,state.player);else right.append(empty('선수를 고르면 기량 그래프와 목표를 볼 수 있습니다.'));
+ split.append(left,right);c.append(split);
+}
+async function playerDetail(parent,pid){
+ const rep=await api('skills/'+encodeURIComponent(pid));parent.append(node('h2',rep.display_name+' · '+rep.position_ko));
+ parent.append(node('p','같은 기록은 누가 보더라도 같은 값입니다. 종합 점수나 순위는 만들지 않습니다.','meta'));
+ for(const m of rep.metrics)parent.append(metricBlock(m));
+ const goals=(await api('goals')).filter(g=>g.player_id===pid);const gb=node('div');gb.append(node('h3','목표'));
+ for(const g of goals){const r=node('div',null,'row');r.append(chip(status(g.status)),node('span',g.text));if(isDirector()&&g.status==='proposed')r.append(rowActions(btn('승인',async()=>{await api('goals/decide',{goal_id:g.goal_id,decision:'approved'});await render()},'primary'),btn('거절',async()=>{await api('goals/decide',{goal_id:g.goal_id,decision:'rejected'});await render()})));gb.append(r)}
+ if(!goals.length)gb.append(empty('등록된 목표가 없습니다.'));
+ const gt=input(gb,'목표 제안 (코치 제안은 감독 승인 후 적용)','',false);const gm=select(gb,'연결 지표',[['','없음'],...rep.metrics.map(m=>[m.metric,m.ko])],'');
+ gb.append(rowActions(btn('목표 제안',async()=>{await api('goals',{player_id:pid,text:gt.value,metric:gm.value||null});await render()})));parent.append(gb);
+ if(rep.records){const rec=node('div');const t=node('table');const hr=node('tr');for(const h of ['경기','기술','결과','횟수','출처','상태'])hr.append(node('th',h));t.append(hr);
+  for(const x of rep.records){const r=node('tr');for(const v of [x.match_id,x.skill,x.outcome,x.count,x.source,x.status==='active'?'유효':'정정됨: '+(x.correction_reason||'')])r.append(node('td',String(v)));t.append(r)}
+  rec.append(t);const d=node('details',null,'fold');d.append(node('summary','입력 기록과 정정 이력'),rec);parent.append(d)}
+}
+function metricBlock(m){
+ const box=node('div',null,'metric');const head=node('div',null,'metric-head');
+ head.append(node('strong',m.ko),node('span',m.status==='measured'?pct(m.value)+' ('+m.numerator+'/'+m.denominator+')':'측정 안 됨','figure'));
+ const c=m.change;if(c?.status==='compared')head.append(chip((c.direction==='better'?'좋아짐 ':c.direction==='worse'?'나빠짐 ':'변화 없음 ')+pct(c.previous.value)+' → '+pct(c.latest.value)+(c.small_sample?' · 표본 적음':''),c.direction==='worse'?'warn':''));
+ box.append(head);box.append(node('p','계산식: '+m.formula,'meta'));if(m.status==='measured')box.append(lineChart([{name:m.ko,points:m.series}]));return box;
+}
+async function board(){
+ const c=$('content');const metrics=[['attack_efficiency','공격 효율'],['attack_kill_rate','공격 성공률'],['reception_positive_rate','리시브 효율(정확+양호)'],['reception_error_rate','리시브 범실률'],['serve_error_rate','서브 범실률'],['dig_success_rate','디그 성공률']];
+ const s=block('기량 비교 (컨트롤타워)');const sel=select(s,'지표',metrics,state.boardMetric);sel.onchange=()=>perform(async()=>{state.boardMetric=sel.value;await render()});
+ const b=await api('board/'+state.boardMetric);s.append(node('p','계산식: '+b.formula+' · 순위가 아니라 각자의 추이입니다. 선수 기용·계약·징계에 쓰지 않습니다.','meta'));
+ if(!b.players.length)s.append(empty('이 지표를 쓰는 포지션의 선수가 없습니다.'));else s.append(lineChart(b.players.slice(0,3).map(p=>({name:p.display_name,points:p.series})),{title:b.ko}));
+ if(b.players.length>3)s.append(node('p','4명 이상은 선수별 화면에서 확인하세요 (색 구분 한계).','meta'));c.append(s);
+}
+async function myStats(){
+ const rep=await api('skills');const c=$('content');const s=block(rep.display_name+' · '+rep.position_ko);
+ s.append(node('p','내 기록만 보입니다. 기록은 성장 피드백용이며 기용·계약·징계 평가에 쓰지 않습니다.','meta'));for(const m of rep.metrics)s.append(metricBlock(m));
+ const goals=await api('goals');const g=block('승인된 목표');if(!goals.length)g.append(empty('승인된 목표가 없습니다.'));for(const x of goals)g.append(node('p',x.text));c.append(s,g);
+}
+
+/* ---------- games ---------- */
+async function games(){
+ if(!state.sub)state.sub='matches';subNav([['matches','경기 일정·준비'],['live','실시간 관찰']]);
+ if(state.sub==='live')return issues();
+ const sc=await api('schedule');const c=$('content');
+ if(isDirector()){const f=block('경기 일정 등록');const opp=input(f,'상대 팀','',false);const days=select(f,'경기까지',[['1','1일 뒤'],['2','2일 뒤'],['3','3일 뒤'],['5','5일 뒤'],['7','7일 뒤']],'3');
+  f.append(rowActions(btn('등록하고 준비 시작',async()=>{const r=await api('matches',{opponent:opp.value,starts_at:sc.now+Number(days.value)*86400});notice(r.duplicate?'이미 등록된 경기입니다.':'등록했습니다. 상대 자료 확인과 선수별 준비가 자동으로 예약됩니다.');await render()},'primary')));c.append(f)}
+ const list=block('경기');for(const m of [...sc.matches].reverse()){
+  const r=node('div',null,'row');put(r,node('strong',m.opponent+'전'),chip(status(m.status)),node('span',kst(m.starts_at),'meta'),originChip(m.origin));
+  const acts=[btn('업무 연결 보기',async()=>{state.match=m.match_id;await render()})];
+  if(isDirector()&&m.status==='scheduled')acts.push(btn('경기 시작',async()=>{await api('matches/status',{match_id:m.match_id,status:'live'});await render()}),btn('하루 미루기',async()=>{await api('matches/reschedule',{match_id:m.match_id,starts_at:m.starts_at+86400});await render()}),btn('취소',async()=>{const why=prompt('취소 사유');if(why)await api('matches/cancel',{match_id:m.match_id,reason:why});await render()},'danger'));
+  if(isDirector()&&m.status==='live')acts.push(btn('경기 종료',async()=>{await api('matches/status',{match_id:m.match_id,status:'final'});notice('사후 분석과 훈련 개선안이 예약되었습니다.');await render()},'primary'));
+  r.append(rowActions(...acts));list.append(r);
+  if(state.match===m.match_id){const t=await api('matches/'+encodeURIComponent(m.match_id)+'/timeline');r.append(matchTimeline(t))}}
+ c.append(list);
+}
+function matchTimeline(t){
+ const box=node('section',null,'timeline');const done=Object.values(t.chain).filter(Boolean).length;
+ box.append(node('h3','업무 연결 · '+(t.connected?'경기 준비부터 후속 결과까지 연결됨':'진행 '+done+'/'+Object.keys(t.chain).length)));
+ const ol=node('ol',null,'steps');for(const s of t.steps){const li=node('li',null,'done');let text=kst(s.at)+' · '+(stageLabel[s.stage]||s.stage);if(s.ko)text+=' · '+s.ko;if(s.label)text+=' · '+s.label+' ('+status(s.state)+')';if(s.routine&&!s.label)text+=' · '+s.routine;if(s.player_id)text+=' · '+(labels[s.player_id]||s.player_id);if(s.version)text+=' v'+s.version;if(s.decision)text+=' · '+status(s.decision);if(s.outcome)text+=' · '+s.outcome;li.textContent=text;ol.append(li)}
+ const d=node('details',null,'fold');d.append(node('summary','전체 기록 '+t.steps.length+'건'),ol);box.append(d);return box;
+}
+async function playerGames(){
+ const sc=await api('schedule');const inbox=await api('team-inbox');const c=$('content');const list=block('경기');
+ for(const m of [...sc.matches].reverse()){const r=node('div',null,'row');r.append(node('strong',m.opponent+'전'),chip(status(m.status)),node('span',kst(m.starts_at),'meta'));list.append(r)}
+ const prep=block('내 경기 준비 자료');const mine=inbox.filter(i=>i.payload.routine==='player_prep');if(!mine.length)prep.append(empty('승인되어 전달된 준비 자료가 아직 없습니다.'));for(const i of mine)prep.append(deliveredCard(i));
+ c.append(prep,list);
+}
+
+/* ---------- training ---------- */
+async function training(){
+ const sc=await api('schedule');const c=$('content');
+ const f=block('훈련 일정');const focus=input(f,'훈련 중점','',false);
+ f.append(rowActions(btn('내일 훈련 추가',async()=>{await api('trainings',{starts_at:sc.now+86400,ends_at:sc.now+86400+7200,focus:focus.value});await render()})));
+ for(const t of sc.trainings){const r=node('div',null,'row');r.append(node('strong',t.focus),chip(status(t.status)),node('span',kst(t.starts_at),'meta'));if(t.status==='scheduled')r.append(rowActions(btn('훈련 종료 · 과제 확인 시작',async()=>{await api('trainings/end',{session_id:t.session_id});await api('routines/run',{});await render()})));f.append(r)}
+ if(!sc.trainings.length)f.append(empty('등록된 훈련이 없습니다.'));c.append(f);
+ const work=(await api('work')).filter(w=>['training_plan','training_task','task_check'].includes(w.routine));const b=block('훈련 업무');if(!work.length)b.append(empty('경기가 끝나면 훈련 개선안이 자동으로 준비됩니다.'));
+ for(const w of work)b.append(workCard(w));c.append(b);
+}
+async function playerTraining(){
+ const sc=await api('schedule');const inbox=await api('team-inbox');const c=$('content');
+ const b=block('내 훈련 과제');const mine=inbox.filter(i=>i.payload.routine==='training_task');if(!mine.length)b.append(empty('받은 훈련 과제가 없습니다.'));for(const i of mine)b.append(deliveredCard(i));
+ const t=block('훈련 일정');for(const x of sc.trainings)t.append(node('p',kst(x.starts_at)+' · '+x.focus+' · '+status(x.status)));if(!sc.trainings.length)t.append(empty('예정된 훈련이 없습니다.'));c.append(b,t);
+}
+
+/* ---------- schedule ---------- */
+async function schedule(){
+ const sc=await api('schedule');const c=$('content');
+ const top=block('일정');top.append(node('p','현재 '+(sc.origin==='demo_replay'?'가상 시간 ':'')+kst(sc.now),'meta'));
+ const rows=[...sc.matches.map(m=>({at:m.starts_at,text:m.opponent+'전 · '+status(m.status)})),...sc.trainings.map(t=>({at:t.starts_at,text:'훈련 · '+t.focus+' · '+status(t.status)}))].sort((a,b)=>a.at-b.at);
+ for(const r of rows)top.append(node('p',kst(r.at)+' · '+r.text));c.append(top);
+ if(sc.jobs){const j=block('CREWUS 업무 루틴');j.append(node('p','일정·기록·피드백이 바뀌면 필요한 업무가 자동으로 예약됩니다. 같은 일은 두 번 만들지 않습니다.','meta'));
+  for(const x of sc.jobs.slice().reverse().slice(0,20)){const r=node('div',null,'row compact');r.append(chip(status(x.state)),node('span',x.label),node('span',kst(x.due_at),'meta'));j.append(r)}
+  const tr=node('div');for(const t of sc.triggers.slice().reverse().slice(0,20))tr.append(node('p',kst(t.occurred_at)+' · '+t.ko+(t.origin==='demo_replay'?' · 시연':''),'meta'));const d=node('details',null,'fold');d.append(node('summary','이벤트 기록'),tr);j.append(d);c.append(j)}
+}
+
+/* ---------- staff (work review, knowledge, agent proposals, personalization, chat) ---------- */
+async function staffPage(){
+ const items=[['work','업무 검토'],['knowledge','팀 지식'],['proposals','Agent 판단 제안'],['chat','스태프 채팅']];if(isDirector())items.splice(3,0,['profile','감독 개인화']);
+ if(!state.sub)state.sub='work';subNav(items);
+ if(state.sub==='work')return workList();if(state.sub==='knowledge')return knowledge();if(state.sub==='proposals')return proposals();if(state.sub==='profile')return profile();return chat();
+}
+async function playerStaff(){return chat()}
+async function workList(){
+ const list=await api('work');const c=$('content');
+ const groups=[['검토 대기',w=>w.state==='draft'||w.state==='stale'],['승인됨 · 전달 대기',w=>w.state==='approved'],['전달·완료',w=>['delivered','acknowledged','completed'].includes(w.state)],['거절·취소',w=>['rejected','cancelled'].includes(w.state)]];
+ for(const [title,f] of groups){const items=list.filter(f);const b=block(title+' '+items.length+'건');if(!items.length)b.append(empty('없습니다.'));
+  const show=title==='검토 대기'?items:items.slice(0,6);for(const w of show)b.append(workCard(w));c.append(b)}
+}
+function workCard(w){
+ const p=w.payload;const base={work_id:w.work_id,version:w.version,payload_hash:w.payload_hash};
+ const chips=[chip(status(w.state)),chip(p.domain_ko||''),...(p.capabilities||[]).map(r=>chip(roleLabel[r]||r,'accent')),w.player_id?chip(labels[w.player_id]||w.player_id):null,originChip(p.origin),chip('v'+w.version,'muted')];
+ const body=node('div');if(p.interpreter)body.append(node('p','통역: '+p.interpreter.source_language+' → '+p.interpreter.target_language+' · '+(p.interpreter.translation?'감독 번역 포함':'감독 번역 필요 (전달 전)'),'meta'));
+ if(p.generator)body.append(node('p','작성: CREWUS 규칙 기반 초안 ('+p.generator+') · 수치는 기록에서 계산','meta'));
+ const det=node('div');if(p.details?.metrics){for(const m of p.details.metrics.filter(m=>m.metric===p.focus?.metric))det.append(metricBlock(m))}
+ if(p.details?.knowledge_used?.length){det.append(node('h4','사용한 팀 지식'));for(const k of p.details.knowledge_used)det.append(node('p','['+(kindLabel[k.kind]||k.kind)+' · '+(labels[k.author_id]||k.author_id)+' · v'+k.version+'] '+k.text,'meta'))}
+ if(p.details?.excluded_open_conflicts)det.append(node('p','검토 대기 중인 충돌 지식 '+p.details.excluded_open_conflicts+'건은 제외했습니다.','meta'));
+ details(det,'원본 데이터',{...p,details:undefined});
+ const acts=node('div');
+ if(['draft','approved','stale'].includes(w.state)){const ed=node('details',null,'fold');ed.append(node('summary','수정하기'));const ct=input(ed,'결론',p.summary.conclusion,false);const pts=input(ed,'핵심 (한 줄에 하나, 최대 3개)',p.summary.points.map(x=>x.text).join('\n'));
+  const tr=p.interpreter&&isDirector()?input(ed,'번역 ('+p.interpreter.target_language+')',p.interpreter.translation||''):null;const why=input(ed,'수정 사유','',false);
+  ed.append(rowActions(btn('새 버전 저장',async()=>{await api('work/revise',{...base,conclusion:ct.value,points:pts.value.split('\n').map(s=>s.trim()).filter(Boolean),translation:tr&&tr.value?tr.value:null,reason:why.value});await render()})));acts.append(ed)}
+ if(isDirector()&&w.state==='draft')acts.append(rowActions(btn('승인',async()=>{await api('work/review',{...base,decision:'approved'});await render()},'primary'),btn('거절',async()=>{await api('work/review',{...base,decision:'rejected',reason:prompt('거절 사유')||''});await render()}),btn('취소',async()=>{await api('work/review',{...base,decision:'cancelled'});await render()})));
+ if(isDirector()&&w.state==='approved'){const row=[];if(w.audience==='player')row.push(btn('선수에게 전달',async()=>{await api('work/deliver',base);notice('승인된 버전을 전달했습니다.');await render()},'primary'));row.push(btn('승인 취소',async()=>{const why=prompt('승인 취소 사유');if(why)await api('work/revoke',{...base,reason:why});await render()}));acts.append(rowActions(...row))}
+ if(['approved','delivered','acknowledged'].includes(w.state)&&w.audience!=='director'){const o=select(acts,'결과 기록',[['done','완료'],['partly_done','일부'],['not_done','미완료'],['no_longer_needed','필요 없어짐']],'done');const n=input(acts,'결과 메모','',false);acts.append(rowActions(btn('결과 저장',async()=>{await api('work/outcome',{work_id:w.work_id,outcome:o.value,notes:n.value});await render()})))}
+ const card=summaryCard(p.summary,{title:p.title,chips,body,details:det,actions:acts});if(state.selected===w.work_id)card.classList.add('selected');return card;
+}
+async function knowledge(){
+ const data=await api('knowledge');const c=$('content');const names={...labels,...data.names};
+ const open=data.conflicts.filter(x=>x.status==='open');
+ if(open.length){const b=block('감독·코치 의견 충돌 '+open.length+'건');b.append(node('p','충돌한 두 지식은 해결 전까지 선수 자료에서 빠집니다.','meta'));const byId=Object.fromEntries(data.knowledge.map(k=>[k.knowledge_id,k]));
+  for(const x of open){const r=node('div',null,'row');for(const id of [x.a_id,x.b_id]){const k=byId[id];if(k)r.append(node('p',(names[k.author_id]||k.author_id)+' ('+k.stance+'): '+k.text))}
+   if(isDirector())r.append(rowActions(btn('첫째 유지',async()=>{await api('conflicts/resolve',{conflict_id:x.conflict_id,keep:x.a_id});await render()}),btn('둘째 유지',async()=>{await api('conflicts/resolve',{conflict_id:x.conflict_id,keep:x.b_id});await render()}),btn('둘 다 유지',async()=>{await api('conflicts/resolve',{conflict_id:x.conflict_id,keep:'both'});await render()})));b.append(r)}c.append(b)}
+ const f=block('지식 추가');const kind=select(f,'종류',Object.entries(kindLabel).filter(([k])=>isDirector()||!['philosophy','team_principle'].includes(k)),'coaching_method');
+ const scope=select(f,'적용 범위',Object.entries(scopeLabel),'team');const sid=input(f,'범위 대상 (포지션 OH/OP/MB/S/L, 선수 ID, 상대 팀 이름, 경기 ID)','',false);
+ const topic=select(f,'주제 (충돌 확인용, 선택)',[['','없음'],['reception','리시브'],['attack','공격'],['serve','서브'],['block','블로킹'],['dig','디그'],['workload','훈련량'],['communication','소통']],'');
+ const stance=select(f,'방향',[['emphasize','강조'],['avoid','피함'],['limit','제한']],'emphasize');const text=input(f,'내용');
+ const once=checkbox(f,' 이번 경기에만 적용 (일회성 지시)');const priv=checkbox(f,' 비공개 메모 (나만 보기, 자료에 쓰지 않음)');
+ f.append(rowActions(btn('저장',async()=>{const r=await api('knowledge',{kind:kind.value,text:text.value,scope_type:scope.value,scope_id:scope.value==='team'?'team':sid.value,persistence:once.checked?'one_time':'standing',visibility:priv.checked?'private':'team_staff',topic:topic.value||null,stance:topic.value?stance.value:null});notice(r.conflicts.length?'다른 의견과 충돌합니다. 감독 검토를 요청했습니다.':'저장했습니다. 관련 선수 자료가 다시 검토됩니다.');await render()},'primary')));
+ const list=block('팀 지식 '+data.knowledge.filter(k=>k.status==='active').length+'건');
+ for(const k of data.knowledge.filter(k=>k.status==='active')){const r=node('div',null,'row');put(r,chip(kindLabel[k.kind]||k.kind),chip(scopeLabel[k.scope_type]+(k.scope_type==='team'?'':' · '+(labels[k.scope_id]||k.scope_id))),k.visibility==='private'?chip('비공개','warn'):null,k.persistence==='one_time'?chip('일회성'):null,k.in_open_conflict?chip('충돌 검토 중','warn'):null,node('p',k.text),node('p',(names[k.author_id]||k.author_id)+' · v'+k.version+' · '+kst(k.updated_at)+' · 출처 '+k.source,'meta'));
+  const mine=k.author_id===state.identity.actor_id;const acts=[btn('변경 이력',async()=>{const h=await api('knowledge/'+encodeURIComponent(k.knowledge_id)+'/history');details(r,'변경 이력',h).open=true})];
+  if(mine&&k.visibility==='private')acts.push(btn('팀에 공유',async()=>{await api('knowledge/share',{knowledge_id:k.knowledge_id});await render()}));
+  if(mine){const ed=node('details',null,'fold');ed.append(node('summary','수정'));const t=input(ed,'내용',k.text);ed.append(rowActions(btn('저장',async()=>{await api('knowledge/update',{knowledge_id:k.knowledge_id,text:t.value});await render()})));r.append(ed)}
+  if(mine||(isDirector()&&k.visibility==='team_staff'))acts.push(btn('보관',async()=>{await api('knowledge/archive',{knowledge_id:k.knowledge_id});await render()}));
+  r.append(rowActions(...acts));list.append(r)}
+ c.append(list,f);
+}
+async function chat(){
+ const c=$('content');const b=block('스태프에게 묻기');b.append(node('p','이미 준비·승인된 자료와 기록에서 먼저 답합니다. 대화는 나만 보며 팀 지식으로 자동 저장되지 않습니다.','meta'));
+ const q=input(b,'질문','',false);const fwd=state.identity.role==='player'?checkbox(b,' 답이 없으면 코치에게 질문 전달'):null;
+ b.append(rowActions(btn('묻기',async()=>{await api('chat',{question:q.value,forward:!!fwd?.checked});await render()},'primary')));c.append(b);
+ const hist=await api('chat');const h=block('최근 대화');if(!hist.length)h.append(empty('대화가 없습니다.'));
+ for(const x of hist)h.append(summaryCard(x.answer.summary,{title:'질문: '+x.question,chips:[chip({prepared_material:'준비된 자료',skill_engine:'기록 계산',none:'자료 없음'}[x.answer.answer_source]||x.answer.answer_source),x.answer.forwarded_work_id?chip('코치에게 전달됨','accent'):null]}));
+ c.append(h);
+}
+
+/* ---------- Phase 1/2 screens kept: live score observation loop, agent proposals, director personalization ---------- */
 function provenanceText(p){if(!p)return '출처 확인 필요';if(p.content_kind==='synthetic')return p.input_kind==='controlled_video'?'통제 렌더 영상 · 실제 경기 아님':'합성 입력 · 실제 경기 아님';if(p.content_kind==='consented')return '운영자 권한 확인 영상 · 독립 경기 인증 미완료';return '출처 확인 필요'}
 function evidenceVideo(parent,id){const v=node('video');v.controls=true;v.preload='metadata';v.src='/api/evidence/'+encodeURIComponent(id);parent.append(node('p','근거 '+id.slice(0,12)+'…','meta'),v)}
-async function replay(followup=null,observationNotes="",reviewRequested=false,ourSide=null){notice('영상 프레임을 읽고 있습니다. 실제 Agent 실행에는 시간이 걸릴 수 있습니다.');const d=await api(followup?'followup-replay':'replay',followup?{issue_id:followup}:{observation_notes:observationNotes,review_requested:reviewRequested,our_side:ourSide});notice('처리 결과: '+(d.status||d.decision||'완료')+(d.warning?' · '+d.warning:''));state.selected=d.issue_id||followup;await render()}
+function roles(list){const x=node('div',null,'chips');for(const r of list)x.append(chip(roleLabel[r]||r,'accent'));return x}
+async function replay(followup=null,observationNotes='',reviewRequested=false,ourSide=null){notice('영상 프레임을 읽고 있습니다. 실제 Agent 실행에는 시간이 걸릴 수 있습니다.');const d=await api(followup?'followup-replay':'replay',followup?{issue_id:followup}:{observation_notes:observationNotes,review_requested:reviewRequested,our_side:ourSide});
+ const outcome=d.service_outcome==='safe_hold_model_validation_failed'?'모델 판단이 검증을 통과하지 못해 안전하게 보류했습니다 (초안·전달 없음)':(d.status||d.decision||'완료');notice('처리 결과: '+outcome+(d.warning?' · '+d.warning:''));state.selected=d.issue_id||followup;await render()}
 async function issues(){
- const list=await api('issues');let top=block('경기 관찰');
+ const list=await api('issues');const top=block('점수판 관찰');
  top.append(node('p','자체 제작 통제 영상에서 점수판을 실제 디코딩합니다. 경기·선수 인식 성능을 시연하지 않습니다.','meta'));
- if(state.identity.role==='director'){const note=input(top,'이번 관찰에만 적용할 일회성 지시 (선택)');const sideLabel=node('label','우리 팀 위치');const side=node('select');for(const [v,l] of [['','미지정'],['home','홈 (점수판 왼쪽)'],['away','원정 (점수판 오른쪽)']]){const o=node('option',l);o.value=v;side.append(o)}sideLabel.append(side);top.append(sideLabel);const review=checkbox(top,' 이 관찰을 복기·추가 근거 수집 과제로 검토 요청 (선택)');top.append(rowActions(btn('통제 영상 재생 및 Agent 판단',()=>replay(null,note.value,review.checked,side.value||null),true)));}
+ if(isDirector()){const note=input(top,'이번 관찰에만 적용할 일회성 지시 (선택)');const side=select(top,'우리 팀 위치',[['','미지정'],['home','홈 (점수판 왼쪽)'],['away','원정 (점수판 오른쪽)']],'');const review=checkbox(top,' 이 관찰을 복기·추가 근거 수집 과제로 검토 요청 (선택)');top.append(rowActions(btn('통제 영상 재생 및 Agent 판단',()=>replay(null,note.value,review.checked,side.value||null),'primary')))}
  $('content').append(top);
  const split=node('div',null,'split');const left=node('section'),right=node('section',null,'detail');left.append(node('h2','관찰된 이슈'));
- if(!list.length)left.append(node('p','아직 기록된 이슈가 없습니다.','empty'));
- for(const i of list){const r=node('div',null,'row');r.append(node('span',status(i.state||i.status),'state'),node('p','이슈 '+(i.issue_id||'').slice(0,12),'meta'),btn('상세 보기',async()=>{state.selected=i.issue_id;await render()}));left.append(r)}
- if(state.selected){const i=await api('issues/'+encodeURIComponent(state.selected));right.append(node('h2','이슈 상세'),node('span',status(i.state||i.status),'state'),node('span',provenanceText(i.provenance),'state'),node('p',i.issue_id,'meta'));
+ if(!list.length)left.append(empty('아직 기록된 이슈가 없습니다.'));
+ for(const i of list){const r=node('div',null,'row');put(r,chip(status(i.state)),i.agent_status==='model_failed_safe_hold'?chip('모델 검증 실패 · 안전 보류','warn'):null,node('p','이슈 '+(i.issue_id||'').slice(0,12),'meta'),btn('상세 보기',async()=>{state.selected=i.issue_id;await render()}));left.append(r)}
+ if(state.selected){const i=await api('issues/'+encodeURIComponent(state.selected));right.append(node('h2','이슈 상세'),chip(status(i.state)),chip(provenanceText(i.provenance)));
+  if(i.agent_status==='model_failed_safe_hold')right.append(node('p','모델 판단이 검증을 통과하지 못했습니다. 허위 근거나 전달 없이 보류 중입니다. Agent 판단 결과가 아니라 서비스의 안전 보류입니다.','meta'));
   const score=i.analytics?.last_display_score;if(Array.isArray(score))right.append(node('h3','관찰된 표시 점수 '+score.join(' : ')),node('p','공식 경기 스코어 또는 기술·전술의 원인을 의미하지 않습니다.','meta'));
-  const trans=i.analytics?.observed_single_point_transitions;if(trans)right.append(node('p','비교 가능한 단일 점수 전이 '+trans.denominator+'건 · 홈 '+trans.home+' / 원정 '+trans.away,'meta'));
-  const decision=i.decisions?.at(-1);if(decision){right.append(sub('최근 Agent 판단 · '+status(decision.decision),decision.reason||''));if(decision.staff_roles?.length)right.append(roles(decision.staff_roles))}
-  right.append(rowActions(btn('업무 완결 기록',async()=>{const t=await api('issues/'+encodeURIComponent(i.issue_id)+'/timeline');timeline(right,t)})));
-  const attempt=i.attempts?.at(-1);if(attempt)right.append(sub('검증되지 않은 실행','모델 결과가 무효이거나 실패하여 초안으로 연결되지 않았습니다. '+(attempt.validation_errors||[]).join(', ')));
-  if(i.analytics?.warnings?.length)right.append(node('p',i.analytics.warnings.join(' · '),'meta'));
+  const decision=i.decisions?.at(-1);if(decision){right.append(node('h3','최근 Agent 판단 · '+status(decision.decision)),node('p',decision.reason||'','meta'));if(decision.staff_roles?.length)right.append(roles(decision.staff_roles))}
+  right.append(rowActions(btn('업무 완결 기록',async()=>{const t=await api('issues/'+encodeURIComponent(i.issue_id)+'/timeline');issueTimeline(right,t)})));
   details(right,'관찰 · 객관적 통계 · Agent 실행 기록',i);
-  const ev=i.evidence||i.evidence_refs||i.observations?.at(-1)?.evidence_refs||[];for(const e of ev.slice(-3)){const id=typeof e==='string'?e:e.evidence_id;if(id)evidenceVideo(right,id)}
-  if(state.identity.role==='director'&&['observed','followup_observed'].includes(i.state))right.append(rowActions(btn('Agent 판단 다시 요청',async()=>{const d=await api('decide',{issue_id:i.issue_id});notice(d.status||d.decision||'판단 기록됨');await render()})));
-  if(state.identity.role==='director'&&['delivered','followup','ongoing','insufficient_evidence'].includes(i.state))right.append(rowActions(btn('후속 통제 영상 관찰',()=>replay(i.issue_id))));
-  if(state.identity.role==='director'&&i.state==='followup_observed'){const t=input(right,'후속 확인 메모');for(const [s,l] of [['ongoing','진행 중'],['resolved','해결'],['insufficient_evidence','근거 부족']])right.append(btn(l,async()=>{await api('followup',{issue_id:i.issue_id,outcome:s,notes:t.value});await render()}))}
- }else right.append(node('p','이슈를 선택하면 근거와 실행 기록을 확인할 수 있습니다.','empty'));
+  const ev=i.evidence||[];for(const e of ev.slice(-3)){const id=typeof e==='string'?e:e.evidence_id;if(id)evidenceVideo(right,id)}
+  if(isDirector()&&['observed','followup_observed'].includes(i.state))right.append(rowActions(btn('Agent 판단 다시 요청',async()=>{const d=await api('decide',{issue_id:i.issue_id});notice(d.service_outcome==='safe_hold_model_validation_failed'?'모델 검증 실패 · 안전 보류':(d.status||d.decision||'판단 기록됨'));await render()})));
+  if(isDirector()&&['delivered','followup','ongoing','insufficient_evidence'].includes(i.state))right.append(rowActions(btn('후속 통제 영상 관찰',()=>replay(i.issue_id))));
+  if(isDirector()&&i.state==='followup_observed'){const t=input(right,'후속 확인 메모');right.append(rowActions(...[['ongoing','진행 중'],['resolved','해결'],['insufficient_evidence','근거 부족']].map(([s,l])=>btn(l,async()=>{await api('followup',{issue_id:i.issue_id,outcome:s,notes:t.value});await render()}))))}
+ }else right.append(empty('이슈를 선택하면 근거와 실행 기록을 확인할 수 있습니다.'));
  split.append(left,right);$('content').append(split);
 }
-function roles(list){const x=node('div',null,'roles');for(const r of list)x.append(node('span',roleLabel[r]||r,'state accent'));return x}
-function timeline(parent,t){parent.querySelector('.timeline')?.remove();const box=node('section',null,'timeline');box.append(node('h3','업무 완결 기록 · '+(t.loop_complete?'관찰부터 후속 결과까지 완결':'진행 중')));const ol=node('ol',null,'steps');
- for(const s of t.steps){const li=node('li',null,'done');let text=stageLabel[s.stage]||s.stage;if(s.decision)text+=' · '+status(s.decision);if(s.version)text+=' · v'+s.version;if(s.staff_roles?.length)text+=' · '+s.staff_roles.map(r=>roleLabel[r]||r).join(', ');if(s.applied_preference_ids?.length)text+=' · 반영 선호 '+s.applied_preference_ids.length+'건';if(s.outcome)text+=' · '+status(s.outcome);if(s.reason)text+=' · 사유: '+s.reason;li.textContent=text;ol.append(li)}
+function issueTimeline(parent,t){parent.querySelector('.timeline')?.remove();const box=node('section',null,'timeline');box.append(node('h3','업무 완결 기록 · '+(t.loop_complete?'관찰부터 후속 결과까지 완결':'진행 중')));const ol=node('ol',null,'steps');
+ for(const s of t.steps){const li=node('li',null,'done');let text=stageLabel[s.stage]||s.stage;if(s.decision)text+=' · '+status(s.decision);if(s.version)text+=' · v'+s.version;if(s.staff_roles?.length)text+=' · '+s.staff_roles.map(r=>roleLabel[r]||r).join(', ');if(s.outcome)text+=' · '+status(s.outcome);if(s.reason)text+=' · 사유: '+s.reason;li.textContent=text;ol.append(li)}
  box.append(ol);parent.append(box)}
 function payloadOf(p){return p.payload||{}}
 function addDraft(parent,p){const d=payloadOf(p);parent.append(node('p',d.draft||p.draft||'초안 없음'));
  if(d.translation)parent.append(node('p','번역 ('+d.translation.language+'): '+d.translation.text));
- if(d.provenance)parent.append(node('span',provenanceText(d.provenance),'state'));
+ if(d.provenance)parent.append(chip(provenanceText(d.provenance)));
  const pkg=d.work_package;if(pkg){parent.append(roles(pkg.roles));parent.append(node('p',pkg.audience==='player'?'승인 후 선수 수신함으로 전달되는 업무':'스태프 업무 · 선수에게 전달하지 않음','meta'));
-  const sec=pkg.sections||{};if(sec.performance_analyst){const box=node('div',null,'surface');box.append(node('h3','전력분석 · 검증된 통계'),node('pre',JSON.stringify(sec.performance_analyst.statistics,null,1),'data'),node('p',sec.performance_analyst.note,'meta'));parent.append(box)}
+  const sec=pkg.sections||{};if(sec.performance_analyst){const box=node('div',null,'surface');box.append(node('h3','전력분석 · 검증된 통계'),node('pre',JSON.stringify(sec.performance_analyst.statistics,null,1),'data'));parent.append(box)}
   if(sec.video_analyst){const box=node('div',null,'surface');box.append(node('h3','영상분석 · 클립 타임라인'));for(const c of sec.video_analyst.clips)box.append(node('p',(c.first_ms/1000).toFixed(1)+'s–'+(c.last_ms/1000).toFixed(1)+'s · 표시 점수 '+c.display_score.join(' : '),'meta'));parent.append(box)}
-  if(sec.team_manager)parent.append(node('p','매니징: '+sec.team_manager.followup,'meta'));
   if(sec.interpreter)parent.append(node('p','통역: '+sec.interpreter.source_language+' → '+sec.interpreter.target_language+' · '+(sec.interpreter.translation?'감독 제공 번역 포함':'감독 번역 필요 (전달 전 승인 대상)'),'meta'))}
  if(d.applied_preferences?.length){const box=node('div',null,'surface');box.append(node('h3','이번 초안에 반영된 감독 선호·이전 수정'));for(const a of d.applied_preferences)box.append(node('p','['+(sourceLabel[a.source]||a.source)+'] '+a.text,'meta'));parent.append(box)}
- else if(pkg)parent.append(node('p','반영했다고 표시한 저장 선호 없음','meta'));
  if(d.reason)parent.append(node('p','검토 근거: '+d.reason,'meta'));for(const id of (d.evidence_refs||[]))evidenceVideo(parent,id)}
 async function proposals(){
- const list=await api('proposals');const section=block('업무 초안');if(!list.length)section.append(node('p','검토 가능한 초안이 없습니다. Agent 판단이 승인 기준에 못 미치면 전달 가능한 초안이 생성되지 않습니다.','empty'));
- for(const p of list){const r=node('div',null,'row');r.append(node('span',status(p.state),'state'),node('p','업무 '+(p.proposal_id||'').slice(0,12)+' · v'+p.version,'meta'));addDraft(r,p);
+ const list=await api('proposals');const section=block('Agent 판단 제안 (점수판 관찰)');if(!list.length)section.append(empty('검토 가능한 초안이 없습니다. Agent 판단이 검증을 통과하지 못하면 초안이 생성되지 않습니다.'));
+ for(const p of list){const r=node('div',null,'row');r.append(chip(status(p.state)),node('p','업무 '+(p.proposal_id||'').slice(0,12)+' · v'+p.version,'meta'));addDraft(r,p);
   const base={proposal_id:p.proposal_id,version:p.version,payload_hash:p.payload_hash};
-  if(p.state==='draft'){const director=state.identity.role==='director';const t=input(r,'초안 수정',payloadOf(p).draft),why=input(r,'수정 또는 거절 사유');
+  if(p.state==='draft'){const t=input(r,'초안 수정',payloadOf(p).draft),why=input(r,'수정 또는 거절 사유');
    const interp=payloadOf(p).work_package?.sections?.interpreter;const tr=interp?input(r,'통역 ('+interp.target_language+') · 선수에게 전달될 번역',interp.translation||''):null;
-   const keep=director?checkbox(r,' 이 사유를 다음 업무에도 적용 (지속 선호로 저장)'):null;
+   const keep=isDirector()?checkbox(r,' 이 사유를 다음 업무에도 적용 (지속 선호로 저장)'):null;
    r.append(rowActions(btn('수정 저장 (새 버전)',async()=>{await api('revise',{...base,draft:t.value,reason:why.value,remember_reason:!!keep?.checked,translation:tr&&tr.value?tr.value:null});await render()})));
-   if(director)r.append(rowActions(btn('승인',async()=>{await api('review',{...base,decision:'approved',reason:why.value});await render()},true),btn('거절',async()=>{await api('review',{...base,decision:'rejected',reason:why.value,remember_reason:!!keep?.checked});await render()}),btn('취소',async()=>{await api('review',{...base,decision:'cancelled',reason:why.value});await render()})))}
+   if(isDirector())r.append(rowActions(btn('승인',async()=>{await api('review',{...base,decision:'approved',reason:why.value});await render()},'primary'),btn('거절',async()=>{await api('review',{...base,decision:'rejected',reason:why.value,remember_reason:!!keep?.checked});await render()}),btn('취소',async()=>{await api('review',{...base,decision:'cancelled',reason:why.value});await render()})))}
   const audience=payloadOf(p).work_package?.audience;
-  if(p.state==='approved'&&state.identity.role==='director'){if(audience==='staff')r.append(node('p','승인된 스태프 업무입니다. 선수 전달 단계가 없습니다.','meta'));else r.append(btn('승인된 버전 선수 수신함에 전달',async()=>{await api('deliver',base);await render()},true))}
+  if(p.state==='approved'&&isDirector()){if(audience==='staff')r.append(node('p','승인된 스태프 업무입니다. 선수 전달 단계가 없습니다.','meta'));else r.append(btn('승인된 버전 선수 수신함에 전달',async()=>{await api('deliver',base);await render()},'primary'))}
   details(r,'버전 및 무결성 기록',p);section.append(r)}
  $('content').append(section)
 }
 async function profile(){
  const p=await api('profile');const section=block('감독 철학 및 명시 선호');section.append(node('p','감독이 직접 입력하거나 저장을 선택한 내용만 사용합니다. 일회성 지시는 해당 관찰에만 적용되고, 개인화는 객관 통계를 바꾸지 않습니다. Agent는 감독 성향을 추론해 저장하지 않습니다.','meta'));
- const prefs=block('지속 선호 및 수정·거절 교훈');if(!p.preferences?.length)prefs.append(node('p','저장된 지속 선호가 없습니다.','empty'));
- for(const x of p.preferences||[]){const r=node('div',null,'row');r.append(node('span',sourceLabel[x.source]||x.source,'state'));const t=input(r,'내용',x.text);r.append(rowActions(btn('수정 저장',async()=>{await api('preferences/update',{preference_id:x.preference_id,text:t.value});await render()}),btn('삭제',async()=>{await api('preferences/delete',{preference_id:x.preference_id});await render()})));prefs.append(r)}
- const add=input(prefs,'새 지속 선호 추가');prefs.append(rowActions(btn('추가',async()=>{await api('preferences',{text:add.value});await render()},true)));
- const hist=block('개인화 변경 이력');if(!p.memory?.length)hist.append(node('p','기록이 없습니다.','empty'));
- for(const m of p.memory||[]){const r=node('div',null,'row');r.append(node('span',m.persistent?'지속':'일회성','state'),node('p',JSON.stringify(m.changes)+(m.reason?' · 사유: '+m.reason:''),'meta'),btn('이력 삭제',async()=>{await api('memory/delete',{memory_id:m.id});await render()}));hist.append(r)}
- details(section,'현재 프로필 원본',p);
- const current=p.profile||p;
- const fields={};for(const [k,label] of [['tactical_philosophy','전술 철학'],['focus','중요한 관찰 지표'],['feedback_style','피드백 방식'],['intervention_preference','개입 선호']])fields[k]=input(section,label,typeof current[k]==='string'?current[k]:'');
- const priority=input(section,'중요 지표 (한 줄에 한 개)',Array.isArray(current.priority_metrics)?current.priority_metrics.join('\n'):'');const why=input(section,'변경 사유');section.append(btn('철학 저장',async()=>{await api('profile',{changes:{...Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,v.value||null])),priority_metrics:priority.value.split('\n').map(s=>s.trim()).filter(Boolean)},reason:why.value});await render()},true));$('content').append(section,prefs,hist)
+ const prefs=block('지속 선호 및 수정·거절 교훈');if(!p.preferences?.length)prefs.append(empty('저장된 지속 선호가 없습니다.'));
+ for(const x of p.preferences||[]){const r=node('div',null,'row');r.append(chip(sourceLabel[x.source]||x.source));const t=input(r,'내용',x.text);r.append(rowActions(btn('수정 저장',async()=>{await api('preferences/update',{preference_id:x.preference_id,text:t.value});await render()}),btn('삭제',async()=>{await api('preferences/delete',{preference_id:x.preference_id});await render()})));prefs.append(r)}
+ const add=input(prefs,'새 지속 선호 추가');prefs.append(rowActions(btn('추가',async()=>{await api('preferences',{text:add.value});await render()},'primary')));
+ const hist=block('개인화 변경 이력');if(!p.memory?.length)hist.append(empty('기록이 없습니다.'));
+ for(const m of p.memory||[]){const r=node('div',null,'row');r.append(chip(m.persistent?'지속':'일회성'),node('p',JSON.stringify(m.changes)+(m.reason?' · 사유: '+m.reason:''),'meta'),btn('이력 삭제',async()=>{await api('memory/delete',{memory_id:m.id});await render()}));hist.append(r)}
+ const fields={};for(const [k,label] of [['tactical_philosophy','전술 철학'],['focus','중요한 관찰 지표'],['feedback_style','피드백 방식'],['intervention_preference','개입 선호']])fields[k]=input(section,label,typeof p[k]==='string'?p[k]:'');
+ const priority=input(section,'중요 지표 (한 줄에 한 개)',Array.isArray(p.priority_metrics)?p.priority_metrics.join('\n'):'');const why=input(section,'변경 사유');section.append(rowActions(btn('철학 저장',async()=>{await api('profile',{changes:{...Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,v.value||null])),priority_metrics:priority.value.split('\n').map(s=>s.trim()).filter(Boolean)},reason:why.value});await render()},'primary')));
+ $('content').append(section,prefs,hist)
 }
-async function inbox(){
- const list=await api('inbox');const section=block('승인된 개인 과제');if(!list.length)section.append(node('p','받은 업무가 없습니다.','empty'));for(const p of list){const r=node('div',null,'row');r.append(node('span','승인 및 전달됨','state'),node('p','업무 '+(p.proposal_id||'').slice(0,12),'meta'));addDraft(r,p);if(p.feedback){r.append(node('p','응답 완료: '+(p.feedback.response?.message||'확인'),'meta'));section.append(r);continue;}const t=input(r,'확인 및 질문');r.append(btn('확인 응답 보내기',async()=>{await api('ack',{proposal_id:p.proposal_id,version:p.version,response:t.value||'확인했습니다.'});await render()},true));section.append(r)}$('content').append(section)
-}
+function legacyInboxCard(p){const r=node('div',null,'row');r.append(chip('승인 및 전달됨'));addDraft(r,p);if(p.feedback){r.append(node('p','응답 완료: '+(p.feedback.response?.message||'확인'),'meta'));return r}
+ const t=input(r,'확인 및 질문');r.append(rowActions(btn('확인 응답 보내기',async()=>{await api('ack',{proposal_id:p.proposal_id,version:p.version,response:t.value||'확인했습니다.'});await render()},'primary')));return r}
+
 $('refresh').onclick=()=>perform(render);$('logout').onclick=()=>perform(async()=>{await api('logout',{});state.identity=null;showLogin()});
+$('menu').onclick=()=>{$('all-menu').hidden=!$('all-menu').hidden};
 function applyTheme(t){document.documentElement.dataset.theme=t;$('theme').textContent=t==='dark'?'라이트 모드':'다크 모드';document.querySelector('meta[name=theme-color]')?.setAttribute('content',t==='dark'?'#141414':'#FFFFFF')}
 $('theme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';applyTheme(t);localStorage.setItem('crewus-theme',t)};
 applyTheme(localStorage.getItem('crewus-theme')==='light'?'light':'dark');

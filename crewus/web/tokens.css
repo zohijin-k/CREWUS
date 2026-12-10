@@ -23,6 +23,13 @@
   --color-on-accent: #141414;        /* text on accent fill; never white on Power Blue */
   --color-danger-text: #F2555A;
   --color-success-text: #3FB950;
+
+  /* Chart series (fixed order, never cycled). Validated with the dataviz palette checker:
+     dark surface #181818/#222222: all checks pass (Power Blue stepped to #00A6EB for the chart lightness band). */
+  --chart-1: #00A6EB;
+  --chart-2: #E76624;
+  --chart-3: #00A888;
+  --chart-grid: #303030;
 }
 
 html[data-theme=light] {
@@ -42,6 +49,12 @@ html[data-theme=light] {
   --color-on-accent: #141414;
   --color-danger-text: #C62828;
   --color-success-text: #1A7335;
+
+  /* Light: series 2 and 3 are below 3:1 on white, so charts always ship end labels and a table view. */
+  --chart-1: #0088C2;
+  --chart-2: #F47230;
+  --chart-3: #00B894;
+  --chart-grid: #EAEAEA;
 }
 
 :root {
