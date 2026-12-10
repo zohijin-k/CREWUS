@@ -1,5 +1,5 @@
 "use strict";
-/* CREWUS Phase 3 app shell. Six role menus over one server, one agent.
+/* CREWUS Phase 4 app shell (Phase 3 shell kept). Six role menus over one server, one agent.
    Common components: summary card (conclusion first, <=3 points, details folded), chips, empty states,
    line chart with table view. Final visual design, logo and typography are NOT decided here. */
 const $=id=>document.getElementById(id);
@@ -7,14 +7,14 @@ const node=(tag,text,cls)=>{const x=document.createElement(tag);if(text!=null)x.
 const svgNode=(tag,attrs)=>{const x=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs||{}))x.setAttribute(k,v);return x};
 const btn=(label,fn,kind='')=>{const b=node('button',label,kind);b.type='button';b.onclick=()=>perform(fn,b);return b};
 const clear=x=>x.replaceChildren();
-const state={identity:null,tab:'home',sub:null,selected:null,player:null,match:null,busy:false,boardMetric:'attack_efficiency'};
+const state={identity:null,tab:'home',sub:null,selected:null,player:null,match:null,busy:false,boardMetric:'attack_efficiency',timer:null};
 const labels={director:'감독',coach:'리시브·수비 코치',coach2:'공격 코치',player:'선수 A',player2:'선수 B',player3:'선수 C',other_director:'다른 팀 감독'};
 const roleWord={director:'감독',coach:'코치',player:'선수'};
 const statusLabel={observed:'관찰됨',draft:'검토 대기',approved:'승인',rejected:'거절',cancelled:'취소',delivered:'전달 완료',acknowledged:'선수 확인',completed:'완료',stale:'재생성 필요',followup:'후속 확인',followup_observed:'후속 관찰됨',resolved:'해결',ongoing:'진행 중',insufficient_evidence:'근거 부족',hold:'판단 보류',silent:'침묵',silence:'침묵',action:'개입',scheduled:'예정',live:'경기 중',final:'종료',ended:'종료',pending:'대기',running:'실행 중',done:'완료',failed:'실패',open:'검토 필요'};
 const status=s=>statusLabel[s]||s||'확인 중';
 const roleLabel={performance_analyst:'전력분석',video_analyst:'영상분석',position_coach_assistant:'포지션 코칭 보조',team_manager:'매니징',interpreter:'통역'};
 const sourceLabel={explicit:'감독 직접 입력',revision_lesson:'초안 수정 교훈',rejection_lesson:'거절 교훈'};
-const stageLabel={observation:'관찰',agent_decision:'Agent 판단',agent_attempt_blocked:'검증 차단',proposal_version:'초안 버전',director_review:'감독 검토',delivered_to_player:'선수 전달',player_response:'선수 응답',followup_outcome:'후속 결과',
+const stageLabel={observation:'관찰',agent_decision:'Agent 판단',agent_attempt_blocked:'검증 차단',server_guard:'서버 안전장치 보류',proposal_version:'초안 버전',director_review:'감독 검토',delivered_to_player:'선수 전달',player_response:'선수 응답',followup_outcome:'후속 결과',
  trigger:'이벤트',job:'루틴',work_version:'업무 버전',review:'검토',delivered:'선수 전달',outcome:'결과 기록'};
 const kindLabel={philosophy:'감독 철학',coaching_method:'지도 방식',player_note:'선수 메모',team_principle:'팀 원칙',opponent_note:'상대 분석'};
 const scopeLabel={team:'팀 전체',position:'포지션',player:'선수',opponent:'상대 팀',match:'이번 경기'};
@@ -77,7 +77,7 @@ function lineChart(series,{title,format=pct}={}){
  xs.forEach((l,i)=>{const t=svgNode('text',{x:x(i),y:H-8,class:'axis','text-anchor':'middle'});t.textContent=l;svg.append(t)});
  const ends=[];
  series.forEach((s,si)=>{let d='';s.points.forEach((p,i)=>{if(p.value==null){d+=' ';return}d+=(d.endsWith(' ')||!d?'M':'L')+x(i)+' '+y(p.value)});
-  svg.append(svgNode('path',{d:d.trim().replace(/ M/g,' M'),class:'series s'+(si+1)}));
+  svg.append(svgNode('path',{d:d.trim().replace(/ M/g,' M'),class:'series s'+(si+1)+(s.ref?' ref':'')}));
   s.points.forEach((p,i)=>{if(p.value!=null)svg.append(svgNode('circle',{cx:x(i),cy:y(p.value),r:4.5,class:'dot s'+(si+1)+(p.small_sample?' hollow':'')}))});
   const last=[...s.points].reverse().find(p=>p.value!=null);if(last)ends.push({y:y(last.value),text:(series.length>1?s.name+' ':'')+format(last.value),si});
  });
@@ -120,30 +120,110 @@ function buildNav(){
 }
 function subNav(items){const n=node('div',null,'subnav');for(const [id,label] of items){const b=btn(label,async()=>{state.sub=id;state.selected=null;await render()});b.classList.toggle('active',state.sub===id);n.append(b)}$('content').append(n)}
 async function render(){
- clear($('content'));notice('');
+ clear($('content'));notice('');clearInterval(state.timer);state.timer=null;
  const pages=isStaff()?{home:staffHome,squad,games,training,schedule,staff:staffPage}:{home:playerHome,me:myStats,games:playerGames,training:playerTraining,schedule,staff:playerStaff};
  $('title').textContent=(MENUS[isStaff()?'staff':'player'].find(m=>m[0]===state.tab)||[0,''])[1];
  await pages[state.tab]();
 }
 
 /* ---------- home ---------- */
+const openWork=id=>async()=>{state.tab='staff';state.sub='work';state.selected=id;buildNav();await render()};
+const openTab=(tab,sub=null)=>async()=>{state.tab=tab;state.sub=sub;state.selected=null;buildNav();await render()};
 async function staffHome(){
- const h=await api('home');const c=$('content');
- c.append(summaryCard(h.summary,{title:'오늘의 결론',chips:[originChip(h.origin),h.next_match?chip('다음 경기 '+h.next_match.opponent+' · '+kst(h.next_match.starts_at)):null]}));
- const acts=rowActions(btn('업무 루틴 실행',async()=>{const r=await api('routines/run',{});notice('실행한 루틴 '+r.ran.length+'건');await render()}),
-  isDirector()&&h.origin==='demo_replay'?btn('가상 시간 +24시간',async()=>{const r=await api('clock/advance',{hours:24});notice('가상 시간 이동 · 실행한 루틴 '+r.ran.length+'건');await render()}):null);
- c.append(acts);
+ const h=await api('home');const c=$('content');const grid=node('div',null,'tower');const main=node('div'),side=node('div');
+ main.append(summaryCard(h.summary,{title:'오늘의 결론',chips:[originChip(h.origin),h.next_match?chip('다음 경기 '+h.next_match.opponent+' · '+kst(h.next_match.starts_at)):null]}));
+ main.append(briefingBlock(h.briefing));
  const top=block('먼저 볼 업무');if(!h.top_work?.length)top.append(empty('검토 대기 업무가 없습니다.'));
- for(const w of h.top_work||[])top.append(summaryCard(w.summary,{title:w.title,chips:[chip(status(w.state))],actions:rowActions(btn('검토하기',async()=>{state.tab='staff';state.sub='work';state.selected=w.work_id;buildNav();await render()},'primary'))}));
- c.append(top);
+ const rest=(h.top_work||[]).filter(w=>w.work_id!==h.briefing?.work_id);if(!rest.length&&h.top_work?.length)top.append(empty('브리핑 외에 먼저 볼 업무가 없습니다.'));
+ for(const w of rest)top.append(summaryCard(w.summary,{title:w.title,chips:[chip(status(w.state))],actions:rowActions(btn('검토하기',openWork(w.work_id),'primary'))}));
+ main.append(top);
+ side.append(homeGraph(h.graph));
+ const acts=rowActions(btn('업무 루틴 실행',async()=>{const r=await api('routines/run',{});await render();notice('실행한 루틴 '+r.ran.length+'건')}),
+  isDirector()&&h.origin==='demo_replay'?btn('가상 시간 +24시간',async()=>{const r=await api('clock/advance',{hours:24});await render();notice('가상 시간 이동 · 실행한 루틴 '+r.ran.length+'건')}):null);
+ side.append(acts);grid.append(main,side);c.append(grid);watch('skills-version');
 }
 async function playerHome(){
  const h=await api('home');const c=$('content');
  c.append(summaryCard(h.summary,{title:'오늘의 결론',chips:[originChip(h.origin)]}));
- const list=block('받은 자료');if(!h.pending.length)list.append(empty('확인할 새 자료가 없습니다.'));
- for(const item of h.pending)list.append(deliveredCard(item));
+ c.append(homeGraph(h.graph));
+ const mine=h.pending.find(i=>i.work_id===h.briefing?.work_id);
+ if(mine){const b=block('경기 브리핑');b.append(deliveredCard(mine));c.append(b)}else c.append(briefingBlock(h.briefing));
+ const others=h.pending.filter(i=>i!==mine);
+ const list=block('받은 자료');if(!others.length)list.append(empty(mine?'브리핑 외에 새 자료가 없습니다.':'확인할 새 자료가 없습니다.'));
+ for(const item of others)list.append(deliveredCard(item));
  c.append(list);
  const old=await api('inbox');if(old.length){const b=block('Agent 판단 과제');for(const p of old)b.append(legacyInboxCard(p));c.append(b)}
+ watch('skills-version');
+}
+/* The briefing is prepared by a routine before anyone asks; home only shows it. */
+function briefingBlock(b){
+ const s=block('경기 브리핑');
+ if(!b||b.status==='no_match'){s.append(empty('예정된 경기가 없습니다.'));return s}
+ if(b.status==='ready'&&isStaff()){const det=node('div');
+  for(const g of b.personalization||[])if(g.compared)det.append(node('p',g.position+' '+g.players.length+'명 · 준비 자료 '+(g.all_different?'서로 다름':'같은 내용 있음')+' — '+g.players.map(x=>(labels[x.player_id]||x.player_id)+' '+(metricKo[x.focus_metric]||'기본 점검')).join(', '),'meta'));
+  s.append(summaryCard(b.summary,{title:b.title,chips:[chip('미리 준비됨 · '+kst(b.prepared_at),'accent'),chip(status(b.state))],details:det.childNodes.length?det:null,detailsTitle:'같은 포지션 자료 차이',actions:rowActions(btn('브리핑 검토',openWork(b.work_id),'primary'))}));return s}
+ if(b.status==='ready'){s.append(summaryCard(b.summary,{title:b.title,chips:[chip(b.acknowledged?'확인함':'확인 필요',b.acknowledged?'':'accent')],actions:rowActions(btn('준비 자료 열기',openTab('games'),'primary'))}));return s}
+ if(b.status==='scheduled')s.append(node('p',b.opponent+'전 브리핑은 '+kst(b.due_at)+'에 자동으로 준비됩니다.'));
+ else if(b.status==='waiting_for_approval')s.append(node('p',b.opponent+'전 준비 자료는 감독 승인 후 도착합니다.'));
+ else s.append(empty(b.opponent+'전 브리핑 일정이 아직 없습니다.'));
+ return s;
+}
+function homeGraph(g){
+ const mine=!isStaff();const b=block(mine?'내 기량':'선수단 기량');
+ if(!g||!g.metric){b.append(empty('측정된 기록이 없습니다. 임의의 값으로 채우지 않습니다.'));return b}
+ if(mine){b.append(factBlock({fact:g.fact,reference:g.reference},{own:'내',name:'내 기록'}));b.append(node('p',g.reason==='focus_metric'?'지금 집중하는 지표입니다.':'처음 측정된 지표입니다.','meta'))}
+ else{b.append(factBlock({fact:g.team},{own:'팀',name:'팀 합산',formula:g.formula}));b.append(node('p',g.reason==='largest_team_decline'?'지난 경기에서 팀 합산이 가장 크게 내려간 지표입니다. 선수 순위가 아닙니다.':'처음 측정된 지표입니다. 선수 순위가 아닙니다.','meta'))}
+ b.append(rowActions(btn(mine?'내 기량 전체 보기':'선수단 그래프 보기',mine?openTab('me'):openTab('squad','board'))));
+ return b;
+}
+/* Open graphs re-read themselves when the version of the records behind them changes. */
+function watch(path){
+ clearInterval(state.timer);let seen=null;
+ state.timer=setInterval(async()=>{if(document.hidden||state.busy)return;try{const v=(await api(path)).data_version;if(seen===null){seen=v;return}if(v!==seen){await render();notice('기록이 갱신되어 그래프를 다시 계산했습니다.')}}catch(e){}},5000);
+}
+
+/* ---------- Phase 4: analysis-engine facts (source, sample, basis, version, unmeasured) ---------- */
+const srcKo={demo_fixture:'시연 기록',manual:'직접 입력',verified_file:'검증 파일',records:'집계 기록'};
+const dirWord={better:'좋아짐',worse:'나빠짐',flat:'변화 없음'};
+const trendWord={rising:'3경기 연속 상승',falling:'3경기 연속 하락',mixed:'오르내림'};
+const pp=d=>(d>0?'+':d<0?'−':'±')+Math.abs(d*100).toFixed(1)+'%p';
+function changeChips(ch,own){
+ const out=[];if(!ch||!ch.latest)return out;
+ if(ch.previous_match)out.push(chip('지난 경기 대비 '+pp(ch.previous_match.delta)+' · '+dirWord[ch.previous_match.direction]+(ch.previous_match.small_sample?' · 표본 적음':''),ch.previous_match.direction==='worse'?'warn':''));
+ if(ch.own_baseline)out.push(chip(own+' 이전 기록 '+pct(ch.own_baseline.value)+' 대비 '+pp(ch.own_baseline.delta),ch.own_baseline.direction==='worse'?'warn':''));
+ else out.push(chip('비교할 이전 기록 없음','muted'));
+ if(trendWord[ch.trend])out.push(chip(trendWord[ch.trend],'muted'));
+ return out;
+}
+function basisKo(f,formula){
+ const how=formula?'계산식 '+formula+' · ':'';
+ if(f.fact==='team_metric')return how+'기록이 있는 선수 전원의 횟수를 합산합니다(비율 평균 아님). 기록 없는 선수는 빠집니다. 팀 종합 점수는 만들지 않습니다.';
+ return how+'유효한 집계 기록만 씁니다. 10회 미만은 표본 적음, 기록이 없으면 측정 안 됨으로 둡니다. 종합 능력과 선수 간 순서는 측정하지 않습니다.';
+}
+function evidenceFold(f,formula){
+ const d=node('details',null,'fold');d.append(node('summary','근거 기록·계산 기준'));const v=f.value;
+ const t=node('table');const hr=node('tr');for(const h of ['경기','값','근거'])hr.append(node('th',h));t.append(hr);
+ for(const pt of v.series){const r=node('tr');const e=pt.evidence;
+  const why=pt.status!=='measured'?'기록 없음':e?('기록 '+e.record_ids.length+'줄 · '+e.sources.map(x=>srcKo[x]||x).join(', ')+(e.videos.length?' · 영상 '+e.videos.map(x=>x.label).join(', '):' · 연결된 영상 없음')):('기록이 있는 선수 '+pt.players+'명');
+  for(const x of [pt.label,pt.status==='measured'?pct(pt.value)+' ('+pt.numerator+'/'+pt.denominator+')'+(pt.small_sample?' 표본 적음':''):'측정 안 됨',why])r.append(node('td',x));t.append(r)}
+ d.append(t,node('p',basisKo(f,formula),'meta'),node('p','변화는 횟수의 단순 차이입니다. 상대 전력, 역할 변화, 통계적 유의성은 반영하지 않습니다.','meta'),
+  node('p','표본 '+f.sample_size+'회 · 출처 '+f.sources.map(x=>srcKo[x]||x).join(', ')+' · 데이터 버전 '+f.data_version+' · 엔진 '+f.engine_version,'meta'));
+ return d;
+}
+/** One metric as a verified fact: figure, change chips, own line (+ pooled same-position line when allowed), evidence folded. */
+function factBlock(m,{own='내',name='내 기록',formula=null}={}){
+ const f=m.fact,v=f.value;const box=node('div',null,'metric');const head=node('div',null,'metric-head');
+ head.append(node('strong',v.ko),node('span',f.status==='unmeasured'?'측정 안 됨':pct(v.total.value)+' ('+v.total.numerator+'/'+v.total.denominator+')','figure'));
+ if(f.status==='small_sample')head.append(chip('표본 적음','warn'));
+ box.append(head);
+ if(f.status==='unmeasured'){box.append(empty('아직 기록이 없습니다. 임의의 값으로 채우지 않습니다.'));return box}
+ const chips=node('div',null,'chips');for(const c of changeChips(v.change.value,own))chips.append(c);box.append(chips);
+ const series=[{name,points:v.series}];const r=m.reference;
+ if(r&&(r.status==='measured'||r.status==='small_sample'))series.push({name:'같은 포지션 합산('+r.value.players+'명)',points:r.value.series,ref:true});
+ box.append(lineChart(series));
+ if(r&&r.status==='insufficient')box.append(node('p','같은 포지션 비교는 기록이 있는 선수가 '+r.value.min_players+'명 이상일 때만 보여 줍니다(현재 '+r.value.players+'명). 개인 값은 비교에 나오지 않습니다.','meta'));
+ box.append(evidenceFold(f,formula));
+ return box;
 }
 function deliveredCard(item){
  const p=item.payload;const body=node('div');
@@ -158,7 +238,7 @@ function deliveredCard(item){
 
 /* ---------- squad & stats ---------- */
 async function squad(){
- if(!state.sub)state.sub='players';subNav([['players','선수'],['board','기량 비교']]);
+ if(!state.sub)state.sub='players';subNav([['players','선수'],['board','선수단 그래프']]);
  if(state.sub==='board')return board();
  const r=await api('roster');const c=$('content');const split=node('div',null,'split');const left=node('section'),right=node('section',null,'detail');
  left.append(node('h2','선수단'));
@@ -171,7 +251,9 @@ async function playerDetail(parent,pid){
  /* note: deliver may answer {regenerated:true} when inputs changed after approval */
  const rep=await api('skills/'+encodeURIComponent(pid));parent.append(node('h2',rep.display_name+' · '+rep.position_ko));
  parent.append(node('p','같은 기록은 누가 보더라도 같은 값입니다. 종합 점수나 순위는 만들지 않습니다.','meta'));
- for(const m of rep.metrics)parent.append(metricBlock(m));
+ const formulas=Object.fromEntries(rep.metrics.map(m=>[m.metric,m.formula]));
+ if(rep.analysis)for(const m of rep.analysis.metrics)parent.append(factBlock(m,{own:'본인',name:rep.display_name,formula:formulas[m.metric]}));else for(const m of rep.metrics)parent.append(metricBlock(m));
+ if(rep.analysis)parent.append(recalcNote(rep.analysis));
  const goals=(await api('goals')).filter(g=>g.player_id===pid);const gb=node('div');gb.append(node('h3','목표'));
  for(const g of goals){const r=node('div',null,'row');r.append(chip(status(g.status)),node('span',g.text));if(isDirector()&&g.status==='proposed')r.append(rowActions(btn('승인',async()=>{await api('goals/decide',{goal_id:g.goal_id,decision:'approved'});await render()},'primary'),btn('거절',async()=>{await api('goals/decide',{goal_id:g.goal_id,decision:'rejected'});await render()})));gb.append(r)}
  if(!goals.length)gb.append(empty('등록된 목표가 없습니다.'));
@@ -188,16 +270,35 @@ function metricBlock(m){
  box.append(head);box.append(node('p','계산식: '+m.formula,'meta'));if(m.status==='measured')box.append(lineChart([{name:m.ko,points:m.series}]));return box;
 }
 async function board(){
- const c=$('content');const metrics=[['attack_efficiency','공격 효율'],['attack_kill_rate','공격 성공률'],['reception_positive_rate','리시브 효율(정확+양호)'],['reception_error_rate','리시브 범실률'],['serve_error_rate','서브 범실률'],['dig_success_rate','디그 성공률']];
- const s=block('기량 비교 (컨트롤타워)');const sel=select(s,'지표',metrics,state.boardMetric);sel.onchange=()=>perform(async()=>{state.boardMetric=sel.value;await render()});
- const b=await api('board/'+state.boardMetric);s.append(node('p','계산식: '+b.formula+' · 순위가 아니라 각자의 추이입니다. 선수 기용·계약·징계에 쓰지 않습니다.','meta'));
- if(!b.players.length)s.append(empty('이 지표를 쓰는 포지션의 선수가 없습니다.'));else s.append(lineChart(b.players.slice(0,3).map(p=>({name:p.display_name,points:p.series})),{title:b.ko}));
- if(b.players.length>3)s.append(node('p','4명 이상은 선수별 화면에서 확인하세요 (색 구분 한계).','meta'));c.append(s);
+ const c=$('content');const b=await api('squad');
+ const s=block('선수단 기량 그래프');const sel=select(s,'지표',b.metrics.map(m=>[m.metric,m.ko]),state.boardMetric);sel.onchange=()=>perform(async()=>{state.boardMetric=sel.value;await render()});
+ const m=b.metrics.find(x=>x.metric===state.boardMetric)||b.metrics[0];
+ s.append(node('p','순위가 아니라 합산 추이와 각자의 추이입니다. 선수 기용·계약·징계에 쓰지 않습니다.','meta'));
+ s.append(factBlock({fact:m.team},{own:'팀',name:'팀 합산',formula:m.formula}));const wide=node('div',null,'tower');wide.append(s);c.append(wide);
+ const pos=Object.entries(m.positions);
+ if(pos.length){const ps=block('포지션 합산');const shown=pos.filter(([,r])=>r.status==='measured'||r.status==='small_sample');
+  if(shown.length)ps.append(lineChart(shown.slice(0,3).map(([k,r])=>({name:k+' 합산('+r.value.players+'명)',points:r.value.series})),{title:m.ko+(shown.length===1?' · '+shown[0][0]+' 합산('+shown[0][1].value.players+'명)':'')}));
+  for(const [k,r] of pos)if(r.status==='insufficient')ps.append(node('p',k+': 기록이 있는 선수가 '+r.value.players+'명이라 합산 선을 만들지 않습니다(최소 '+r.value.min_players+'명).','meta'));wide.append(ps)}
+ const pl=block('선수별 추이');if(!m.players.length)pl.append(empty('이 지표를 쓰는 포지션의 선수가 없습니다.'));
+ const grid=node('div',null,'multiples');
+ for(const row of m.players){const cell=node('div',null,'cell');const head=node('div',null,'metric-head');
+  head.append(node('strong',row.display_name),chip(row.position),node('span',row.status==='unmeasured'?'측정 안 됨':pct(row.total.value)+' ('+row.total.numerator+'/'+row.total.denominator+')','figure'));if(row.status==='small_sample')head.append(chip('표본 적음','warn'));
+  cell.append(head);if(row.status==='unmeasured')cell.append(empty('기록 없음'));else cell.append(lineChart([{name:row.display_name,points:row.series}]));
+  cell.append(rowActions(btn('근거 보기',async()=>{state.sub='players';state.player=row.player_id;await render()})));grid.append(cell)}
+ pl.append(grid,node('p','선수 순서는 등록 순서이며 값에 따라 정렬하지 않습니다. 데이터 버전 '+b.data_version,'meta'));c.append(pl);watch('skills-version');
 }
 async function myStats(){
  const rep=await api('skills');const c=$('content');const s=block(rep.display_name+' · '+rep.position_ko);
- s.append(node('p','내 기록만 보입니다. 기록은 성장 피드백용이며 기용·계약·징계 평가에 쓰지 않습니다.','meta'));for(const m of rep.metrics)s.append(metricBlock(m));
+ s.append(node('p','내 기록만 보입니다. 기록은 성장 피드백용이며 기용·계약·징계 평가에 쓰지 않습니다.','meta'));
+ const formulas=Object.fromEntries(rep.metrics.map(m=>[m.metric,m.formula]));
+ if(rep.analysis){for(const m of rep.analysis.metrics)s.append(factBlock(m,{own:'내',name:'내 기록',formula:formulas[m.metric]}));s.append(recalcNote(rep.analysis))}else for(const m of rep.metrics)s.append(metricBlock(m));
  const goals=await api('goals');const g=block('승인된 목표');if(!goals.length)g.append(empty('승인된 목표가 없습니다.'));for(const x of goals)g.append(node('p',x.text));c.append(s,g);
+ watch('skills-version');
+}
+function recalcNote(a){
+ const d=node('details',null,'fold');d.append(node('summary','재계산 기록 · 데이터 버전 '+a.data_version));const why={on_demand:'화면 조회',stats_updated:'경기 기록 갱신',match_ended:'경기 종료',routine:'루틴'};
+ for(const h of a.recalculations||[])d.append(node('p',kst(h.computed_at)+' · '+(why[h.reason]||h.reason)+' · 버전 '+h.data_version,'meta'));
+ d.append(node('p','기록이 바뀌면 버전이 바뀌고 그래프를 다시 계산합니다. 같은 버전은 다시 계산하지 않습니다.','meta'));return d;
 }
 
 /* ---------- games ---------- */
@@ -220,6 +321,7 @@ function matchTimeline(t){
  const box=node('section',null,'timeline');const done=Object.values(t.chain).filter(Boolean).length;
  box.append(node('h3','업무 연결 · '+(t.connected?'경기 준비부터 후속 결과까지 연결됨':'진행 '+done+'/'+Object.keys(t.chain).length)));
  const ol=node('ol',null,'steps');for(const s of t.steps){const li=node('li',null,'done');let text=kst(s.at)+' · '+(stageLabel[s.stage]||s.stage);if(s.ko)text+=' · '+s.ko;if(s.label)text+=' · '+s.label+' ('+status(s.state)+')';if(s.routine&&!s.label)text+=' · '+s.routine;if(s.player_id)text+=' · '+(labels[s.player_id]||s.player_id);if(s.version)text+=' v'+s.version;if(s.decision)text+=' · '+status(s.decision);if(s.outcome)text+=' · '+s.outcome;li.textContent=text;ol.append(li)}
+ if(t.domains){const ch=node('div',null,'chips');for(const x of t.domains)ch.append(chip(x.ko+' '+x.work_items+'건',x.work_items?'accent':'muted'));box.append(ch)}
  const d=node('details',null,'fold');d.append(node('summary','전체 기록 '+t.steps.length+'건'),ol);box.append(d);return box;
 }
 async function playerGames(){
@@ -276,6 +378,7 @@ function workCard(w){
  if(p.generator)body.append(node('p','작성: CREWUS 규칙 기반 초안 ('+p.generator+') · 수치는 기록에서 계산','meta'));
  const det=node('div');if(p.details?.metrics){for(const m of p.details.metrics.filter(m=>m.metric===p.focus?.metric))det.append(metricBlock(m))}
  if(p.details?.knowledge_used?.length){det.append(node('h4','사용한 팀 지식'));for(const k of p.details.knowledge_used)det.append(node('p','['+(kindLabel[k.kind]||k.kind)+' · '+(labels[k.author_id]||k.author_id)+' · v'+k.version+'] '+k.text,'meta'))}
+ if(p.details?.synthesis?.length){const layer={record:'경기 기록',goal:'승인된 목표',training_outcome:'훈련 결과',director:'감독 지식',coach:'코치 지식'};const ch=node('div',null,'chips');for(const k of [...new Set(p.details.synthesis.map(x=>x.layer))])ch.append(chip(layer[k]||k,'accent'));det.prepend(node('h4','이 자료에 쓰인 출처'),ch)}
  if(p.details?.excluded_open_conflicts)det.append(node('p','검토 대기 중인 충돌 지식 '+p.details.excluded_open_conflicts+'건은 제외했습니다.','meta'));
  details(det,'원본 데이터',{...p,details:undefined});
  const acts=node('div');
@@ -309,11 +412,11 @@ async function knowledge(){
  c.append(list,f);
 }
 async function chat(){
- const c=$('content');const b=block('스태프에게 묻기');b.append(node('p','이미 준비·승인된 자료와 기록에서 먼저 답합니다. 대화는 나만 보며 팀 지식으로 자동 저장되지 않습니다.','meta'));
+ const c=$('content');const b=block('스태프에게 묻기');b.append(node('p','이미 준비·승인된 자료와 저장된 분석에서 먼저 답합니다. 같은 질문은 새로 분석하지 않습니다. 대화는 나만 봅니다.','meta'));
  const q=input(b,'질문','',false);const fwd=state.identity.role==='player'?checkbox(b,' 답이 없으면 코치에게 질문 전달'):null;
- b.append(rowActions(btn('묻기',async()=>{await api('chat',{question:q.value,forward:!!fwd?.checked});await render()},'primary')));c.append(b);
+ b.append(rowActions(btn('묻기',async()=>{const r=await api('chat',{question:q.value,forward:!!fwd?.checked});await render();if(r.repeated)notice('같은 질문입니다. 기록이 바뀌지 않아 앞선 답을 그대로 보여 드립니다.')},'primary')));c.append(b);
  const hist=await api('chat');const h=block('최근 대화');if(!hist.length)h.append(empty('대화가 없습니다.'));
- for(const x of hist)h.append(summaryCard(x.answer.summary,{title:'질문: '+x.question,chips:[chip({prepared_material:'준비된 자료',skill_engine:'기록 계산',none:'자료 없음'}[x.answer.answer_source]||x.answer.answer_source),x.answer.forwarded_work_id?chip('코치에게 전달됨','accent'):null]}));
+ for(const x of hist)h.append(summaryCard(x.answer.summary,{title:'질문: '+x.question,chips:[chip({prepared_material:'준비된 자료',skill_engine:'저장된 분석',analysis_engine:'저장된 분석',none:'자료 없음'}[x.answer.answer_source]||x.answer.answer_source),x.answer.analysis?chip('데이터 버전 '+x.answer.analysis.data_version,'muted'):null,x.answer.forwarded_work_id?chip('코치에게 전달됨','accent'):null]}));
  c.append(h);
 }
 
@@ -322,7 +425,7 @@ function provenanceText(p){if(!p)return '출처 확인 필요';if(p.content_kind
 function evidenceVideo(parent,id){const v=node('video');v.controls=true;v.preload='metadata';v.src='/api/evidence/'+encodeURIComponent(id);parent.append(node('p','근거 '+id.slice(0,12)+'…','meta'),v)}
 function roles(list){const x=node('div',null,'chips');for(const r of list)x.append(chip(roleLabel[r]||r,'accent'));return x}
 async function replay(followup=null,observationNotes='',reviewRequested=false,ourSide=null){notice('영상 프레임을 읽고 있습니다. 실제 Agent 실행에는 시간이 걸릴 수 있습니다.');const d=await api(followup?'followup-replay':'replay',followup?{issue_id:followup}:{observation_notes:observationNotes,review_requested:reviewRequested,our_side:ourSide});
- const outcome=d.service_outcome==='safe_hold_model_validation_failed'?'모델 판단이 검증을 통과하지 못해 안전하게 보류했습니다 (초안·전달 없음)':(d.status||d.decision||'완료');notice('처리 결과: '+outcome+(d.warning?' · '+d.warning:''));state.selected=d.issue_id||followup;await render()}
+ const outcome=d.service_outcome==='safe_hold_model_validation_failed'?'모델 판단이 검증을 통과하지 못해 안전하게 보류했습니다 (초안·전달 없음)':String(d.service_outcome||'').startsWith('server_guard_')?'서버 안전장치가 보류했습니다 (모델 호출 없음 · Agent 판단 아님)':(d.status||d.decision||'완료');notice('처리 결과: '+outcome+(d.warning?' · '+d.warning:''));state.selected=d.issue_id||followup;await render()}
 async function issues(){
  const list=await api('issues');const top=block('점수판 관찰');
  top.append(node('p','자체 제작 통제 영상에서 점수판을 실제 디코딩합니다. 경기·선수 인식 성능을 시연하지 않습니다.','meta'));
@@ -330,11 +433,12 @@ async function issues(){
  $('content').append(top);
  const split=node('div',null,'split');const left=node('section'),right=node('section',null,'detail');left.append(node('h2','관찰된 이슈'));
  if(!list.length)left.append(empty('아직 기록된 이슈가 없습니다.'));
- for(const i of list){const r=node('div',null,'row');put(r,chip(status(i.state)),i.agent_status==='model_failed_safe_hold'?chip('모델 검증 실패 · 안전 보류','warn'):null,node('p','이슈 '+(i.issue_id||'').slice(0,12),'meta'),btn('상세 보기',async()=>{state.selected=i.issue_id;await render()}));left.append(r)}
+ for(const i of list){const r=node('div',null,'row');put(r,chip(status(i.state)),i.agent_status==='model_failed_safe_hold'?chip('모델 검증 실패 · 안전 보류','warn'):null,i.agent_status==='server_guard_hold'?chip('서버 안전장치 보류','warn'):null,node('p','이슈 '+(i.issue_id||'').slice(0,12),'meta'),btn('상세 보기',async()=>{state.selected=i.issue_id;await render()}));left.append(r)}
  if(state.selected){const i=await api('issues/'+encodeURIComponent(state.selected));right.append(node('h2','이슈 상세'),chip(status(i.state)),chip(provenanceText(i.provenance)));
   if(i.agent_status==='model_failed_safe_hold')right.append(node('p','모델 판단이 검증을 통과하지 못했습니다. 허위 근거나 전달 없이 보류 중입니다. Agent 판단 결과가 아니라 서비스의 안전 보류입니다.','meta'));
+  if(i.agent_status==='server_guard_hold')right.append(node('p','근거가 검증되지 않았거나 이미 처리된 이슈라서 서버 안전장치가 보류했습니다. 모델을 호출하지 않았으며 Agent 판단이 아닙니다.','meta'));
   const score=i.analytics?.last_display_score;if(Array.isArray(score))right.append(node('h3','관찰된 표시 점수 '+score.join(' : ')),node('p','공식 경기 스코어 또는 기술·전술의 원인을 의미하지 않습니다.','meta'));
-  const decision=i.decisions?.at(-1);if(decision){right.append(node('h3','최근 Agent 판단 · '+status(decision.decision)),node('p',decision.reason||'','meta'));if(decision.staff_roles?.length)right.append(roles(decision.staff_roles))}
+  const decision=i.decisions?.at(-1);if(decision){right.append(node('h3','최근 Agent 판단 · '+status(decision.decision)),node('p',decision.reason||'','meta'));if(decision.staff_roles?.length)right.append(roles(decision.staff_roles));judgmentBlock(right,decision.judgment)}
   right.append(rowActions(btn('업무 완결 기록',async()=>{const t=await api('issues/'+encodeURIComponent(i.issue_id)+'/timeline');issueTimeline(right,t)})));
   details(right,'관찰 · 객관적 통계 · Agent 실행 기록',i);
   const ev=i.evidence||[];for(const e of ev.slice(-3)){const id=typeof e==='string'?e:e.evidence_id;if(id)evidenceVideo(right,id)}
@@ -356,7 +460,14 @@ function addDraft(parent,p){const d=payloadOf(p);parent.append(node('p',d.draft|
   if(sec.video_analyst){const box=node('div',null,'surface');box.append(node('h3','영상분석 · 클립 타임라인'));for(const c of sec.video_analyst.clips)box.append(node('p',(c.first_ms/1000).toFixed(1)+'s–'+(c.last_ms/1000).toFixed(1)+'s · 표시 점수 '+c.display_score.join(' : '),'meta'));parent.append(box)}
   if(sec.interpreter)parent.append(node('p','통역: '+sec.interpreter.source_language+' → '+sec.interpreter.target_language+' · '+(sec.interpreter.translation?'감독 제공 번역 포함':'감독 번역 필요 (전달 전 승인 대상)'),'meta'))}
  if(d.applied_preferences?.length){const box=node('div',null,'surface');box.append(node('h3','이번 초안에 반영된 감독 선호·이전 수정'));for(const a of d.applied_preferences)box.append(node('p','['+(sourceLabel[a.source]||a.source)+'] '+a.text,'meta'));parent.append(box)}
- if(d.reason)parent.append(node('p','검토 근거: '+d.reason,'meta'));for(const id of (d.evidence_refs||[]))evidenceVideo(parent,id)}
+ if(d.reason)parent.append(node('p','검토 근거: '+d.reason,'meta'));judgmentBlock(parent,d.judgment);if(d.evidence_refs?.length){const f=node('details',null,'fold');f.append(node('summary','근거 영상 '+d.evidence_refs.length+'개'));for(const id of d.evidence_refs)evidenceVideo(f,id);parent.append(f)}}
+/* phase4-staff-v4: the server states the facts; the Agent only judges. Shown apart so the two are never confused. */
+function judgmentBlock(parent,j){
+ if(!j)return;const box=node('div',null,'surface');box.append(node('h3','서버가 검증한 사실'),node('p','점수·연속 득점·근거 상태는 독립 분석 엔진이 계산했습니다. Agent는 숫자를 만들지 않고 필요성·중요도·직무만 판단합니다.','meta'));
+ const ul=node('ul',null,'facts');for(const f of j.facts||[]){const li=node('li',f.ko+' ');if(f.cited)li.append(chip('Agent가 인용','accent'));if(f.status==='small_sample')li.append(chip('표본 적음','muted'));ul.append(li)}box.append(ul);
+ const imp={high:'높음',medium:'보통',low:'낮음'},rel={calls_for_action:'감독 철학상 개입 필요',calls_for_no_action:'감독 철학상 개입 불필요',not_addressed:'감독 선호에 해당 없음'};
+ box.append(node('p','Agent 판단 · 중요도 '+(imp[j.importance]||j.importance)+' · '+(rel[j.coach_relation]||j.coach_relation),'meta'));
+ if(j.coach_focus)box.append(node('p','서버가 붙인 감독 중점: '+j.coach_focus,'meta'));if(j.limitation)box.append(node('p',j.limitation,'meta'));parent.append(box)}
 async function proposals(){
  const list=await api('proposals');const section=block('Agent 판단 제안 (점수판 관찰)');if(!list.length)section.append(empty('검토 가능한 초안이 없습니다. Agent 판단이 검증을 통과하지 못하면 초안이 생성되지 않습니다.'));
  for(const p of list){const r=node('div',null,'row');r.append(chip(status(p.state)),node('p','업무 '+(p.proposal_id||'').slice(0,12)+' · v'+p.version,'meta'));addDraft(r,p);

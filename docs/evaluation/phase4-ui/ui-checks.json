@@ -1,0 +1,742 @@
+{
+ "what": "Phase 4 screens rendered by the real server in headless Chrome (loopback). Synthetic demo data only.",
+ "not_verified": [
+  "real phones and tablets",
+  "screen readers and other assistive technology",
+  "final high-fidelity design (delivered separately)"
+ ],
+ "model_calls": 0,
+ "api_cost_usd": 0,
+ "agent_judgment_screen": {
+  "source": "scripted model reply (contract wiring only, not model quality)",
+  "model_status": "wiring_only",
+  "applied": true,
+  "shows_server_verified_facts": true
+ },
+ "server_guard_screen": {
+  "service_outcome": "server_guard_evidence_not_usable",
+  "model_usage": {},
+  "labelled_as_guard_not_agent": true
+ },
+ "live_refresh": {
+  "figure_before": "50.7% (38/75)",
+  "figure_after": "51.9% (40/77)",
+  "updated_without_reload": true,
+  "notice": "기록이 갱신되어 그래프를 다시 계산했습니다."
+ },
+ "script_errors": [],
+ "expected_network_log": [
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized) :60591/api/me",
+  "Failed to load resource: the server responded with a status of 404 (Not Found) :60591/favicon.ico"
+ ],
+ "views": [
+  {
+   "view": "01-player-mobile-home",
+   "passed": true,
+   "checks": {
+    "no_horizontal_overflow": true,
+    "six_role_menus": true,
+    "at_most_three_points_per_card": true,
+    "touch_targets_at_least_44px": true,
+    "graphs_present": true,
+    "expected_sections": true,
+    "theme": true,
+    "power_blue_token": true
+   },
+   "observed": {
+    "theme": "dark",
+    "overflow_px": 0,
+    "top_menu": [],
+    "bottom_menu": [
+     "홈",
+     "경기",
+     "일정",
+     "스태프",
+     "전체"
+    ],
+    "all_menu": [
+     "홈",
+     "내 기량",
+     "경기",
+     "훈련",
+     "일정",
+     "스태프"
+    ],
+    "min_button_height": 52,
+    "max_points_in_a_card": 3,
+    "cards": 2,
+    "charts": 3,
+    "conclusion": "선수 A 님, 확인할 자료 1건",
+    "headings": [
+     "내 기량",
+     "경기 브리핑",
+     "받은 자료"
+    ],
+    "text_length": 696,
+    "bg": "rgb(24, 24, 24)",
+    "accent": "#00B4FF"
+   }
+  },
+  {
+   "view": "02-player-mobile-my-skills",
+   "passed": true,
+   "checks": {
+    "no_horizontal_overflow": true,
+    "six_role_menus": true,
+    "at_most_three_points_per_card": true,
+    "touch_targets_at_least_44px": true,
+    "graphs_present": true,
+    "expected_sections": true,
+    "theme": true,
+    "power_blue_token": true
+   },
+   "observed": {
+    "theme": "dark",
+    "overflow_px": 0,
+    "top_menu": [],
+    "bottom_menu": [
+     "홈",
+     "경기",
+     "일정",
+     "스태프",
+     "전체"
+    ],
+    "all_menu": [
+     "홈",
+     "내 기량",
+     "경기",
+     "훈련",
+     "일정",
+     "스태프"
+    ],
+    "min_button_height": 56,
+    "max_points_in_a_card": 0,
+    "cards": 0,
+    "charts": 5,
+    "conclusion": null,
+    "headings": [
+     "선수 A · 아웃사이드 히터",
+     "승인된 목표"
+    ],
+    "text_length": 1297,
+    "bg": "rgb(24, 24, 24)",
+    "accent": "#00B4FF"
+   }
+  },
+  {
+   "view": "03-player-mobile-evidence-open",
+   "passed": true,
+   "checks": {
+    "no_horizontal_overflow": true,
+    "six_role_menus": true,
+    "at_most_three_points_per_card": true,
+    "touch_targets_at_least_44px": true,
+    "graphs_present": true,
+    "expected_sections": true,
+    "theme": true,
+    "power_blue_token": true
+   },
+   "observed": {
+    "theme": "dark",
+    "overflow_px": 0,
+    "top_menu": [],
+    "bottom_menu": [
+     "홈",
+     "경기",
+     "일정",
+     "스태프",
+     "전체"
+    ],
+    "all_menu": [
+     "홈",
+     "내 기량",
+     "경기",
+     "훈련",
+     "일정",
+     "스태프"
+    ],
+    "min_button_height": 56,
+    "max_points_in_a_card": 0,
+    "cards": 0,
+    "charts": 5,
+    "conclusion": null,
+    "headings": [
+     "선수 A · 아웃사이드 히터",
+     "승인된 목표"
+    ],
+    "text_length": 1361,
+    "bg": "rgb(24, 24, 24)",
+    "accent": "#00B4FF"
+   }
+  },
+  {
+   "view": "04-player-mobile-games",
+   "passed": true,
+   "checks": {
+    "no_horizontal_overflow": true,
+    "six_role_menus": true,
+    "at_most_three_points_per_card": true,
+    "touch_targets_at_least_44px": true,
+    "graphs_present": true,
+    "expected_sections": true,
+    "theme": true,
+    "power_blue_token": true
+   },
+   "observed": {
+    "theme": "dark",
+    "overflow_px": 0,
+    "top_menu": [],
+    "bottom_menu": [
+     "홈",
+     "경기",
+     "일정",
+     "스태프",
+     "전체"
+    ],
+    "all_menu": [
+     "홈",
+     "내 기량",
+     "경기",
+     "훈련",
+     "일정",
+     "스태프"
+    ],
+    "min_button_height": 52,
+    "max_points_in_a_card": 3,
+    "cards": 1,
+    "charts": 2,
+    "conclusion": "상대 D전 준비 — 리시브 효율(정확+양호) 중심",
+    "headings": [
+     "내 경기 준비 자료",
+     "경기"
+    ],
+    "text_length": 396,
+    "bg": "rgb(24, 24, 24)",
+    "accent": "#00B4FF"
+   }
+  },
+  {
+   "view": "05-player-mobile-home-light",
+   "passed": true,
+   "checks": {
+    "no_horizontal_overflow": true,
+    "six_role_menus": true,
+    "at_most_three_points_per_card": true,
+    "touch_targets_at_least_44px": true,
+    "graphs_present": true,
+    "expected_sections": true,
+    "theme": true,
+    "power_blue_token": true
+   },
+   "observed": {
+    "theme": "light",
+    "overflow_px": 0,
+    "top_menu": [],
+    "bottom_menu": [
+     "홈",
+     "경기",
+     "일정",
+     "스태프",
+     "전체"
+    ],
+    "all_menu": [
+     "홈",
+     "내 기량",
+     "경기",
+     "훈련",
+     "일정",
+     "스태프"
+    ],
+    "min_button_height": 52,
+    "max_points_in_a_card": 3,
+    "cards": 2,
+    "charts": 3,
+    "conclusion": "선수 A 님, 확인할 자료 1건",
+    "headings": [
+     "내 기량",
+     "경기 브리핑",
+     "받은 자료"
+    ],
+    "text_length": 696,
+    "bg": "rgb(255, 255, 255)",
+    "accent": "#00B4FF"
+   }
+  },
+  {
+   "view": "06-staff-mobile-home",
+   "passed": true,
+   "checks": {
+    "no_horizontal_overflow": true,
+    "six_role_menus": true,
+    "at_most_three_points_per_card": true,
+    "touch_targets_at_least_44px": true,
+    "graphs_present": true,
+    "expected_sections": true,
+    "theme": true,
+    "power_blue_token": true
+   },
+   "observed": {
+    "theme": "dark",
+    "overflow_px": 0,
+    "top_menu": [],
+    "bottom_menu": [
+     "홈",
+     "경기",
+     "일정",
+     "스태프",
+     "전체"
+    ],
+    "all_menu": [
+     "홈",
+     "선수단",
+     "경기",
+     "훈련",
+     "일정",
+     "스태프"
+    ],
+    "min_button_height": 52,
+    "max_points_in_a_card": 3,
+    "cards": 4,
+    "charts": 1,
+    "conclusion": "오늘 확인할 업무 5건 · 관찰 이슈 2건",
+    "headings": [
+     "경기 브리핑",
+     "먼저 볼 업무",
+     "선수단 기량"
+    ],
+    "text_length": 886,
+    "bg": "rgb(24, 24, 24)",
+    "accent": "#00B4FF"
+   }
+  },
+  {
+   "view": "07-staff-mobile-work",
+   "passed": true,
+   "checks": {
+    "no_horizontal_overflow": true,
+    "six_role_menus": true,
+    "at_most_three_points_per_card": true,
+    "touch_targets_at_least_44px": true,
+    "graphs_present": true,
+    "expected_sections": true,
+    "theme": true,
+    "power_blue_token": true
+   },
+   "observed": {
+    "theme": "dark",
+    "overflow_px": 0,
+    "top_menu": [],
+    "bottom_menu": [
+     "홈",
+     "경기",
+     "일정",
+     "스태프",
+     "전체"
+    ],
+    "all_menu": [
+     "홈",
+     "선수단",
+     "경기",
+     "훈련",
+     "일정",
+     "스태프"
+    ],
+    "min_button_height": 44,
+    "max_points_in_a_card": 3,
+    "cards": 6,
+    "charts": 2,
+    "conclusion": "상대 D전 브리핑 — 승인 대기 3건",
+    "headings": [
+     "검토 대기 5건",
+     "승인됨 · 전달 대기 0건",
+     "전달·완료 1건",
+     "거절·취소 0건"
+    ],
+    "text_length": 1747,
+    "bg": "rgb(24, 24, 24)",
+    "accent": "#00B4FF"
+   }
+  },
+  {
+   "view": "08-tablet-tower-home",
+   "passed": true,
+   "checks": {
+    "no_horizontal_overflow": true,
+    "six_role_menus": true,
+    "at_most_three_points_per_card": true,
+    "touch_targets_at_least_44px": true,
+    "graphs_present": true,
+    "expected_sections": true,
+    "theme": true,
+    "power_blue_token": true
+   },
+   "observed": {
+    "theme": "dark",
+    "overflow_px": 0,
+    "top_menu": [
+     "홈",
+     "선수단",
+     "경기",
+     "훈련",
+     "일정",
+     "스태프"
+    ],
+    "bottom_menu": [],
+    "all_menu": [
+     "홈",
+     "선수단",
+     "경기",
+     "훈련",
+     "일정",
+     "스태프"
+    ],
+    "min_button_height": 48,
+    "max_points_in_a_card": 3,
+    "cards": 4,
+    "charts": 1,
+    "conclusion": "오늘 확인할 업무 5건 · 관찰 이슈 2건",
+    "headings": [
+     "경기 브리핑",
+     "먼저 볼 업무",
+     "선수단 기량"
+    ],
+    "text_length": 900,
+    "bg": "rgb(24, 24, 24)",
+    "accent": "#00B4FF"
+   }
+  },
+  {
+   "view": "09-tablet-tower-squad-graph",
+   "passed": true,
+   "checks": {
+    "no_horizontal_overflow": true,
+    "six_role_menus": true,
+    "at_most_three_points_per_card": true,
+    "touch_targets_at_least_44px": true,
+    "graphs_present": true,
+    "expected_sections": true,
+    "theme": true,
+    "power_blue_token": true
+   },
+   "observed": {
+    "theme": "dark",
+    "overflow_px": 0,
+    "top_menu": [
+     "홈",
+     "선수단",
+     "경기",
+     "훈련",
+     "일정",
+     "스태프"
+    ],
+    "bottom_menu": [],
+    "all_menu": [
+     "홈",
+     "선수단",
+     "경기",
+     "훈련",
+     "일정",
+     "스태프"
+    ],
+    "min_button_height": 44,
+    "max_points_in_a_card": 0,
+    "cards": 0,
+    "charts": 4,
+    "conclusion": null,
+    "headings": [
+     "선수단 기량 그래프",
+     "포지션 합산",
+     "선수별 추이"
+    ],
+    "text_length": 703,
+    "bg": "rgb(24, 24, 24)",
+    "accent": "#00B4FF"
+   }
+  },
+  {
+   "view": "10-desktop-tower-home",
+   "passed": true,
+   "checks": {
+    "no_horizontal_overflow": true,
+    "six_role_menus": true,
+    "at_most_three_points_per_card": true,
+    "touch_targets_at_least_44px": true,
+    "graphs_present": true,
+    "expected_sections": true,
+    "theme": true,
+    "power_blue_token": true
+   },
+   "observed": {
+    "theme": "dark",
+    "overflow_px": 0,
+    "top_menu": [
+     "홈",
+     "선수단",
+     "경기",
+     "훈련",
+     "일정",
+     "스태프"
+    ],
+    "bottom_menu": [],
+    "all_menu": [
+     "홈",
+     "선수단",
+     "경기",
+     "훈련",
+     "일정",
+     "스태프"
+    ],
+    "min_button_height": 48,
+    "max_points_in_a_card": 3,
+    "cards": 4,
+    "charts": 1,
+    "conclusion": "오늘 확인할 업무 5건 · 관찰 이슈 2건",
+    "headings": [
+     "경기 브리핑",
+     "먼저 볼 업무",
+     "선수단 기량"
+    ],
+    "text_length": 900,
+    "bg": "rgb(24, 24, 24)",
+    "accent": "#00B4FF"
+   }
+  },
+  {
+   "view": "11-desktop-tower-squad-graph",
+   "passed": true,
+   "checks": {
+    "no_horizontal_overflow": true,
+    "six_role_menus": true,
+    "at_most_three_points_per_card": true,
+    "touch_targets_at_least_44px": true,
+    "graphs_present": true,
+    "expected_sections": true,
+    "theme": true,
+    "power_blue_token": true
+   },
+   "observed": {
+    "theme": "dark",
+    "overflow_px": 0,
+    "top_menu": [
+     "홈",
+     "선수단",
+     "경기",
+     "훈련",
+     "일정",
+     "스태프"
+    ],
+    "bottom_menu": [],
+    "all_menu": [
+     "홈",
+     "선수단",
+     "경기",
+     "훈련",
+     "일정",
+     "스태프"
+    ],
+    "min_button_height": 44,
+    "max_points_in_a_card": 0,
+    "cards": 0,
+    "charts": 4,
+    "conclusion": null,
+    "headings": [
+     "선수단 기량 그래프",
+     "포지션 합산",
+     "선수별 추이"
+    ],
+    "text_length": 703,
+    "bg": "rgb(24, 24, 24)",
+    "accent": "#00B4FF"
+   }
+  },
+  {
+   "view": "12-desktop-tower-player-detail",
+   "passed": true,
+   "checks": {
+    "no_horizontal_overflow": true,
+    "six_role_menus": true,
+    "at_most_three_points_per_card": true,
+    "touch_targets_at_least_44px": true,
+    "graphs_present": true,
+    "expected_sections": true,
+    "theme": true,
+    "power_blue_token": true
+   },
+   "observed": {
+    "theme": "dark",
+    "overflow_px": 0,
+    "top_menu": [
+     "홈",
+     "선수단",
+     "경기",
+     "훈련",
+     "일정",
+     "스태프"
+    ],
+    "bottom_menu": [],
+    "all_menu": [
+     "홈",
+     "선수단",
+     "경기",
+     "훈련",
+     "일정",
+     "스태프"
+    ],
+    "min_button_height": 44,
+    "max_points_in_a_card": 0,
+    "cards": 0,
+    "charts": 5,
+    "conclusion": null,
+    "headings": [
+     "선수단",
+     "선수 A · 아웃사이드 히터"
+    ],
+    "text_length": 1448,
+    "bg": "rgb(24, 24, 24)",
+    "accent": "#00B4FF"
+   }
+  },
+  {
+   "view": "13-desktop-agent-judgment-verified-facts",
+   "passed": true,
+   "checks": {
+    "no_horizontal_overflow": true,
+    "six_role_menus": true,
+    "at_most_three_points_per_card": true,
+    "touch_targets_at_least_44px": true,
+    "graphs_present": true,
+    "expected_sections": true,
+    "theme": true,
+    "power_blue_token": true
+   },
+   "observed": {
+    "theme": "dark",
+    "overflow_px": 0,
+    "top_menu": [
+     "홈",
+     "선수단",
+     "경기",
+     "훈련",
+     "일정",
+     "스태프"
+    ],
+    "bottom_menu": [],
+    "all_menu": [
+     "홈",
+     "선수단",
+     "경기",
+     "훈련",
+     "일정",
+     "스태프"
+    ],
+    "min_button_height": 44,
+    "max_points_in_a_card": 0,
+    "cards": 0,
+    "charts": 0,
+    "conclusion": null,
+    "headings": [
+     "Agent 판단 제안 (점수판 관찰)"
+    ],
+    "text_length": 894,
+    "bg": "rgb(24, 24, 24)",
+    "accent": "#00B4FF"
+   }
+  },
+  {
+   "view": "14-desktop-server-guard-hold",
+   "passed": true,
+   "checks": {
+    "no_horizontal_overflow": true,
+    "six_role_menus": true,
+    "at_most_three_points_per_card": true,
+    "touch_targets_at_least_44px": true,
+    "graphs_present": true,
+    "expected_sections": true,
+    "theme": true,
+    "power_blue_token": true
+   },
+   "observed": {
+    "theme": "dark",
+    "overflow_px": 0,
+    "top_menu": [
+     "홈",
+     "선수단",
+     "경기",
+     "훈련",
+     "일정",
+     "스태프"
+    ],
+    "bottom_menu": [],
+    "all_menu": [
+     "홈",
+     "선수단",
+     "경기",
+     "훈련",
+     "일정",
+     "스태프"
+    ],
+    "min_button_height": 44,
+    "max_points_in_a_card": 0,
+    "cards": 0,
+    "charts": 0,
+    "conclusion": null,
+    "headings": [
+     "점수판 관찰",
+     "관찰된 이슈"
+    ],
+    "text_length": 299,
+    "bg": "rgb(24, 24, 24)",
+    "accent": "#00B4FF"
+   }
+  },
+  {
+   "view": "15-desktop-tower-home-light",
+   "passed": true,
+   "checks": {
+    "no_horizontal_overflow": true,
+    "six_role_menus": true,
+    "at_most_three_points_per_card": true,
+    "touch_targets_at_least_44px": true,
+    "graphs_present": true,
+    "expected_sections": true,
+    "theme": true,
+    "power_blue_token": true
+   },
+   "observed": {
+    "theme": "light",
+    "overflow_px": 0,
+    "top_menu": [
+     "홈",
+     "선수단",
+     "경기",
+     "훈련",
+     "일정",
+     "스태프"
+    ],
+    "bottom_menu": [],
+    "all_menu": [
+     "홈",
+     "선수단",
+     "경기",
+     "훈련",
+     "일정",
+     "스태프"
+    ],
+    "min_button_height": 48,
+    "max_points_in_a_card": 3,
+    "cards": 4,
+    "charts": 1,
+    "conclusion": "오늘 확인할 업무 5건 · 관찰 이슈 2건",
+    "headings": [
+     "경기 브리핑",
+     "먼저 볼 업무",
+     "선수단 기량"
+    ],
+    "text_length": 900,
+    "bg": "rgb(255, 255, 255)",
+    "accent": "#00B4FF"
+   }
+  }
+ ],
+ "passed": true
+}

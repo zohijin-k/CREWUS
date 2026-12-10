@@ -358,3 +358,47 @@ class ChatTests(Base):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+from tests import test_server  # noqa: E402
+
+
+class Phase4HTTP(test_server.HTTPIntegration):
+    """Phase 4 routes over real HTTP: role permissions, live version, approval-only delivery (deterministic routines, no model)."""
+    test_auth_shell_and_team_isolation = None
+    test_replay_issue_proposal_approval_delivery = None
+
+    def test_role_permissions_live_version_and_prepared_home(self):
+        d, c, p, p2, other = (self.login(r) for r in ('director', 'coach', 'player', 'player2', 'other_director'))
+        self.assertEqual(self.request('/api/squad', cookie=p)[0], 403)                       # the squad graph is staff only
+        self.assertEqual(self.request('/api/skills-version/player2', cookie=p)[0], 403)
+        self.assertEqual(self.request('/api/skills/player', cookie=p2)[0], 403)
+        self.assertNotEqual(self.request('/api/skills/player', cookie=other)[0], 200)        # another team sees nothing
+        self.assertEqual(self.request('/api/squad')[0], 401)
+        status, squad, _ = self.request('/api/squad', cookie=c)
+        self.assertEqual((status, len(squad['metrics'])), (200, 9))
+        self.assertEqual(self.request('/api/squad', cookie=other)[1]['metrics'][0]['players'], [])
+        v0 = self.request('/api/skills-version', cookie=p)[1]
+        self.assertEqual((v0['scope'], v0['player_id']), ('player', 'player'))
+        status, _body, _ = self.request('/api/stats/correct', {'record_id': 'demo-stat-0000', 'count': 10, 'reason': '집계 누락'}, cookie=p, origin=f'http://127.0.0.1:{self.port}')
+        self.assertEqual(status, 403)                                                         # a player cannot change records
+        status, _body, _ = self.request('/api/stats/correct', {'record_id': 'demo-stat-0000', 'count': 10, 'reason': '집계 누락'}, cookie=c, origin=f'http://127.0.0.1:{self.port}')
+        self.assertEqual(status, 200)
+        self.assertNotEqual(self.request('/api/skills-version', cookie=p)[1]['data_version'], v0['data_version'])
+        home = self.request('/api/home', cookie=p)[1]
+        self.assertEqual((home['briefing']['status'], home['graph']['fact']['value']['total']['numerator']), ('waiting_for_approval', 40))
+        staff_home = self.request('/api/home', cookie=d)[1]
+        self.assertEqual((staff_home['briefing']['status'], staff_home['graph']['scope']), ('scheduled', 'squad'))
+        self.assertEqual(self.request('/api/clock/advance', {'hours': 48}, cookie=d, origin=f'http://127.0.0.1:{self.port}')[0], 200)
+        self.assertEqual(self.request('/api/home', cookie=d)[1]['briefing']['status'], 'ready')
+        self.assertEqual(self.request('/api/home', cookie=p)[1]['briefing']['status'], 'waiting_for_approval')   # prepared, but nothing reaches the player unapproved
+        work = self.request('/api/work', cookie=d)[1]
+        prep = next(w for w in work if w['routine'] == 'player_prep' and w['player_id'] == 'player')
+        base = {'work_id': prep['work_id'], 'version': prep['version'], 'payload_hash': prep['payload_hash']}
+        origin = f'http://127.0.0.1:{self.port}'
+        self.assertEqual(self.request('/api/work/review', {**base, 'decision': 'approved'}, cookie=c, origin=origin)[0], 403)   # only the director approves
+        self.assertNotEqual(self.request('/api/work/deliver', base, cookie=d, origin=origin)[0], 200)                         # not approved: no delivery
+        self.assertEqual(self.request('/api/work/review', {**base, 'decision': 'approved'}, cookie=d, origin=origin)[0], 200)
+        self.assertEqual(self.request('/api/work/deliver', base, cookie=d, origin=origin)[0], 200)
+        self.assertEqual(self.request('/api/home', cookie=p)[1]['briefing']['status'], 'ready')
+        self.assertEqual(self.request('/api/home', cookie=p2)[1]['briefing']['status'], 'waiting_for_approval')
