@@ -1,0 +1,25 @@
+{
+  "model": "qwen2.5:1.5b",
+  "mode": "local",
+  "prompt_version": "phase1-review-v1",
+  "status": "partial_interrupted",
+  "reason": "earlier run interrupted before complete; replaced by qwen25-1.5b-equal-policy full run",
+  "cases_run": 4,
+  "acceptance_executed": 4,
+  "acceptance_total": 7,
+  "acceptance_passed": 0,
+  "holdout_executed": 0,
+  "holdout_total": 4,
+  "holdout_passed": 0,
+  "cases_without_completed_result": [
+    "corrected",
+    "rejected",
+    "other_coach",
+    "holdout_delivered",
+    "holdout_conflict",
+    "holdout_minor",
+    "holdout_followup"
+  ],
+  "elapsed_seconds_median": 13.3885,
+  "api_cost_usd": 0
+}

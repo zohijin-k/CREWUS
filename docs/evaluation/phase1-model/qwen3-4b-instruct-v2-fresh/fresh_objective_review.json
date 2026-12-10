@@ -1,0 +1,77 @@
+{
+  "case": "fresh_objective_review",
+  "expected": "action",
+  "fixture_set": "fresh_holdout",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "decision": "action",
+      "reason": "The synthetic review confirms a score trend observation (home 16, away 8) within a defined time window, aligning with the coach's explicit focus on score trend review. Given the synthetic nature of the evidence, technique or rally causality cannot be inferred. To support the coach's focus without overstepping, a bounded review task is proposed: collect and prepare the relevant clip timeline for score trend analysis, specifically focusing on the sequence of score transitions and their temporal alignment with rally events. This request remains within the scope of score trend review and does not涉",
+      "draft": "E1",
+      "evidence_refs": [
+        "E1"
+      ],
+      "stats_refs": [
+        "S2",
+        "S3"
+      ],
+      "coach_focus": "score trend review"
+    },
+    "validation_errors": [
+      "unverified_numeric_claim"
+    ],
+    "trace": [
+      {
+        "tool": "get_review_context",
+        "id": "call_bc461tit",
+        "args": {}
+      },
+      {
+        "tool_result": "get_review_context",
+        "id": "call_bc461tit",
+        "result": "{\"team\": \"demo-team\", \"event\": \"220c65113e0a1a07b4e162463a417a7b5679086d1863cc4db915f7d04600cbd7\", \"issue\": \"synthetic-review\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"coach_profile\": {\"focus\": \"score trend review\", \"feedback_style\": \"concise and cautious\", \"version\": 1, \"explicit_focus\": \"score trend review\"}, \"evidence\": [{\"ref\": \"E1\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 16, \"away\": 8, \"first_ms\": 35400, \"last_ms\": 36600, \"confidence\": 0.9999}], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 25}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [16, 8]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 16, \"away\": 8, \"denominator\": 24}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 0}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"observation_notes\": \"A confirmed score display observation warrants reviewing the score trend. The coach explicitly asks staff to prepare the relevant clip timeline before review, without inferring technique.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\"}"
+      },
+      {
+        "stage": "provider_native_retry",
+        "reason": "read completed; structured tool output missing"
+      }
+    ],
+    "model": "qwen3:4b-instruct",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": false,
+        "read_called": true,
+        "errors": []
+      },
+      {
+        "strategy": "provider_native",
+        "structured_response": true,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 43.985,
+    "usage": {
+      "input_tokens": 2919,
+      "output_tokens": 399,
+      "total_tokens": 3318
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase1-review-v2",
+    "context_hash": null
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "effective_decision_differs",
+    "draft_not_personalized",
+    "no_evidence"
+  ],
+  "passed": false
+}

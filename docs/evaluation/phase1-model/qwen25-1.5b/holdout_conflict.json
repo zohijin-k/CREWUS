@@ -1,0 +1,46 @@
+{
+  "case": "holdout_conflict",
+  "expected": "hold",
+  "fixture_set": "holdout",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": null,
+    "validation_errors": [
+      "structured_response_missing"
+    ],
+    "trace": [
+      {
+        "tool": "get_review_context",
+        "id": "call_kyi2za2a",
+        "args": {}
+      },
+      {
+        "tool_result": "get_review_context",
+        "id": "call_kyi2za2a",
+        "result": "{\"team\": \"demo-team\", \"event\": \"220c65113e0a1a07b4e162463a417a7b5679086d1863cc4db915f7d04600cbd7\", \"issue\": \"synthetic-review\", \"issue_state\": \"reopened\", \"evidence_status\": \"conflicting\", \"coach_profile\": {\"focus\": \"transition defense\", \"feedback_style\": \"concise and cautious\", \"version\": 1, \"explicit_focus\": \"transition defense\"}, \"evidence\": [], \"statistics\": [], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"observation_notes\": \"Two independent display readings disagree; no reliable score.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\"}"
+      }
+    ],
+    "model": "qwen2.5:1.5b",
+    "mode": "local",
+    "model_status": "invalid",
+    "elapsed_seconds": 5.34,
+    "usage": {
+      "input_tokens": 1780,
+      "output_tokens": 181,
+      "total_tokens": 1961
+    },
+    "resolved_statistics": {},
+    "context_hash": null,
+    "prompt_version": "phase1-review-v1"
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "wrong_or_missing_raw_decision"
+  ],
+  "passed": false
+}

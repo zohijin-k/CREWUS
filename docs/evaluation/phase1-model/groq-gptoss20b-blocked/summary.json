@@ -1,0 +1,8 @@
+{
+  "model": "openai/gpt-oss-20b",
+  "mode": "groq",
+  "status": "blocked",
+  "reason": "free_only_account_confirmation_required",
+  "cases_run": 0,
+  "api_cost_usd": 0
+}

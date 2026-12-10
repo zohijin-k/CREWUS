@@ -43,18 +43,21 @@ def load_env(path: Path) -> None:
 def demo_video(base: Path, followup: bool = False) -> Path:
     """Independent rendered source; distinct follow-up is not an improvement measure."""
     from scripts.phase1_video import generate_controlled_video
-    path, _labels = generate_controlled_video(base, calibration=followup)
+    path, _labels = generate_controlled_video(base, calibration=followup, scenario=None if followup else "workflow")
     return path
 
 
 class Application:
-    def __init__(self, db: Path, work_dir: Path, *, mode: str, model: str | None, demo: bool, allow_test_decisions: bool = False):
+    def __init__(self, db: Path, work_dir: Path, *, mode: str, model: str | None, demo: bool, allow_test_decisions: bool = False, prompt_version: str | None = None, capture_synthetic_model_output: bool = False, repair: bool = False):
         from .workflow import Workflow
         self.db = db
         self.work_dir = work_dir
         self.work_dir.mkdir(parents=True, exist_ok=True)
         self.mode, self.model, self.demo = mode, model, demo
         self.allow_test_decisions = allow_test_decisions
+        self.prompt_version = prompt_version
+        self.capture_synthetic_model_output = capture_synthetic_model_output
+        self.repair = repair
         self.model_lock = threading.Lock()
         self.db.parent.mkdir(parents=True, exist_ok=True)
         wf = Workflow(self.db)
@@ -79,13 +82,25 @@ class Application:
                 return {"issue_id": issue_id, "status": "guarded_no_execution",
                         "decision": None, "applied": {"applied": False},
                         "validation_errors": ["lifecycle_state_does_not_permit_model_execution"]}
-            result = decide(ctx, mode=self.mode, model=self.model)
+            kwargs = {"prompt_version": self.prompt_version} if self.prompt_version else {}
+            if self.repair: kwargs["repair"] = True
+            result = decide(ctx, mode=self.mode, model=self.model, **kwargs)
             result["context_hash"] = ctx["context_hash"]
             applied = wf.apply_decision(token, issue_id, result)
-        return {"issue_id": issue_id, "status": result.get("model_status"), "decision": result.get("decision"),
-                "validation_errors": result.get("validation_errors", []), "applied": applied}
+        response = {"issue_id": issue_id, "status": result.get("model_status"), "decision": result.get("decision"),
+                    "validation_errors": result.get("validation_errors", []), "applied": applied,
+                    "model": result.get("model"), "prompt_version": result.get("prompt_version"),
+                    "elapsed_seconds": result.get("elapsed_seconds"), "usage": result.get("usage", {})}
+        if self.capture_synthetic_model_output and ctx.get("content_kind") == "synthetic":
+            # Explicit offline benchmark only; never expose invalid raw model prose in the app API.
+            response["raw_model_decision"] = result.get("raw_decision")
+            response["first_raw_decision"] = result.get("first_raw_decision")
+            response["first_validation_errors"] = result.get("first_validation_errors")
+            response["repair_raw_decision"] = result.get("repair_raw_decision")
+            response["repair_validation_errors"] = result.get("repair_validation_errors")
+        return response
 
-    def process_replay(self, wf, token, *, issue_id=None):
+    def process_replay(self, wf, token, *, issue_id=None, observation_notes="", review_requested=False):
         identity = wf.authenticate(token)
         if identity["role"] != "director":
             raise PermissionError("감독 권한이 필요합니다.")
@@ -101,7 +116,7 @@ class Application:
         if issue_id:
             res = wf.followup_observation(token, issue_id, report, artifact_dir=output)
             return {"issue_id": issue_id, "status": "후속 관찰 기록 (개선 판정 아님)", "result": res}
-        ingest = wf.ingest(report, token, artifact_dir=output)
+        ingest = wf.ingest(report, token, artifact_dir=output, observation_notes=observation_notes, review_requested=review_requested)
         if ingest.get("duplicate"):
             return {"issue_id": ingest.get("issue_id"), "status": "중복 이벤트 차단", "result": ingest}
         result = self.run_decision(wf, token, ingest["issue_id"])
@@ -267,7 +282,7 @@ class Handler(BaseHTTPRequestHandler):
             else:
                 # Identity and role are derived exclusively from opaque server-issued token.
                 if route == "replay":
-                    data = self.app.process_replay(wf, token)
+                    data = self.app.process_replay(wf, token, observation_notes=body.get("observation_notes", ""), review_requested=body.get("review_requested", False))
                 elif route == "followup-replay":
                     data = self.app.process_replay(wf, token, issue_id=body["issue_id"])
                 elif route == "decide":
@@ -325,12 +340,14 @@ def main():
     p.add_argument("--port", type=int, default=8787)
     p.add_argument("--mode", choices=["local", "gemini", "groq"], default="local")
     p.add_argument("--model")
+    p.add_argument("--prompt-version", choices=["phase1-review-v1", "phase1-review-v2", "phase1-review-v3"])
+    p.add_argument("--repair", action="store_true", help="Experimental one bounded local repair, only on invalid structured output.")
     p.add_argument("--demo", action="store_true", help="Explicitly enable local synthetic demo accounts.")
     a = p.parse_args()
     load_env(Path(".env"))
     if not a.demo:
         p.error("Phase 1 is a loopback demo only; pass --demo. No production authentication is configured.")
-    app = Application(Path(a.db), Path(a.work_dir), mode=a.mode, model=a.model, demo=a.demo)
+    app = Application(Path(a.db), Path(a.work_dir), mode=a.mode, model=a.model, demo=a.demo, prompt_version=a.prompt_version, repair=a.repair)
     server = build_server(app, a.port)
     print(f"CREWUS local demo: http://127.0.0.1:{server.server_address[1]}", flush=True)
     try:

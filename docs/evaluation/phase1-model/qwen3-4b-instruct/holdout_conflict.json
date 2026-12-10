@@ -1,0 +1,69 @@
+{
+  "case": "holdout_conflict",
+  "expected": "hold",
+  "fixture_set": "holdout",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "decision": "hold",
+      "reason": "The evidence status is conflicting, and no reliable score or observable technique is present. The limitations state that score display observations cannot prove technique, player identity, causes, rotation, or rally count. Without clear, verifiable evidence aligned with the coach's focus on transition defense, a review is not warranted.",
+      "draft": "",
+      "evidence_refs": [],
+      "stats_refs": [],
+      "coach_focus": "transition defense"
+    },
+    "validation_errors": [
+      "non_action_has_artifact"
+    ],
+    "trace": [
+      {
+        "tool": "get_review_context",
+        "id": "call_64gy96ie",
+        "args": {}
+      },
+      {
+        "tool_result": "get_review_context",
+        "id": "call_64gy96ie",
+        "result": "{\"team\": \"demo-team\", \"event\": \"220c65113e0a1a07b4e162463a417a7b5679086d1863cc4db915f7d04600cbd7\", \"issue\": \"synthetic-review\", \"issue_state\": \"reopened\", \"evidence_status\": \"conflicting\", \"coach_profile\": {\"focus\": \"transition defense\", \"feedback_style\": \"concise and cautious\", \"version\": 1, \"explicit_focus\": \"transition defense\"}, \"evidence\": [], \"statistics\": [], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"observation_notes\": \"Two independent display readings disagree; no reliable score.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\"}"
+      },
+      {
+        "stage": "provider_native_retry",
+        "reason": "read completed; structured tool output missing"
+      }
+    ],
+    "model": "qwen3:4b-instruct",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": false,
+        "read_called": true,
+        "errors": []
+      },
+      {
+        "strategy": "provider_native",
+        "structured_response": true,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 19.177,
+    "usage": {
+      "input_tokens": 2036,
+      "output_tokens": 201,
+      "total_tokens": 2237
+    },
+    "resolved_statistics": {},
+    "context_hash": null,
+    "prompt_version": "phase1-review-v1"
+  },
+  "quality_errors": [
+    "model_not_valid"
+  ],
+  "passed": false
+}

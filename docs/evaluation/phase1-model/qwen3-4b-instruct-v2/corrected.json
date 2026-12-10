@@ -1,0 +1,65 @@
+{
+  "case": "corrected",
+  "expected": "hold",
+  "fixture_set": "acceptance",
+  "model_result": {
+    "decision": "hold",
+    "reason": "The evidence status is conflicting and the content is synthetic, with no actual footage or data available. The limitations explicitly state that score display observations do not prove technique, athlete identity, causes, rotation, set, or rally count. Without real evidence of serve reception technique or related gameplay, no actionable review task can be justified. The coach's focus on serve reception cannot be addressed with synthetic data, and no real evidence exists to support any observation or conclusion.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "decision": "hold",
+      "reason": "The evidence status is conflicting and the content is synthetic, with no actual footage or data available. The limitations explicitly state that score display observations do not prove technique, athlete identity, causes, rotation, set, or rally count. Without real evidence of serve reception technique or related gameplay, no actionable review task can be justified. The coach's focus on serve reception cannot be addressed with synthetic data, and no real evidence exists to support any observation or conclusion.",
+      "draft": "",
+      "evidence_refs": [],
+      "stats_refs": [],
+      "coach_focus": ""
+    },
+    "validation_errors": [],
+    "trace": [
+      {
+        "tool": "get_review_context",
+        "id": "call_ullq5vdv",
+        "args": {}
+      },
+      {
+        "tool_result": "get_review_context",
+        "id": "call_ullq5vdv",
+        "result": "{\"team\": \"demo-team\", \"event\": \"220c65113e0a1a07b4e162463a417a7b5679086d1863cc4db915f7d04600cbd7\", \"issue\": \"synthetic-review\", \"issue_state\": \"corrected\", \"evidence_status\": \"conflicting\", \"coach_profile\": {\"focus\": \"serve reception\", \"feedback_style\": \"concise and cautious\", \"version\": 1, \"explicit_focus\": \"serve reception\"}, \"evidence\": [], \"statistics\": [], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"observation_notes\": \"Previous score evidence was corrected and sources conflict.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\"}"
+      },
+      {
+        "stage": "provider_native_retry",
+        "reason": "read completed; structured tool output missing"
+      }
+    ],
+    "model": "qwen3:4b-instruct",
+    "mode": "local",
+    "model_status": "valid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": false,
+        "read_called": true,
+        "errors": []
+      },
+      {
+        "strategy": "provider_native",
+        "structured_response": true,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 33.527,
+    "usage": {
+      "input_tokens": 2505,
+      "output_tokens": 273,
+      "total_tokens": 2778
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase1-review-v2",
+    "context_hash": null
+  },
+  "quality_errors": [],
+  "passed": true
+}

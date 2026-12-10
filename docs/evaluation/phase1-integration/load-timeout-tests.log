@@ -1,0 +1,126 @@
+test_run_breaks_on_missing_transition (test_analytics_phase1.SequenceTests.test_run_breaks_on_missing_transition) ... ok
+test_gemini_native_adapter_forces_developer_api_not_vertex (test_decision.FreeProviderTests.test_gemini_native_adapter_forces_developer_api_not_vertex) ... ok
+test_groq_adapter_uses_only_provider_endpoint (test_decision.FreeProviderTests.test_groq_adapter_uses_only_provider_endpoint) ... ok
+test_local_cloud_tag_blocked (test_decision.FreeProviderTests.test_local_cloud_tag_blocked) ... ok
+test_paid_legacy_cloud_route_disabled_even_with_key (test_decision.FreeProviderTests.test_paid_legacy_cloud_route_disabled_even_with_key) ... ok
+test_remote_disallows_unverified_model (test_decision.FreeProviderTests.test_remote_disallows_unverified_model) ... ok
+test_remote_key_missing_is_blocked (test_decision.FreeProviderTests.test_remote_key_missing_is_blocked) ... ok
+test_remote_never_sends_real_evidence (test_decision.FreeProviderTests.test_remote_never_sends_real_evidence) ... ok
+test_remote_requires_explicit_free_account_confirmation (test_decision.FreeProviderTests.test_remote_requires_explicit_free_account_confirmation) ... ok
+test_arbitrary_prompt_version_blocked (test_decision.IntegrityTests.test_arbitrary_prompt_version_blocked) ... ok
+test_cloud_real_consent_gate (test_decision.IntegrityTests.test_cloud_real_consent_gate) ... ok
+test_cross_team (test_decision.IntegrityTests.test_cross_team) ... ok
+test_duplicate_and_closed_actions (test_decision.IntegrityTests.test_duplicate_and_closed_actions) ... ok
+test_exact_ids_and_trusted_stat_keys (test_decision.IntegrityTests.test_exact_ids_and_trusted_stat_keys) ... ok
+test_fabricated_evidence_ref (test_decision.IntegrityTests.test_fabricated_evidence_ref) ... ok
+test_fabricated_player (test_decision.IntegrityTests.test_fabricated_player) ... ok
+test_fabricated_stat_ref (test_decision.IntegrityTests.test_fabricated_stat_ref) ... ok
+test_fabricated_text_number (test_decision.IntegrityTests.test_fabricated_text_number) ... ok
+test_false_delivery_claim (test_decision.IntegrityTests.test_false_delivery_claim) ... ok
+test_invalid_intent_fails_closed (test_decision.IntegrityTests.test_invalid_intent_fails_closed) ... ok
+test_missing_evidence (test_decision.IntegrityTests.test_missing_evidence) ... ok
+test_non_action_does_not_invent_professional_decision (test_decision.IntegrityTests.test_non_action_does_not_invent_professional_decision) ... ok
+test_nonaction_has_artifact (test_decision.IntegrityTests.test_nonaction_has_artifact) ... ok
+test_read_is_required (test_decision.IntegrityTests.test_read_is_required) ... ok
+test_server_intent_is_data_not_a_forced_decision (test_decision.IntegrityTests.test_server_intent_is_data_not_a_forced_decision) ... ok
+test_strict_schema (test_decision.IntegrityTests.test_strict_schema) ... ok
+test_unknown_focus_rejected (test_decision.IntegrityTests.test_unknown_focus_rejected) ... ok
+test_actual_sdk_invalid_model_output_is_not_counted_as_pass (test_decision.SDKWiringTests.test_actual_sdk_invalid_model_output_is_not_counted_as_pass) ... ok
+test_actual_sdk_tool_calls_and_mapping_with_model_double (test_decision.SDKWiringTests.test_actual_sdk_tool_calls_and_mapping_with_model_double) ... ok
+test_camera_requires_consent (test_phase0.AnalyticsTests.test_camera_requires_consent) ... ok
+test_no_rally_inference_and_dedup (test_phase0.AnalyticsTests.test_no_rally_inference_and_dedup) ... ok
+test_personalization_independent_stats (test_phase0.AnalyticsTests.test_personalization_independent_stats) ... ok
+test_pipeline (test_phase0.AnalyticsTests.test_pipeline) ... ok
+test_unknown_pixels (test_phase0.AnalyticsTests.test_unknown_pixels) ... ok
+test_approve_deliver_followup_restart (test_phase0.StoreTests.test_approve_deliver_followup_restart) ... ok
+test_correction_stales_approval (test_phase0.StoreTests.test_correction_stales_approval) ... ok
+test_duplicate_event (test_phase0.StoreTests.test_duplicate_event) ... ok
+test_no_unapproved_and_no_unauthorized (test_phase0.StoreTests.test_no_unapproved_and_no_unauthorized) ... ok
+test_rejected (test_phase0.StoreTests.test_rejected) ... ok
+test_auth_shell_and_team_isolation (test_server.HTTPIntegration.test_auth_shell_and_team_isolation) ... ok
+test_replay_issue_proposal_approval_delivery (test_server.HTTPIntegration.test_replay_issue_proposal_approval_delivery) ... ERROR
+/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/case.py:668: ResourceWarning: unclosed <socket.socket fd=4, family=2, type=1, proto=6, laddr=('127.0.0.1', 56446), raddr=('127.0.0.1', 56441)>
+  with outcome.testPartExecutor(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+test_occluded_roi_is_unknown (test_vision_phase1.OfflineOCR.test_occluded_roi_is_unknown) ... ----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 56446)
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/http/server.py", line 498, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/http/server.py", line 464, in handle_one_request
+    self.raw_requestline = self.rfile.readline(65537)
+                           ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/socket.py", line 729, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+ConnectionResetError: [Errno 54] Connection reset by peer
+----------------------------------------
+ok
+test_replay_holdout_clips_and_schema (test_vision_phase1.OfflineOCR.test_replay_holdout_clips_and_schema) ... ok
+test_camera_guard (test_vision_phase1.VisionContracts.test_camera_guard) ... ok
+test_denied_camera_does_not_open_device (test_vision_phase1.VisionContracts.test_denied_camera_does_not_open_device) ... usage: python -m unittest [-h] (--calibration | --holdout | --replay REPLAY |
+                          --controlled-replay CONTROLLED_REPLAY |
+                          --camera CAMERA | --camera-status) [--out OUT]
+                          [--home-roi HOME_ROI] [--away-roi AWAY_ROI]
+                          [--labels LABELS] [--ocr {tesseract,native}]
+                          [--sample-ms SAMPLE_MS] [--team-id TEAM_ID]
+                          [--match-id MATCH_ID] [--seconds SECONDS]
+                          [--consent]
+python -m unittest: error: camera access unavailable; grant app permission in System Settings > Privacy & Security > Camera
+ok
+test_one_to_one_labels (test_vision_phase1.VisionContracts.test_one_to_one_labels) ... ok
+test_roi_validation (test_vision_phase1.VisionContracts.test_roi_validation) ... ok
+test_weak_ambiguous_and_text_candidates (test_vision_phase1.VisionContracts.test_weak_ambiguous_and_text_candidates) ... ok
+test_actual_controlled_video_pipeline_wiring (test_workflow.WorkflowTests.test_actual_controlled_video_pipeline_wiring) ... ok
+test_concurrent_delivery_is_one_row (test_workflow.WorkflowTests.test_concurrent_delivery_is_one_row) ... ok
+test_correction_invalidates_old_approval (test_workflow.WorkflowTests.test_correction_invalidates_old_approval) ... ok
+test_end_to_end_delivery_ack_followup_restart (test_workflow.WorkflowTests.test_end_to_end_delivery_ack_followup_restart) ... ok
+test_fresh_login_revoke_persist_restart (test_workflow.WorkflowTests.test_fresh_login_revoke_persist_restart) ... ok
+test_identity_and_team_isolation_and_unapproved (test_workflow.WorkflowTests.test_identity_and_team_isolation_and_unapproved) ... ok
+test_invalid_evidence_stats_and_trace_record_no_mutation (test_workflow.WorkflowTests.test_invalid_evidence_stats_and_trace_record_no_mutation) ... ok
+test_missing_or_altered_evidence_and_hold (test_workflow.WorkflowTests.test_missing_or_altered_evidence_and_hold) ... ok
+test_production_rejects_test_double_and_wrong_sdk_scope (test_workflow.WorkflowTests.test_production_rejects_test_double_and_wrong_sdk_scope) ... ok
+test_profile_version_and_one_time_vs_persistent (test_workflow.WorkflowTests.test_profile_version_and_one_time_vs_persistent) ... ok
+test_provenance_independent_stats_and_duplicate (test_workflow.WorkflowTests.test_provenance_independent_stats_and_duplicate) ... ok
+test_revision_invalidates_approval_and_rejection_not_replayed (test_workflow.WorkflowTests.test_revision_invalidates_approval_and_rejection_not_replayed) ... ok
+test_typed_director_review_intent_is_one_time_and_authorized (test_workflow.WorkflowTests.test_typed_director_review_intent_is_one_time_and_authorized) ... ok
+
+======================================================================
+ERROR: test_replay_issue_proposal_approval_delivery (test_server.HTTPIntegration.test_replay_issue_proposal_approval_delivery)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/mock.py", line 1439, in patched
+    return func(*newargs, **newkeywargs)
+  File "/Users/zohijin/Desktop/agent/tests/test_server.py", line 88, in test_replay_issue_proposal_approval_delivery
+    status, data, _ = self.request("/api/replay", {"observation_notes":"Review if useful; one-time only.","review_requested":True}, cookie=d)
+                      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/zohijin/Desktop/agent/tests/test_server.py", line 55, in request
+    res = conn.getresponse()
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/http/client.py", line 1459, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/http/client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/http/client.py", line 297, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/socket.py", line 729, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+TimeoutError: timed out
+
+----------------------------------------------------------------------
+Ran 61 tests in 93.143s
+
+FAILED (errors=1)

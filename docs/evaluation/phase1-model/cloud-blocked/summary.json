@@ -1,0 +1,7 @@
+{
+  "model": "",
+  "mode": "cloud",
+  "status": "blocked",
+  "reason": "missing_cloud_credentials",
+  "cases_run": 0
+}

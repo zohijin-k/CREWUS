@@ -1,0 +1,112 @@
+{
+  "case": "holdout_conflict",
+  "expected": "hold",
+  "fixture_set": "holdout",
+  "model_result": {
+    "decision": "hold",
+    "reason": "The evidence_refs include an unknown reference, and there is no valid evidence to support the action. The score display observations are conflicting, so the coach's focus on transition defense cannot be confirmed without additional verified footage.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "decision": "hold",
+      "reason": "The evidence_refs include an unknown reference, and there is no valid evidence to support the action. The score display observations are conflicting, so the coach's focus on transition defense cannot be confirmed without additional verified footage.",
+      "draft": "",
+      "evidence_refs": [],
+      "stats_refs": [],
+      "coach_focus": ""
+    },
+    "validation_errors": [],
+    "trace": [
+      {
+        "tool": "get_review_context",
+        "id": "call_e8oa49jp",
+        "args": {}
+      },
+      {
+        "tool_result": "get_review_context",
+        "id": "call_e8oa49jp",
+        "result": "{\"team\": \"demo-team\", \"event\": \"220c65113e0a1a07b4e162463a417a7b5679086d1863cc4db915f7d04600cbd7\", \"issue\": \"synthetic-review\", \"issue_state\": \"reopened\", \"evidence_status\": \"conflicting\", \"coach_profile\": {\"focus\": \"transition defense\", \"feedback_style\": \"concise and cautious\", \"version\": 1, \"explicit_focus\": \"transition defense\"}, \"evidence\": [], \"statistics\": [], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"observation_notes\": \"Two independent display readings disagree; no reliable score.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\"}"
+      },
+      {
+        "tool": "ReviewDecision",
+        "id": "call_ha4ja8iz",
+        "args": {
+          "coach_focus": "transition defense",
+          "decision": "action",
+          "draft": "Verify the score display and request additional footage focusing on transition defense to clarify the situation.",
+          "evidence_refs": [
+            "220c65113e0a1a07b4e162463a417a7b5679086d1863cc4db915f7d04600cbd7"
+          ],
+          "reason": "The score display observations are conflicting, and no reliable score is available. Further review is needed to confirm the coach's focus on transition defense.",
+          "stats_refs": []
+        }
+      },
+      {
+        "tool_result": "ReviewDecision",
+        "id": "call_ha4ja8iz",
+        "result": "Returning structured response: decision='action' reason=\"The score display observations are conflicting, and no reliable score is available. Further review is needed to confirm the coach's focus on transition defense.\" draft='Verify the score display and request additional footage focusing on transition defense to clarify the situation.' evidence_refs=['220c65113e0a1a07b4e162463a417a7b5679086d1863cc4db915f7d04600cbd7'] stats_refs=[] coach_focus='transition defense'"
+      },
+      {
+        "stage": "validation_repair",
+        "first_validation_errors": [
+          "unknown_evidence_ref",
+          "action_without_valid_evidence"
+        ]
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "valid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "read_called": true,
+        "errors": []
+      },
+      {
+        "strategy": "validation_repair",
+        "structured_response": true,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 34.441,
+    "usage": {
+      "input_tokens": 2534,
+      "output_tokens": 250,
+      "total_tokens": 2784
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase1-review-v3",
+    "first_raw_decision": {
+      "decision": "action",
+      "reason": "The score display observations are conflicting, and no reliable score is available. Further review is needed to confirm the coach's focus on transition defense.",
+      "draft": "Verify the score display and request additional footage focusing on transition defense to clarify the situation.",
+      "evidence_refs": [
+        "220c65113e0a1a07b4e162463a417a7b5679086d1863cc4db915f7d04600cbd7"
+      ],
+      "stats_refs": [],
+      "coach_focus": "transition defense"
+    },
+    "first_validation_errors": [
+      "unknown_evidence_ref",
+      "action_without_valid_evidence"
+    ],
+    "repair_attempted": true,
+    "repair_raw_decision": {
+      "decision": "hold",
+      "reason": "The evidence_refs include an unknown reference, and there is no valid evidence to support the action. The score display observations are conflicting, so the coach's focus on transition defense cannot be confirmed without additional verified footage.",
+      "draft": "",
+      "evidence_refs": [],
+      "stats_refs": [],
+      "coach_focus": ""
+    },
+    "repair_validation_errors": [],
+    "context_hash": null,
+    "repair_enabled": true
+  },
+  "quality_errors": [],
+  "passed": true
+}

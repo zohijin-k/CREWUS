@@ -39,6 +39,7 @@ Groq: [공식 한도](https://console.groq.com/docs/rate-limits), [계정 실제
 - 기본 로컬. 실제 모델 교체는 명시적 mode/model 환경 변수만, 자동 fallback 없음. API에 연결된 무료 조직/프로젝트를 코드가 외부에서 확인할 수 없으므로 사용자가 결제 미연결을 확인한 후 별도 opt-in. paid OpenAI mode 차단.
 - 외부 서비스에서 Free Tier가 변경/종료된 경우 호출 중지 및 사용자가 다시 확인. 원본 경기/선수 데이터 및 실제 팀 프로필은 cloud adapter 금지. Remote built-ins/search/tool billing/hosting 사용 금지.
 - 우선 4B/4B Instruct → Free Groq 120B/20B 및 Gemini 비교(무료 키가 확보되면) → 8B 로컬 대체 → 14B는 하드웨어 여유 확인. 7/7 및 holdout, 실제 업무 완결성 확인 전 선정 확정하지 않는다.
+- 실제 로컬 비교 결과: [모델 상세 평가](evaluation/phase1-model/summary.md) — 4B Instruct 5/7(가장 높은 기준 사례 성적), 8B 3/7, 8B 1회 실제 수정 4/7. 어떤 모델도 서비스 게이트 7/7이 아니므로 사용자 선택(로컬 우선)을 존중하되, 다음 선택은 실제 Free Gemini/Groq 계정 평가로 제안한다. 아직 무료 외부 모델을 평가하지 않아 유료 API 제안/결제하지 않는다.
 - 현재 API 키 상태 확인: GEMINI_API_KEY, GOOGLE_API_KEY, GROQ_API_KEY, OPENAI_API_KEY 미설정. 원격 모델 비용/지연/정확도는 실측 불가. 유료 API를 사용하거나 제안할 근거는 아직 없다. 무료 후보가 실제 기준을 충족하지 못한 뒤에만 비용(실제 토큰 사용량×그 시점 단가)을 별도 산정하며 승인 전 사용하지 않는다.
 
 ## 주최측 확인용 문의 초안 (발송하지 않음)

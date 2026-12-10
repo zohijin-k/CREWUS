@@ -1,0 +1,42 @@
+test_gemini_native_adapter_forces_developer_api_not_vertex (test_decision.FreeProviderTests.test_gemini_native_adapter_forces_developer_api_not_vertex) ... ok
+test_groq_adapter_uses_only_provider_endpoint (test_decision.FreeProviderTests.test_groq_adapter_uses_only_provider_endpoint) ... ok
+test_local_cloud_tag_blocked (test_decision.FreeProviderTests.test_local_cloud_tag_blocked) ... ok
+test_paid_legacy_cloud_route_disabled_even_with_key (test_decision.FreeProviderTests.test_paid_legacy_cloud_route_disabled_even_with_key) ... ok
+test_remote_disallows_unverified_model (test_decision.FreeProviderTests.test_remote_disallows_unverified_model) ... ok
+test_remote_eval_fail_stops_after_quota_and_reports_partial (test_decision.FreeProviderTests.test_remote_eval_fail_stops_after_quota_and_reports_partial) ... ok
+test_remote_key_missing_is_blocked (test_decision.FreeProviderTests.test_remote_key_missing_is_blocked) ... ok
+test_remote_never_sends_real_evidence (test_decision.FreeProviderTests.test_remote_never_sends_real_evidence) ... ok
+test_remote_quota_after_read_does_not_native_retry (test_decision.FreeProviderTests.test_remote_quota_after_read_does_not_native_retry) ... ok
+test_remote_quota_classification (test_decision.FreeProviderTests.test_remote_quota_classification) ... ok
+test_remote_requires_explicit_free_account_confirmation (test_decision.FreeProviderTests.test_remote_requires_explicit_free_account_confirmation) ... ok
+test_additional_evidence_request_is_not_current_technique_claim (test_decision.IntegrityTests.test_additional_evidence_request_is_not_current_technique_claim) ... ok
+test_arbitrary_prompt_version_blocked (test_decision.IntegrityTests.test_arbitrary_prompt_version_blocked) ... ok
+test_cloud_real_consent_gate (test_decision.IntegrityTests.test_cloud_real_consent_gate) ... ok
+test_cross_team (test_decision.IntegrityTests.test_cross_team) ... ok
+test_duplicate_and_closed_actions (test_decision.IntegrityTests.test_duplicate_and_closed_actions) ... ok
+test_exact_ids_and_trusted_stat_keys (test_decision.IntegrityTests.test_exact_ids_and_trusted_stat_keys) ... ok
+test_fabricated_evidence_ref (test_decision.IntegrityTests.test_fabricated_evidence_ref) ... ok
+test_fabricated_player (test_decision.IntegrityTests.test_fabricated_player) ... ok
+test_fabricated_stat_ref (test_decision.IntegrityTests.test_fabricated_stat_ref) ... ok
+test_fabricated_text_number (test_decision.IntegrityTests.test_fabricated_text_number) ... ok
+test_false_delivery_claim (test_decision.IntegrityTests.test_false_delivery_claim) ... ok
+test_invalid_intent_fails_closed (test_decision.IntegrityTests.test_invalid_intent_fails_closed) ... ok
+test_later_unrelated_negation_does_not_erase_technique_claim (test_decision.IntegrityTests.test_later_unrelated_negation_does_not_erase_technique_claim) ... ok
+test_missing_evidence (test_decision.IntegrityTests.test_missing_evidence) ... ok
+test_non_action_does_not_invent_professional_decision (test_decision.IntegrityTests.test_non_action_does_not_invent_professional_decision) ... ok
+test_nonaction_has_artifact (test_decision.IntegrityTests.test_nonaction_has_artifact) ... ok
+test_objective_score_review_without_technique_claim (test_decision.IntegrityTests.test_objective_score_review_without_technique_claim) ... ok
+test_read_is_required (test_decision.IntegrityTests.test_read_is_required) ... ok
+test_score_cannot_prove_technique (test_decision.IntegrityTests.test_score_cannot_prove_technique) ... ok
+test_score_clip_does_not_show_technique (test_decision.IntegrityTests.test_score_clip_does_not_show_technique) ... ok
+test_server_intent_is_data_not_a_forced_decision (test_decision.IntegrityTests.test_server_intent_is_data_not_a_forced_decision) ... ok
+test_strict_schema (test_decision.IntegrityTests.test_strict_schema) ... ok
+test_unknown_focus_rejected (test_decision.IntegrityTests.test_unknown_focus_rejected) ... ok
+test_actual_sdk_invalid_model_output_is_not_counted_as_pass (test_decision.SDKWiringTests.test_actual_sdk_invalid_model_output_is_not_counted_as_pass) ... ok
+test_actual_sdk_tool_calls_and_mapping_with_model_double (test_decision.SDKWiringTests.test_actual_sdk_tool_calls_and_mapping_with_model_double) ... ok
+test_wiring_double_cannot_trigger_actual_repair (test_decision.SDKWiringTests.test_wiring_double_cannot_trigger_actual_repair) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 1.849s
+
+OK

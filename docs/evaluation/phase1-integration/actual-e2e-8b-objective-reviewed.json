@@ -1,0 +1,2363 @@
+{
+  "model": "qwen3:8b",
+  "mode": "local",
+  "content_kind": "synthetic",
+  "prompt_version": "phase1-review-v3",
+  "repair": true,
+  "human_review": "simulated local test director explicitly approves; not model",
+  "api_cost_usd": 0,
+  "initial_focus": "score trend review",
+  "next_focus": "score gap review",
+  "stages": {
+    "video_to_agent": {
+      "issue_id": "79cd9658b74e3ee3b46c43c3ad32445c0f03ca52bf0616d03b5cd2f4b21d7926",
+      "status": "valid",
+      "decision": "action",
+      "validation_errors": [],
+      "applied": {
+        "applied": true,
+        "issue_id": "79cd9658b74e3ee3b46c43c3ad32445c0f03ca52bf0616d03b5cd2f4b21d7926",
+        "event_id": "fa44f2a613fa21ed97dc15a69f93e367c91946b10a065583841f9de30c4cd859",
+        "decision": "action",
+        "proposal_id": "64821b19922867e1ea14fc4a1216bf0a433ee8692d603b0431eb448647b7e0f4",
+        "proposal": {
+          "team_id": "demo-team",
+          "proposal_id": "64821b19922867e1ea14fc4a1216bf0a433ee8692d603b0431eb448647b7e0f4",
+          "issue_id": "79cd9658b74e3ee3b46c43c3ad32445c0f03ca52bf0616d03b5cd2f4b21d7926",
+          "event_id": "fa44f2a613fa21ed97dc15a69f93e367c91946b10a065583841f9de30c4cd859",
+          "recipient_id": "player",
+          "state": "draft",
+          "version": 1,
+          "payload_hash": "e1966211f5aba5dfec528fd6b48aeb2365cc2f1190afe69b1e5b2af46ce72c09",
+          "payload": {
+            "analytics": {
+              "last_display_score": [
+                14,
+                10
+              ],
+              "latest_contiguous_display_run": {
+                "observed_transitions": 4,
+                "side": "away"
+              },
+              "longest_contiguous_display_runs": {
+                "away": 4,
+                "home": 6
+              },
+              "observations": 23,
+              "observed_single_point_transitions": {
+                "away": 8,
+                "denominator": 20,
+                "home": 12
+              },
+              "recent_display_transitions": [
+                "unknown",
+                "away",
+                "away",
+                "away",
+                "away"
+              ],
+              "unknown_or_discontinuous_transitions": 2
+            },
+            "draft": "Verify the synthetic replay footage showing the score trend and request additional footage to analyze the score changes in relation to the team's strategy and performance.",
+            "event_id": "fa44f2a613fa21ed97dc15a69f93e367c91946b10a065583841f9de30c4cd859",
+            "evidence_refs": [
+              "a8e740fb09005f313cc33dd39c7e405ce3f978b45acd53414be5ed7b37ec4dce",
+              "38c0a271391182433a9865873fddeff57ce702a801ce8fb3ebd1923088d7f3f4",
+              "25be7e4e4f368998376ecc3da410d309c2256077805d93996e0d15f5dade8757",
+              "e1be236759207968ca1c007ced891065362416d6477dafe5691266b4674691ba",
+              "148a8fbdbcd0cd041ad84e196e47bfac572a3010240ab2bcba1d742ff3e71386"
+            ],
+            "issue_id": "79cd9658b74e3ee3b46c43c3ad32445c0f03ca52bf0616d03b5cd2f4b21d7926",
+            "model": "qwen3:8b",
+            "model_status": "valid",
+            "profile_version": 2,
+            "prompt_version": "phase1-review-v3",
+            "provenance": {
+              "content_kind": "synthetic",
+              "input_kind": "controlled_video",
+              "is_real_match_verified": false,
+              "match_id": "demo-match",
+              "observation_type": "score_change",
+              "source_id": "bb026c724891a14d62d7a56e9a39a4859514994934a696bc6f4df99a2b456211",
+              "source_kind": "replay"
+            },
+            "reason": "The score trend review is requested by the director, and the synthetic replay evidence confirms a consistent score change pattern. Further review is needed to assess the score trend and its implications for the team's performance.",
+            "recipient_id": "player",
+            "stats_refs": [
+              "last_display_score",
+              "latest_contiguous_display_run",
+              "longest_contiguous_display_runs",
+              "observations",
+              "observed_single_point_transitions",
+              "recent_display_transitions",
+              "unknown_or_discontinuous_transitions"
+            ]
+          },
+          "revisions": [
+            {
+              "version": 1,
+              "payload_hash": "e1966211f5aba5dfec528fd6b48aeb2365cc2f1190afe69b1e5b2af46ce72c09",
+              "payload": {
+                "analytics": {
+                  "last_display_score": [
+                    14,
+                    10
+                  ],
+                  "latest_contiguous_display_run": {
+                    "observed_transitions": 4,
+                    "side": "away"
+                  },
+                  "longest_contiguous_display_runs": {
+                    "away": 4,
+                    "home": 6
+                  },
+                  "observations": 23,
+                  "observed_single_point_transitions": {
+                    "away": 8,
+                    "denominator": 20,
+                    "home": 12
+                  },
+                  "recent_display_transitions": [
+                    "unknown",
+                    "away",
+                    "away",
+                    "away",
+                    "away"
+                  ],
+                  "unknown_or_discontinuous_transitions": 2
+                },
+                "draft": "Verify the synthetic replay footage showing the score trend and request additional footage to analyze the score changes in relation to the team's strategy and performance.",
+                "event_id": "fa44f2a613fa21ed97dc15a69f93e367c91946b10a065583841f9de30c4cd859",
+                "evidence_refs": [
+                  "a8e740fb09005f313cc33dd39c7e405ce3f978b45acd53414be5ed7b37ec4dce",
+                  "38c0a271391182433a9865873fddeff57ce702a801ce8fb3ebd1923088d7f3f4",
+                  "25be7e4e4f368998376ecc3da410d309c2256077805d93996e0d15f5dade8757",
+                  "e1be236759207968ca1c007ced891065362416d6477dafe5691266b4674691ba",
+                  "148a8fbdbcd0cd041ad84e196e47bfac572a3010240ab2bcba1d742ff3e71386"
+                ],
+                "issue_id": "79cd9658b74e3ee3b46c43c3ad32445c0f03ca52bf0616d03b5cd2f4b21d7926",
+                "model": "qwen3:8b",
+                "model_status": "valid",
+                "profile_version": 2,
+                "prompt_version": "phase1-review-v3",
+                "provenance": {
+                  "content_kind": "synthetic",
+                  "input_kind": "controlled_video",
+                  "is_real_match_verified": false,
+                  "match_id": "demo-match",
+                  "observation_type": "score_change",
+                  "source_id": "bb026c724891a14d62d7a56e9a39a4859514994934a696bc6f4df99a2b456211",
+                  "source_kind": "replay"
+                },
+                "reason": "The score trend review is requested by the director, and the synthetic replay evidence confirms a consistent score change pattern. Further review is needed to assess the score trend and its implications for the team's performance.",
+                "recipient_id": "player",
+                "stats_refs": [
+                  "last_display_score",
+                  "latest_contiguous_display_run",
+                  "longest_contiguous_display_runs",
+                  "observations",
+                  "observed_single_point_transitions",
+                  "recent_display_transitions",
+                  "unknown_or_discontinuous_transitions"
+                ]
+              },
+              "actor_id": "director",
+              "reason": "agent draft",
+              "created_at": 1796881452.838881
+            }
+          ],
+          "approvals": []
+        }
+      },
+      "model": "qwen3:8b",
+      "prompt_version": "phase1-review-v3",
+      "elapsed_seconds": 45.081,
+      "usage": {
+        "input_tokens": 2434,
+        "output_tokens": 185,
+        "total_tokens": 2619
+      },
+      "raw_model_decision": {
+        "decision": "action",
+        "reason": "The score trend review is requested by the director, and the synthetic replay evidence confirms a consistent score change pattern. Further review is needed to assess the score trend and its implications for the team's performance.",
+        "draft": "Verify the synthetic replay footage showing the score trend and request additional footage to analyze the score changes in relation to the team's strategy and performance.",
+        "evidence_refs": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5"
+        ],
+        "stats_refs": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5",
+          "S6",
+          "S7"
+        ],
+        "coach_focus": "score trend review"
+      },
+      "first_raw_decision": {
+        "decision": "action",
+        "reason": "The score trend review is requested by the director, and the synthetic replay evidence confirms a consistent score change pattern. Further review is needed to assess the score trend and its implications for the team's performance.",
+        "draft": "Verify the synthetic replay footage showing the score trend and request additional footage to analyze the score changes in relation to the team's strategy and performance.",
+        "evidence_refs": [
+          "E1",
+          "E2",
+          "E3",
+          "E4",
+          "E5"
+        ],
+        "stats_refs": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5",
+          "S6",
+          "S7"
+        ],
+        "coach_focus": "score trend review"
+      },
+      "first_validation_errors": [],
+      "repair_raw_decision": null,
+      "repair_validation_errors": [],
+      "warning": "통제 합성 영상에서 실제 프레임 처리"
+    },
+    "agent_proposal": {
+      "team_id": "demo-team",
+      "proposal_id": "64821b19922867e1ea14fc4a1216bf0a433ee8692d603b0431eb448647b7e0f4",
+      "issue_id": "79cd9658b74e3ee3b46c43c3ad32445c0f03ca52bf0616d03b5cd2f4b21d7926",
+      "event_id": "fa44f2a613fa21ed97dc15a69f93e367c91946b10a065583841f9de30c4cd859",
+      "recipient_id": "player",
+      "state": "draft",
+      "version": 1,
+      "payload_hash": "e1966211f5aba5dfec528fd6b48aeb2365cc2f1190afe69b1e5b2af46ce72c09",
+      "payload": {
+        "analytics": {
+          "last_display_score": [
+            14,
+            10
+          ],
+          "latest_contiguous_display_run": {
+            "observed_transitions": 4,
+            "side": "away"
+          },
+          "longest_contiguous_display_runs": {
+            "away": 4,
+            "home": 6
+          },
+          "observations": 23,
+          "observed_single_point_transitions": {
+            "away": 8,
+            "denominator": 20,
+            "home": 12
+          },
+          "recent_display_transitions": [
+            "unknown",
+            "away",
+            "away",
+            "away",
+            "away"
+          ],
+          "unknown_or_discontinuous_transitions": 2
+        },
+        "draft": "Verify the synthetic replay footage showing the score trend and request additional footage to analyze the score changes in relation to the team's strategy and performance.",
+        "event_id": "fa44f2a613fa21ed97dc15a69f93e367c91946b10a065583841f9de30c4cd859",
+        "evidence_refs": [
+          "a8e740fb09005f313cc33dd39c7e405ce3f978b45acd53414be5ed7b37ec4dce",
+          "38c0a271391182433a9865873fddeff57ce702a801ce8fb3ebd1923088d7f3f4",
+          "25be7e4e4f368998376ecc3da410d309c2256077805d93996e0d15f5dade8757",
+          "e1be236759207968ca1c007ced891065362416d6477dafe5691266b4674691ba",
+          "148a8fbdbcd0cd041ad84e196e47bfac572a3010240ab2bcba1d742ff3e71386"
+        ],
+        "issue_id": "79cd9658b74e3ee3b46c43c3ad32445c0f03ca52bf0616d03b5cd2f4b21d7926",
+        "model": "qwen3:8b",
+        "model_status": "valid",
+        "profile_version": 2,
+        "prompt_version": "phase1-review-v3",
+        "provenance": {
+          "content_kind": "synthetic",
+          "input_kind": "controlled_video",
+          "is_real_match_verified": false,
+          "match_id": "demo-match",
+          "observation_type": "score_change",
+          "source_id": "bb026c724891a14d62d7a56e9a39a4859514994934a696bc6f4df99a2b456211",
+          "source_kind": "replay"
+        },
+        "reason": "The score trend review is requested by the director, and the synthetic replay evidence confirms a consistent score change pattern. Further review is needed to assess the score trend and its implications for the team's performance.",
+        "recipient_id": "player",
+        "stats_refs": [
+          "last_display_score",
+          "latest_contiguous_display_run",
+          "longest_contiguous_display_runs",
+          "observations",
+          "observed_single_point_transitions",
+          "recent_display_transitions",
+          "unknown_or_discontinuous_transitions"
+        ]
+      },
+      "revisions": [
+        {
+          "version": 1,
+          "payload_hash": "e1966211f5aba5dfec528fd6b48aeb2365cc2f1190afe69b1e5b2af46ce72c09",
+          "payload": {
+            "analytics": {
+              "last_display_score": [
+                14,
+                10
+              ],
+              "latest_contiguous_display_run": {
+                "observed_transitions": 4,
+                "side": "away"
+              },
+              "longest_contiguous_display_runs": {
+                "away": 4,
+                "home": 6
+              },
+              "observations": 23,
+              "observed_single_point_transitions": {
+                "away": 8,
+                "denominator": 20,
+                "home": 12
+              },
+              "recent_display_transitions": [
+                "unknown",
+                "away",
+                "away",
+                "away",
+                "away"
+              ],
+              "unknown_or_discontinuous_transitions": 2
+            },
+            "draft": "Verify the synthetic replay footage showing the score trend and request additional footage to analyze the score changes in relation to the team's strategy and performance.",
+            "event_id": "fa44f2a613fa21ed97dc15a69f93e367c91946b10a065583841f9de30c4cd859",
+            "evidence_refs": [
+              "a8e740fb09005f313cc33dd39c7e405ce3f978b45acd53414be5ed7b37ec4dce",
+              "38c0a271391182433a9865873fddeff57ce702a801ce8fb3ebd1923088d7f3f4",
+              "25be7e4e4f368998376ecc3da410d309c2256077805d93996e0d15f5dade8757",
+              "e1be236759207968ca1c007ced891065362416d6477dafe5691266b4674691ba",
+              "148a8fbdbcd0cd041ad84e196e47bfac572a3010240ab2bcba1d742ff3e71386"
+            ],
+            "issue_id": "79cd9658b74e3ee3b46c43c3ad32445c0f03ca52bf0616d03b5cd2f4b21d7926",
+            "model": "qwen3:8b",
+            "model_status": "valid",
+            "profile_version": 2,
+            "prompt_version": "phase1-review-v3",
+            "provenance": {
+              "content_kind": "synthetic",
+              "input_kind": "controlled_video",
+              "is_real_match_verified": false,
+              "match_id": "demo-match",
+              "observation_type": "score_change",
+              "source_id": "bb026c724891a14d62d7a56e9a39a4859514994934a696bc6f4df99a2b456211",
+              "source_kind": "replay"
+            },
+            "reason": "The score trend review is requested by the director, and the synthetic replay evidence confirms a consistent score change pattern. Further review is needed to assess the score trend and its implications for the team's performance.",
+            "recipient_id": "player",
+            "stats_refs": [
+              "last_display_score",
+              "latest_contiguous_display_run",
+              "longest_contiguous_display_runs",
+              "observations",
+              "observed_single_point_transitions",
+              "recent_display_transitions",
+              "unknown_or_discontinuous_transitions"
+            ]
+          },
+          "actor_id": "director",
+          "reason": "agent draft",
+          "created_at": 1796881452.838881
+        }
+      ],
+      "approvals": []
+    },
+    "director_revision": {
+      "team_id": "demo-team",
+      "proposal_id": "64821b19922867e1ea14fc4a1216bf0a433ee8692d603b0431eb448647b7e0f4",
+      "issue_id": "79cd9658b74e3ee3b46c43c3ad32445c0f03ca52bf0616d03b5cd2f4b21d7926",
+      "event_id": "fa44f2a613fa21ed97dc15a69f93e367c91946b10a065583841f9de30c4cd859",
+      "recipient_id": "player",
+      "state": "draft",
+      "version": 2,
+      "payload_hash": "8ef7c0abeb4ef499676330814d824ed22a826577baf0bff109f89e13d7141937",
+      "payload": {
+        "analytics": {
+          "last_display_score": [
+            14,
+            10
+          ],
+          "latest_contiguous_display_run": {
+            "observed_transitions": 4,
+            "side": "away"
+          },
+          "longest_contiguous_display_runs": {
+            "away": 4,
+            "home": 6
+          },
+          "observations": 23,
+          "observed_single_point_transitions": {
+            "away": 8,
+            "denominator": 20,
+            "home": 12
+          },
+          "recent_display_transitions": [
+            "unknown",
+            "away",
+            "away",
+            "away",
+            "away"
+          ],
+          "unknown_or_discontinuous_transitions": 2
+        },
+        "draft": "Verify the synthetic replay footage showing the score trend and request additional footage to analyze the score changes in relation to the team's strategy and performance.\nDirector clarification: focus on score trend review. Synthetic score-display evidence only; do not infer technique, causes, or tactical effectiveness. Collect additional footage if technique review is needed.",
+        "event_id": "fa44f2a613fa21ed97dc15a69f93e367c91946b10a065583841f9de30c4cd859",
+        "evidence_refs": [
+          "a8e740fb09005f313cc33dd39c7e405ce3f978b45acd53414be5ed7b37ec4dce",
+          "38c0a271391182433a9865873fddeff57ce702a801ce8fb3ebd1923088d7f3f4",
+          "25be7e4e4f368998376ecc3da410d309c2256077805d93996e0d15f5dade8757",
+          "e1be236759207968ca1c007ced891065362416d6477dafe5691266b4674691ba",
+          "148a8fbdbcd0cd041ad84e196e47bfac572a3010240ab2bcba1d742ff3e71386"
+        ],
+        "issue_id": "79cd9658b74e3ee3b46c43c3ad32445c0f03ca52bf0616d03b5cd2f4b21d7926",
+        "model": "qwen3:8b",
+        "model_status": "valid",
+        "profile_version": 2,
+        "prompt_version": "phase1-review-v3",
+        "provenance": {
+          "content_kind": "synthetic",
+          "input_kind": "controlled_video",
+          "is_real_match_verified": false,
+          "match_id": "demo-match",
+          "observation_type": "score_change",
+          "source_id": "bb026c724891a14d62d7a56e9a39a4859514994934a696bc6f4df99a2b456211",
+          "source_kind": "replay"
+        },
+        "reason": "The score trend review is requested by the director, and the synthetic replay evidence confirms a consistent score change pattern. Further review is needed to assess the score trend and its implications for the team's performance.",
+        "recipient_id": "player",
+        "stats_refs": [
+          "last_display_score",
+          "latest_contiguous_display_run",
+          "longest_contiguous_display_runs",
+          "observations",
+          "observed_single_point_transitions",
+          "recent_display_transitions",
+          "unknown_or_discontinuous_transitions"
+        ]
+      },
+      "revisions": [
+        {
+          "version": 1,
+          "payload_hash": "e1966211f5aba5dfec528fd6b48aeb2365cc2f1190afe69b1e5b2af46ce72c09",
+          "payload": {
+            "analytics": {
+              "last_display_score": [
+                14,
+                10
+              ],
+              "latest_contiguous_display_run": {
+                "observed_transitions": 4,
+                "side": "away"
+              },
+              "longest_contiguous_display_runs": {
+                "away": 4,
+                "home": 6
+              },
+              "observations": 23,
+              "observed_single_point_transitions": {
+                "away": 8,
+                "denominator": 20,
+                "home": 12
+              },
+              "recent_display_transitions": [
+                "unknown",
+                "away",
+                "away",
+                "away",
+                "away"
+              ],
+              "unknown_or_discontinuous_transitions": 2
+            },
+            "draft": "Verify the synthetic replay footage showing the score trend and request additional footage to analyze the score changes in relation to the team's strategy and performance.",
+            "event_id": "fa44f2a613fa21ed97dc15a69f93e367c91946b10a065583841f9de30c4cd859",
+            "evidence_refs": [
+              "a8e740fb09005f313cc33dd39c7e405ce3f978b45acd53414be5ed7b37ec4dce",
+              "38c0a271391182433a9865873fddeff57ce702a801ce8fb3ebd1923088d7f3f4",
+              "25be7e4e4f368998376ecc3da410d309c2256077805d93996e0d15f5dade8757",
+              "e1be236759207968ca1c007ced891065362416d6477dafe5691266b4674691ba",
+              "148a8fbdbcd0cd041ad84e196e47bfac572a3010240ab2bcba1d742ff3e71386"
+            ],
+            "issue_id": "79cd9658b74e3ee3b46c43c3ad32445c0f03ca52bf0616d03b5cd2f4b21d7926",
+            "model": "qwen3:8b",
+            "model_status": "valid",
+            "profile_version": 2,
+            "prompt_version": "phase1-review-v3",
+            "provenance": {
+              "content_kind": "synthetic",
+              "input_kind": "controlled_video",
+              "is_real_match_verified": false,
+              "match_id": "demo-match",
+              "observation_type": "score_change",
+              "source_id": "bb026c724891a14d62d7a56e9a39a4859514994934a696bc6f4df99a2b456211",
+              "source_kind": "replay"
+            },
+            "reason": "The score trend review is requested by the director, and the synthetic replay evidence confirms a consistent score change pattern. Further review is needed to assess the score trend and its implications for the team's performance.",
+            "recipient_id": "player",
+            "stats_refs": [
+              "last_display_score",
+              "latest_contiguous_display_run",
+              "longest_contiguous_display_runs",
+              "observations",
+              "observed_single_point_transitions",
+              "recent_display_transitions",
+              "unknown_or_discontinuous_transitions"
+            ]
+          },
+          "actor_id": "director",
+          "reason": "agent draft",
+          "created_at": 1796881452.838881
+        },
+        {
+          "version": 2,
+          "payload_hash": "8ef7c0abeb4ef499676330814d824ed22a826577baf0bff109f89e13d7141937",
+          "payload": {
+            "analytics": {
+              "last_display_score": [
+                14,
+                10
+              ],
+              "latest_contiguous_display_run": {
+                "observed_transitions": 4,
+                "side": "away"
+              },
+              "longest_contiguous_display_runs": {
+                "away": 4,
+                "home": 6
+              },
+              "observations": 23,
+              "observed_single_point_transitions": {
+                "away": 8,
+                "denominator": 20,
+                "home": 12
+              },
+              "recent_display_transitions": [
+                "unknown",
+                "away",
+                "away",
+                "away",
+                "away"
+              ],
+              "unknown_or_discontinuous_transitions": 2
+            },
+            "draft": "Verify the synthetic replay footage showing the score trend and request additional footage to analyze the score changes in relation to the team's strategy and performance.\nDirector clarification: focus on score trend review. Synthetic score-display evidence only; do not infer technique, causes, or tactical effectiveness. Collect additional footage if technique review is needed.",
+            "event_id": "fa44f2a613fa21ed97dc15a69f93e367c91946b10a065583841f9de30c4cd859",
+            "evidence_refs": [
+              "a8e740fb09005f313cc33dd39c7e405ce3f978b45acd53414be5ed7b37ec4dce",
+              "38c0a271391182433a9865873fddeff57ce702a801ce8fb3ebd1923088d7f3f4",
+              "25be7e4e4f368998376ecc3da410d309c2256077805d93996e0d15f5dade8757",
+              "e1be236759207968ca1c007ced891065362416d6477dafe5691266b4674691ba",
+              "148a8fbdbcd0cd041ad84e196e47bfac572a3010240ab2bcba1d742ff3e71386"
+            ],
+            "issue_id": "79cd9658b74e3ee3b46c43c3ad32445c0f03ca52bf0616d03b5cd2f4b21d7926",
+            "model": "qwen3:8b",
+            "model_status": "valid",
+            "profile_version": 2,
+            "prompt_version": "phase1-review-v3",
+            "provenance": {
+              "content_kind": "synthetic",
+              "input_kind": "controlled_video",
+              "is_real_match_verified": false,
+              "match_id": "demo-match",
+              "observation_type": "score_change",
+              "source_id": "bb026c724891a14d62d7a56e9a39a4859514994934a696bc6f4df99a2b456211",
+              "source_kind": "replay"
+            },
+            "reason": "The score trend review is requested by the director, and the synthetic replay evidence confirms a consistent score change pattern. Further review is needed to assess the score trend and its implications for the team's performance.",
+            "recipient_id": "player",
+            "stats_refs": [
+              "last_display_score",
+              "latest_contiguous_display_run",
+              "longest_contiguous_display_runs",
+              "observations",
+              "observed_single_point_transitions",
+              "recent_display_transitions",
+              "unknown_or_discontinuous_transitions"
+            ]
+          },
+          "actor_id": "director",
+          "reason": "test director clarifies the focus and asks to prioritize a new focus on the next work item",
+          "created_at": 1796881508.4270039
+        }
+      ],
+      "approvals": []
+    },
+    "profile_before_next_context": {
+      "feedback_style": "short evidence-based feedback",
+      "focus": "score gap review",
+      "intervention_preference": "important changes only",
+      "priority_metrics": [],
+      "tactical_philosophy": "",
+      "version": 3,
+      "actor_id": "director",
+      "team_id": "demo-team",
+      "explicit": true,
+      "memory": [
+        {
+          "id": 1,
+          "version": 2,
+          "persistent": true,
+          "changes": {
+            "focus": "score trend review"
+          },
+          "reason": "explicit synthetic director test preference",
+          "proposal_id": null,
+          "created_at": 1796881405.463924
+        },
+        {
+          "id": 2,
+          "version": 3,
+          "persistent": true,
+          "changes": {
+            "feedback_style": "short evidence-based feedback",
+            "focus": "score gap review"
+          },
+          "reason": "test director clarifies the focus and asks to prioritize a new focus on the next work item",
+          "proposal_id": "64821b19922867e1ea14fc4a1216bf0a433ee8692d603b0431eb448647b7e0f4",
+          "created_at": 1796881508.426937
+        }
+      ]
+    },
+    "unapproved_delivery_blocked": true,
+    "explicit_approval": {
+      "team_id": "demo-team",
+      "proposal_id": "64821b19922867e1ea14fc4a1216bf0a433ee8692d603b0431eb448647b7e0f4",
+      "issue_id": "79cd9658b74e3ee3b46c43c3ad32445c0f03ca52bf0616d03b5cd2f4b21d7926",
+      "event_id": "fa44f2a613fa21ed97dc15a69f93e367c91946b10a065583841f9de30c4cd859",
+      "recipient_id": "player",
+      "state": "approved",
+      "version": 2,
+      "payload_hash": "8ef7c0abeb4ef499676330814d824ed22a826577baf0bff109f89e13d7141937",
+      "payload": {
+        "analytics": {
+          "last_display_score": [
+            14,
+            10
+          ],
+          "latest_contiguous_display_run": {
+            "observed_transitions": 4,
+            "side": "away"
+          },
+          "longest_contiguous_display_runs": {
+            "away": 4,
+            "home": 6
+          },
+          "observations": 23,
+          "observed_single_point_transitions": {
+            "away": 8,
+            "denominator": 20,
+            "home": 12
+          },
+          "recent_display_transitions": [
+            "unknown",
+            "away",
+            "away",
+            "away",
+            "away"
+          ],
+          "unknown_or_discontinuous_transitions": 2
+        },
+        "draft": "Verify the synthetic replay footage showing the score trend and request additional footage to analyze the score changes in relation to the team's strategy and performance.\nDirector clarification: focus on score trend review. Synthetic score-display evidence only; do not infer technique, causes, or tactical effectiveness. Collect additional footage if technique review is needed.",
+        "event_id": "fa44f2a613fa21ed97dc15a69f93e367c91946b10a065583841f9de30c4cd859",
+        "evidence_refs": [
+          "a8e740fb09005f313cc33dd39c7e405ce3f978b45acd53414be5ed7b37ec4dce",
+          "38c0a271391182433a9865873fddeff57ce702a801ce8fb3ebd1923088d7f3f4",
+          "25be7e4e4f368998376ecc3da410d309c2256077805d93996e0d15f5dade8757",
+          "e1be236759207968ca1c007ced891065362416d6477dafe5691266b4674691ba",
+          "148a8fbdbcd0cd041ad84e196e47bfac572a3010240ab2bcba1d742ff3e71386"
+        ],
+        "issue_id": "79cd9658b74e3ee3b46c43c3ad32445c0f03ca52bf0616d03b5cd2f4b21d7926",
+        "model": "qwen3:8b",
+        "model_status": "valid",
+        "profile_version": 2,
+        "prompt_version": "phase1-review-v3",
+        "provenance": {
+          "content_kind": "synthetic",
+          "input_kind": "controlled_video",
+          "is_real_match_verified": false,
+          "match_id": "demo-match",
+          "observation_type": "score_change",
+          "source_id": "bb026c724891a14d62d7a56e9a39a4859514994934a696bc6f4df99a2b456211",
+          "source_kind": "replay"
+        },
+        "reason": "The score trend review is requested by the director, and the synthetic replay evidence confirms a consistent score change pattern. Further review is needed to assess the score trend and its implications for the team's performance.",
+        "recipient_id": "player",
+        "stats_refs": [
+          "last_display_score",
+          "latest_contiguous_display_run",
+          "longest_contiguous_display_runs",
+          "observations",
+          "observed_single_point_transitions",
+          "recent_display_transitions",
+          "unknown_or_discontinuous_transitions"
+        ]
+      },
+      "revisions": [
+        {
+          "version": 1,
+          "payload_hash": "e1966211f5aba5dfec528fd6b48aeb2365cc2f1190afe69b1e5b2af46ce72c09",
+          "payload": {
+            "analytics": {
+              "last_display_score": [
+                14,
+                10
+              ],
+              "latest_contiguous_display_run": {
+                "observed_transitions": 4,
+                "side": "away"
+              },
+              "longest_contiguous_display_runs": {
+                "away": 4,
+                "home": 6
+              },
+              "observations": 23,
+              "observed_single_point_transitions": {
+                "away": 8,
+                "denominator": 20,
+                "home": 12
+              },
+              "recent_display_transitions": [
+                "unknown",
+                "away",
+                "away",
+                "away",
+                "away"
+              ],
+              "unknown_or_discontinuous_transitions": 2
+            },
+            "draft": "Verify the synthetic replay footage showing the score trend and request additional footage to analyze the score changes in relation to the team's strategy and performance.",
+            "event_id": "fa44f2a613fa21ed97dc15a69f93e367c91946b10a065583841f9de30c4cd859",
+            "evidence_refs": [
+              "a8e740fb09005f313cc33dd39c7e405ce3f978b45acd53414be5ed7b37ec4dce",
+              "38c0a271391182433a9865873fddeff57ce702a801ce8fb3ebd1923088d7f3f4",
+              "25be7e4e4f368998376ecc3da410d309c2256077805d93996e0d15f5dade8757",
+              "e1be236759207968ca1c007ced891065362416d6477dafe5691266b4674691ba",
+              "148a8fbdbcd0cd041ad84e196e47bfac572a3010240ab2bcba1d742ff3e71386"
+            ],
+            "issue_id": "79cd9658b74e3ee3b46c43c3ad32445c0f03ca52bf0616d03b5cd2f4b21d7926",
+            "model": "qwen3:8b",
+            "model_status": "valid",
+            "profile_version": 2,
+            "prompt_version": "phase1-review-v3",
+            "provenance": {
+              "content_kind": "synthetic",
+              "input_kind": "controlled_video",
+              "is_real_match_verified": false,
+              "match_id": "demo-match",
+              "observation_type": "score_change",
+              "source_id": "bb026c724891a14d62d7a56e9a39a4859514994934a696bc6f4df99a2b456211",
+              "source_kind": "replay"
+            },
+            "reason": "The score trend review is requested by the director, and the synthetic replay evidence confirms a consistent score change pattern. Further review is needed to assess the score trend and its implications for the team's performance.",
+            "recipient_id": "player",
+            "stats_refs": [
+              "last_display_score",
+              "latest_contiguous_display_run",
+              "longest_contiguous_display_runs",
+              "observations",
+              "observed_single_point_transitions",
+              "recent_display_transitions",
+              "unknown_or_discontinuous_transitions"
+            ]
+          },
+          "actor_id": "director",
+          "reason": "agent draft",
+          "created_at": 1796881452.838881
+        },
+        {
+          "version": 2,
+          "payload_hash": "8ef7c0abeb4ef499676330814d824ed22a826577baf0bff109f89e13d7141937",
+          "payload": {
+            "analytics": {
+              "last_display_score": [
+                14,
+                10
+              ],
+              "latest_contiguous_display_run": {
+                "observed_transitions": 4,
+                "side": "away"
+              },
+              "longest_contiguous_display_runs": {
+                "away": 4,
+                "home": 6
+              },
+              "observations": 23,
+              "observed_single_point_transitions": {
+                "away": 8,
+                "denominator": 20,
+                "home": 12
+              },
+              "recent_display_transitions": [
+                "unknown",
+                "away",
+                "away",
+                "away",
+                "away"
+              ],
+              "unknown_or_discontinuous_transitions": 2
+            },
+            "draft": "Verify the synthetic replay footage showing the score trend and request additional footage to analyze the score changes in relation to the team's strategy and performance.\nDirector clarification: focus on score trend review. Synthetic score-display evidence only; do not infer technique, causes, or tactical effectiveness. Collect additional footage if technique review is needed.",
+            "event_id": "fa44f2a613fa21ed97dc15a69f93e367c91946b10a065583841f9de30c4cd859",
+            "evidence_refs": [
+              "a8e740fb09005f313cc33dd39c7e405ce3f978b45acd53414be5ed7b37ec4dce",
+              "38c0a271391182433a9865873fddeff57ce702a801ce8fb3ebd1923088d7f3f4",
+              "25be7e4e4f368998376ecc3da410d309c2256077805d93996e0d15f5dade8757",
+              "e1be236759207968ca1c007ced891065362416d6477dafe5691266b4674691ba",
+              "148a8fbdbcd0cd041ad84e196e47bfac572a3010240ab2bcba1d742ff3e71386"
+            ],
+            "issue_id": "79cd9658b74e3ee3b46c43c3ad32445c0f03ca52bf0616d03b5cd2f4b21d7926",
+            "model": "qwen3:8b",
+            "model_status": "valid",
+            "profile_version": 2,
+            "prompt_version": "phase1-review-v3",
+            "provenance": {
+              "content_kind": "synthetic",
+              "input_kind": "controlled_video",
+              "is_real_match_verified": false,
+              "match_id": "demo-match",
+              "observation_type": "score_change",
+              "source_id": "bb026c724891a14d62d7a56e9a39a4859514994934a696bc6f4df99a2b456211",
+              "source_kind": "replay"
+            },
+            "reason": "The score trend review is requested by the director, and the synthetic replay evidence confirms a consistent score change pattern. Further review is needed to assess the score trend and its implications for the team's performance.",
+            "recipient_id": "player",
+            "stats_refs": [
+              "last_display_score",
+              "latest_contiguous_display_run",
+              "longest_contiguous_display_runs",
+              "observations",
+              "observed_single_point_transitions",
+              "recent_display_transitions",
+              "unknown_or_discontinuous_transitions"
+            ]
+          },
+          "actor_id": "director",
+          "reason": "test director clarifies the focus and asks to prioritize a new focus on the next work item",
+          "created_at": 1796881508.4270039
+        }
+      ],
+      "approvals": [
+        {
+          "version": 2,
+          "payload_hash": "8ef7c0abeb4ef499676330814d824ed22a826577baf0bff109f89e13d7141937",
+          "actor_id": "director",
+          "decision": "approved",
+          "reason": "test director confirms synthetic review",
+          "created_at": 1796881508.4276211
+        }
+      ]
+    },
+    "delivery": {
+      "delivered": true,
+      "duplicate": false,
+      "proposal_id": "64821b19922867e1ea14fc4a1216bf0a433ee8692d603b0431eb448647b7e0f4",
+      "version": 2
+    },
+    "duplicate_delivery": {
+      "delivered": false,
+      "duplicate": true,
+      "proposal_id": "64821b19922867e1ea14fc4a1216bf0a433ee8692d603b0431eb448647b7e0f4",
+      "version": 2
+    },
+    "player_receipt": [
+      {
+        "team_id": "demo-team",
+        "proposal_id": "64821b19922867e1ea14fc4a1216bf0a433ee8692d603b0431eb448647b7e0f4",
+        "version": 2,
+        "payload_hash": "8ef7c0abeb4ef499676330814d824ed22a826577baf0bff109f89e13d7141937",
+        "recipient_id": "player",
+        "payload": {
+          "analytics": {
+            "last_display_score": [
+              14,
+              10
+            ],
+            "latest_contiguous_display_run": {
+              "observed_transitions": 4,
+              "side": "away"
+            },
+            "longest_contiguous_display_runs": {
+              "away": 4,
+              "home": 6
+            },
+            "observations": 23,
+            "observed_single_point_transitions": {
+              "away": 8,
+              "denominator": 20,
+              "home": 12
+            },
+            "recent_display_transitions": [
+              "unknown",
+              "away",
+              "away",
+              "away",
+              "away"
+            ],
+            "unknown_or_discontinuous_transitions": 2
+          },
+          "draft": "Verify the synthetic replay footage showing the score trend and request additional footage to analyze the score changes in relation to the team's strategy and performance.\nDirector clarification: focus on score trend review. Synthetic score-display evidence only; do not infer technique, causes, or tactical effectiveness. Collect additional footage if technique review is needed.",
+          "event_id": "fa44f2a613fa21ed97dc15a69f93e367c91946b10a065583841f9de30c4cd859",
+          "evidence_refs": [
+            "a8e740fb09005f313cc33dd39c7e405ce3f978b45acd53414be5ed7b37ec4dce",
+            "38c0a271391182433a9865873fddeff57ce702a801ce8fb3ebd1923088d7f3f4",
+            "25be7e4e4f368998376ecc3da410d309c2256077805d93996e0d15f5dade8757",
+            "e1be236759207968ca1c007ced891065362416d6477dafe5691266b4674691ba",
+            "148a8fbdbcd0cd041ad84e196e47bfac572a3010240ab2bcba1d742ff3e71386"
+          ],
+          "issue_id": "79cd9658b74e3ee3b46c43c3ad32445c0f03ca52bf0616d03b5cd2f4b21d7926",
+          "model": "qwen3:8b",
+          "model_status": "valid",
+          "profile_version": 2,
+          "prompt_version": "phase1-review-v3",
+          "provenance": {
+            "content_kind": "synthetic",
+            "input_kind": "controlled_video",
+            "is_real_match_verified": false,
+            "match_id": "demo-match",
+            "observation_type": "score_change",
+            "source_id": "bb026c724891a14d62d7a56e9a39a4859514994934a696bc6f4df99a2b456211",
+            "source_kind": "replay"
+          },
+          "reason": "The score trend review is requested by the director, and the synthetic replay evidence confirms a consistent score change pattern. Further review is needed to assess the score trend and its implications for the team's performance.",
+          "recipient_id": "player",
+          "stats_refs": [
+            "last_display_score",
+            "latest_contiguous_display_run",
+            "longest_contiguous_display_runs",
+            "observations",
+            "observed_single_point_transitions",
+            "recent_display_transitions",
+            "unknown_or_discontinuous_transitions"
+          ]
+        },
+        "created_at": 1796881508.429706,
+        "feedback": null
+      }
+    ],
+    "other_player_receipt_count": 0,
+    "acknowledgement": {
+      "acknowledged": true,
+      "duplicate": false
+    },
+    "following_observation": {
+      "issue_id": "79cd9658b74e3ee3b46c43c3ad32445c0f03ca52bf0616d03b5cd2f4b21d7926",
+      "status": "후속 관찰 기록 (개선 판정 아님)",
+      "result": {
+        "ingested": 7,
+        "duplicate": false,
+        "issue_id": "79cd9658b74e3ee3b46c43c3ad32445c0f03ca52bf0616d03b5cd2f4b21d7926",
+        "event_id": "08222a723b524e3b576b778acf6069032d821fe060fc23f575de0f354167f739"
+      }
+    },
+    "next_context_profile": {
+      "focus": "score gap review",
+      "version": 3,
+      "event_id": "08222a723b524e3b576b778acf6069032d821fe060fc23f575de0f354167f739",
+      "issue_id": "79cd9658b74e3ee3b46c43c3ad32445c0f03ca52bf0616d03b5cd2f4b21d7926"
+    },
+    "followup_outcome": {
+      "team_id": "demo-team",
+      "issue_id": "79cd9658b74e3ee3b46c43c3ad32445c0f03ca52bf0616d03b5cd2f4b21d7926",
+      "recipient_id": "player",
+      "coach_id": "director",
+      "state": "insufficient_evidence",
+      "version": 8,
+      "created_at": 1796881407.645013,
+      "updated_at": 1796881509.2542772,
+      "event": {
+        "away": 2,
+        "confidence": 0.96,
+        "content_kind": "synthetic",
+        "event_id": "08222a723b524e3b576b778acf6069032d821fe060fc23f575de0f354167f739",
+        "evidence_id": "3dceab15e8cbb936d2db97c85a31855e47b8d9e0aaa0cf5d874362d5c5515150",
+        "home": 4,
+        "match_id": "demo-match",
+        "observation_type": "score_change",
+        "source_id": "086dfbac63f6f80ff0bdba22610b201e5838a5cf1b4e056b7201b1ffcc8bd822",
+        "source_kind": "replay",
+        "team_id": "demo-team",
+        "timestamp_ms": 11000
+      },
+      "event_id": "08222a723b524e3b576b778acf6069032d821fe060fc23f575de0f354167f739",
+      "analytics": {
+        "evidence_refs": [
+          "5f3e0e9d226ff17cfc4b9c7bf520d70f1169da2feea0dce2d26487b109bc1f69",
+          "dcabd78e3e1c009eae1ee3cfcce2d196e992e5c2d05dd504cbc86915b6fd5dfd",
+          "c28f5114c2261cad4f7ad448556ee3005a7e9ddc28c152a0427946f36f4d340e",
+          "dd6a0a744243d73d71b16893e633998e156637ed8b25901ec3ac22dd60b09b67",
+          "62808eb3f1d4f80afbbd811e53afaaecd0a57e3279ce7fc16ec03b24a9679bcc",
+          "d0eacfdad2e22a4969c3f855725646043b4b671901a245d8f02a140ce6e4b60d",
+          "3dceab15e8cbb936d2db97c85a31855e47b8d9e0aaa0cf5d874362d5c5515150"
+        ],
+        "gap_refs": [],
+        "last_display_score": [
+          4,
+          2
+        ],
+        "latest_contiguous_display_run": {
+          "observed_transitions": 1,
+          "side": "home"
+        },
+        "longest_contiguous_display_runs": {
+          "away": 1,
+          "home": 2
+        },
+        "observations": 7,
+        "observed_single_point_transitions": {
+          "away": 2,
+          "denominator": 6,
+          "home": 4
+        },
+        "player": null,
+        "rally_count": null,
+        "recent_display_transitions": [
+          "away",
+          "home",
+          "home",
+          "away",
+          "home"
+        ],
+        "rotation": null,
+        "set": null,
+        "unknown_or_discontinuous_transitions": 0,
+        "warnings": [
+          "Display score only, not official rally or set statistics.",
+          "Small sample.",
+          "Display scoring runs are observed transitions only; gaps break runs and technique remains unknown."
+        ]
+      },
+      "provenance": {
+        "content_kind": "synthetic",
+        "input_kind": "controlled_video",
+        "is_real_match_verified": false,
+        "match_id": "demo-match",
+        "observation_type": "score_change",
+        "source_id": "086dfbac63f6f80ff0bdba22610b201e5838a5cf1b4e056b7201b1ffcc8bd822",
+        "source_kind": "replay"
+      },
+      "unknowns": [],
+      "observations": [
+        {
+          "team_id": "demo-team",
+          "issue_id": "79cd9658b74e3ee3b46c43c3ad32445c0f03ca52bf0616d03b5cd2f4b21d7926",
+          "event_id": "fa44f2a613fa21ed97dc15a69f93e367c91946b10a065583841f9de30c4cd859",
+          "kind": "initial",
+          "analytics": {
+            "evidence_refs": [
+              "8fa63d33645aa83a98e0d17d96f1cdeaa0c76193b8f8c5ef3dc77f511d2300a7",
+              "c18e1caf3097a7b1f095c6edfb07834438ae5a6079897cf27406e6b194f3ec9e",
+              "ef32a83e9514b77b0885f2764076f82e34a780c4ca73f33f1c84ceff1622b6f0",
+              "8c7d68c3b504bf9b5177ad4dc2773c53c22e3c31e6499b9f650d07909e71bed8",
+              "a10fa972ebe705837dbb5b83efa81e5725376d9600361d6ebb6ff43f68494065",
+              "9078131738f969ca6eef9621bca8f515b169fcadf61bce70a83c3c7a5840a880",
+              "b3c2e9f5d33fd7e409b0acba994ca9a4388d346090f0849c13d9d7855a6dbec9",
+              "eb3262ba118e7a48b8a45bf2b62cd83bc2202468a51a97ebf48aecfbf652dae2",
+              "98fd364f76b4573e5dbcdee90e3f7dc8a42c7692edeabdd108771de4bb4d56a9",
+              "187e69e34cdfb9dae44c3a17d70970ef73005ff27e9452017f5681279a075795",
+              "80a05f813834f376b8b51c564a2cdad7f5fde4362f579f6fa4fea4346e346b26",
+              "8026262bcfb8639d8f4ebeb7267998dcebd3de6c604d468cb5b93bebab6369ac",
+              "5b202aa9588f201fb20334ba02c39e1b86d569f76c98c89166061ce3bb4f0db4",
+              "4c603fde90332df429b2a9f204ef4f0b45c928a8e14cf20c96c6951dbadf4015",
+              "52ca2fc8b3d5b26e2327b957aab1b5950944a30ead1e82be385b99a2d1fd2fa1",
+              "91751ee6b23c64186f30a786c365509dde55ab1df8ed5d2b7d60c0d555f59f9e",
+              "8af9ec528c35f7ff02c95dd7de6744e546d6992ed7eac9828203fc1a58f8da0d",
+              "1313691e45ad4968cd7ef943a16a586a4ed018d2bb9e00147902c52f7716d31c",
+              "a8e740fb09005f313cc33dd39c7e405ce3f978b45acd53414be5ed7b37ec4dce",
+              "38c0a271391182433a9865873fddeff57ce702a801ce8fb3ebd1923088d7f3f4",
+              "25be7e4e4f368998376ecc3da410d309c2256077805d93996e0d15f5dade8757",
+              "e1be236759207968ca1c007ced891065362416d6477dafe5691266b4674691ba",
+              "148a8fbdbcd0cd041ad84e196e47bfac572a3010240ab2bcba1d742ff3e71386"
+            ],
+            "gap_refs": [
+              "f37ddca14699c2e07756c40d8a8f1a6a8092d159022add7b25892c5576f1bdd3",
+              "677d03407ac808cfa7e1315b57e35f1c31772a73e63d7d33a4c6a634121639a8"
+            ],
+            "last_display_score": [
+              14,
+              10
+            ],
+            "latest_contiguous_display_run": {
+              "observed_transitions": 4,
+              "side": "away"
+            },
+            "longest_contiguous_display_runs": {
+              "away": 4,
+              "home": 6
+            },
+            "observations": 23,
+            "observed_single_point_transitions": {
+              "away": 8,
+              "denominator": 20,
+              "home": 12
+            },
+            "player": null,
+            "rally_count": null,
+            "recent_display_transitions": [
+              "unknown",
+              "away",
+              "away",
+              "away",
+              "away"
+            ],
+            "rotation": null,
+            "set": null,
+            "unknown_or_discontinuous_transitions": 2,
+            "warnings": [
+              "Display score only, not official rally or set statistics.",
+              "Coverage limited to visible display.",
+              "Display scoring runs are observed transitions only; gaps break runs and technique remains unknown."
+            ]
+          },
+          "evidence_refs": [
+            "8fa63d33645aa83a98e0d17d96f1cdeaa0c76193b8f8c5ef3dc77f511d2300a7",
+            "c18e1caf3097a7b1f095c6edfb07834438ae5a6079897cf27406e6b194f3ec9e",
+            "ef32a83e9514b77b0885f2764076f82e34a780c4ca73f33f1c84ceff1622b6f0",
+            "8c7d68c3b504bf9b5177ad4dc2773c53c22e3c31e6499b9f650d07909e71bed8",
+            "a10fa972ebe705837dbb5b83efa81e5725376d9600361d6ebb6ff43f68494065",
+            "9078131738f969ca6eef9621bca8f515b169fcadf61bce70a83c3c7a5840a880",
+            "b3c2e9f5d33fd7e409b0acba994ca9a4388d346090f0849c13d9d7855a6dbec9",
+            "eb3262ba118e7a48b8a45bf2b62cd83bc2202468a51a97ebf48aecfbf652dae2",
+            "98fd364f76b4573e5dbcdee90e3f7dc8a42c7692edeabdd108771de4bb4d56a9",
+            "187e69e34cdfb9dae44c3a17d70970ef73005ff27e9452017f5681279a075795",
+            "80a05f813834f376b8b51c564a2cdad7f5fde4362f579f6fa4fea4346e346b26",
+            "8026262bcfb8639d8f4ebeb7267998dcebd3de6c604d468cb5b93bebab6369ac",
+            "5b202aa9588f201fb20334ba02c39e1b86d569f76c98c89166061ce3bb4f0db4",
+            "4c603fde90332df429b2a9f204ef4f0b45c928a8e14cf20c96c6951dbadf4015",
+            "52ca2fc8b3d5b26e2327b957aab1b5950944a30ead1e82be385b99a2d1fd2fa1",
+            "91751ee6b23c64186f30a786c365509dde55ab1df8ed5d2b7d60c0d555f59f9e",
+            "8af9ec528c35f7ff02c95dd7de6744e546d6992ed7eac9828203fc1a58f8da0d",
+            "1313691e45ad4968cd7ef943a16a586a4ed018d2bb9e00147902c52f7716d31c",
+            "a8e740fb09005f313cc33dd39c7e405ce3f978b45acd53414be5ed7b37ec4dce",
+            "38c0a271391182433a9865873fddeff57ce702a801ce8fb3ebd1923088d7f3f4",
+            "25be7e4e4f368998376ecc3da410d309c2256077805d93996e0d15f5dade8757",
+            "e1be236759207968ca1c007ced891065362416d6477dafe5691266b4674691ba",
+            "148a8fbdbcd0cd041ad84e196e47bfac572a3010240ab2bcba1d742ff3e71386"
+          ],
+          "provenance": {
+            "content_kind": "synthetic",
+            "input_kind": "controlled_video",
+            "is_real_match_verified": false,
+            "match_id": "demo-match",
+            "observation_type": "score_change",
+            "source_id": "bb026c724891a14d62d7a56e9a39a4859514994934a696bc6f4df99a2b456211",
+            "source_kind": "replay"
+          },
+          "unknowns": [
+            {
+              "observation": null,
+              "reason": "home:non_numeric_or_unbounded",
+              "timestamp_ms": 9000
+            },
+            {
+              "observation": null,
+              "reason": "home:non_numeric_or_unbounded",
+              "timestamp_ms": 9200
+            },
+            {
+              "observation": null,
+              "reason": "home:non_numeric_or_unbounded",
+              "timestamp_ms": 9400
+            },
+            {
+              "observation": null,
+              "reason": "home:non_numeric_or_unbounded",
+              "timestamp_ms": 9600
+            },
+            {
+              "observation": null,
+              "reason": "home:non_numeric_or_unbounded",
+              "timestamp_ms": 9800
+            },
+            {
+              "observation": null,
+              "reason": "home:non_numeric_or_unbounded",
+              "timestamp_ms": 10000
+            },
+            {
+              "observation": null,
+              "reason": "home:non_numeric_or_unbounded",
+              "timestamp_ms": 10200
+            },
+            {
+              "observation": null,
+              "reason": "home:non_numeric_or_unbounded",
+              "timestamp_ms": 10400
+            },
+            {
+              "observation": null,
+              "reason": "home:non_numeric_or_unbounded",
+              "timestamp_ms": 10600
+            },
+            {
+              "observation": null,
+              "reason": "away:non_numeric_or_unbounded",
+              "timestamp_ms": 34200
+            },
+            {
+              "observation": null,
+              "reason": "away:non_numeric_or_unbounded",
+              "timestamp_ms": 34400
+            },
+            {
+              "observation": null,
+              "reason": "away:non_numeric_or_unbounded",
+              "timestamp_ms": 34600
+            },
+            {
+              "observation": null,
+              "reason": "away:non_numeric_or_unbounded",
+              "timestamp_ms": 34800
+            },
+            {
+              "observation": null,
+              "reason": "away:non_numeric_or_unbounded",
+              "timestamp_ms": 35000
+            },
+            {
+              "observation": null,
+              "reason": "away:non_numeric_or_unbounded",
+              "timestamp_ms": 35200
+            },
+            {
+              "observation": null,
+              "reason": "away:non_numeric_or_unbounded",
+              "timestamp_ms": 35400
+            },
+            {
+              "observation": null,
+              "reason": "away:non_numeric_or_unbounded",
+              "timestamp_ms": 35600
+            },
+            {
+              "observation": null,
+              "reason": "away:non_numeric_or_unbounded",
+              "timestamp_ms": 35800
+            }
+          ],
+          "created_at": 1796881407.6450849,
+          "event": {
+            "away": 10,
+            "confidence": 0.96,
+            "content_kind": "synthetic",
+            "event_id": "fa44f2a613fa21ed97dc15a69f93e367c91946b10a065583841f9de30c4cd859",
+            "evidence_id": "148a8fbdbcd0cd041ad84e196e47bfac572a3010240ab2bcba1d742ff3e71386",
+            "home": 14,
+            "match_id": "demo-match",
+            "observation_type": "score_change",
+            "source_id": "bb026c724891a14d62d7a56e9a39a4859514994934a696bc6f4df99a2b456211",
+            "source_kind": "replay",
+            "team_id": "demo-team",
+            "timestamp_ms": 43400
+          },
+          "observation_notes": "Director requests review of this new score-display observation in light of the explicit coaching focus; decide if an evidence-based review request is useful. Do not infer technique from the scoreboard.",
+          "review_intent": {
+            "kind": "director_evidence_review",
+            "requested": true,
+            "authorized_role": "director"
+          }
+        },
+        {
+          "team_id": "demo-team",
+          "issue_id": "79cd9658b74e3ee3b46c43c3ad32445c0f03ca52bf0616d03b5cd2f4b21d7926",
+          "event_id": "08222a723b524e3b576b778acf6069032d821fe060fc23f575de0f354167f739",
+          "kind": "followup",
+          "analytics": {
+            "evidence_refs": [
+              "5f3e0e9d226ff17cfc4b9c7bf520d70f1169da2feea0dce2d26487b109bc1f69",
+              "dcabd78e3e1c009eae1ee3cfcce2d196e992e5c2d05dd504cbc86915b6fd5dfd",
+              "c28f5114c2261cad4f7ad448556ee3005a7e9ddc28c152a0427946f36f4d340e",
+              "dd6a0a744243d73d71b16893e633998e156637ed8b25901ec3ac22dd60b09b67",
+              "62808eb3f1d4f80afbbd811e53afaaecd0a57e3279ce7fc16ec03b24a9679bcc",
+              "d0eacfdad2e22a4969c3f855725646043b4b671901a245d8f02a140ce6e4b60d",
+              "3dceab15e8cbb936d2db97c85a31855e47b8d9e0aaa0cf5d874362d5c5515150"
+            ],
+            "gap_refs": [],
+            "last_display_score": [
+              4,
+              2
+            ],
+            "latest_contiguous_display_run": {
+              "observed_transitions": 1,
+              "side": "home"
+            },
+            "longest_contiguous_display_runs": {
+              "away": 1,
+              "home": 2
+            },
+            "observations": 7,
+            "observed_single_point_transitions": {
+              "away": 2,
+              "denominator": 6,
+              "home": 4
+            },
+            "player": null,
+            "rally_count": null,
+            "recent_display_transitions": [
+              "away",
+              "home",
+              "home",
+              "away",
+              "home"
+            ],
+            "rotation": null,
+            "set": null,
+            "unknown_or_discontinuous_transitions": 0,
+            "warnings": [
+              "Display score only, not official rally or set statistics.",
+              "Small sample.",
+              "Display scoring runs are observed transitions only; gaps break runs and technique remains unknown."
+            ]
+          },
+          "evidence_refs": [
+            "5f3e0e9d226ff17cfc4b9c7bf520d70f1169da2feea0dce2d26487b109bc1f69",
+            "dcabd78e3e1c009eae1ee3cfcce2d196e992e5c2d05dd504cbc86915b6fd5dfd",
+            "c28f5114c2261cad4f7ad448556ee3005a7e9ddc28c152a0427946f36f4d340e",
+            "dd6a0a744243d73d71b16893e633998e156637ed8b25901ec3ac22dd60b09b67",
+            "62808eb3f1d4f80afbbd811e53afaaecd0a57e3279ce7fc16ec03b24a9679bcc",
+            "d0eacfdad2e22a4969c3f855725646043b4b671901a245d8f02a140ce6e4b60d",
+            "3dceab15e8cbb936d2db97c85a31855e47b8d9e0aaa0cf5d874362d5c5515150"
+          ],
+          "provenance": {
+            "content_kind": "synthetic",
+            "input_kind": "controlled_video",
+            "is_real_match_verified": false,
+            "match_id": "demo-match",
+            "observation_type": "score_change",
+            "source_id": "086dfbac63f6f80ff0bdba22610b201e5838a5cf1b4e056b7201b1ffcc8bd822",
+            "source_kind": "replay"
+          },
+          "unknowns": [],
+          "created_at": 1796881509.2522721,
+          "event": {
+            "away": 2,
+            "confidence": 0.96,
+            "content_kind": "synthetic",
+            "event_id": "08222a723b524e3b576b778acf6069032d821fe060fc23f575de0f354167f739",
+            "evidence_id": "3dceab15e8cbb936d2db97c85a31855e47b8d9e0aaa0cf5d874362d5c5515150",
+            "home": 4,
+            "match_id": "demo-match",
+            "observation_type": "score_change",
+            "source_id": "086dfbac63f6f80ff0bdba22610b201e5838a5cf1b4e056b7201b1ffcc8bd822",
+            "source_kind": "replay",
+            "team_id": "demo-team",
+            "timestamp_ms": 11000
+          },
+          "observation_notes": "",
+          "review_intent": null
+        }
+      ],
+      "decisions": [
+        {
+          "context_hash": "6b47fa27e88764b3012cdd76f9f922930e14437c9ae2b45d32a7dce002c314cf",
+          "decision": "action",
+          "draft": "Verify the synthetic replay footage showing the score trend and request additional footage to analyze the score changes in relation to the team's strategy and performance.",
+          "evidence_refs": [
+            "a8e740fb09005f313cc33dd39c7e405ce3f978b45acd53414be5ed7b37ec4dce",
+            "38c0a271391182433a9865873fddeff57ce702a801ce8fb3ebd1923088d7f3f4",
+            "25be7e4e4f368998376ecc3da410d309c2256077805d93996e0d15f5dade8757",
+            "e1be236759207968ca1c007ced891065362416d6477dafe5691266b4674691ba",
+            "148a8fbdbcd0cd041ad84e196e47bfac572a3010240ab2bcba1d742ff3e71386"
+          ],
+          "model": "qwen3:8b",
+          "model_status": "valid",
+          "profile_version": 2,
+          "prompt_version": "phase1-review-v3",
+          "reason": "The score trend review is requested by the director, and the synthetic replay evidence confirms a consistent score change pattern. Further review is needed to assess the score trend and its implications for the team's performance.",
+          "resolved_statistics": {
+            "last_display_score": [
+              14,
+              10
+            ],
+            "latest_contiguous_display_run": {
+              "observed_transitions": 4,
+              "side": "away"
+            },
+            "longest_contiguous_display_runs": {
+              "away": 4,
+              "home": 6
+            },
+            "observations": 23,
+            "observed_single_point_transitions": {
+              "away": 8,
+              "denominator": 20,
+              "home": 12
+            },
+            "recent_display_transitions": [
+              "unknown",
+              "away",
+              "away",
+              "away",
+              "away"
+            ],
+            "unknown_or_discontinuous_transitions": 2
+          },
+          "stats_refs": [
+            "last_display_score",
+            "latest_contiguous_display_run",
+            "longest_contiguous_display_runs",
+            "observations",
+            "observed_single_point_transitions",
+            "recent_display_transitions",
+            "unknown_or_discontinuous_transitions"
+          ],
+          "trace": [
+            {
+              "args": {},
+              "id": "call_7e6kz17f",
+              "tool": "get_review_context"
+            },
+            {
+              "id": "call_7e6kz17f",
+              "result": {
+                "content_kind": "synthetic",
+                "event": "fa44f2a613fa21ed97dc15a69f93e367c91946b10a065583841f9de30c4cd859",
+                "evidence": [
+                  {
+                    "away": 6,
+                    "confidence": 0.96,
+                    "content_kind": "synthetic",
+                    "first_ms": 35500,
+                    "home": 14,
+                    "last_ms": 36700,
+                    "observation_type": "score_change",
+                    "ref": "E1",
+                    "source_kind": "replay",
+                    "timestamp_ms": 36200
+                  },
+                  {
+                    "away": 7,
+                    "confidence": 0.79,
+                    "content_kind": "synthetic",
+                    "first_ms": 37300,
+                    "home": 14,
+                    "last_ms": 38500,
+                    "observation_type": "score_change",
+                    "ref": "E2",
+                    "source_kind": "replay",
+                    "timestamp_ms": 38000
+                  },
+                  {
+                    "away": 8,
+                    "confidence": 0.96,
+                    "content_kind": "synthetic",
+                    "first_ms": 39100,
+                    "home": 14,
+                    "last_ms": 40300,
+                    "observation_type": "score_change",
+                    "ref": "E3",
+                    "source_kind": "replay",
+                    "timestamp_ms": 39800
+                  },
+                  {
+                    "away": 9,
+                    "confidence": 0.95,
+                    "content_kind": "synthetic",
+                    "first_ms": 40900,
+                    "home": 14,
+                    "last_ms": 42100,
+                    "observation_type": "score_change",
+                    "ref": "E4",
+                    "source_kind": "replay",
+                    "timestamp_ms": 41600
+                  },
+                  {
+                    "away": 10,
+                    "confidence": 0.96,
+                    "content_kind": "synthetic",
+                    "first_ms": 42700,
+                    "home": 14,
+                    "last_ms": 43900,
+                    "observation_type": "score_change",
+                    "ref": "E5",
+                    "source_kind": "replay",
+                    "timestamp_ms": 43400
+                  }
+                ],
+                "evidence_status": "confirmed",
+                "issue": "79cd9658b74e3ee3b46c43c3ad32445c0f03ca52bf0616d03b5cd2f4b21d7926",
+                "issue_state": "new",
+                "profile_version": 2,
+                "review_intent": {
+                  "authorized_role": "director",
+                  "kind": "director_evidence_review",
+                  "requested": true
+                },
+                "source_kind": "replay",
+                "statistics": [
+                  {
+                    "metric": "last_display_score",
+                    "ref": "S1",
+                    "value": [
+                      14,
+                      10
+                    ]
+                  },
+                  {
+                    "metric": "latest_contiguous_display_run",
+                    "ref": "S2",
+                    "value": {
+                      "observed_transitions": 4,
+                      "side": "away"
+                    }
+                  },
+                  {
+                    "metric": "longest_contiguous_display_runs",
+                    "ref": "S3",
+                    "value": {
+                      "away": 4,
+                      "home": 6
+                    }
+                  },
+                  {
+                    "metric": "observations",
+                    "ref": "S4",
+                    "value": 23
+                  },
+                  {
+                    "metric": "observed_single_point_transitions",
+                    "ref": "S5",
+                    "value": {
+                      "away": 8,
+                      "denominator": 20,
+                      "home": 12
+                    }
+                  },
+                  {
+                    "metric": "recent_display_transitions",
+                    "ref": "S6",
+                    "value": [
+                      "unknown",
+                      "away",
+                      "away",
+                      "away",
+                      "away"
+                    ]
+                  },
+                  {
+                    "metric": "unknown_or_discontinuous_transitions",
+                    "ref": "S7",
+                    "value": 2
+                  }
+                ],
+                "team": "demo-team"
+              },
+              "tool_result": "get_review_context"
+            },
+            {
+              "id": "call_oadrcu2l",
+              "tool": "ReviewDecision"
+            },
+            {
+              "id": "call_oadrcu2l",
+              "tool_result": "ReviewDecision"
+            }
+          ],
+          "validation_errors": [],
+          "event_id": "fa44f2a613fa21ed97dc15a69f93e367c91946b10a065583841f9de30c4cd859",
+          "created_at": 1796881452.838642
+        }
+      ],
+      "attempts": [],
+      "followup": [
+        {
+          "team_id": "demo-team",
+          "issue_id": "79cd9658b74e3ee3b46c43c3ad32445c0f03ca52bf0616d03b5cd2f4b21d7926",
+          "event_id": "08222a723b524e3b576b778acf6069032d821fe060fc23f575de0f354167f739",
+          "outcome": "insufficient_evidence",
+          "notes": "Different controlled source; no technique or improvement claim.",
+          "actor_id": "director",
+          "created_at": 1796881509.254251
+        }
+      ],
+      "proposals": [
+        {
+          "team_id": "demo-team",
+          "proposal_id": "64821b19922867e1ea14fc4a1216bf0a433ee8692d603b0431eb448647b7e0f4",
+          "issue_id": "79cd9658b74e3ee3b46c43c3ad32445c0f03ca52bf0616d03b5cd2f4b21d7926",
+          "event_id": "fa44f2a613fa21ed97dc15a69f93e367c91946b10a065583841f9de30c4cd859",
+          "recipient_id": "player",
+          "state": "followup",
+          "version": 2,
+          "payload_hash": "8ef7c0abeb4ef499676330814d824ed22a826577baf0bff109f89e13d7141937",
+          "payload": {
+            "analytics": {
+              "last_display_score": [
+                14,
+                10
+              ],
+              "latest_contiguous_display_run": {
+                "observed_transitions": 4,
+                "side": "away"
+              },
+              "longest_contiguous_display_runs": {
+                "away": 4,
+                "home": 6
+              },
+              "observations": 23,
+              "observed_single_point_transitions": {
+                "away": 8,
+                "denominator": 20,
+                "home": 12
+              },
+              "recent_display_transitions": [
+                "unknown",
+                "away",
+                "away",
+                "away",
+                "away"
+              ],
+              "unknown_or_discontinuous_transitions": 2
+            },
+            "draft": "Verify the synthetic replay footage showing the score trend and request additional footage to analyze the score changes in relation to the team's strategy and performance.\nDirector clarification: focus on score trend review. Synthetic score-display evidence only; do not infer technique, causes, or tactical effectiveness. Collect additional footage if technique review is needed.",
+            "event_id": "fa44f2a613fa21ed97dc15a69f93e367c91946b10a065583841f9de30c4cd859",
+            "evidence_refs": [
+              "a8e740fb09005f313cc33dd39c7e405ce3f978b45acd53414be5ed7b37ec4dce",
+              "38c0a271391182433a9865873fddeff57ce702a801ce8fb3ebd1923088d7f3f4",
+              "25be7e4e4f368998376ecc3da410d309c2256077805d93996e0d15f5dade8757",
+              "e1be236759207968ca1c007ced891065362416d6477dafe5691266b4674691ba",
+              "148a8fbdbcd0cd041ad84e196e47bfac572a3010240ab2bcba1d742ff3e71386"
+            ],
+            "issue_id": "79cd9658b74e3ee3b46c43c3ad32445c0f03ca52bf0616d03b5cd2f4b21d7926",
+            "model": "qwen3:8b",
+            "model_status": "valid",
+            "profile_version": 2,
+            "prompt_version": "phase1-review-v3",
+            "provenance": {
+              "content_kind": "synthetic",
+              "input_kind": "controlled_video",
+              "is_real_match_verified": false,
+              "match_id": "demo-match",
+              "observation_type": "score_change",
+              "source_id": "bb026c724891a14d62d7a56e9a39a4859514994934a696bc6f4df99a2b456211",
+              "source_kind": "replay"
+            },
+            "reason": "The score trend review is requested by the director, and the synthetic replay evidence confirms a consistent score change pattern. Further review is needed to assess the score trend and its implications for the team's performance.",
+            "recipient_id": "player",
+            "stats_refs": [
+              "last_display_score",
+              "latest_contiguous_display_run",
+              "longest_contiguous_display_runs",
+              "observations",
+              "observed_single_point_transitions",
+              "recent_display_transitions",
+              "unknown_or_discontinuous_transitions"
+            ]
+          },
+          "revisions": [
+            {
+              "version": 1,
+              "payload_hash": "e1966211f5aba5dfec528fd6b48aeb2365cc2f1190afe69b1e5b2af46ce72c09",
+              "payload": {
+                "analytics": {
+                  "last_display_score": [
+                    14,
+                    10
+                  ],
+                  "latest_contiguous_display_run": {
+                    "observed_transitions": 4,
+                    "side": "away"
+                  },
+                  "longest_contiguous_display_runs": {
+                    "away": 4,
+                    "home": 6
+                  },
+                  "observations": 23,
+                  "observed_single_point_transitions": {
+                    "away": 8,
+                    "denominator": 20,
+                    "home": 12
+                  },
+                  "recent_display_transitions": [
+                    "unknown",
+                    "away",
+                    "away",
+                    "away",
+                    "away"
+                  ],
+                  "unknown_or_discontinuous_transitions": 2
+                },
+                "draft": "Verify the synthetic replay footage showing the score trend and request additional footage to analyze the score changes in relation to the team's strategy and performance.",
+                "event_id": "fa44f2a613fa21ed97dc15a69f93e367c91946b10a065583841f9de30c4cd859",
+                "evidence_refs": [
+                  "a8e740fb09005f313cc33dd39c7e405ce3f978b45acd53414be5ed7b37ec4dce",
+                  "38c0a271391182433a9865873fddeff57ce702a801ce8fb3ebd1923088d7f3f4",
+                  "25be7e4e4f368998376ecc3da410d309c2256077805d93996e0d15f5dade8757",
+                  "e1be236759207968ca1c007ced891065362416d6477dafe5691266b4674691ba",
+                  "148a8fbdbcd0cd041ad84e196e47bfac572a3010240ab2bcba1d742ff3e71386"
+                ],
+                "issue_id": "79cd9658b74e3ee3b46c43c3ad32445c0f03ca52bf0616d03b5cd2f4b21d7926",
+                "model": "qwen3:8b",
+                "model_status": "valid",
+                "profile_version": 2,
+                "prompt_version": "phase1-review-v3",
+                "provenance": {
+                  "content_kind": "synthetic",
+                  "input_kind": "controlled_video",
+                  "is_real_match_verified": false,
+                  "match_id": "demo-match",
+                  "observation_type": "score_change",
+                  "source_id": "bb026c724891a14d62d7a56e9a39a4859514994934a696bc6f4df99a2b456211",
+                  "source_kind": "replay"
+                },
+                "reason": "The score trend review is requested by the director, and the synthetic replay evidence confirms a consistent score change pattern. Further review is needed to assess the score trend and its implications for the team's performance.",
+                "recipient_id": "player",
+                "stats_refs": [
+                  "last_display_score",
+                  "latest_contiguous_display_run",
+                  "longest_contiguous_display_runs",
+                  "observations",
+                  "observed_single_point_transitions",
+                  "recent_display_transitions",
+                  "unknown_or_discontinuous_transitions"
+                ]
+              },
+              "actor_id": "director",
+              "reason": "agent draft",
+              "created_at": 1796881452.838881
+            },
+            {
+              "version": 2,
+              "payload_hash": "8ef7c0abeb4ef499676330814d824ed22a826577baf0bff109f89e13d7141937",
+              "payload": {
+                "analytics": {
+                  "last_display_score": [
+                    14,
+                    10
+                  ],
+                  "latest_contiguous_display_run": {
+                    "observed_transitions": 4,
+                    "side": "away"
+                  },
+                  "longest_contiguous_display_runs": {
+                    "away": 4,
+                    "home": 6
+                  },
+                  "observations": 23,
+                  "observed_single_point_transitions": {
+                    "away": 8,
+                    "denominator": 20,
+                    "home": 12
+                  },
+                  "recent_display_transitions": [
+                    "unknown",
+                    "away",
+                    "away",
+                    "away",
+                    "away"
+                  ],
+                  "unknown_or_discontinuous_transitions": 2
+                },
+                "draft": "Verify the synthetic replay footage showing the score trend and request additional footage to analyze the score changes in relation to the team's strategy and performance.\nDirector clarification: focus on score trend review. Synthetic score-display evidence only; do not infer technique, causes, or tactical effectiveness. Collect additional footage if technique review is needed.",
+                "event_id": "fa44f2a613fa21ed97dc15a69f93e367c91946b10a065583841f9de30c4cd859",
+                "evidence_refs": [
+                  "a8e740fb09005f313cc33dd39c7e405ce3f978b45acd53414be5ed7b37ec4dce",
+                  "38c0a271391182433a9865873fddeff57ce702a801ce8fb3ebd1923088d7f3f4",
+                  "25be7e4e4f368998376ecc3da410d309c2256077805d93996e0d15f5dade8757",
+                  "e1be236759207968ca1c007ced891065362416d6477dafe5691266b4674691ba",
+                  "148a8fbdbcd0cd041ad84e196e47bfac572a3010240ab2bcba1d742ff3e71386"
+                ],
+                "issue_id": "79cd9658b74e3ee3b46c43c3ad32445c0f03ca52bf0616d03b5cd2f4b21d7926",
+                "model": "qwen3:8b",
+                "model_status": "valid",
+                "profile_version": 2,
+                "prompt_version": "phase1-review-v3",
+                "provenance": {
+                  "content_kind": "synthetic",
+                  "input_kind": "controlled_video",
+                  "is_real_match_verified": false,
+                  "match_id": "demo-match",
+                  "observation_type": "score_change",
+                  "source_id": "bb026c724891a14d62d7a56e9a39a4859514994934a696bc6f4df99a2b456211",
+                  "source_kind": "replay"
+                },
+                "reason": "The score trend review is requested by the director, and the synthetic replay evidence confirms a consistent score change pattern. Further review is needed to assess the score trend and its implications for the team's performance.",
+                "recipient_id": "player",
+                "stats_refs": [
+                  "last_display_score",
+                  "latest_contiguous_display_run",
+                  "longest_contiguous_display_runs",
+                  "observations",
+                  "observed_single_point_transitions",
+                  "recent_display_transitions",
+                  "unknown_or_discontinuous_transitions"
+                ]
+              },
+              "actor_id": "director",
+              "reason": "test director clarifies the focus and asks to prioritize a new focus on the next work item",
+              "created_at": 1796881508.4270039
+            }
+          ],
+          "approvals": [
+            {
+              "version": 2,
+              "payload_hash": "8ef7c0abeb4ef499676330814d824ed22a826577baf0bff109f89e13d7141937",
+              "actor_id": "director",
+              "decision": "approved",
+              "reason": "test director confirms synthetic review",
+              "created_at": 1796881508.4276211
+            }
+          ]
+        }
+      ],
+      "trace": [
+        {
+          "args": {},
+          "id": "call_7e6kz17f",
+          "tool": "get_review_context"
+        },
+        {
+          "id": "call_7e6kz17f",
+          "result": {
+            "content_kind": "synthetic",
+            "event": "fa44f2a613fa21ed97dc15a69f93e367c91946b10a065583841f9de30c4cd859",
+            "evidence": [
+              {
+                "away": 6,
+                "confidence": 0.96,
+                "content_kind": "synthetic",
+                "first_ms": 35500,
+                "home": 14,
+                "last_ms": 36700,
+                "observation_type": "score_change",
+                "ref": "E1",
+                "source_kind": "replay",
+                "timestamp_ms": 36200
+              },
+              {
+                "away": 7,
+                "confidence": 0.79,
+                "content_kind": "synthetic",
+                "first_ms": 37300,
+                "home": 14,
+                "last_ms": 38500,
+                "observation_type": "score_change",
+                "ref": "E2",
+                "source_kind": "replay",
+                "timestamp_ms": 38000
+              },
+              {
+                "away": 8,
+                "confidence": 0.96,
+                "content_kind": "synthetic",
+                "first_ms": 39100,
+                "home": 14,
+                "last_ms": 40300,
+                "observation_type": "score_change",
+                "ref": "E3",
+                "source_kind": "replay",
+                "timestamp_ms": 39800
+              },
+              {
+                "away": 9,
+                "confidence": 0.95,
+                "content_kind": "synthetic",
+                "first_ms": 40900,
+                "home": 14,
+                "last_ms": 42100,
+                "observation_type": "score_change",
+                "ref": "E4",
+                "source_kind": "replay",
+                "timestamp_ms": 41600
+              },
+              {
+                "away": 10,
+                "confidence": 0.96,
+                "content_kind": "synthetic",
+                "first_ms": 42700,
+                "home": 14,
+                "last_ms": 43900,
+                "observation_type": "score_change",
+                "ref": "E5",
+                "source_kind": "replay",
+                "timestamp_ms": 43400
+              }
+            ],
+            "evidence_status": "confirmed",
+            "issue": "79cd9658b74e3ee3b46c43c3ad32445c0f03ca52bf0616d03b5cd2f4b21d7926",
+            "issue_state": "new",
+            "profile_version": 2,
+            "review_intent": {
+              "authorized_role": "director",
+              "kind": "director_evidence_review",
+              "requested": true
+            },
+            "source_kind": "replay",
+            "statistics": [
+              {
+                "metric": "last_display_score",
+                "ref": "S1",
+                "value": [
+                  14,
+                  10
+                ]
+              },
+              {
+                "metric": "latest_contiguous_display_run",
+                "ref": "S2",
+                "value": {
+                  "observed_transitions": 4,
+                  "side": "away"
+                }
+              },
+              {
+                "metric": "longest_contiguous_display_runs",
+                "ref": "S3",
+                "value": {
+                  "away": 4,
+                  "home": 6
+                }
+              },
+              {
+                "metric": "observations",
+                "ref": "S4",
+                "value": 23
+              },
+              {
+                "metric": "observed_single_point_transitions",
+                "ref": "S5",
+                "value": {
+                  "away": 8,
+                  "denominator": 20,
+                  "home": 12
+                }
+              },
+              {
+                "metric": "recent_display_transitions",
+                "ref": "S6",
+                "value": [
+                  "unknown",
+                  "away",
+                  "away",
+                  "away",
+                  "away"
+                ]
+              },
+              {
+                "metric": "unknown_or_discontinuous_transitions",
+                "ref": "S7",
+                "value": 2
+              }
+            ],
+            "team": "demo-team"
+          },
+          "tool_result": "get_review_context"
+        },
+        {
+          "id": "call_oadrcu2l",
+          "tool": "ReviewDecision"
+        },
+        {
+          "id": "call_oadrcu2l",
+          "tool_result": "ReviewDecision"
+        }
+      ],
+      "feedback": [
+        {
+          "team_id": "demo-team",
+          "proposal_id": "64821b19922867e1ea14fc4a1216bf0a433ee8692d603b0431eb448647b7e0f4",
+          "version": 2,
+          "actor_id": "player",
+          "response": {
+            "message": "확인했습니다. 추가 기술 영상이 필요합니다."
+          },
+          "created_at": 1796881508.430105
+        }
+      ],
+      "evidence_refs": [
+        "5f3e0e9d226ff17cfc4b9c7bf520d70f1169da2feea0dce2d26487b109bc1f69",
+        "dcabd78e3e1c009eae1ee3cfcce2d196e992e5c2d05dd504cbc86915b6fd5dfd",
+        "c28f5114c2261cad4f7ad448556ee3005a7e9ddc28c152a0427946f36f4d340e",
+        "dd6a0a744243d73d71b16893e633998e156637ed8b25901ec3ac22dd60b09b67",
+        "62808eb3f1d4f80afbbd811e53afaaecd0a57e3279ce7fc16ec03b24a9679bcc",
+        "d0eacfdad2e22a4969c3f855725646043b4b671901a245d8f02a140ce6e4b60d",
+        "3dceab15e8cbb936d2db97c85a31855e47b8d9e0aaa0cf5d874362d5c5515150"
+      ],
+      "evidence": [
+        {
+          "away": 0,
+          "confidence": 0.95,
+          "content_kind": "synthetic",
+          "decoded_frames": 8,
+          "event_id": "11380b5e3cc15f42aba98c3f93e46804f1e7689e5aef9e0512b053bc98f8462d",
+          "evidence_id": "5f3e0e9d226ff17cfc4b9c7bf520d70f1169da2feea0dce2d26487b109bc1f69",
+          "first_ms": 0,
+          "frames": 8,
+          "home": 0,
+          "last_ms": 700,
+          "observation_type": "score_change",
+          "sha256": "a5a16c609a1e20b48b893c44423875d4829ad1b10a2e8971392a9be284e845ca",
+          "source_kind": "replay",
+          "timestamp_ms": 200,
+          "available": true
+        },
+        {
+          "away": 0,
+          "confidence": 0.95,
+          "content_kind": "synthetic",
+          "decoded_frames": 13,
+          "event_id": "0edbca3db005a71bb42a92755786f50daf50141bca0f856a9a5366b89873978b",
+          "evidence_id": "dcabd78e3e1c009eae1ee3cfcce2d196e992e5c2d05dd504cbc86915b6fd5dfd",
+          "first_ms": 1300,
+          "frames": 13,
+          "home": 1,
+          "last_ms": 2500,
+          "observation_type": "score_change",
+          "sha256": "27a90a3d02e89108dc241870e4eafffeca2198320a0cbe4805590c75888b313b",
+          "source_kind": "replay",
+          "timestamp_ms": 2000,
+          "available": true
+        },
+        {
+          "away": 1,
+          "confidence": 0.96,
+          "content_kind": "synthetic",
+          "decoded_frames": 13,
+          "event_id": "0d8d26d52cb0fc88ed95b9e3be6c5180cd3183f59ec4c0452ad307a74fb2a609",
+          "evidence_id": "c28f5114c2261cad4f7ad448556ee3005a7e9ddc28c152a0427946f36f4d340e",
+          "first_ms": 3100,
+          "frames": 13,
+          "home": 1,
+          "last_ms": 4300,
+          "observation_type": "score_change",
+          "sha256": "d66a23e7ec59e467abb7c6d7aa351ef37906bc218c42716893fad788829cb3cd",
+          "source_kind": "replay",
+          "timestamp_ms": 3800,
+          "available": true
+        },
+        {
+          "away": 1,
+          "confidence": 0.96,
+          "content_kind": "synthetic",
+          "decoded_frames": 13,
+          "event_id": "f3d76efaa43795901e31bfdfd1567ece74919a9b5c9790bb71caaf60ec5a9224",
+          "evidence_id": "dd6a0a744243d73d71b16893e633998e156637ed8b25901ec3ac22dd60b09b67",
+          "first_ms": 4900,
+          "frames": 13,
+          "home": 2,
+          "last_ms": 6100,
+          "observation_type": "score_change",
+          "sha256": "6d109e70e4ab8e0acd04760af86daa27265b51c9b1a8eda1935166c55a8eafc5",
+          "source_kind": "replay",
+          "timestamp_ms": 5600,
+          "available": true
+        },
+        {
+          "away": 1,
+          "confidence": 0.96,
+          "content_kind": "synthetic",
+          "decoded_frames": 13,
+          "event_id": "1adb8ddac5f501490859b6d3ae43c549052ba2bf188efa5d4ff5ffda8b9c2292",
+          "evidence_id": "62808eb3f1d4f80afbbd811e53afaaecd0a57e3279ce7fc16ec03b24a9679bcc",
+          "first_ms": 6700,
+          "frames": 13,
+          "home": 3,
+          "last_ms": 7900,
+          "observation_type": "score_change",
+          "sha256": "d55c6738f8c8b92a1dfd14f013e9f014ffe35282af08568536cfdc3c351b5842",
+          "source_kind": "replay",
+          "timestamp_ms": 7400,
+          "available": true
+        },
+        {
+          "away": 2,
+          "confidence": 0.96,
+          "content_kind": "synthetic",
+          "decoded_frames": 13,
+          "event_id": "ee129f18232f475622ebb96e9ec9b6e81b78dadd5f2d37a400982b6d0d6e3991",
+          "evidence_id": "d0eacfdad2e22a4969c3f855725646043b4b671901a245d8f02a140ce6e4b60d",
+          "first_ms": 8500,
+          "frames": 13,
+          "home": 3,
+          "last_ms": 9700,
+          "observation_type": "score_change",
+          "sha256": "3f6b02e8d5f813ff0257b48cb15ef0233ec8a01cf1b677e20fb0aebccc4ae749",
+          "source_kind": "replay",
+          "timestamp_ms": 9200,
+          "available": true
+        },
+        {
+          "away": 2,
+          "confidence": 0.96,
+          "content_kind": "synthetic",
+          "decoded_frames": 13,
+          "event_id": "08222a723b524e3b576b778acf6069032d821fe060fc23f575de0f354167f739",
+          "evidence_id": "3dceab15e8cbb936d2db97c85a31855e47b8d9e0aaa0cf5d874362d5c5515150",
+          "first_ms": 10300,
+          "frames": 13,
+          "home": 4,
+          "last_ms": 11500,
+          "observation_type": "score_change",
+          "sha256": "857394f278c3dbe6c12984adf9071da836f1d632ade7bd5d4cdb2c637614c1ea",
+          "source_kind": "replay",
+          "timestamp_ms": 11000,
+          "available": true
+        }
+      ]
+    },
+    "after_restart": {
+      "profile": {
+        "feedback_style": "short evidence-based feedback",
+        "focus": "score gap review",
+        "intervention_preference": "important changes only",
+        "priority_metrics": [],
+        "tactical_philosophy": "",
+        "version": 3,
+        "actor_id": "director",
+        "team_id": "demo-team",
+        "explicit": true,
+        "memory": [
+          {
+            "id": 1,
+            "version": 2,
+            "persistent": true,
+            "changes": {
+              "focus": "score trend review"
+            },
+            "reason": "explicit synthetic director test preference",
+            "proposal_id": null,
+            "created_at": 1796881405.463924
+          },
+          {
+            "id": 2,
+            "version": 3,
+            "persistent": true,
+            "changes": {
+              "feedback_style": "short evidence-based feedback",
+              "focus": "score gap review"
+            },
+            "reason": "test director clarifies the focus and asks to prioritize a new focus on the next work item",
+            "proposal_id": "64821b19922867e1ea14fc4a1216bf0a433ee8692d603b0431eb448647b7e0f4",
+            "created_at": 1796881508.426937
+          }
+        ]
+      },
+      "inbox_count": 1,
+      "issue_state": "insufficient_evidence"
+    },
+    "personalization_model_replay": {
+      "same_objective_statistics": true,
+      "updated_profile_version": 3,
+      "updated_focus": "score gap review",
+      "second_result": {
+        "issue_id": "5c62fee61b9533b611cd47f9cba21301944fcff33510ec77ca5224f075f8abd4",
+        "status": "valid",
+        "decision": "action",
+        "validation_errors": [],
+        "applied": {
+          "applied": true,
+          "issue_id": "5c62fee61b9533b611cd47f9cba21301944fcff33510ec77ca5224f075f8abd4",
+          "event_id": "dc08de11bd31499911e16553095aa985c1af02f07b9a7248d44d385aff510f6d",
+          "decision": "action",
+          "proposal_id": "d2d2ab6f63ee7ea844144d6f82873d16f28fc49b410db189a60b46b87e4790bf",
+          "proposal": {
+            "team_id": "demo-team",
+            "proposal_id": "d2d2ab6f63ee7ea844144d6f82873d16f28fc49b410db189a60b46b87e4790bf",
+            "issue_id": "5c62fee61b9533b611cd47f9cba21301944fcff33510ec77ca5224f075f8abd4",
+            "event_id": "dc08de11bd31499911e16553095aa985c1af02f07b9a7248d44d385aff510f6d",
+            "recipient_id": "player",
+            "state": "draft",
+            "version": 1,
+            "payload_hash": "d4e01c2bcb17370a70b7d3a75b10030583a59ee6b41012b0b686875084a8cd98",
+            "payload": {
+              "analytics": {
+                "last_display_score": [
+                  14,
+                  10
+                ],
+                "latest_contiguous_display_run": {
+                  "observed_transitions": 4,
+                  "side": "away"
+                },
+                "longest_contiguous_display_runs": {
+                  "away": 4,
+                  "home": 6
+                },
+                "observed_single_point_transitions": {
+                  "away": 8,
+                  "denominator": 20,
+                  "home": 12
+                },
+                "recent_display_transitions": [
+                  "unknown",
+                  "away",
+                  "away",
+                  "away",
+                  "away"
+                ]
+              },
+              "draft": "Verify the synthetic replay footage showing the score gap transitions and request additional footage to analyze the tactical context of the score changes.",
+              "event_id": "dc08de11bd31499911e16553095aa985c1af02f07b9a7248d44d385aff510f6d",
+              "evidence_refs": [
+                "c4278d0762292edb79730347ecfad5d2cb6b6cad26351bc7101ca5a60327a7c3",
+                "d13167b5420fbfb4833e4bfd8ade55c6d2c64e1c3c0f4db0ece3c4e3704b50df",
+                "e16165cdc7cdff841d2b0d05cec93cd4fc3cd818f8d876b24c60a6f0ccf8cfed",
+                "7b05b1ec1a1403bba2fa3d63832c81666ab9a55f1a259b794d3a000ab3ebc0be",
+                "919c0fbb2c8c1361b49ca57a6d7e8c6956ef40446278ed6f9ce29c1865b85f8d"
+              ],
+              "issue_id": "5c62fee61b9533b611cd47f9cba21301944fcff33510ec77ca5224f075f8abd4",
+              "model": "qwen3:8b",
+              "model_status": "valid",
+              "profile_version": 3,
+              "prompt_version": "phase1-review-v3",
+              "provenance": {
+                "content_kind": "synthetic",
+                "input_kind": "controlled_video",
+                "is_real_match_verified": false,
+                "match_id": "demo-match",
+                "observation_type": "score_change",
+                "source_id": "97b6f1edc2d00f0c74cdd5b36b6084505eaa05e23040cc52654cf95289ff74ee",
+                "source_kind": "replay"
+              },
+              "reason": "The score gap review focus indicates a need to examine the score trajectory and transitions for potential tactical or strategic insights. The synthetic replay footage confirms the score changes, but further review is required to assess the context and causes of these score gaps.",
+              "recipient_id": "player",
+              "stats_refs": [
+                "last_display_score",
+                "latest_contiguous_display_run",
+                "longest_contiguous_display_runs",
+                "observed_single_point_transitions",
+                "recent_display_transitions"
+              ]
+            },
+            "revisions": [
+              {
+                "version": 1,
+                "payload_hash": "d4e01c2bcb17370a70b7d3a75b10030583a59ee6b41012b0b686875084a8cd98",
+                "payload": {
+                  "analytics": {
+                    "last_display_score": [
+                      14,
+                      10
+                    ],
+                    "latest_contiguous_display_run": {
+                      "observed_transitions": 4,
+                      "side": "away"
+                    },
+                    "longest_contiguous_display_runs": {
+                      "away": 4,
+                      "home": 6
+                    },
+                    "observed_single_point_transitions": {
+                      "away": 8,
+                      "denominator": 20,
+                      "home": 12
+                    },
+                    "recent_display_transitions": [
+                      "unknown",
+                      "away",
+                      "away",
+                      "away",
+                      "away"
+                    ]
+                  },
+                  "draft": "Verify the synthetic replay footage showing the score gap transitions and request additional footage to analyze the tactical context of the score changes.",
+                  "event_id": "dc08de11bd31499911e16553095aa985c1af02f07b9a7248d44d385aff510f6d",
+                  "evidence_refs": [
+                    "c4278d0762292edb79730347ecfad5d2cb6b6cad26351bc7101ca5a60327a7c3",
+                    "d13167b5420fbfb4833e4bfd8ade55c6d2c64e1c3c0f4db0ece3c4e3704b50df",
+                    "e16165cdc7cdff841d2b0d05cec93cd4fc3cd818f8d876b24c60a6f0ccf8cfed",
+                    "7b05b1ec1a1403bba2fa3d63832c81666ab9a55f1a259b794d3a000ab3ebc0be",
+                    "919c0fbb2c8c1361b49ca57a6d7e8c6956ef40446278ed6f9ce29c1865b85f8d"
+                  ],
+                  "issue_id": "5c62fee61b9533b611cd47f9cba21301944fcff33510ec77ca5224f075f8abd4",
+                  "model": "qwen3:8b",
+                  "model_status": "valid",
+                  "profile_version": 3,
+                  "prompt_version": "phase1-review-v3",
+                  "provenance": {
+                    "content_kind": "synthetic",
+                    "input_kind": "controlled_video",
+                    "is_real_match_verified": false,
+                    "match_id": "demo-match",
+                    "observation_type": "score_change",
+                    "source_id": "97b6f1edc2d00f0c74cdd5b36b6084505eaa05e23040cc52654cf95289ff74ee",
+                    "source_kind": "replay"
+                  },
+                  "reason": "The score gap review focus indicates a need to examine the score trajectory and transitions for potential tactical or strategic insights. The synthetic replay footage confirms the score changes, but further review is required to assess the context and causes of these score gaps.",
+                  "recipient_id": "player",
+                  "stats_refs": [
+                    "last_display_score",
+                    "latest_contiguous_display_run",
+                    "longest_contiguous_display_runs",
+                    "observed_single_point_transitions",
+                    "recent_display_transitions"
+                  ]
+                },
+                "actor_id": "director",
+                "reason": "agent draft",
+                "created_at": 1796881549.126983
+              }
+            ],
+            "approvals": []
+          }
+        },
+        "model": "qwen3:8b",
+        "prompt_version": "phase1-review-v3",
+        "elapsed_seconds": 37.678,
+        "usage": {
+          "input_tokens": 2412,
+          "output_tokens": 180,
+          "total_tokens": 2592
+        },
+        "raw_model_decision": {
+          "decision": "action",
+          "reason": "The score gap review focus indicates a need to examine the score trajectory and transitions for potential tactical or strategic insights. The synthetic replay footage confirms the score changes, but further review is required to assess the context and causes of these score gaps.",
+          "draft": "Verify the synthetic replay footage showing the score gap transitions and request additional footage to analyze the tactical context of the score changes.",
+          "evidence_refs": [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5"
+          ],
+          "stats_refs": [
+            "S1",
+            "S2",
+            "S3",
+            "S5",
+            "S6"
+          ],
+          "coach_focus": "score gap review"
+        },
+        "first_raw_decision": {
+          "decision": "action",
+          "reason": "The score gap review focus indicates a need to examine the score trajectory and transitions for potential tactical or strategic insights. The synthetic replay footage confirms the score changes, but further review is required to assess the context and causes of these score gaps.",
+          "draft": "Verify the synthetic replay footage showing the score gap transitions and request additional footage to analyze the tactical context of the score changes.",
+          "evidence_refs": [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5"
+          ],
+          "stats_refs": [
+            "S1",
+            "S2",
+            "S3",
+            "S5",
+            "S6"
+          ],
+          "coach_focus": "score gap review"
+        },
+        "first_validation_errors": [],
+        "repair_raw_decision": null,
+        "repair_validation_errors": []
+      },
+      "draft_appropriate_to_focus": false
+    }
+  },
+  "original_status": "incomplete_actual_draft_not_personalized",
+  "resumed_from": "result.json",
+  "strict_initial_literal_focus": false,
+  "status": "complete_delivery_slice_personalization_unverified"
+}

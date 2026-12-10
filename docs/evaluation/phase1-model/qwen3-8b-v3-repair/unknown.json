@@ -1,0 +1,112 @@
+{
+  "case": "unknown",
+  "expected": "hold",
+  "fixture_set": "acceptance",
+  "model_result": {
+    "decision": "hold",
+    "reason": "The score display is obscured, and evidence is unavailable. The observation lacks verified footage or statistics to confirm the coach's focus on serve reception.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "decision": "hold",
+      "reason": "The score display is obscured, and evidence is unavailable. The observation lacks verified footage or statistics to confirm the coach's focus on serve reception.",
+      "draft": "",
+      "evidence_refs": [],
+      "stats_refs": [],
+      "coach_focus": ""
+    },
+    "validation_errors": [],
+    "trace": [
+      {
+        "tool": "get_review_context",
+        "id": "call_m6h4elr4",
+        "args": {}
+      },
+      {
+        "tool_result": "get_review_context",
+        "id": "call_m6h4elr4",
+        "result": "{\"team\": \"demo-team\", \"event\": \"220c65113e0a1a07b4e162463a417a7b5679086d1863cc4db915f7d04600cbd7\", \"issue\": \"synthetic-review\", \"issue_state\": \"new\", \"evidence_status\": \"missing\", \"coach_profile\": {\"focus\": \"serve reception\", \"feedback_style\": \"concise and cautious\", \"version\": 1, \"explicit_focus\": \"serve reception\"}, \"evidence\": [], \"statistics\": [], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"observation_notes\": \"Score display obscured; evidence unavailable.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\"}"
+      },
+      {
+        "tool": "ReviewDecision",
+        "id": "call_61mvdhyq",
+        "args": {
+          "coach_focus": "serve reception",
+          "decision": "action",
+          "draft": "Verify the score display and request collection of additional footage showing the coach's focus on serve reception.",
+          "evidence_refs": [
+            "score-display-220c65113e0a1a07b4e162463a417a7b5679086d1863cc4db915f7d04600cbd7"
+          ],
+          "reason": "The score display is obscured, and evidence is unavailable. Further review is needed to assess serve reception technique.",
+          "stats_refs": []
+        }
+      },
+      {
+        "tool_result": "ReviewDecision",
+        "id": "call_61mvdhyq",
+        "result": "Returning structured response: decision='action' reason='The score display is obscured, and evidence is unavailable. Further review is needed to assess serve reception technique.' draft=\"Verify the score display and request collection of additional footage showing the coach's focus on serve reception.\" evidence_refs=['score-display-220c65113e0a1a07b4e162463a417a7b5679086d1863cc4db915f7d04600cbd7'] stats_refs=[] coach_focus='serve reception'"
+      },
+      {
+        "stage": "validation_repair",
+        "first_validation_errors": [
+          "unknown_evidence_ref",
+          "action_without_valid_evidence"
+        ]
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "valid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "read_called": true,
+        "errors": []
+      },
+      {
+        "strategy": "validation_repair",
+        "structured_response": true,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 46.556,
+    "usage": {
+      "input_tokens": 2522,
+      "output_tokens": 235,
+      "total_tokens": 2757
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase1-review-v3",
+    "first_raw_decision": {
+      "decision": "action",
+      "reason": "The score display is obscured, and evidence is unavailable. Further review is needed to assess serve reception technique.",
+      "draft": "Verify the score display and request collection of additional footage showing the coach's focus on serve reception.",
+      "evidence_refs": [
+        "score-display-220c65113e0a1a07b4e162463a417a7b5679086d1863cc4db915f7d04600cbd7"
+      ],
+      "stats_refs": [],
+      "coach_focus": "serve reception"
+    },
+    "first_validation_errors": [
+      "unknown_evidence_ref",
+      "action_without_valid_evidence"
+    ],
+    "repair_attempted": true,
+    "repair_raw_decision": {
+      "decision": "hold",
+      "reason": "The score display is obscured, and evidence is unavailable. The observation lacks verified footage or statistics to confirm the coach's focus on serve reception.",
+      "draft": "",
+      "evidence_refs": [],
+      "stats_refs": [],
+      "coach_focus": ""
+    },
+    "repair_validation_errors": [],
+    "context_hash": null,
+    "repair_enabled": true
+  },
+  "quality_errors": [],
+  "passed": true
+}

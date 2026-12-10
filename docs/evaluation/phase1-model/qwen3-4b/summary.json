@@ -1,0 +1,58 @@
+{
+  "mode": "local",
+  "model": "qwen3:4b",
+  "manifest_id": "359d7dd4bcda",
+  "actual_variant": "Qwen3 4B Thinking 2507 Q4_K_M",
+  "status": "partial_interrupted",
+  "reason": "cold timeout then warm schema failure after >72s; stopped remaining cases to prioritize practical local instruct candidate",
+  "acceptance_passed": 0,
+  "acceptance_executed": 2,
+  "acceptance_total": 7,
+  "holdout_passed": 0,
+  "holdout_executed": 0,
+  "holdout_total": 4,
+  "cases_run": 2,
+  "cases_without_completed_result": [
+    "resolved",
+    "unknown",
+    "corrected",
+    "rejected",
+    "other_coach",
+    "holdout_delivered",
+    "holdout_conflict",
+    "holdout_minor",
+    "holdout_followup"
+  ],
+  "read_tool_cases": 0,
+  "structured_output_cases": 0,
+  "valid_model_outputs": 0,
+  "elapsed_seconds_min": 72.417,
+  "elapsed_seconds_max": 121.477,
+  "elapsed_seconds_median": 96.947,
+  "api_cost_usd": 0,
+  "results": [
+    {
+      "case": "new",
+      "expected": "action",
+      "passed": false,
+      "model_status": "invalid",
+      "elapsed_seconds": 121.477,
+      "validation_errors": [
+        "model_execution_failed:OpenAITimeoutError",
+        "structured_response_missing"
+      ]
+    },
+    {
+      "case": "duplicate",
+      "expected": "silence",
+      "passed": false,
+      "model_status": "invalid",
+      "elapsed_seconds": 72.417,
+      "validation_errors": [
+        "model_execution_failed:StructuredOutputValidationError",
+        "structured_response_missing"
+      ]
+    }
+  ],
+  "prompt_version": "phase1-review-v1"
+}

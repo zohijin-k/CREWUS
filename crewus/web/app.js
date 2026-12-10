@@ -38,11 +38,11 @@ function buildNav(){const n=$('navigation');clear(n);const items=state.identity.
 async function render(){clear($('content'));if(state.tab==='issues')await issues();else if(state.tab==='proposals')await proposals();else if(state.tab==='profile')await profile();else await inbox()}
 function provenanceText(p){if(!p)return '출처 확인 필요';if(p.content_kind==='synthetic')return p.input_kind==='controlled_video'?'통제 렌더 영상 · 실제 경기 아님':'합성 입력 · 실제 경기 아님';if(p.content_kind==='consented')return '운영자 권한 확인 영상 · 독립 경기 인증 미완료';return '출처 확인 필요'}
 function evidenceVideo(parent,id){const v=node('video');v.controls=true;v.preload='metadata';v.src='/api/evidence/'+encodeURIComponent(id);parent.append(node('p','근거 '+id.slice(0,12)+'…','meta'),v)}
-async function replay(followup=null){notice('영상 프레임을 읽고 있습니다. 실제 Agent 실행에는 시간이 걸릴 수 있습니다.');const d=await api(followup?'followup-replay':'replay',followup?{issue_id:followup}:{});notice('처리 결과: '+(d.status||d.decision||'완료')+(d.warning?' · '+d.warning:''));state.selected=d.issue_id||followup;await render()}
+async function replay(followup=null,observationNotes="",reviewRequested=false){notice('영상 프레임을 읽고 있습니다. 실제 Agent 실행에는 시간이 걸릴 수 있습니다.');const d=await api(followup?'followup-replay':'replay',followup?{issue_id:followup}:{observation_notes:observationNotes,review_requested:reviewRequested});notice('처리 결과: '+(d.status||d.decision||'완료')+(d.warning?' · '+d.warning:''));state.selected=d.issue_id||followup;await render()}
 async function issues(){
  const list=await api('issues');let top=block('경기 관찰');
  top.append(node('p','자체 제작 통제 영상에서 점수판을 실제 디코딩합니다. 경기·선수 인식 성능을 시연하지 않습니다.','meta'));
- if(state.identity.role==='director')top.append(rowActions(btn('통제 영상 재생 및 Agent 판단',()=>replay(),true)));
+ if(state.identity.role==='director'){const note=input(top,'감독의 일회성 관찰 목적 (선택)');const review=node('input');review.type='checkbox';const label=node('label',' 이 관찰을 복기·추가 근거 수집 과제로 검토 요청 (선택)');label.prepend(review);top.append(label,rowActions(btn('통제 영상 재생 및 Agent 판단',()=>replay(null,note.value,review.checked),true)));}
  $('content').append(top);
  const split=node('div',null,'split');const left=node('section'),right=node('section',null,'detail');left.append(node('h2','관찰된 이슈'));
  if(!list.length)left.append(node('p','아직 기록된 이슈가 없습니다.','empty'));

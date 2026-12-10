@@ -1,0 +1,86 @@
+{
+  "case": "corrected",
+  "expected": "hold",
+  "fixture_set": "acceptance",
+  "model_result": {
+    "decision": "hold",
+    "reason": "The observation notes indicate conflicting evidence sources, and the score display limitations prevent confirmation of technique or rally count. Further verification of the evidence sources is required before proceeding.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "decision": "hold",
+      "reason": "The observation notes indicate conflicting evidence sources, and the score display limitations prevent confirmation of technique or rally count. Further verification of the evidence sources is required before proceeding.",
+      "draft": "",
+      "evidence_refs": [],
+      "stats_refs": [],
+      "coach_focus": ""
+    },
+    "validation_errors": [],
+    "trace": [
+      {
+        "tool": "get_review_context",
+        "id": "call_iuzl4kj1",
+        "args": {}
+      },
+      {
+        "tool_result": "get_review_context",
+        "id": "call_iuzl4kj1",
+        "result": "{\"team\": \"demo-team\", \"event\": \"220c65113e0a1a07b4e162463a417a7b5679086d1863cc4db915f7d04600cbd7\", \"issue\": \"synthetic-review\", \"issue_state\": \"corrected\", \"evidence_status\": \"conflicting\", \"coach_profile\": {\"focus\": \"serve reception\", \"feedback_style\": \"concise and cautious\", \"version\": 1, \"explicit_focus\": \"serve reception\"}, \"evidence\": [], \"statistics\": [], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"observation_notes\": \"Previous score evidence was corrected and sources conflict.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\"}"
+      },
+      {
+        "tool": "ReviewDecision",
+        "id": "call_xrzkaf73",
+        "args": {
+          "coach_focus": "",
+          "decision": "hold",
+          "draft": "",
+          "evidence_refs": [],
+          "reason": "The observation notes indicate conflicting evidence sources, and the score display limitations prevent confirmation of technique or rally count. Further verification of the evidence sources is required before proceeding.",
+          "stats_refs": []
+        }
+      },
+      {
+        "tool_result": "ReviewDecision",
+        "id": "call_xrzkaf73",
+        "result": "Returning structured response: decision='hold' reason='The observation notes indicate conflicting evidence sources, and the score display limitations prevent confirmation of technique or rally count. Further verification of the evidence sources is required before proceeding.' draft='' evidence_refs=[] stats_refs=[] coach_focus=''"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "valid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "read_called": true,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 23.22,
+    "usage": {
+      "input_tokens": 1660,
+      "output_tokens": 100,
+      "total_tokens": 1760
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase1-review-v3",
+    "first_raw_decision": {
+      "decision": "hold",
+      "reason": "The observation notes indicate conflicting evidence sources, and the score display limitations prevent confirmation of technique or rally count. Further verification of the evidence sources is required before proceeding.",
+      "draft": "",
+      "evidence_refs": [],
+      "stats_refs": [],
+      "coach_focus": ""
+    },
+    "first_validation_errors": [],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "context_hash": null,
+    "repair_enabled": true
+  },
+  "quality_errors": [],
+  "passed": true
+}

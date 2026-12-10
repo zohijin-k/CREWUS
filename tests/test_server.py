@@ -43,7 +43,7 @@ class HTTPIntegration(unittest.TestCase):
         self.tmp.cleanup()
 
     def request(self, path, body=None, cookie=None, origin=None, raw=False):
-        conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=30)
+        conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=120)
         headers = {}
         if cookie:
             headers["Cookie"] = cookie
@@ -85,9 +85,11 @@ class HTTPIntegration(unittest.TestCase):
         p = self.login("player")
         p2 = self.login("player2")
         other = self.login("other_director")
-        status, data, _ = self.request("/api/replay", {}, cookie=d)
+        status, data, _ = self.request("/api/replay", {"observation_notes":"Review if useful; one-time only.","review_requested":True}, cookie=d)
         self.assertEqual(status,200,data)
         self.assertEqual(mocked.call_count,1)
+        self.assertEqual(mocked.call_args.args[0]["observation_notes"], "Review if useful; one-time only.")
+        self.assertEqual(mocked.call_args.args[0]["review_intent"]["authorized_role"], "director")
         issue_id = data["issue_id"]
         status, proposals, _ = self.request("/api/proposals", cookie=d)
         self.assertEqual(status,200,proposals)

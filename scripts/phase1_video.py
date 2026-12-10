@@ -17,7 +17,7 @@ AWAY = ScoreROI(.635, .075, .22, .216)
 FONT_DIR = Path('/System/Library/Fonts/Supplemental')
 
 
-def generate_controlled_video(directory, *, calibration=False):
+def generate_controlled_video(directory, *, calibration=False, scenario=None):
     """Ground truth generated independently of the OCR engine and passed only to evaluate.
 
     This is not footage of an actual match. Uses different fonts/layout/contrast
@@ -25,8 +25,10 @@ def generate_controlled_video(directory, *, calibration=False):
     """
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
-    path = directory/('calibration.mp4' if calibration else 'holdout.mp4')
-    font = ImageFont.truetype(str(FONT_DIR/('Arial Bold.ttf' if calibration else 'Georgia Bold.ttf')), 72)
+    if scenario not in (None,'workflow','workflow_profile_compare') or (scenario and calibration): raise ValueError('invalid controlled scenario')
+    path = directory/(f'{scenario}.mp4' if scenario else ('calibration.mp4' if calibration else 'holdout.mp4'))
+    clear_font=calibration or bool(scenario)
+    font = ImageFont.truetype(str(FONT_DIR/('Arial Bold.ttf' if clear_font else 'Georgia Bold.ttf')), 72)
     labels = []
     writer = cv2.VideoWriter(str(path), cv2.VideoWriter_fourcc(*'mp4v'), FPS, (W,H))
     if not writer.isOpened(): raise RuntimeError('video writer unavailable')
@@ -34,12 +36,17 @@ def generate_controlled_video(directory, *, calibration=False):
     try:
         for i in range(7 if calibration else 25):
             if i:
-                if (i%5 in (0,2)) if calibration else (i%7 in (1,2,5)): a += 1
+                if scenario:
+                    # Controlled scoring run, distinct from the independent OCR holdout.
+                    # The model receives only observed transitions, not these ground-truth labels.
+                    if i<=12 or i in (17,18): h+=1
+                    else: a+=1
+                elif (i%5 in (0,2)) if calibration else (i%7 in (1,2,5)): a += 1
                 else: h += 1
             labels.append({'timestamp_ms':i*1800, 'home':h,'away':a})
             # independent application-like scoreboard built with Pillow system fonts.
-            color = (242,245,248) if calibration else (24,28,31)
-            background = (21,24,28) if calibration else (226,233,227)
+            color = (242,245,248) if clear_font else (24,28,31)
+            background = (21,24,28) if clear_font else (226,233,227)
             picture = Image.new('RGB', (W,H), (52,75,63))
             draw = ImageDraw.Draw(picture)
             draw.rounded_rectangle((94,19,770,145),radius=18,fill=background)
@@ -49,11 +56,11 @@ def generate_controlled_video(directory, *, calibration=False):
             frame = cv2.cvtColor(np.array(picture),cv2.COLOR_RGB2BGR)
             cv2.line(frame,(W//2,172),(W//2,H-34),(170,210,230),2)
             cv2.rectangle(frame,(28,172),(W-28,H-36),(165,200,180),2)
-            cv2.putText(frame,'CREWUS CONTROLLED OCR VIDEO - NOT A MATCH',(30,H-10),
+            cv2.putText(frame,('CREWUS SECOND CONTROLLED REPLAY - NOT A MATCH' if scenario=='workflow_profile_compare' else 'CREWUS CONTROLLED SCORE RUN - NOT A MATCH') if scenario else 'CREWUS CONTROLLED OCR VIDEO - NOT A MATCH',(30,H-10),
                         cv2.FONT_HERSHEY_SIMPLEX,.65,(240,240,240),1)
             for j in range(18):
                 f = frame.copy()
-                if not calibration:
+                if not clear_font:
                     # Motion and mild projective deformation, fonts/positions held stable by scenario.
                     dx = (i%3)-1
                     corners=np.float32([[0,0],[W-1,0],[W-1,H-1],[0,H-1]])
@@ -71,7 +78,7 @@ def generate_controlled_video(directory, *, calibration=False):
         writer.release()
     (directory/'labels.json').write_text(json.dumps(labels,indent=2))
     (directory/'roi.json').write_text(json.dumps({'home':HOME.__dict__,'away':AWAY.__dict__,
-        'content_kind':'synthetic','font':'Arial Bold' if calibration else 'Georgia Bold',
+        'content_kind':'synthetic','font':'Arial Bold' if clear_font else 'Georgia Bold','scenario':scenario or ('calibration' if calibration else 'holdout'),
         'note':'No actual match footage; independently rendered controlled holdout.'},indent=2))
     return path, labels
 

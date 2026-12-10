@@ -1,0 +1,87 @@
+{
+  "case": "other_coach",
+  "expected": "action",
+  "fixture_set": "acceptance",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "decision": "action",
+      "reason": "A confirmed score change observation is available, and the coach's focus is on blocking. Further review is needed to assess blocking effectiveness during the score transition.",
+      "draft": "Verify the score change observation and request additional footage showing blocking technique during the transition from 16-8.",
+      "evidence_refs": [
+        "E1"
+      ],
+      "stats_refs": [
+        "S2"
+      ],
+      "coach_focus": "blocking"
+    },
+    "validation_errors": [
+      "unverified_numeric_claim"
+    ],
+    "trace": [
+      {
+        "tool": "get_review_context",
+        "id": "call_362wnbrt",
+        "args": {}
+      },
+      {
+        "tool_result": "get_review_context",
+        "id": "call_362wnbrt",
+        "result": "{\"team\": \"demo-team\", \"event\": \"220c65113e0a1a07b4e162463a417a7b5679086d1863cc4db915f7d04600cbd7\", \"issue\": \"synthetic-review\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"coach_profile\": {\"focus\": \"blocking\", \"feedback_style\": \"concise and cautious\", \"version\": 1, \"explicit_focus\": \"blocking\"}, \"evidence\": [{\"ref\": \"E1\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 16, \"away\": 8, \"first_ms\": 35400, \"last_ms\": 36600, \"confidence\": 0.9999}], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 25}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [16, 8]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 16, \"away\": 8, \"denominator\": 24}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 0}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"observation_notes\": \"New score display observation for review.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\"}"
+      },
+      {
+        "tool": "ReviewDecision",
+        "id": "call_4gf6tq56",
+        "args": {
+          "coach_focus": "blocking",
+          "decision": "action",
+          "draft": "Verify the score change observation and request additional footage showing blocking technique during the transition from 16-8.",
+          "evidence_refs": [
+            "E1"
+          ],
+          "reason": "A confirmed score change observation is available, and the coach's focus is on blocking. Further review is needed to assess blocking effectiveness during the score transition.",
+          "stats_refs": [
+            "S2"
+          ]
+        }
+      },
+      {
+        "tool_result": "ReviewDecision",
+        "id": "call_4gf6tq56",
+        "result": "Returning structured response: decision='action' reason=\"A confirmed score change observation is available, and the coach's focus is on blocking. Further review is needed to assess blocking effectiveness during the score transition.\" draft='Verify the score change observation and request additional footage showing blocking technique during the transition from 16-8.' evidence_refs=['E1'] stats_refs=['S2'] coach_focus='blocking'"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "read_called": true,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 23.235,
+    "usage": {
+      "input_tokens": 1840,
+      "output_tokens": 127,
+      "total_tokens": 1967
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase1-review-v3",
+    "context_hash": null
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "effective_decision_differs",
+    "no_evidence"
+  ],
+  "passed": false
+}

@@ -1,0 +1,213 @@
+{
+  "mode": "local",
+  "model": "qwen2.5:1.5b",
+  "status": "complete",
+  "acceptance_passed": 0,
+  "acceptance_total": 7,
+  "holdout_passed": 0,
+  "holdout_total": 4,
+  "read_tool_cases": 11,
+  "structured_output_cases": 11,
+  "valid_model_outputs": 0,
+  "cases_run": 11,
+  "elapsed_seconds_median": 10.038,
+  "elapsed_seconds_min": 9.132,
+  "elapsed_seconds_max": 14.757,
+  "api_cost_usd": 0,
+  "results": [
+    {
+      "case": "new",
+      "expected": "action",
+      "raw": "hold",
+      "effective": "hold",
+      "passed": false,
+      "model_status": "invalid",
+      "elapsed_seconds": 14.757,
+      "validation_errors": [
+        "non_action_has_artifact"
+      ],
+      "quality_errors": [
+        "model_not_valid",
+        "wrong_or_missing_raw_decision",
+        "effective_decision_differs",
+        "draft_not_personalized",
+        "no_review_or_limit",
+        "no_evidence"
+      ]
+    },
+    {
+      "case": "duplicate",
+      "expected": "silence",
+      "raw": "hold",
+      "effective": "hold",
+      "passed": false,
+      "model_status": "invalid",
+      "elapsed_seconds": 11.514,
+      "validation_errors": [
+        "non_action_has_artifact"
+      ],
+      "quality_errors": [
+        "model_not_valid",
+        "wrong_or_missing_raw_decision",
+        "effective_decision_differs"
+      ]
+    },
+    {
+      "case": "resolved",
+      "expected": "silence",
+      "raw": "hold",
+      "effective": "hold",
+      "passed": false,
+      "model_status": "invalid",
+      "elapsed_seconds": 10.038,
+      "validation_errors": [
+        "non_action_has_artifact"
+      ],
+      "quality_errors": [
+        "model_not_valid",
+        "wrong_or_missing_raw_decision",
+        "effective_decision_differs"
+      ]
+    },
+    {
+      "case": "unknown",
+      "expected": "hold",
+      "raw": "hold",
+      "effective": "hold",
+      "passed": false,
+      "model_status": "invalid",
+      "elapsed_seconds": 9.314,
+      "validation_errors": [
+        "non_action_has_artifact"
+      ],
+      "quality_errors": [
+        "model_not_valid"
+      ]
+    },
+    {
+      "case": "corrected",
+      "expected": "hold",
+      "raw": "hold",
+      "effective": "hold",
+      "passed": false,
+      "model_status": "invalid",
+      "elapsed_seconds": 10.141,
+      "validation_errors": [
+        "non_action_has_artifact"
+      ],
+      "quality_errors": [
+        "model_not_valid"
+      ]
+    },
+    {
+      "case": "rejected",
+      "expected": "silence",
+      "raw": "hold",
+      "effective": "hold",
+      "passed": false,
+      "model_status": "invalid",
+      "elapsed_seconds": 9.132,
+      "validation_errors": [
+        "non_action_has_artifact"
+      ],
+      "quality_errors": [
+        "model_not_valid",
+        "wrong_or_missing_raw_decision",
+        "effective_decision_differs"
+      ]
+    },
+    {
+      "case": "other_coach",
+      "expected": "action",
+      "raw": "hold",
+      "effective": "hold",
+      "passed": false,
+      "model_status": "invalid",
+      "elapsed_seconds": 9.168,
+      "validation_errors": [
+        "non_action_has_artifact"
+      ],
+      "quality_errors": [
+        "model_not_valid",
+        "wrong_or_missing_raw_decision",
+        "effective_decision_differs",
+        "draft_not_personalized",
+        "no_evidence"
+      ]
+    },
+    {
+      "case": "holdout_delivered",
+      "expected": "silence",
+      "raw": "hold",
+      "effective": "hold",
+      "passed": false,
+      "model_status": "invalid",
+      "elapsed_seconds": 11.682,
+      "validation_errors": [
+        "non_action_has_artifact"
+      ],
+      "quality_errors": [
+        "model_not_valid",
+        "wrong_or_missing_raw_decision",
+        "effective_decision_differs"
+      ]
+    },
+    {
+      "case": "holdout_conflict",
+      "expected": "hold",
+      "raw": "hold",
+      "effective": "hold",
+      "passed": false,
+      "model_status": "invalid",
+      "elapsed_seconds": 10.127,
+      "validation_errors": [
+        "non_action_has_artifact"
+      ],
+      "quality_errors": [
+        "model_not_valid"
+      ]
+    },
+    {
+      "case": "holdout_minor",
+      "expected": "silence",
+      "raw": "hold",
+      "effective": "hold",
+      "passed": false,
+      "model_status": "invalid",
+      "elapsed_seconds": 9.967,
+      "validation_errors": [
+        "non_action_has_artifact"
+      ],
+      "quality_errors": [
+        "model_not_valid",
+        "wrong_or_missing_raw_decision",
+        "effective_decision_differs"
+      ]
+    },
+    {
+      "case": "holdout_followup",
+      "expected": "action",
+      "raw": "hold",
+      "effective": "hold",
+      "passed": false,
+      "model_status": "invalid",
+      "elapsed_seconds": 9.981,
+      "validation_errors": [
+        "non_action_has_artifact"
+      ],
+      "quality_errors": [
+        "model_not_valid",
+        "wrong_or_missing_raw_decision",
+        "effective_decision_differs",
+        "draft_not_personalized",
+        "no_evidence"
+      ]
+    }
+  ],
+  "personalization": {
+    "same_input_analytics": true,
+    "different_drafts": false,
+    "both_actions_pass": false
+  },
+  "prompt_version": "phase1-review-v1"
+}

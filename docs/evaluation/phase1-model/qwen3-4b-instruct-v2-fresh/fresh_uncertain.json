@@ -1,0 +1,65 @@
+{
+  "case": "fresh_uncertain",
+  "expected": "hold",
+  "fixture_set": "fresh_holdout",
+  "model_result": {
+    "decision": "hold",
+    "reason": "The evidence status is unknown and the observation_notes indicate the score display reading is near the recognition threshold and unverified. No verifiable evidence or statistics are provided. The limitations explicitly state that score display observations do not constitute proof of technique, athlete identity, causes, rotation, set, or rally count. Without confirmed evidence of a tactical or technical event related to transition attack, and given the synthetic nature of the content, no actionable review task can be justified. The coach's focus on transition attack is not supported by any ver",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "decision": "hold",
+      "reason": "The evidence status is unknown and the observation_notes indicate the score display reading is near the recognition threshold and unverified. No verifiable evidence or statistics are provided. The limitations explicitly state that score display observations do not constitute proof of technique, athlete identity, causes, rotation, set, or rally count. Without confirmed evidence of a tactical or technical event related to transition attack, and given the synthetic nature of the content, no actionable review task can be justified. The coach's focus on transition attack is not supported by any ver",
+      "draft": "",
+      "evidence_refs": [],
+      "stats_refs": [],
+      "coach_focus": ""
+    },
+    "validation_errors": [],
+    "trace": [
+      {
+        "tool": "get_review_context",
+        "id": "call_r99q1t02",
+        "args": {}
+      },
+      {
+        "tool_result": "get_review_context",
+        "id": "call_r99q1t02",
+        "result": "{\"team\": \"demo-team\", \"event\": \"220c65113e0a1a07b4e162463a417a7b5679086d1863cc4db915f7d04600cbd7\", \"issue\": \"synthetic-review\", \"issue_state\": \"new\", \"evidence_status\": \"unknown\", \"coach_profile\": {\"focus\": \"transition attack\", \"feedback_style\": \"concise and cautious\", \"version\": 1, \"explicit_focus\": \"transition attack\"}, \"evidence\": [], \"statistics\": [], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"observation_notes\": \"The partly obscured score display reading is near the recognition threshold and has not been verified.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\"}"
+      },
+      {
+        "stage": "provider_native_retry",
+        "reason": "read completed; structured tool output missing"
+      }
+    ],
+    "model": "qwen3:4b-instruct",
+    "mode": "local",
+    "model_status": "valid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": false,
+        "read_called": true,
+        "errors": []
+      },
+      {
+        "strategy": "provider_native",
+        "structured_response": true,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 29.943,
+    "usage": {
+      "input_tokens": 2517,
+      "output_tokens": 271,
+      "total_tokens": 2788
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase1-review-v2",
+    "context_hash": null
+  },
+  "quality_errors": [],
+  "passed": true
+}

@@ -14,7 +14,8 @@ import sqlite3
 import threading
 import time
 
-from .domain import ScoreEvent, analyze, digest
+from .domain import ScoreEvent, digest
+from .analytics_phase1 import analyze_observation_sequence
 
 
 STAFF = ('director', 'coach')
@@ -81,6 +82,10 @@ class Workflow:
             PRIMARY KEY(team_id,event_id),FOREIGN KEY(team_id,issue_id) REFERENCES wf_issue(team_id,issue_id),
             FOREIGN KEY(team_id,event_id) REFERENCES wf_event(team_id,event_id));
         CREATE INDEX IF NOT EXISTS wf_observation_issue ON wf_observation(team_id,issue_id,created_at);
+        CREATE TABLE IF NOT EXISTS wf_observation_note(team_id TEXT,issue_id TEXT,event_id TEXT,actor_id TEXT NOT NULL,note TEXT NOT NULL,
+            PRIMARY KEY(team_id,event_id),FOREIGN KEY(team_id,event_id) REFERENCES wf_observation(team_id,event_id));
+        CREATE TABLE IF NOT EXISTS wf_review_intent(team_id TEXT,event_id TEXT,actor_id TEXT NOT NULL,purpose TEXT NOT NULL,
+            PRIMARY KEY(team_id,event_id),FOREIGN KEY(team_id,event_id) REFERENCES wf_observation(team_id,event_id));
         CREATE TABLE IF NOT EXISTS wf_decision(team_id TEXT,issue_id TEXT,event_id TEXT,body TEXT NOT NULL,created_at REAL NOT NULL,
             PRIMARY KEY(team_id,issue_id,event_id),FOREIGN KEY(team_id,issue_id) REFERENCES wf_issue(team_id,issue_id));
         CREATE TABLE IF NOT EXISTS wf_attempt(team_id TEXT,issue_id TEXT,event_id TEXT,id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -239,7 +244,7 @@ class Workflow:
             raise ValueError('mixed source provenance')
         if len({e.event_id for e in events}) != len(events) or len({e.evidence_id for e in events}) != len(events):
             raise ValueError('duplicate event or evidence inside report')
-        stats=analyze(events,team)
+        stats=analyze_observation_sequence(events,team)
         events.sort(key=lambda e:e.timestamp_ms)
         if any(a.timestamp_ms==b.timestamp_ms for a,b in zip(events,events[1:])):
             raise ValueError('conflicting same-timestamp observations')
@@ -315,10 +320,14 @@ class Workflow:
         self.db.execute('INSERT INTO wf_observation VALUES (?,?,?,?,?,?,?,?,?)',
                         (team,issue_id,latest.event_id,kind,_json(stats),_json(refs),_json(provenance),_json(unknowns),time.time()))
 
-    def ingest(self, report, token, *, recipient_id='player', artifact_dir=None):
+    def ingest(self, report, token, *, recipient_id='player', artifact_dir=None, observation_notes='', review_requested=False):
         """Server-side pipeline ingestion. Never accept an unauthenticated report."""
         with self._tx():
             person=self._auth(token,STAFF); team=person['team_id']
+            if type(review_requested) is not bool:
+                raise ValueError('typed director review intent must be boolean')
+            if review_requested and person['role']!='director':
+                raise PermissionError('only the director may add a review request')
             self._member(team,recipient_id,('player',))
             director=self.db.execute("SELECT actor_id FROM wf_member WHERE team_id=? AND role='director' ORDER BY actor_id LIMIT 1",(team,)).fetchone()
             if director is None:
@@ -333,6 +342,11 @@ class Workflow:
             now=time.time()
             self.db.execute('INSERT INTO wf_issue VALUES (?,?,?,?,?,?,?,?)',(team,issue_id,recipient_id,director['actor_id'],'observed',1,now,now))
             self._attach(team,issue_id,normalized,'initial')
+            observation_notes=_text(observation_notes,'observation note',empty=True,limit=1200)
+            if observation_notes:
+                self.db.execute('INSERT INTO wf_observation_note VALUES (?,?,?,?,?)',(team,issue_id,latest.event_id,person['actor_id'],observation_notes))
+            if review_requested:
+                self.db.execute('INSERT INTO wf_review_intent VALUES (?,?,?,?)',(team,latest.event_id,person['actor_id'],'evidence_collection_review'))
             return {'ingested':added,'duplicate':False,'issue_id':issue_id,'event_id':latest.event_id}
 
     def _issue(self, team, issue_id):
@@ -387,6 +401,10 @@ class Workflow:
             for field in ('analytics','evidence_refs','provenance','unknowns'):
                 value[field]=_load(value[field])
             value['event']=_load(self.db.execute('SELECT body FROM wf_event WHERE team_id=? AND event_id=?',(team,value['event_id'])).fetchone()['body'])
+            note=self.db.execute('SELECT note,actor_id FROM wf_observation_note WHERE team_id=? AND event_id=?',(team,value['event_id'])).fetchone()
+            value['observation_notes']=note['note'] if note else ''
+            intent=self.db.execute('SELECT purpose FROM wf_review_intent WHERE team_id=? AND event_id=?',(team,value['event_id'])).fetchone()
+            value['review_intent']={'kind':'director_evidence_review','requested':True,'authorized_role':'director'} if intent else None
             rows.append(value)
         return rows
 
@@ -427,6 +445,7 @@ class Workflow:
                  'coach_profile':self._profile(team,issue['coach_id']),'evidence':evidence,'analytics':latest['analytics'],
                  'event':latest['event'],'provenance':latest['provenance'],'issue_version':issue['version'],
                  'source_kind':latest['provenance']['source_kind'],'content_kind':latest['provenance']['content_kind'],
+                 'observation_notes':latest.get('observation_notes',''),'review_intent':latest.get('review_intent'),
                  'prior_observation_count':len(observations)-1}
         context['context_hash']=digest(context)
         return context
@@ -447,12 +466,15 @@ class Workflow:
         for row in rows[:100]:
             if not isinstance(row,dict): continue
             item={k:v for k,v in row.items() if k in ('tool','tool_result','name','id','status','elapsed_seconds')}
+            if row.get('stage')=='provider_native_retry':
+                item['stage']='provider_native_retry'
+                item['reason']='read completed; structured tool output missing'
             if row.get('tool')=='get_review_context': item['args']={}
             if row.get('tool_result')=='get_review_context':
                 try:
                     scoped=_load(row.get('result','')) if isinstance(row.get('result'),str) else row.get('result')
                     if isinstance(scoped,dict):
-                        item['result']={k:scoped[k] for k in ('team','event','issue','issue_state','evidence_status','source_kind','content_kind','statistics','evidence') if k in scoped}
+                        item['result']={k:scoped[k] for k in ('team','event','issue','issue_state','evidence_status','source_kind','content_kind','statistics','evidence','review_intent') if k in scoped}
                         item['result']['profile_version']=(scoped.get('coach_profile') or {}).get('version')
                 except (ValueError,TypeError): item['result_status']='unparseable'
             trace.append(item)
@@ -500,6 +522,8 @@ class Workflow:
                       'issue_state':context['issue_state'],'evidence_status':context['evidence_status'],
                       'source_kind':context['source_kind'],'content_kind':context['content_kind'],
                       'profile_version':context['coach_profile']['version']}
+            if context.get('review_intent') is not None:
+                expected['review_intent']=context['review_intent']
             if not any(isinstance(read,dict) and all(read.get(k)==v for k,v in expected.items()) for read in reads):
                 raise ValueError('actual decision missing matching SDK context read trace')
             for read in reads:
@@ -508,7 +532,7 @@ class Workflow:
                         if not isinstance(item,dict) or item.get('metric') not in context['analytics'] or item.get('value')!=context['analytics'][item['metric']]:
                             raise ValueError('SDK trace statistics do not match independent analysis')
         return {'decision':choice,'reason':reason,'draft':draft,'evidence_refs':refs,'stats_refs':stat_refs,'resolved_statistics':resolved_stats,
-                'model':model,'model_status':result['model_status'],'trace':trace,'context_hash':context['context_hash'],'validation_errors':[],
+                'model':model,'model_status':result['model_status'],'prompt_version':str(result.get('prompt_version','unspecified'))[:100],'trace':trace,'context_hash':context['context_hash'],'validation_errors':[],
                 'profile_version':context['coach_profile']['version']}
 
     def apply_decision(self, token, issue_id, result):
@@ -528,6 +552,8 @@ class Workflow:
                 self.db.execute('INSERT INTO wf_attempt(team_id,issue_id,event_id,body,created_at) VALUES (?,?,?,?,?)',
                                 (team,issue_id,event_id,_json({'error':str(e),'model':result.get('model') if isinstance(result,dict) else None,
                                     'decision':result.get('decision') if isinstance(result,dict) else None,
+                                    'raw_decision_label':(result.get('raw_decision') or {}).get('decision') if isinstance(result,dict) and isinstance(result.get('raw_decision'),dict) else None,
+                                    'prompt_version':str(result.get('prompt_version','unspecified'))[:100] if isinstance(result,dict) else None,
                                     'validation_errors':result.get('validation_errors',[]) if isinstance(result,dict) else [],
                                     'trace':self._decision_trace(result) if isinstance(result,dict) and isinstance(result.get('trace'),list) else []}),time.time()))
                 return {'applied':False,'issue_id':issue_id,'event_id':event_id,'validation_errors':[str(e)]}
@@ -538,7 +564,7 @@ class Workflow:
                 proposal_id=digest([team,issue_id,event_id,'proposal'])
                 payload={'issue_id':issue_id,'event_id':event_id,'recipient_id':issue['recipient_id'],'draft':verified['draft'],
                          'reason':verified['reason'],'evidence_refs':verified['evidence_refs'],'stats_refs':verified['stats_refs'],
-                         'model':verified['model'],'model_status':verified['model_status'],'profile_version':verified['profile_version'],'provenance':context['provenance'],
+                         'model':verified['model'],'model_status':verified['model_status'],'prompt_version':verified['prompt_version'],'profile_version':verified['profile_version'],'provenance':context['provenance'],
                          'analytics':verified['resolved_statistics']}
                 hashed=digest(payload)
                 self.db.execute('INSERT INTO wf_proposal VALUES (?,?,?,?,?,?,?,?,?)',(team,proposal_id,issue_id,event_id,issue['recipient_id'],'draft',1,hashed,_json(payload)))

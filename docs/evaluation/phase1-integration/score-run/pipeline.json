@@ -1,0 +1,731 @@
+{
+  "metrics": {
+    "frames": 450,
+    "unknown_frames": 18,
+    "declared_fps": 10.0,
+    "elapsed_seconds": 7.87055908300681,
+    "offline_frames_per_second": 57.175099666247,
+    "recognition_ms_p50": 12.633249978534877,
+    "recognition_ms_p95": 57.31229161028747,
+    "source_kind": "replay",
+    "content_kind": "synthetic",
+    "input_kind": "controlled_video",
+    "ocr_engine": "tesseract_lstm",
+    "sample_interval_ms": 200,
+    "sampled_frames": 225,
+    "sampled_unknown_frames": 18,
+    "event_frame_processing_ms_p50": 36.00316701340489,
+    "event_frame_processing_ms_p95": 173.6046121892286,
+    "live_wall_clock_delay_measured": false,
+    "timestamp_basis": "constant_fps_media_offset",
+    "confidence_interpretation": "Tesseract text confidence / 100; not validated probability",
+    "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "roi_confirmed_manually": true,
+    "score_rois": [
+      {
+        "x": 0.145,
+        "y": 0.075,
+        "width": 0.22,
+        "height": 0.216
+      },
+      {
+        "x": 0.635,
+        "y": 0.075,
+        "width": 0.22,
+        "height": 0.216
+      }
+    ],
+    "capture_rights_confirmed_by_operator": null
+  },
+  "events": [
+    {
+      "team_id": "demo-team",
+      "match_id": "demo-match",
+      "source_id": "bb026c724891a14d62d7a56e9a39a4859514994934a696bc6f4df99a2b456211",
+      "source_kind": "replay",
+      "content_kind": "synthetic",
+      "timestamp_ms": 200,
+      "home": 0,
+      "away": 0,
+      "confidence": 0.95,
+      "evidence_id": "8fa63d33645aa83a98e0d17d96f1cdeaa0c76193b8f8c5ef3dc77f511d2300a7",
+      "observation_type": "score_change",
+      "event_id": "42733cd5c32be7623711cec5cbee132834f4bec7f1edfbd4cf4f3f40fb0f77b8"
+    },
+    {
+      "team_id": "demo-team",
+      "match_id": "demo-match",
+      "source_id": "bb026c724891a14d62d7a56e9a39a4859514994934a696bc6f4df99a2b456211",
+      "source_kind": "replay",
+      "content_kind": "synthetic",
+      "timestamp_ms": 2000,
+      "home": 1,
+      "away": 0,
+      "confidence": 0.95,
+      "evidence_id": "c18e1caf3097a7b1f095c6edfb07834438ae5a6079897cf27406e6b194f3ec9e",
+      "observation_type": "score_change",
+      "event_id": "222c393a2262eec7e7558db5ae23b7a8e193dcd334cd78c4d135f8f6976de012"
+    },
+    {
+      "team_id": "demo-team",
+      "match_id": "demo-match",
+      "source_id": "bb026c724891a14d62d7a56e9a39a4859514994934a696bc6f4df99a2b456211",
+      "source_kind": "replay",
+      "content_kind": "synthetic",
+      "timestamp_ms": 3800,
+      "home": 2,
+      "away": 0,
+      "confidence": 0.95,
+      "evidence_id": "ef32a83e9514b77b0885f2764076f82e34a780c4ca73f33f1c84ceff1622b6f0",
+      "observation_type": "score_change",
+      "event_id": "6cb683c1e9e78fe0307bf82345135769a4d5a40f0a573b6614b389d8e2c9c004"
+    },
+    {
+      "team_id": "demo-team",
+      "match_id": "demo-match",
+      "source_id": "bb026c724891a14d62d7a56e9a39a4859514994934a696bc6f4df99a2b456211",
+      "source_kind": "replay",
+      "content_kind": "synthetic",
+      "timestamp_ms": 5600,
+      "home": 3,
+      "away": 0,
+      "confidence": 0.95,
+      "evidence_id": "8c7d68c3b504bf9b5177ad4dc2773c53c22e3c31e6499b9f650d07909e71bed8",
+      "observation_type": "score_change",
+      "event_id": "f4d4ffd30b44c26f1ecaa29d522b082f2b18e31444b7372a18d3be45d5a95d38"
+    },
+    {
+      "team_id": "demo-team",
+      "match_id": "demo-match",
+      "source_id": "bb026c724891a14d62d7a56e9a39a4859514994934a696bc6f4df99a2b456211",
+      "source_kind": "replay",
+      "content_kind": "synthetic",
+      "timestamp_ms": 7400,
+      "home": 4,
+      "away": 0,
+      "confidence": 0.95,
+      "evidence_id": "a10fa972ebe705837dbb5b83efa81e5725376d9600361d6ebb6ff43f68494065",
+      "observation_type": "score_change",
+      "event_id": "f20a7bb245d685fae2f40d2df05daca3c9e1093bcd32da063511200276af3a7e"
+    },
+    {
+      "team_id": "demo-team",
+      "match_id": "demo-match",
+      "source_id": "bb026c724891a14d62d7a56e9a39a4859514994934a696bc6f4df99a2b456211",
+      "source_kind": "replay",
+      "content_kind": "synthetic",
+      "timestamp_ms": 11000,
+      "home": 6,
+      "away": 0,
+      "confidence": 0.95,
+      "evidence_id": "9078131738f969ca6eef9621bca8f515b169fcadf61bce70a83c3c7a5840a880",
+      "observation_type": "score_change",
+      "event_id": "f37ddca14699c2e07756c40d8a8f1a6a8092d159022add7b25892c5576f1bdd3"
+    },
+    {
+      "team_id": "demo-team",
+      "match_id": "demo-match",
+      "source_id": "bb026c724891a14d62d7a56e9a39a4859514994934a696bc6f4df99a2b456211",
+      "source_kind": "replay",
+      "content_kind": "synthetic",
+      "timestamp_ms": 12800,
+      "home": 7,
+      "away": 0,
+      "confidence": 0.82,
+      "evidence_id": "b3c2e9f5d33fd7e409b0acba994ca9a4388d346090f0849c13d9d7855a6dbec9",
+      "observation_type": "score_change",
+      "event_id": "51e77cb60f036ae21a6f67af11bce96acd8f30525742f7afd0779fe4a9d5a639"
+    },
+    {
+      "team_id": "demo-team",
+      "match_id": "demo-match",
+      "source_id": "bb026c724891a14d62d7a56e9a39a4859514994934a696bc6f4df99a2b456211",
+      "source_kind": "replay",
+      "content_kind": "synthetic",
+      "timestamp_ms": 14600,
+      "home": 8,
+      "away": 0,
+      "confidence": 0.95,
+      "evidence_id": "eb3262ba118e7a48b8a45bf2b62cd83bc2202468a51a97ebf48aecfbf652dae2",
+      "observation_type": "score_change",
+      "event_id": "36477679cfa268f4d8b6397297ba9606d7e73aff843ba27507b338e1aae71f91"
+    },
+    {
+      "team_id": "demo-team",
+      "match_id": "demo-match",
+      "source_id": "bb026c724891a14d62d7a56e9a39a4859514994934a696bc6f4df99a2b456211",
+      "source_kind": "replay",
+      "content_kind": "synthetic",
+      "timestamp_ms": 16400,
+      "home": 9,
+      "away": 0,
+      "confidence": 0.95,
+      "evidence_id": "98fd364f76b4573e5dbcdee90e3f7dc8a42c7692edeabdd108771de4bb4d56a9",
+      "observation_type": "score_change",
+      "event_id": "fab24694ea4b2616afce96b3cb94b7c33b3445804fac7be8671d4de99c24b740"
+    },
+    {
+      "team_id": "demo-team",
+      "match_id": "demo-match",
+      "source_id": "bb026c724891a14d62d7a56e9a39a4859514994934a696bc6f4df99a2b456211",
+      "source_kind": "replay",
+      "content_kind": "synthetic",
+      "timestamp_ms": 18200,
+      "home": 10,
+      "away": 0,
+      "confidence": 0.95,
+      "evidence_id": "187e69e34cdfb9dae44c3a17d70970ef73005ff27e9452017f5681279a075795",
+      "observation_type": "score_change",
+      "event_id": "453323dc7b0daca367e6fcf9e778a4be135aa7e0fce05a19f50bcb340a2ad432"
+    },
+    {
+      "team_id": "demo-team",
+      "match_id": "demo-match",
+      "source_id": "bb026c724891a14d62d7a56e9a39a4859514994934a696bc6f4df99a2b456211",
+      "source_kind": "replay",
+      "content_kind": "synthetic",
+      "timestamp_ms": 20000,
+      "home": 11,
+      "away": 0,
+      "confidence": 0.95,
+      "evidence_id": "80a05f813834f376b8b51c564a2cdad7f5fde4362f579f6fa4fea4346e346b26",
+      "observation_type": "score_change",
+      "event_id": "995d9900133032dcefb7e6472450a70352d81e7a7fd943599428cc444c654d1f"
+    },
+    {
+      "team_id": "demo-team",
+      "match_id": "demo-match",
+      "source_id": "bb026c724891a14d62d7a56e9a39a4859514994934a696bc6f4df99a2b456211",
+      "source_kind": "replay",
+      "content_kind": "synthetic",
+      "timestamp_ms": 21800,
+      "home": 12,
+      "away": 0,
+      "confidence": 0.95,
+      "evidence_id": "8026262bcfb8639d8f4ebeb7267998dcebd3de6c604d468cb5b93bebab6369ac",
+      "observation_type": "score_change",
+      "event_id": "be95a0366574355372b2c0022a7e2434bf2ddd566cdb9906b8c28adc70342d3a"
+    },
+    {
+      "team_id": "demo-team",
+      "match_id": "demo-match",
+      "source_id": "bb026c724891a14d62d7a56e9a39a4859514994934a696bc6f4df99a2b456211",
+      "source_kind": "replay",
+      "content_kind": "synthetic",
+      "timestamp_ms": 23600,
+      "home": 12,
+      "away": 1,
+      "confidence": 0.96,
+      "evidence_id": "5b202aa9588f201fb20334ba02c39e1b86d569f76c98c89166061ce3bb4f0db4",
+      "observation_type": "score_change",
+      "event_id": "f06c695c5cc21217da023f4f987ae389843f1436f5616137481205fd346a6a4e"
+    },
+    {
+      "team_id": "demo-team",
+      "match_id": "demo-match",
+      "source_id": "bb026c724891a14d62d7a56e9a39a4859514994934a696bc6f4df99a2b456211",
+      "source_kind": "replay",
+      "content_kind": "synthetic",
+      "timestamp_ms": 25400,
+      "home": 12,
+      "away": 2,
+      "confidence": 0.96,
+      "evidence_id": "4c603fde90332df429b2a9f204ef4f0b45c928a8e14cf20c96c6951dbadf4015",
+      "observation_type": "score_change",
+      "event_id": "701ec0e64c0412a2fcdf1cfadcfbf9c014ae181bbfa5437e992df51510eff7c4"
+    },
+    {
+      "team_id": "demo-team",
+      "match_id": "demo-match",
+      "source_id": "bb026c724891a14d62d7a56e9a39a4859514994934a696bc6f4df99a2b456211",
+      "source_kind": "replay",
+      "content_kind": "synthetic",
+      "timestamp_ms": 27200,
+      "home": 12,
+      "away": 3,
+      "confidence": 0.96,
+      "evidence_id": "52ca2fc8b3d5b26e2327b957aab1b5950944a30ead1e82be385b99a2d1fd2fa1",
+      "observation_type": "score_change",
+      "event_id": "205ef4ca53a97cbcbfba77f213ca2b49c74b266e74b10b2c3822321e7cab9d8b"
+    },
+    {
+      "team_id": "demo-team",
+      "match_id": "demo-match",
+      "source_id": "bb026c724891a14d62d7a56e9a39a4859514994934a696bc6f4df99a2b456211",
+      "source_kind": "replay",
+      "content_kind": "synthetic",
+      "timestamp_ms": 29000,
+      "home": 12,
+      "away": 4,
+      "confidence": 0.96,
+      "evidence_id": "91751ee6b23c64186f30a786c365509dde55ab1df8ed5d2b7d60c0d555f59f9e",
+      "observation_type": "score_change",
+      "event_id": "cbf19799a660f1ccb23ae03e5519c127033bbfd493eae4df613e4e4ca4d1a14a"
+    },
+    {
+      "team_id": "demo-team",
+      "match_id": "demo-match",
+      "source_id": "bb026c724891a14d62d7a56e9a39a4859514994934a696bc6f4df99a2b456211",
+      "source_kind": "replay",
+      "content_kind": "synthetic",
+      "timestamp_ms": 30800,
+      "home": 13,
+      "away": 4,
+      "confidence": 0.96,
+      "evidence_id": "8af9ec528c35f7ff02c95dd7de6744e546d6992ed7eac9828203fc1a58f8da0d",
+      "observation_type": "score_change",
+      "event_id": "32f5910c8e5c4dedde3202f65343f0ad8d49fea7e276ae7801de16034f44034a"
+    },
+    {
+      "team_id": "demo-team",
+      "match_id": "demo-match",
+      "source_id": "bb026c724891a14d62d7a56e9a39a4859514994934a696bc6f4df99a2b456211",
+      "source_kind": "replay",
+      "content_kind": "synthetic",
+      "timestamp_ms": 32600,
+      "home": 14,
+      "away": 4,
+      "confidence": 0.96,
+      "evidence_id": "1313691e45ad4968cd7ef943a16a586a4ed018d2bb9e00147902c52f7716d31c",
+      "observation_type": "score_change",
+      "event_id": "1e24e8982beae8aacdc9a4ed6c87405c79aad0e743a33df7cdd24d8ccd9652c5"
+    },
+    {
+      "team_id": "demo-team",
+      "match_id": "demo-match",
+      "source_id": "bb026c724891a14d62d7a56e9a39a4859514994934a696bc6f4df99a2b456211",
+      "source_kind": "replay",
+      "content_kind": "synthetic",
+      "timestamp_ms": 36200,
+      "home": 14,
+      "away": 6,
+      "confidence": 0.96,
+      "evidence_id": "a8e740fb09005f313cc33dd39c7e405ce3f978b45acd53414be5ed7b37ec4dce",
+      "observation_type": "score_change",
+      "event_id": "677d03407ac808cfa7e1315b57e35f1c31772a73e63d7d33a4c6a634121639a8"
+    },
+    {
+      "team_id": "demo-team",
+      "match_id": "demo-match",
+      "source_id": "bb026c724891a14d62d7a56e9a39a4859514994934a696bc6f4df99a2b456211",
+      "source_kind": "replay",
+      "content_kind": "synthetic",
+      "timestamp_ms": 38000,
+      "home": 14,
+      "away": 7,
+      "confidence": 0.79,
+      "evidence_id": "38c0a271391182433a9865873fddeff57ce702a801ce8fb3ebd1923088d7f3f4",
+      "observation_type": "score_change",
+      "event_id": "7f04f736fd17e225c4c2b31db0892d0732c3394655fc3149babcb6e122012528"
+    },
+    {
+      "team_id": "demo-team",
+      "match_id": "demo-match",
+      "source_id": "bb026c724891a14d62d7a56e9a39a4859514994934a696bc6f4df99a2b456211",
+      "source_kind": "replay",
+      "content_kind": "synthetic",
+      "timestamp_ms": 39800,
+      "home": 14,
+      "away": 8,
+      "confidence": 0.96,
+      "evidence_id": "25be7e4e4f368998376ecc3da410d309c2256077805d93996e0d15f5dade8757",
+      "observation_type": "score_change",
+      "event_id": "932652948b1dd6f4317adbbb93711db21bde8b75c8fcc602b9dc8d8395931678"
+    },
+    {
+      "team_id": "demo-team",
+      "match_id": "demo-match",
+      "source_id": "bb026c724891a14d62d7a56e9a39a4859514994934a696bc6f4df99a2b456211",
+      "source_kind": "replay",
+      "content_kind": "synthetic",
+      "timestamp_ms": 41600,
+      "home": 14,
+      "away": 9,
+      "confidence": 0.95,
+      "evidence_id": "e1be236759207968ca1c007ced891065362416d6477dafe5691266b4674691ba",
+      "observation_type": "score_change",
+      "event_id": "92896bc339abcc04810f157fe72b4c2afe669ac7acbf9931ce601bc604458af9"
+    },
+    {
+      "team_id": "demo-team",
+      "match_id": "demo-match",
+      "source_id": "bb026c724891a14d62d7a56e9a39a4859514994934a696bc6f4df99a2b456211",
+      "source_kind": "replay",
+      "content_kind": "synthetic",
+      "timestamp_ms": 43400,
+      "home": 14,
+      "away": 10,
+      "confidence": 0.96,
+      "evidence_id": "148a8fbdbcd0cd041ad84e196e47bfac572a3010240ab2bcba1d742ff3e71386",
+      "observation_type": "score_change",
+      "event_id": "fa44f2a613fa21ed97dc15a69f93e367c91946b10a065583841f9de30c4cd859"
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "8fa63d33645aa83a98e0d17d96f1cdeaa0c76193b8f8c5ef3dc77f511d2300a7",
+      "file": "clips/8fa63d33645aa83a.mp4",
+      "first_ms": 0,
+      "last_ms": 700,
+      "frames": 8,
+      "sha256": "ec0bdce8d72cd46e91209101bba556b7d1fd9c4b78b5a3863fe40081a2dafc97",
+      "decoded_frames": 8
+    },
+    {
+      "evidence_id": "c18e1caf3097a7b1f095c6edfb07834438ae5a6079897cf27406e6b194f3ec9e",
+      "file": "clips/c18e1caf3097a7b1.mp4",
+      "first_ms": 1300,
+      "last_ms": 2500,
+      "frames": 13,
+      "sha256": "89d0ce169c795bc0988546ed3625450d217531c34ee687d0bdba7d6bb2a985c0",
+      "decoded_frames": 13
+    },
+    {
+      "evidence_id": "ef32a83e9514b77b0885f2764076f82e34a780c4ca73f33f1c84ceff1622b6f0",
+      "file": "clips/ef32a83e9514b77b.mp4",
+      "first_ms": 3100,
+      "last_ms": 4300,
+      "frames": 13,
+      "sha256": "c2a7ca6fbe6ee0dad2b8bfb5885fbcabcfa2f01ab51b763fc89bcb4f0beaa5f3",
+      "decoded_frames": 13
+    },
+    {
+      "evidence_id": "8c7d68c3b504bf9b5177ad4dc2773c53c22e3c31e6499b9f650d07909e71bed8",
+      "file": "clips/8c7d68c3b504bf9b.mp4",
+      "first_ms": 4900,
+      "last_ms": 6100,
+      "frames": 13,
+      "sha256": "6577d77f0aad4116196ec90976c9ecec6435a7fd0efa149b3d0f040a990599c3",
+      "decoded_frames": 13
+    },
+    {
+      "evidence_id": "a10fa972ebe705837dbb5b83efa81e5725376d9600361d6ebb6ff43f68494065",
+      "file": "clips/a10fa972ebe70583.mp4",
+      "first_ms": 6700,
+      "last_ms": 7900,
+      "frames": 13,
+      "sha256": "9298541f20a5020d44786e4a65828ce6ce7ddbfd5e53089a474efc03fec6316e",
+      "decoded_frames": 13
+    },
+    {
+      "evidence_id": "9078131738f969ca6eef9621bca8f515b169fcadf61bce70a83c3c7a5840a880",
+      "file": "clips/9078131738f969ca.mp4",
+      "first_ms": 10300,
+      "last_ms": 11500,
+      "frames": 13,
+      "sha256": "c0d21d36147be225f6eb98a4458c7a12633d940911654d923318d528b9a2192a",
+      "decoded_frames": 13
+    },
+    {
+      "evidence_id": "b3c2e9f5d33fd7e409b0acba994ca9a4388d346090f0849c13d9d7855a6dbec9",
+      "file": "clips/b3c2e9f5d33fd7e4.mp4",
+      "first_ms": 12100,
+      "last_ms": 13300,
+      "frames": 13,
+      "sha256": "8e830272c3a43f57b033e5c9f8301c553f990e44916d2d77aea8f757927740d5",
+      "decoded_frames": 13
+    },
+    {
+      "evidence_id": "eb3262ba118e7a48b8a45bf2b62cd83bc2202468a51a97ebf48aecfbf652dae2",
+      "file": "clips/eb3262ba118e7a48.mp4",
+      "first_ms": 13900,
+      "last_ms": 15100,
+      "frames": 13,
+      "sha256": "ef39da0ffd21caf64834abafd67506191455ef59645076f4ed69857092204021",
+      "decoded_frames": 13
+    },
+    {
+      "evidence_id": "98fd364f76b4573e5dbcdee90e3f7dc8a42c7692edeabdd108771de4bb4d56a9",
+      "file": "clips/98fd364f76b4573e.mp4",
+      "first_ms": 15700,
+      "last_ms": 16900,
+      "frames": 13,
+      "sha256": "b0abba88ed9fb4c6d400d7b4ccdee6dc633b940b6837d83ae1b4cf596f726ba2",
+      "decoded_frames": 13
+    },
+    {
+      "evidence_id": "187e69e34cdfb9dae44c3a17d70970ef73005ff27e9452017f5681279a075795",
+      "file": "clips/187e69e34cdfb9da.mp4",
+      "first_ms": 17500,
+      "last_ms": 18700,
+      "frames": 13,
+      "sha256": "527922901753d5cbd5e395ac56c3064052e7bd4d79d6774abfd39efd14e15b68",
+      "decoded_frames": 13
+    },
+    {
+      "evidence_id": "80a05f813834f376b8b51c564a2cdad7f5fde4362f579f6fa4fea4346e346b26",
+      "file": "clips/80a05f813834f376.mp4",
+      "first_ms": 19300,
+      "last_ms": 20500,
+      "frames": 13,
+      "sha256": "cddaeb589c419b710f4069aa4b123b1699270913793a0c106f7ed860555d1e3e",
+      "decoded_frames": 13
+    },
+    {
+      "evidence_id": "8026262bcfb8639d8f4ebeb7267998dcebd3de6c604d468cb5b93bebab6369ac",
+      "file": "clips/8026262bcfb8639d.mp4",
+      "first_ms": 21100,
+      "last_ms": 22300,
+      "frames": 13,
+      "sha256": "c987994a8d6d664c2b313e965f366e43b40d50aed682fa6f6ae6b5270fc22264",
+      "decoded_frames": 13
+    },
+    {
+      "evidence_id": "5b202aa9588f201fb20334ba02c39e1b86d569f76c98c89166061ce3bb4f0db4",
+      "file": "clips/5b202aa9588f201f.mp4",
+      "first_ms": 22900,
+      "last_ms": 24100,
+      "frames": 13,
+      "sha256": "d7a82303b059a46f50eeff35059c6acfe26f92f4368e67adaf65c47cf9dfc339",
+      "decoded_frames": 13
+    },
+    {
+      "evidence_id": "4c603fde90332df429b2a9f204ef4f0b45c928a8e14cf20c96c6951dbadf4015",
+      "file": "clips/4c603fde90332df4.mp4",
+      "first_ms": 24700,
+      "last_ms": 25900,
+      "frames": 13,
+      "sha256": "2e61c415864a46f54fc667313d63591d7935a6b5b98b0a60e26c0a2b8e3dbcb3",
+      "decoded_frames": 13
+    },
+    {
+      "evidence_id": "52ca2fc8b3d5b26e2327b957aab1b5950944a30ead1e82be385b99a2d1fd2fa1",
+      "file": "clips/52ca2fc8b3d5b26e.mp4",
+      "first_ms": 26500,
+      "last_ms": 27700,
+      "frames": 13,
+      "sha256": "2bc382b052560c7f56f1ba40fccfdc1f715173ea61adeec2a159c3e9f9a9b62e",
+      "decoded_frames": 13
+    },
+    {
+      "evidence_id": "91751ee6b23c64186f30a786c365509dde55ab1df8ed5d2b7d60c0d555f59f9e",
+      "file": "clips/91751ee6b23c6418.mp4",
+      "first_ms": 28300,
+      "last_ms": 29500,
+      "frames": 13,
+      "sha256": "adad3387a6f3153b894471600641a77f8f2e97c2a390ab9eab4ed98fc6849146",
+      "decoded_frames": 13
+    },
+    {
+      "evidence_id": "8af9ec528c35f7ff02c95dd7de6744e546d6992ed7eac9828203fc1a58f8da0d",
+      "file": "clips/8af9ec528c35f7ff.mp4",
+      "first_ms": 30100,
+      "last_ms": 31300,
+      "frames": 13,
+      "sha256": "8754aacbb08e1b7724f62ffafae4733009adb3e28d8a6d64863cea6bb381eb81",
+      "decoded_frames": 13
+    },
+    {
+      "evidence_id": "1313691e45ad4968cd7ef943a16a586a4ed018d2bb9e00147902c52f7716d31c",
+      "file": "clips/1313691e45ad4968.mp4",
+      "first_ms": 31900,
+      "last_ms": 33100,
+      "frames": 13,
+      "sha256": "093314fe62cd91763a68c08933d0d81399bb43aee85457c08d337cd9d0aa69fa",
+      "decoded_frames": 13
+    },
+    {
+      "evidence_id": "a8e740fb09005f313cc33dd39c7e405ce3f978b45acd53414be5ed7b37ec4dce",
+      "file": "clips/a8e740fb09005f31.mp4",
+      "first_ms": 35500,
+      "last_ms": 36700,
+      "frames": 13,
+      "sha256": "ae2b2e67a558f39fc9ebb68a4b3edb84c2d8995c1f0cb6e6982e177712c967e5",
+      "decoded_frames": 13
+    },
+    {
+      "evidence_id": "38c0a271391182433a9865873fddeff57ce702a801ce8fb3ebd1923088d7f3f4",
+      "file": "clips/38c0a27139118243.mp4",
+      "first_ms": 37300,
+      "last_ms": 38500,
+      "frames": 13,
+      "sha256": "fc3f97e33887cd3662feee2bb281041e30f3540783537785a61903ab03493644",
+      "decoded_frames": 13
+    },
+    {
+      "evidence_id": "25be7e4e4f368998376ecc3da410d309c2256077805d93996e0d15f5dade8757",
+      "file": "clips/25be7e4e4f368998.mp4",
+      "first_ms": 39100,
+      "last_ms": 40300,
+      "frames": 13,
+      "sha256": "6a663ca6be6b91e8ae386426b2ab1c1e8ff4dbf552b2137d48eca018baaed68d",
+      "decoded_frames": 13
+    },
+    {
+      "evidence_id": "e1be236759207968ca1c007ced891065362416d6477dafe5691266b4674691ba",
+      "file": "clips/e1be236759207968.mp4",
+      "first_ms": 40900,
+      "last_ms": 42100,
+      "frames": 13,
+      "sha256": "d301b3229f8c6b42637e0b1d58a86c6a0fde2a0ddc0707d32826a217b32124c8",
+      "decoded_frames": 13
+    },
+    {
+      "evidence_id": "148a8fbdbcd0cd041ad84e196e47bfac572a3010240ab2bcba1d742ff3e71386",
+      "file": "clips/148a8fbdbcd0cd04.mp4",
+      "first_ms": 42700,
+      "last_ms": 43900,
+      "frames": 13,
+      "sha256": "ce71dad26c36d6121be1e05a978305c8ec8ebd031953192003843b8353ab755c",
+      "decoded_frames": 13
+    }
+  ],
+  "unknown_observations": [
+    {
+      "timestamp_ms": 9000,
+      "observation": null,
+      "reason": "home:non_numeric_or_unbounded"
+    },
+    {
+      "timestamp_ms": 9200,
+      "observation": null,
+      "reason": "home:non_numeric_or_unbounded"
+    },
+    {
+      "timestamp_ms": 9400,
+      "observation": null,
+      "reason": "home:non_numeric_or_unbounded"
+    },
+    {
+      "timestamp_ms": 9600,
+      "observation": null,
+      "reason": "home:non_numeric_or_unbounded"
+    },
+    {
+      "timestamp_ms": 9800,
+      "observation": null,
+      "reason": "home:non_numeric_or_unbounded"
+    },
+    {
+      "timestamp_ms": 10000,
+      "observation": null,
+      "reason": "home:non_numeric_or_unbounded"
+    },
+    {
+      "timestamp_ms": 10200,
+      "observation": null,
+      "reason": "home:non_numeric_or_unbounded"
+    },
+    {
+      "timestamp_ms": 10400,
+      "observation": null,
+      "reason": "home:non_numeric_or_unbounded"
+    },
+    {
+      "timestamp_ms": 10600,
+      "observation": null,
+      "reason": "home:non_numeric_or_unbounded"
+    },
+    {
+      "timestamp_ms": 34200,
+      "observation": null,
+      "reason": "away:non_numeric_or_unbounded"
+    },
+    {
+      "timestamp_ms": 34400,
+      "observation": null,
+      "reason": "away:non_numeric_or_unbounded"
+    },
+    {
+      "timestamp_ms": 34600,
+      "observation": null,
+      "reason": "away:non_numeric_or_unbounded"
+    },
+    {
+      "timestamp_ms": 34800,
+      "observation": null,
+      "reason": "away:non_numeric_or_unbounded"
+    },
+    {
+      "timestamp_ms": 35000,
+      "observation": null,
+      "reason": "away:non_numeric_or_unbounded"
+    },
+    {
+      "timestamp_ms": 35200,
+      "observation": null,
+      "reason": "away:non_numeric_or_unbounded"
+    },
+    {
+      "timestamp_ms": 35400,
+      "observation": null,
+      "reason": "away:non_numeric_or_unbounded"
+    },
+    {
+      "timestamp_ms": 35600,
+      "observation": null,
+      "reason": "away:non_numeric_or_unbounded"
+    },
+    {
+      "timestamp_ms": 35800,
+      "observation": null,
+      "reason": "away:non_numeric_or_unbounded"
+    }
+  ],
+  "analytics": {
+    "observations": 23,
+    "last_display_score": [
+      14,
+      10
+    ],
+    "observed_single_point_transitions": {
+      "home": 12,
+      "away": 8,
+      "denominator": 20
+    },
+    "unknown_or_discontinuous_transitions": 2,
+    "set": null,
+    "rotation": null,
+    "player": null,
+    "rally_count": null,
+    "warnings": [
+      "Display score only, not official rally or set statistics.",
+      "Coverage limited to visible display.",
+      "Display scoring runs are observed transitions only; gaps break runs and technique remains unknown."
+    ],
+    "evidence_refs": [
+      "8fa63d33645aa83a98e0d17d96f1cdeaa0c76193b8f8c5ef3dc77f511d2300a7",
+      "c18e1caf3097a7b1f095c6edfb07834438ae5a6079897cf27406e6b194f3ec9e",
+      "ef32a83e9514b77b0885f2764076f82e34a780c4ca73f33f1c84ceff1622b6f0",
+      "8c7d68c3b504bf9b5177ad4dc2773c53c22e3c31e6499b9f650d07909e71bed8",
+      "a10fa972ebe705837dbb5b83efa81e5725376d9600361d6ebb6ff43f68494065",
+      "9078131738f969ca6eef9621bca8f515b169fcadf61bce70a83c3c7a5840a880",
+      "b3c2e9f5d33fd7e409b0acba994ca9a4388d346090f0849c13d9d7855a6dbec9",
+      "eb3262ba118e7a48b8a45bf2b62cd83bc2202468a51a97ebf48aecfbf652dae2",
+      "98fd364f76b4573e5dbcdee90e3f7dc8a42c7692edeabdd108771de4bb4d56a9",
+      "187e69e34cdfb9dae44c3a17d70970ef73005ff27e9452017f5681279a075795",
+      "80a05f813834f376b8b51c564a2cdad7f5fde4362f579f6fa4fea4346e346b26",
+      "8026262bcfb8639d8f4ebeb7267998dcebd3de6c604d468cb5b93bebab6369ac",
+      "5b202aa9588f201fb20334ba02c39e1b86d569f76c98c89166061ce3bb4f0db4",
+      "4c603fde90332df429b2a9f204ef4f0b45c928a8e14cf20c96c6951dbadf4015",
+      "52ca2fc8b3d5b26e2327b957aab1b5950944a30ead1e82be385b99a2d1fd2fa1",
+      "91751ee6b23c64186f30a786c365509dde55ab1df8ed5d2b7d60c0d555f59f9e",
+      "8af9ec528c35f7ff02c95dd7de6744e546d6992ed7eac9828203fc1a58f8da0d",
+      "1313691e45ad4968cd7ef943a16a586a4ed018d2bb9e00147902c52f7716d31c",
+      "a8e740fb09005f313cc33dd39c7e405ce3f978b45acd53414be5ed7b37ec4dce",
+      "38c0a271391182433a9865873fddeff57ce702a801ce8fb3ebd1923088d7f3f4",
+      "25be7e4e4f368998376ecc3da410d309c2256077805d93996e0d15f5dade8757",
+      "e1be236759207968ca1c007ced891065362416d6477dafe5691266b4674691ba",
+      "148a8fbdbcd0cd041ad84e196e47bfac572a3010240ab2bcba1d742ff3e71386"
+    ],
+    "gap_refs": [
+      "f37ddca14699c2e07756c40d8a8f1a6a8092d159022add7b25892c5576f1bdd3",
+      "677d03407ac808cfa7e1315b57e35f1c31772a73e63d7d33a4c6a634121639a8"
+    ],
+    "latest_contiguous_display_run": {
+      "side": "away",
+      "observed_transitions": 4
+    },
+    "longest_contiguous_display_runs": {
+      "home": 6,
+      "away": 4
+    },
+    "recent_display_transitions": [
+      "unknown",
+      "away",
+      "away",
+      "away",
+      "away"
+    ]
+  }
+}

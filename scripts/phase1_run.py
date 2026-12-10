@@ -16,8 +16,11 @@ def main():
     p.add_argument("--db", type=Path, default=Path("artifacts/phase1.sqlite"))
     p.add_argument("--mode", choices=["local", "gemini", "groq"], default="local")
     p.add_argument("--model")
+    p.add_argument("--prompt-version", choices=["phase1-review-v1", "phase1-review-v2", "phase1-review-v3"])
+    p.add_argument("--repair", action="store_true")
     p.add_argument("--consent", action="store_true")
     p.add_argument("--followup-issue")
+    p.add_argument("--request-review", action="store_true")
     args = p.parse_args()
     report = json.loads(args.pipeline.read_text())
     kind = report.get("metrics", {}).get("content_kind")
@@ -27,14 +30,14 @@ def main():
         if args.mode != "local":
             p.error("Phase 1 does not support cloud processing of consented footage")
     load_env(Path(".env"))
-    app = Application(args.db, args.db.parent / "phase1-work", mode=args.mode, model=args.model, demo=True)
+    app = Application(args.db, args.db.parent / "phase1-work", mode=args.mode, model=args.model, demo=True, prompt_version=args.prompt_version,repair=args.repair)
     token = app.demo_tokens["director"]
     wf = Workflow(args.db)
     try:
         if args.followup_issue:
             result = wf.followup_observation(token, args.followup_issue, report, artifact_dir=args.pipeline.parent)
         else:
-            ingested = wf.ingest(report, token, artifact_dir=args.pipeline.parent)
+            ingested = wf.ingest(report, token, artifact_dir=args.pipeline.parent, review_requested=args.request_review)
             result = {"ingest": ingested}
             if not ingested.get("duplicate"):
                 result["decision"] = app.run_decision(wf, token, ingested["issue_id"])

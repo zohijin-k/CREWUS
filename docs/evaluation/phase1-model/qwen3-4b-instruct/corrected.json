@@ -1,0 +1,65 @@
+{
+  "case": "corrected",
+  "expected": "hold",
+  "fixture_set": "acceptance",
+  "model_result": {
+    "decision": "hold",
+    "reason": "The evidence status is conflicting and the previous score evidence was corrected, indicating no reliable observation. The limitations state that score display observations cannot prove technique, player identity, causes, rotation, set, or rally count. No actionable evidence or statistics are available to support a review on serve reception. Conflicting evidence precludes a valid review.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "decision": "hold",
+      "reason": "The evidence status is conflicting and the previous score evidence was corrected, indicating no reliable observation. The limitations state that score display observations cannot prove technique, player identity, causes, rotation, set, or rally count. No actionable evidence or statistics are available to support a review on serve reception. Conflicting evidence precludes a valid review.",
+      "draft": "",
+      "evidence_refs": [],
+      "stats_refs": [],
+      "coach_focus": ""
+    },
+    "validation_errors": [],
+    "trace": [
+      {
+        "tool": "get_review_context",
+        "id": "call_hpnqicnp",
+        "args": {}
+      },
+      {
+        "tool_result": "get_review_context",
+        "id": "call_hpnqicnp",
+        "result": "{\"team\": \"demo-team\", \"event\": \"220c65113e0a1a07b4e162463a417a7b5679086d1863cc4db915f7d04600cbd7\", \"issue\": \"synthetic-review\", \"issue_state\": \"corrected\", \"evidence_status\": \"conflicting\", \"coach_profile\": {\"focus\": \"serve reception\", \"feedback_style\": \"concise and cautious\", \"version\": 1, \"explicit_focus\": \"serve reception\"}, \"evidence\": [], \"statistics\": [], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"observation_notes\": \"Previous score evidence was corrected and sources conflict.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\"}"
+      },
+      {
+        "stage": "provider_native_retry",
+        "reason": "read completed; structured tool output missing"
+      }
+    ],
+    "model": "qwen3:4b-instruct",
+    "mode": "local",
+    "model_status": "valid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": false,
+        "read_called": true,
+        "errors": []
+      },
+      {
+        "strategy": "provider_native",
+        "structured_response": true,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 17.153,
+    "usage": {
+      "input_tokens": 2034,
+      "output_tokens": 207,
+      "total_tokens": 2241
+    },
+    "resolved_statistics": {},
+    "context_hash": null,
+    "prompt_version": "phase1-review-v1"
+  },
+  "quality_errors": [],
+  "passed": true
+}

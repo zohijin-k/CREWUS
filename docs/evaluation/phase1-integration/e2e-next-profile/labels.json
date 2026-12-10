@@ -1,0 +1,127 @@
+[
+  {
+    "timestamp_ms": 0,
+    "home": 0,
+    "away": 0
+  },
+  {
+    "timestamp_ms": 1800,
+    "home": 1,
+    "away": 0
+  },
+  {
+    "timestamp_ms": 3600,
+    "home": 2,
+    "away": 0
+  },
+  {
+    "timestamp_ms": 5400,
+    "home": 3,
+    "away": 0
+  },
+  {
+    "timestamp_ms": 7200,
+    "home": 4,
+    "away": 0
+  },
+  {
+    "timestamp_ms": 9000,
+    "home": 5,
+    "away": 0
+  },
+  {
+    "timestamp_ms": 10800,
+    "home": 6,
+    "away": 0
+  },
+  {
+    "timestamp_ms": 12600,
+    "home": 7,
+    "away": 0
+  },
+  {
+    "timestamp_ms": 14400,
+    "home": 8,
+    "away": 0
+  },
+  {
+    "timestamp_ms": 16200,
+    "home": 9,
+    "away": 0
+  },
+  {
+    "timestamp_ms": 18000,
+    "home": 10,
+    "away": 0
+  },
+  {
+    "timestamp_ms": 19800,
+    "home": 11,
+    "away": 0
+  },
+  {
+    "timestamp_ms": 21600,
+    "home": 12,
+    "away": 0
+  },
+  {
+    "timestamp_ms": 23400,
+    "home": 12,
+    "away": 1
+  },
+  {
+    "timestamp_ms": 25200,
+    "home": 12,
+    "away": 2
+  },
+  {
+    "timestamp_ms": 27000,
+    "home": 12,
+    "away": 3
+  },
+  {
+    "timestamp_ms": 28800,
+    "home": 12,
+    "away": 4
+  },
+  {
+    "timestamp_ms": 30600,
+    "home": 13,
+    "away": 4
+  },
+  {
+    "timestamp_ms": 32400,
+    "home": 14,
+    "away": 4
+  },
+  {
+    "timestamp_ms": 34200,
+    "home": 14,
+    "away": 5
+  },
+  {
+    "timestamp_ms": 36000,
+    "home": 14,
+    "away": 6
+  },
+  {
+    "timestamp_ms": 37800,
+    "home": 14,
+    "away": 7
+  },
+  {
+    "timestamp_ms": 39600,
+    "home": 14,
+    "away": 8
+  },
+  {
+    "timestamp_ms": 41400,
+    "home": 14,
+    "away": 9
+  },
+  {
+    "timestamp_ms": 43200,
+    "home": 14,
+    "away": 10
+  }
+]

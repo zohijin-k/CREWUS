@@ -78,6 +78,25 @@ class WorkflowTests(unittest.TestCase):
     def deliver(self,p):
         return self.w.deliver(self.d,p['proposal_id'],p['version'],p['payload_hash'])
 
+    def test_typed_director_review_intent_is_one_time_and_authorized(self):
+        report,path=self.report(source='review-intent')
+        with self.assertRaises(PermissionError):
+            self.w.ingest(report,self.c,artifact_dir=path,review_requested=True)
+        with self.assertRaises(ValueError):
+            self.w.ingest(report,self.d,artifact_dir=path,review_requested='true')
+        initial_profile=self.w.get_profile(self.d)
+        issue=self.w.ingest(report,self.d,artifact_dir=path,review_requested=True,
+                          observation_notes='One-time review purpose only.')['issue_id']
+        ctx=self.w.context(self.d,issue)
+        self.assertEqual(ctx['review_intent'],{'kind':'director_evidence_review','requested':True,'authorized_role':'director'})
+        self.assertEqual(ctx['observation_notes'],'One-time review purpose only.')
+        dup=self.w.ingest(report,self.d,artifact_dir=path,observation_notes='Must not overwrite original event.')
+        self.assertTrue(dup['duplicate'])
+        self.assertEqual(self.w.context(self.d,issue)['context_hash'],ctx['context_hash'])
+        self.assertEqual(self.w.get_profile(self.d),initial_profile)
+        other=self.ingest('separate-observation')['issue_id']
+        self.assertIsNone(self.w.context(self.d,other)['review_intent'])
+
     def test_fresh_login_revoke_persist_restart(self):
         token=self.w.demo_login('director')
         self.assertNotEqual(token,self.d)
@@ -253,7 +272,10 @@ class WorkflowTests(unittest.TestCase):
         ingested=self.w.ingest(report,self.d,artifact_dir=output)
         self.assertGreater(ingested['ingested'],0)
         ctx=self.w.context(self.d,ingested['issue_id'])
-        self.assertEqual(ctx['analytics'],report['analytics'])
+        for key,value in report['analytics'].items():
+            if key=='warnings': self.assertEqual(ctx['analytics'][key][:len(value)],value)
+            else: self.assertEqual(ctx['analytics'][key],value)
+        self.assertIn('latest_contiguous_display_run',ctx['analytics'])
         self.assertTrue(ctx['evidence'])
         applied=self.w.apply_decision(self.d,ingested['issue_id'],self.result(ingested['issue_id']))
         self.assertTrue(applied['applied'])

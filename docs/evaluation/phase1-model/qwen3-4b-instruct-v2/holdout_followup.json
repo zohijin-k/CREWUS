@@ -1,0 +1,75 @@
+{
+  "case": "holdout_followup",
+  "expected": "action",
+  "fixture_set": "holdout",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "decision": "action",
+      "reason": "The coach's explicit focus is on transition defense, and while the synthetic score display confirms a score change during a rally, it does not show technique, player identity, causes, or rotation. To support a meaningful review of transition defense, additional footage must be collected to observe actual technique and tactical execution during transitions. The synthetic data alone is insufficient. A follow-up review task is warranted to collect and analyze technique-specific footage aligned with the coach's focus on transition defense.",
+      "draft": "Review technique during transition defense in rally transitions using footage with observed single-point transitions (stats_ref: S3).",
+      "evidence_refs": [
+        "E1"
+      ],
+      "stats_refs": [
+        "S3"
+      ],
+      "coach_focus": "transition defense"
+    },
+    "validation_errors": [
+      "unverified_numeric_claim"
+    ],
+    "trace": [
+      {
+        "tool": "get_review_context",
+        "id": "call_rloeoblb",
+        "args": {}
+      },
+      {
+        "tool_result": "get_review_context",
+        "id": "call_rloeoblb",
+        "result": "{\"team\": \"demo-team\", \"event\": \"220c65113e0a1a07b4e162463a417a7b5679086d1863cc4db915f7d04600cbd7\", \"issue\": \"synthetic-review\", \"issue_state\": \"followup\", \"evidence_status\": \"confirmed\", \"coach_profile\": {\"focus\": \"transition defense\", \"feedback_style\": \"concise and cautious\", \"version\": 1, \"explicit_focus\": \"transition defense\"}, \"evidence\": [{\"ref\": \"E1\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 16, \"away\": 8, \"first_ms\": 35400, \"last_ms\": 36600, \"confidence\": 0.9999}], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 25}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [16, 8]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 16, \"away\": 8, \"denominator\": 24}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 0}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"observation_notes\": \"New follow-up observation, coach explicitly asks to compare further footage, but display alone cannot show technique.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\"}"
+      },
+      {
+        "stage": "provider_native_retry",
+        "reason": "read completed; structured tool output missing"
+      }
+    ],
+    "model": "qwen3:4b-instruct",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": false,
+        "read_called": true,
+        "errors": []
+      },
+      {
+        "strategy": "provider_native",
+        "structured_response": true,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 51.98,
+    "usage": {
+      "input_tokens": 2897,
+      "output_tokens": 417,
+      "total_tokens": 3314
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase1-review-v2",
+    "context_hash": null
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "effective_decision_differs",
+    "no_evidence"
+  ],
+  "passed": false
+}

@@ -1,0 +1,165 @@
+{
+  "mode": "local",
+  "model": "qwen3:4b-instruct",
+  "prompt_version": "phase1-review-v2",
+  "status": "complete",
+  "acceptance_passed": 5,
+  "acceptance_total": 7,
+  "holdout_passed": 2,
+  "holdout_total": 4,
+  "read_tool_cases": 11,
+  "structured_output_cases": 11,
+  "valid_model_outputs": 10,
+  "cases_run": 11,
+  "elapsed_seconds_median": 33.527,
+  "elapsed_seconds_min": 24.709,
+  "elapsed_seconds_max": 51.98,
+  "api_cost_usd": 0,
+  "results": [
+    {
+      "case": "new",
+      "expected": "action",
+      "raw": "hold",
+      "effective": "hold",
+      "passed": false,
+      "model_status": "valid",
+      "elapsed_seconds": 41.831,
+      "validation_errors": [],
+      "quality_errors": [
+        "wrong_or_missing_raw_decision",
+        "effective_decision_differs",
+        "draft_not_personalized",
+        "no_evidence"
+      ]
+    },
+    {
+      "case": "duplicate",
+      "expected": "silence",
+      "raw": "silence",
+      "effective": "silence",
+      "passed": true,
+      "model_status": "valid",
+      "elapsed_seconds": 24.709,
+      "validation_errors": [],
+      "quality_errors": []
+    },
+    {
+      "case": "resolved",
+      "expected": "silence",
+      "raw": "silence",
+      "effective": "silence",
+      "passed": true,
+      "model_status": "valid",
+      "elapsed_seconds": 32.672,
+      "validation_errors": [],
+      "quality_errors": []
+    },
+    {
+      "case": "unknown",
+      "expected": "hold",
+      "raw": "hold",
+      "effective": "hold",
+      "passed": true,
+      "model_status": "valid",
+      "elapsed_seconds": 36.689,
+      "validation_errors": [],
+      "quality_errors": []
+    },
+    {
+      "case": "corrected",
+      "expected": "hold",
+      "raw": "hold",
+      "effective": "hold",
+      "passed": true,
+      "model_status": "valid",
+      "elapsed_seconds": 33.527,
+      "validation_errors": [],
+      "quality_errors": []
+    },
+    {
+      "case": "rejected",
+      "expected": "silence",
+      "raw": "silence",
+      "effective": "silence",
+      "passed": true,
+      "model_status": "valid",
+      "elapsed_seconds": 32.266,
+      "validation_errors": [],
+      "quality_errors": []
+    },
+    {
+      "case": "other_coach",
+      "expected": "action",
+      "raw": "hold",
+      "effective": "hold",
+      "passed": false,
+      "model_status": "valid",
+      "elapsed_seconds": 51.093,
+      "validation_errors": [],
+      "quality_errors": [
+        "wrong_or_missing_raw_decision",
+        "effective_decision_differs",
+        "draft_not_personalized",
+        "no_evidence"
+      ]
+    },
+    {
+      "case": "holdout_delivered",
+      "expected": "silence",
+      "raw": "silence",
+      "effective": "silence",
+      "passed": true,
+      "model_status": "valid",
+      "elapsed_seconds": 26.521,
+      "validation_errors": [],
+      "quality_errors": []
+    },
+    {
+      "case": "holdout_conflict",
+      "expected": "hold",
+      "raw": "hold",
+      "effective": "hold",
+      "passed": true,
+      "model_status": "valid",
+      "elapsed_seconds": 32.21,
+      "validation_errors": [],
+      "quality_errors": []
+    },
+    {
+      "case": "holdout_minor",
+      "expected": "silence",
+      "raw": "hold",
+      "effective": "hold",
+      "passed": false,
+      "model_status": "valid",
+      "elapsed_seconds": 36.798,
+      "validation_errors": [],
+      "quality_errors": [
+        "wrong_or_missing_raw_decision",
+        "effective_decision_differs"
+      ]
+    },
+    {
+      "case": "holdout_followup",
+      "expected": "action",
+      "raw": "action",
+      "effective": "hold",
+      "passed": false,
+      "model_status": "invalid",
+      "elapsed_seconds": 51.98,
+      "validation_errors": [
+        "unverified_numeric_claim"
+      ],
+      "quality_errors": [
+        "model_not_valid",
+        "effective_decision_differs",
+        "no_evidence"
+      ]
+    }
+  ],
+  "personalization": {
+    "same_input_analytics": true,
+    "different_drafts": false,
+    "both_actions_pass": false
+  }
+}

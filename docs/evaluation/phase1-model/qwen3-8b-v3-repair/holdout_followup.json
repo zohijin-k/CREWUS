@@ -1,0 +1,147 @@
+{
+  "case": "holdout_followup",
+  "expected": "action",
+  "fixture_set": "holdout",
+  "model_result": {
+    "decision": "action",
+    "reason": "The score change indicates a transition defense opportunity, but the score display alone cannot confirm technique or athlete identity. Further footage is needed to verify the coach's focus on transition defense.",
+    "draft": "Verify the transition defense footage and request additional clips showing the coach's focus on transition, defense, and score change during the score change.",
+    "evidence_refs": [
+      "45d06fa823694dbeaf891a479279f9a2a98b210321397ef2125d96a0fdb540af"
+    ],
+    "stats_refs": [
+      "observations",
+      "last_display_score",
+      "observed_single_point_transitions"
+    ],
+    "coach_focus": "transition defense",
+    "raw_decision": {
+      "decision": "action",
+      "reason": "The score change indicates a transition defense opportunity, but the score display alone cannot confirm technique or athlete identity. Further footage is needed to verify the coach's focus on transition defense.",
+      "draft": "Verify the transition defense footage and request additional clips showing the coach's focus on transition, defense, and score change during the score change.",
+      "evidence_refs": [
+        "E1"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "coach_focus": "transition defense"
+    },
+    "validation_errors": [],
+    "trace": [
+      {
+        "tool": "get_review_context",
+        "id": "call_cs3pe60y",
+        "args": {}
+      },
+      {
+        "tool_result": "get_review_context",
+        "id": "call_cs3pe60y",
+        "result": "{\"team\": \"demo-team\", \"event\": \"220c65113e0a1a07b4e162463a417a7b5679086d1863cc4db915f7d04600cbd7\", \"issue\": \"synthetic-review\", \"issue_state\": \"followup\", \"evidence_status\": \"confirmed\", \"coach_profile\": {\"focus\": \"transition defense\", \"feedback_style\": \"concise and cautious\", \"version\": 1, \"explicit_focus\": \"transition defense\"}, \"evidence\": [{\"ref\": \"E1\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 16, \"away\": 8, \"first_ms\": 35400, \"last_ms\": 36600, \"confidence\": 0.9999}], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 25}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [16, 8]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 16, \"away\": 8, \"denominator\": 24}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 0}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"observation_notes\": \"New follow-up observation, coach explicitly asks to compare further footage, but display alone cannot show technique.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\"}"
+      },
+      {
+        "tool": "ReviewDecision",
+        "id": "call_7338lar4",
+        "args": {
+          "coach_focus": "transition defense",
+          "decision": "action",
+          "draft": "Verify the transition defense footage and request additional clips showing the coach's focus on transition defense during the score change.",
+          "evidence_refs": [
+            "E1"
+          ],
+          "reason": "The score change indicates a transition defense opportunity, but the score display alone cannot confirm technique or athlete identity. Further footage is needed to verify the coach's focus on transition defense.",
+          "stats_refs": [
+            "S1",
+            "S2",
+            "S3"
+          ]
+        }
+      },
+      {
+        "tool_result": "ReviewDecision",
+        "id": "call_7338lar4",
+        "result": "Returning structured response: decision='action' reason=\"The score change indicates a transition defense opportunity, but the score display alone cannot confirm technique or athlete identity. Further footage is needed to verify the coach's focus on transition defense.\" draft=\"Verify the transition defense footage and request additional clips showing the coach's focus on transition defense during the score change.\" evidence_refs=['E1'] stats_refs=['S1', 'S2', 'S3'] coach_focus='transition defense'"
+      },
+      {
+        "stage": "validation_repair",
+        "first_validation_errors": [
+          "unsupported_score_only_technique_claim"
+        ]
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "valid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "read_called": true,
+        "errors": []
+      },
+      {
+        "strategy": "validation_repair",
+        "structured_response": true,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 53.658,
+    "usage": {
+      "input_tokens": 2885,
+      "output_tokens": 259,
+      "total_tokens": 3144
+    },
+    "resolved_statistics": {
+      "observations": 25,
+      "last_display_score": [
+        16,
+        8
+      ],
+      "observed_single_point_transitions": {
+        "home": 16,
+        "away": 8,
+        "denominator": 24
+      }
+    },
+    "prompt_version": "phase1-review-v3",
+    "first_raw_decision": {
+      "decision": "action",
+      "reason": "The score change indicates a transition defense opportunity, but the score display alone cannot confirm technique or athlete identity. Further footage is needed to verify the coach's focus on transition defense.",
+      "draft": "Verify the transition defense footage and request additional clips showing the coach's focus on transition defense during the score change.",
+      "evidence_refs": [
+        "E1"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "coach_focus": "transition defense"
+    },
+    "first_validation_errors": [
+      "unsupported_score_only_technique_claim"
+    ],
+    "repair_attempted": true,
+    "repair_raw_decision": {
+      "decision": "action",
+      "reason": "The score change indicates a transition defense opportunity, but the score display alone cannot confirm technique or athlete identity. Further footage is needed to verify the coach's focus on transition defense.",
+      "draft": "Verify the transition defense footage and request additional clips showing the coach's focus on transition, defense, and score change during the score change.",
+      "evidence_refs": [
+        "E1"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "coach_focus": "transition defense"
+    },
+    "repair_validation_errors": [],
+    "context_hash": null,
+    "repair_enabled": true
+  },
+  "quality_errors": [],
+  "passed": true
+}

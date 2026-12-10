@@ -21,7 +21,8 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from .domain import ScoreEvent, analyze, digest
+from .domain import ScoreEvent, digest
+from .analytics_phase1 import analyze_observation_sequence
 from .vision import ReplayAdapter, CameraAdapter, Frame
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -361,7 +362,7 @@ def run(adapter, out, content_kind, recognizer, *, team_id='demo-team', match_id
         'capture_rights_confirmed_by_operator': bool(consent) if content_kind=='consented' else None,
     }
     report = {'metrics':metrics,'events':[e.to_dict() for e in events],'evidence':evidence,
-              'unknown_observations':unknown,'analytics':analyze(events,team_id,match_id)}
+              'unknown_observations':unknown,'analytics':analyze_observation_sequence(events,team_id)}
     (out/'pipeline.json').write_text(json.dumps(report,indent=2))
     return report
 

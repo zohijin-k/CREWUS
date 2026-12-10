@@ -20,11 +20,11 @@ python3 -m venv .venv
 # Terminal 1 — 별도 loopback model server
 OLLAMA_HOST=127.0.0.1:11435 OLLAMA_MODELS="$PWD/.models" ollama serve
 # Terminal 2 — 모델 다운로드 및 앱 시작
-OLLAMA_HOST=127.0.0.1:11435 ollama pull qwen3:4b
-.venv/bin/python -m crewus.server --demo --mode local --model qwen3:4b
+OLLAMA_HOST=127.0.0.1:11435 ollama pull qwen3:4b-instruct  # 벤치마크 후보; 서비스 채택 확정 아님
+.venv/bin/python -m crewus.server --demo --mode local --model qwen3:4b-instruct
 ```
 
-브라우저에서 http://127.0.0.1:8787 접속. 감독 데모 → 통제 영상 재생 및 Agent 판단 → 검토 및 승인 → 수정/승인 → 별도 전달 → 로그아웃 및 선수 데모 → 수신/응답 → 감독 후속 관찰. 검증에 실패한 모델은 초안을 만들지 않으며 사유/도구 결과를 기록한다. 데모 로그인은 명시적 `--demo`로만, loopback 한정. 실제 인증 서비스, 외부 메시징 및 실제 선수 데이터 운영 아님. PWA shell만 캐시하고 API/영상 캐시 금지.
+브라우저에서 http://127.0.0.1:8787 접속. 감독 데모 → 선택적 1회 검토 의도 입력 → 통제 영상 재생 및 Agent 판단 → 검토 및 승인 → 수정/승인 → 별도 전달 → 로그아웃 및 선수 데모 → 수신/응답 → 감독 후속 관찰. 검증에 실패한 모델은 초안을 만들지 않으며 사유/도구 결과를 기록한다. 데모 로그인은 명시적 `--demo`로만, loopback 한정. 실제 인증 서비스, 외부 메시징 및 실제 선수 데이터 운영 아님. PWA shell만 캐시하고 API/영상 캐시 금지.
 
 - 역할별 수신함, 기존 이슈, 승인·거절, 승인 버전/hash, 중복 전달 차단, 후속 관찰 및 감독 명시 선호를 SQLite에 보존.
 - 서버 재시작으로 DB 유지. `--db artifacts/phase1.sqlite` 및 `--work-dir artifacts/phase1-work`가 기본값. 두 위치를 함께 보존해야 근거 클립이 유지됨.
@@ -34,12 +34,14 @@ OLLAMA_HOST=127.0.0.1:11435 ollama pull qwen3:4b
 ### 무료 모델 평가 및 교체
 
 ```sh
-.venv/bin/python -m scripts.phase1_eval --mode local --model qwen3:4b --set all --out artifacts/phase1-qwen3-repro
+.venv/bin/python -m scripts.phase1_eval --mode local --model qwen3:4b-instruct --set all --out artifacts/phase1-qwen3-repro
 .venv/bin/python -m unittest discover -s tests -v
 node --check crewus/web/app.js
 ```
 
-HTTP 통합 테스트는 localhost bind 권한 필요. 실제 모델의 별도 수직슬라이스 테스트는 `.venv/bin/python -m scripts.phase1_e2e --model qwen3:4b --out artifacts/phase1-e2e-repro`. 이는 모델을 모킹하지 않으며, 합성 계정의 명시적인 감독 검토를 테스트 동작으로 실행한다.
+HTTP 통합 테스트는 localhost bind 권한 필요. 실제 모델의 별도 수직슬라이스 테스트는 `.venv/bin/python -m scripts.phase1_e2e --model qwen3:4b-instruct --out artifacts/phase1-e2e-repro`. `--prompt-version`으로 저장된 판단 계약 버전을 선택할 수 있다. 이는 모델을 모킹하지 않으며, 합성 계정의 명시적인 감독 검토를 테스트 동작으로 실행한다.
+
+**실제 검토 workflow의 제한적 재현:** `qwen3:8b`는 엄격 모델 게이트는 미달했지만 실제 객관적 점수 trend 업무의 유효 초안을 생성하였다. `--prompt-version phase1-review-v3 --repair` 선택은 별도 평가 옵션(무효 결과에 실제 모델 한 번만 수정)이다. 모델 gate 통과를 의미하지 않는다. [초기 실행 및 감독 수정 후 전달 실제 기록](docs/evaluation/phase1-integration/actual-e2e-8b-objective-reviewed.json) 참고. 새로운 실제 실험을 재현하려면 `--initial-focus 'score trend review' --next-focus 'score gap review'`를 E2E 명령에 추가; 실제 출력이 유효 초안이지만 strict literal 테스트가 실패한 경우 원본 결과를 보존한 채 명시적 가상 감독 검토로 `--resume-review` 추가하여 실제 DB 초안을 수정·승인할 수 있다. 검증 실패를 모델 pass로 바꾸지 않는다.
 
 동일 provider interface에서 `--mode gemini` 또는 `--mode groq`로 교체 가능. 사용자 선택은 현재 **로컬 우선**. Free 프로젝트/조직이 실제로 결제 미연결인지 확인한 후에만 `.env.example` 참고하여 `.env`에 키/모델과 `CREWUS_FREE_PROVIDER_CONFIRMED`를 설정; 키는 채팅·Git·프런트에 제공 금지. `local / gemini / groq` 외의 legacy paid cloud 경로 차단, 한도 초과/실패 시 paid/remote 자동 failover 금지. Free 티어에도 실제 선수 데이터 전송 금지.
 

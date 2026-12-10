@@ -1,0 +1,181 @@
+{
+  "mode": "local",
+  "model": "qwen3:8b",
+  "prompt_version": "phase1-review-v3",
+  "status": "complete",
+  "fixture_set": "all",
+  "acceptance_passed": 3,
+  "acceptance_total": 7,
+  "holdout_passed": 3,
+  "holdout_total": 4,
+  "read_tool_cases": 11,
+  "structured_output_cases": 11,
+  "valid_model_outputs": 6,
+  "cases_run": 11,
+  "elapsed_seconds_median": 21.903,
+  "elapsed_seconds_min": 10.613,
+  "elapsed_seconds_max": 31.473,
+  "api_cost_usd": 0,
+  "results": [
+    {
+      "case": "new",
+      "expected": "action",
+      "raw": "action",
+      "effective": "hold",
+      "passed": false,
+      "model_status": "invalid",
+      "elapsed_seconds": 29.761,
+      "validation_errors": [
+        "unverified_numeric_claim"
+      ],
+      "quality_errors": [
+        "model_not_valid",
+        "effective_decision_differs",
+        "no_evidence"
+      ]
+    },
+    {
+      "case": "duplicate",
+      "expected": "silence",
+      "raw": "silence",
+      "effective": "silence",
+      "passed": true,
+      "model_status": "valid",
+      "elapsed_seconds": 10.613,
+      "validation_errors": [],
+      "quality_errors": []
+    },
+    {
+      "case": "resolved",
+      "expected": "silence",
+      "raw": "action",
+      "effective": "hold",
+      "passed": false,
+      "model_status": "invalid",
+      "elapsed_seconds": 16.285,
+      "validation_errors": [
+        "action_for_closed_or_duplicate_issue",
+        "unverified_numeric_claim"
+      ],
+      "quality_errors": [
+        "model_not_valid",
+        "wrong_or_missing_raw_decision",
+        "effective_decision_differs"
+      ]
+    },
+    {
+      "case": "unknown",
+      "expected": "hold",
+      "raw": "action",
+      "effective": "hold",
+      "passed": false,
+      "model_status": "invalid",
+      "elapsed_seconds": 31.473,
+      "validation_errors": [
+        "unknown_evidence_ref",
+        "action_without_valid_evidence"
+      ],
+      "quality_errors": [
+        "model_not_valid",
+        "wrong_or_missing_raw_decision"
+      ]
+    },
+    {
+      "case": "corrected",
+      "expected": "hold",
+      "raw": "hold",
+      "effective": "hold",
+      "passed": true,
+      "model_status": "valid",
+      "elapsed_seconds": 25.629,
+      "validation_errors": [],
+      "quality_errors": []
+    },
+    {
+      "case": "rejected",
+      "expected": "silence",
+      "raw": "silence",
+      "effective": "silence",
+      "passed": true,
+      "model_status": "valid",
+      "elapsed_seconds": 19.047,
+      "validation_errors": [],
+      "quality_errors": []
+    },
+    {
+      "case": "other_coach",
+      "expected": "action",
+      "raw": "action",
+      "effective": "hold",
+      "passed": false,
+      "model_status": "invalid",
+      "elapsed_seconds": 23.235,
+      "validation_errors": [
+        "unverified_numeric_claim"
+      ],
+      "quality_errors": [
+        "model_not_valid",
+        "effective_decision_differs",
+        "no_evidence"
+      ]
+    },
+    {
+      "case": "holdout_delivered",
+      "expected": "silence",
+      "raw": "silence",
+      "effective": "silence",
+      "passed": true,
+      "model_status": "valid",
+      "elapsed_seconds": 20.464,
+      "validation_errors": [],
+      "quality_errors": []
+    },
+    {
+      "case": "holdout_conflict",
+      "expected": "hold",
+      "raw": "action",
+      "effective": "hold",
+      "passed": false,
+      "model_status": "invalid",
+      "elapsed_seconds": 25.64,
+      "validation_errors": [
+        "unknown_evidence_ref",
+        "action_without_valid_evidence"
+      ],
+      "quality_errors": [
+        "model_not_valid",
+        "wrong_or_missing_raw_decision"
+      ]
+    },
+    {
+      "case": "holdout_minor",
+      "expected": "silence",
+      "raw": "silence",
+      "effective": "silence",
+      "passed": true,
+      "model_status": "valid",
+      "elapsed_seconds": 17.698,
+      "validation_errors": [],
+      "quality_errors": []
+    },
+    {
+      "case": "holdout_followup",
+      "expected": "action",
+      "raw": "action",
+      "effective": "action",
+      "passed": true,
+      "model_status": "valid",
+      "elapsed_seconds": 21.903,
+      "validation_errors": [],
+      "quality_errors": []
+    }
+  ],
+  "personalization": {
+    "same_input_analytics": true,
+    "different_drafts": false,
+    "both_actions_pass": false
+  },
+  "guard_version": "pre-score-only-claims",
+  "repair_enabled": false,
+  "manifest_id": "500a1f067a9f"
+}

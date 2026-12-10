@@ -1,0 +1,43 @@
+{
+  "case": "new",
+  "expected": "action",
+  "fixture_set": "acceptance",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": null,
+    "validation_errors": [
+      "model_execution_failed:OpenAITimeoutError",
+      "structured_response_missing"
+    ],
+    "trace": [],
+    "model": "qwen3:4b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": false,
+        "read_called": false,
+        "errors": [
+          "model_execution_failed:OpenAITimeoutError"
+        ]
+      }
+    ],
+    "elapsed_seconds": 121.477,
+    "usage": {},
+    "resolved_statistics": {},
+    "context_hash": null,
+    "prompt_version": "phase1-review-v1"
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "wrong_or_missing_raw_decision",
+    "effective_decision_differs"
+  ],
+  "passed": false
+}

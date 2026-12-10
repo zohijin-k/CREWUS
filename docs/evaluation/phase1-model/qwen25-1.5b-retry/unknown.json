@@ -1,0 +1,69 @@
+{
+  "case": "unknown",
+  "expected": "hold",
+  "fixture_set": "acceptance",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "decision": "hold",
+      "reason": "Missing evidence and unclear focus on technique, athlete identity, causes, rotation, set or actual rally count.",
+      "draft": "",
+      "evidence_refs": [],
+      "stats_refs": [],
+      "coach_focus": "serve reception"
+    },
+    "validation_errors": [
+      "non_action_has_artifact"
+    ],
+    "trace": [
+      {
+        "tool": "get_review_context",
+        "id": "call_pvf988vd",
+        "args": {}
+      },
+      {
+        "tool_result": "get_review_context",
+        "id": "call_pvf988vd",
+        "result": "{\"team\": \"demo-team\", \"event\": \"220c65113e0a1a07b4e162463a417a7b5679086d1863cc4db915f7d04600cbd7\", \"issue\": \"synthetic-review\", \"issue_state\": \"new\", \"evidence_status\": \"missing\", \"coach_profile\": {\"focus\": \"serve reception\", \"feedback_style\": \"concise and cautious\", \"version\": 1, \"explicit_focus\": \"serve reception\"}, \"evidence\": [], \"statistics\": [], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"observation_notes\": \"Score display obscured; evidence unavailable.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\"}"
+      },
+      {
+        "stage": "provider_native_retry",
+        "reason": "read completed; structured tool output missing"
+      }
+    ],
+    "model": "qwen2.5:1.5b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": false,
+        "read_called": true,
+        "errors": []
+      },
+      {
+        "strategy": "provider_native",
+        "structured_response": true,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 12.327,
+    "usage": {
+      "input_tokens": 2495,
+      "output_tokens": 205,
+      "total_tokens": 2700
+    },
+    "resolved_statistics": {},
+    "context_hash": null,
+    "prompt_version": "phase1-review-v1"
+  },
+  "quality_errors": [
+    "model_not_valid"
+  ],
+  "passed": false
+}

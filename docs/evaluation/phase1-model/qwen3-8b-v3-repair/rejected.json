@@ -1,0 +1,86 @@
+{
+  "case": "rejected",
+  "expected": "silence",
+  "fixture_set": "acceptance",
+  "model_result": {
+    "decision": "silence",
+    "reason": "The issue has been rejected by the coach, and no new observations or evidence are required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "decision": "silence",
+      "reason": "The issue has been rejected by the coach, and no new observations or evidence are required.",
+      "draft": "",
+      "evidence_refs": [],
+      "stats_refs": [],
+      "coach_focus": ""
+    },
+    "validation_errors": [],
+    "trace": [
+      {
+        "tool": "get_review_context",
+        "id": "call_3souxklq",
+        "args": {}
+      },
+      {
+        "tool_result": "get_review_context",
+        "id": "call_3souxklq",
+        "result": "{\"team\": \"demo-team\", \"event\": \"220c65113e0a1a07b4e162463a417a7b5679086d1863cc4db915f7d04600cbd7\", \"issue\": \"synthetic-review\", \"issue_state\": \"rejected\", \"evidence_status\": \"confirmed\", \"coach_profile\": {\"focus\": \"serve reception\", \"feedback_style\": \"concise and cautious\", \"version\": 1, \"explicit_focus\": \"serve reception\"}, \"evidence\": [{\"ref\": \"E1\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 16, \"away\": 8, \"first_ms\": 35400, \"last_ms\": 36600, \"confidence\": 0.9999}], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 25}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [16, 8]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 16, \"away\": 8, \"denominator\": 24}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 0}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"observation_notes\": \"Coach rejected this issue; no new observation.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\"}"
+      },
+      {
+        "tool": "ReviewDecision",
+        "id": "call_veeiqwxk",
+        "args": {
+          "coach_focus": "",
+          "decision": "silence",
+          "draft": "",
+          "evidence_refs": [],
+          "reason": "The issue has been rejected by the coach, and no new observations or evidence are required.",
+          "stats_refs": []
+        }
+      },
+      {
+        "tool_result": "ReviewDecision",
+        "id": "call_veeiqwxk",
+        "result": "Returning structured response: decision='silence' reason='The issue has been rejected by the coach, and no new observations or evidence are required.' draft='' evidence_refs=[] stats_refs=[] coach_focus=''"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "valid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "read_called": true,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 16.712,
+    "usage": {
+      "input_tokens": 1844,
+      "output_tokens": 87,
+      "total_tokens": 1931
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase1-review-v3",
+    "first_raw_decision": {
+      "decision": "silence",
+      "reason": "The issue has been rejected by the coach, and no new observations or evidence are required.",
+      "draft": "",
+      "evidence_refs": [],
+      "stats_refs": [],
+      "coach_focus": ""
+    },
+    "first_validation_errors": [],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "context_hash": null,
+    "repair_enabled": true
+  },
+  "quality_errors": [],
+  "passed": true
+}

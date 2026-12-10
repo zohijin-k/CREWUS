@@ -1,0 +1,18 @@
+{
+  "home": {
+    "x": 0.145,
+    "y": 0.075,
+    "width": 0.22,
+    "height": 0.216
+  },
+  "away": {
+    "x": 0.635,
+    "y": 0.075,
+    "width": 0.22,
+    "height": 0.216
+  },
+  "content_kind": "synthetic",
+  "font": "Arial Bold",
+  "scenario": "workflow",
+  "note": "No actual match footage; independently rendered controlled holdout."
+}

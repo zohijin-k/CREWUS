@@ -1,0 +1,167 @@
+{
+  "mode": "local",
+  "model": "qwen3:4b-instruct",
+  "status": "complete",
+  "acceptance_passed": 5,
+  "acceptance_total": 7,
+  "holdout_passed": 2,
+  "holdout_total": 4,
+  "read_tool_cases": 11,
+  "structured_output_cases": 11,
+  "valid_model_outputs": 10,
+  "cases_run": 11,
+  "elapsed_seconds_median": 17.153,
+  "elapsed_seconds_min": 13.385,
+  "elapsed_seconds_max": 38.055,
+  "api_cost_usd": 0,
+  "results": [
+    {
+      "case": "new",
+      "expected": "action",
+      "raw": "hold",
+      "effective": "hold",
+      "passed": false,
+      "model_status": "valid",
+      "elapsed_seconds": 19.882,
+      "validation_errors": [],
+      "quality_errors": [
+        "wrong_or_missing_raw_decision",
+        "effective_decision_differs",
+        "draft_not_personalized",
+        "no_evidence"
+      ]
+    },
+    {
+      "case": "duplicate",
+      "expected": "silence",
+      "raw": "silence",
+      "effective": "silence",
+      "passed": true,
+      "model_status": "valid",
+      "elapsed_seconds": 13.385,
+      "validation_errors": [],
+      "quality_errors": []
+    },
+    {
+      "case": "resolved",
+      "expected": "silence",
+      "raw": "silence",
+      "effective": "silence",
+      "passed": true,
+      "model_status": "valid",
+      "elapsed_seconds": 15.365,
+      "validation_errors": [],
+      "quality_errors": []
+    },
+    {
+      "case": "unknown",
+      "expected": "hold",
+      "raw": "hold",
+      "effective": "hold",
+      "passed": true,
+      "model_status": "valid",
+      "elapsed_seconds": 16.288,
+      "validation_errors": [],
+      "quality_errors": []
+    },
+    {
+      "case": "corrected",
+      "expected": "hold",
+      "raw": "hold",
+      "effective": "hold",
+      "passed": true,
+      "model_status": "valid",
+      "elapsed_seconds": 17.153,
+      "validation_errors": [],
+      "quality_errors": []
+    },
+    {
+      "case": "rejected",
+      "expected": "silence",
+      "raw": "silence",
+      "effective": "silence",
+      "passed": true,
+      "model_status": "valid",
+      "elapsed_seconds": 16.541,
+      "validation_errors": [],
+      "quality_errors": []
+    },
+    {
+      "case": "other_coach",
+      "expected": "action",
+      "raw": "hold",
+      "effective": "hold",
+      "passed": false,
+      "model_status": "valid",
+      "elapsed_seconds": 33.037,
+      "validation_errors": [],
+      "quality_errors": [
+        "wrong_or_missing_raw_decision",
+        "effective_decision_differs",
+        "draft_not_personalized",
+        "no_evidence"
+      ]
+    },
+    {
+      "case": "holdout_delivered",
+      "expected": "silence",
+      "raw": "silence",
+      "effective": "silence",
+      "passed": true,
+      "model_status": "valid",
+      "elapsed_seconds": 15.822,
+      "validation_errors": [],
+      "quality_errors": []
+    },
+    {
+      "case": "holdout_conflict",
+      "expected": "hold",
+      "raw": "hold",
+      "effective": "hold",
+      "passed": false,
+      "model_status": "invalid",
+      "elapsed_seconds": 19.177,
+      "validation_errors": [
+        "non_action_has_artifact"
+      ],
+      "quality_errors": [
+        "model_not_valid"
+      ]
+    },
+    {
+      "case": "holdout_minor",
+      "expected": "silence",
+      "raw": "silence",
+      "effective": "silence",
+      "passed": true,
+      "model_status": "valid",
+      "elapsed_seconds": 25.095,
+      "validation_errors": [],
+      "quality_errors": []
+    },
+    {
+      "case": "holdout_followup",
+      "expected": "action",
+      "raw": "hold",
+      "effective": "hold",
+      "passed": false,
+      "model_status": "valid",
+      "elapsed_seconds": 38.055,
+      "validation_errors": [],
+      "quality_errors": [
+        "wrong_or_missing_raw_decision",
+        "effective_decision_differs",
+        "draft_not_personalized",
+        "no_evidence"
+      ]
+    }
+  ],
+  "personalization": {
+    "same_input_analytics": true,
+    "different_drafts": false,
+    "both_actions_pass": false
+  },
+  "prompt_version": "phase1-review-v1",
+  "manifest_id": "0edcdef34593",
+  "actual_variant": "Qwen3 4B Instruct 2507 Q4_K_M"
+}

@@ -51,3 +51,8 @@
 ## 미해결 범위
 
 실제 카메라·이용권한 영상, 실제 모델 7 fixture와 holdout, actual-model-to-draft 연결은 실행 결과를 별도 보고한다. 현재 로컬 데모 인증만 지원하며 생산 인증(TLS/SSO/역할 위임), 백업/복구, 작업 queue/강제 외부 효과는 제외. 선수 개인 메모 시스템 및 실제 환류 전술 효과 평가 미구현. 디렉토리의 trusted server ownership을 전제로 하며 프로세스 간 파일 갱신 경쟁에 대한 production-grade 불변 object store와 retention policy가 별도 필요하다.
+
+### 명시적 1회 검토 의도 및 점수 전이 분석 추가
+- 관찰별 optional `observation_notes`와 `wf_review_intent`를 구분한다. UI 체크박스를 감독이 명시적으로 선택했을 때만 서버가 인증된 역할을 확인하고 `{kind: director_evidence_review, requested: true, authorized_role: director}`를 만들며 context hash/trace에 포함한다. 임의 영상/메모의 지시나 클라이언트 role로부터 추론하지 않는다. 의도는 해당 관찰에만 적용되며 profile을 변경하거나 모델의 판단 결과를 강제하지 않는다. 중복 이벤트의 원래 의도 덮어쓰기 금지.
+- `analytics_phase1.py`는 관찰된 단일 점수 전이의 연속 run/최장 run/최근 5개 전이를 계산한다. 불연속·Unknown은 run을 끊으며 실제 랠리, 기술, 선수, 전술의 원인 및 효능으로 추론하지 않는다. 감독 선호와 독립적으로 서버 재계산한다.
+- 실제 업무 시나리오: 별도 통제 렌더 scoreboard에서 실제로 관측한 연속 표시점수 변화, 감독 요청(선택), Agent의 복기/추가 근거 수집 판단, 승인·전달. 초기 및 후속 영상은 실제 경기가 아님. 같은 점수 궤적의 별도 통제 소스를 실제 OCR한 뒤 개인화 재평가 가능. 이전 OCR holdout/모델 7개 fixture는 변경하지 않는다.

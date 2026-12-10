@@ -1,0 +1,8 @@
+{
+  "model": "gemini-4-hydrogen",
+  "mode": "gemini",
+  "status": "blocked",
+  "reason": "free_only_account_confirmation_required",
+  "cases_run": 0,
+  "api_cost_usd": 0
+}
