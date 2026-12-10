@@ -1,0 +1,21 @@
+{
+  "case": "corrected",
+  "mode": "local-compact",
+  "expected": "hold",
+  "decisions": [],
+  "tool_trace": [
+    {
+      "tool": "get_review_context",
+      "id": "call_v12x88vv",
+      "args": {}
+    },
+    {
+      "tool_result": "get_review_context",
+      "id": "call_v12x88vv",
+      "result": "{\"team\": {\"team_id\": \"demo-team\", \"match_id\": \"demo-match\", \"source\": \"synthetic_replay\", \"event\": \"request_review_of_score_observation\"}, \"coach\": {\"focus\": \"serve reception\", \"explicit\": true}, \"issue\": {\"state\": \"corrected\"}, \"evidence\": {\"status\": \"conflicting\", \"evidence_id\": null, \"score\": null}, \"analysis\": {\"status\": \"unknown\", \"rally_count\": null}}"
+    }
+  ],
+  "elapsed_seconds": 2.191,
+  "status": "fail",
+  "error": null
+}

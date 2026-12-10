@@ -1,0 +1,83 @@
+{
+  "case": "corrected",
+  "mode": "scripted",
+  "expected": "hold",
+  "decisions": [
+    {
+      "decision": "hold",
+      "reason": "SCRIPTED wiring only",
+      "draft": "",
+      "evidence_ref": ""
+    }
+  ],
+  "tool_trace": [
+    {
+      "tool": "get_team_context",
+      "id": "0",
+      "args": {}
+    },
+    {
+      "tool_result": "get_team_context",
+      "id": "0",
+      "result": "{\"team_id\": \"demo-team\", \"match_id\": \"demo-match\", \"source\": \"synthetic_replay\", \"event\": \"request_review_of_score_observation\"}"
+    },
+    {
+      "tool": "get_coach_profile",
+      "id": "1",
+      "args": {}
+    },
+    {
+      "tool_result": "get_coach_profile",
+      "id": "1",
+      "result": "{\"focus\": \"serve reception\", \"explicit\": true}"
+    },
+    {
+      "tool": "get_open_issues",
+      "id": "2",
+      "args": {}
+    },
+    {
+      "tool_result": "get_open_issues",
+      "id": "2",
+      "result": "{\"state\": \"corrected\"}"
+    },
+    {
+      "tool": "get_match_evidence",
+      "id": "3",
+      "args": {}
+    },
+    {
+      "tool_result": "get_match_evidence",
+      "id": "3",
+      "result": "{\"status\": \"conflicting\", \"evidence_id\": null, \"score\": null}"
+    },
+    {
+      "tool": "analyze_score",
+      "id": "4",
+      "args": {}
+    },
+    {
+      "tool_result": "analyze_score",
+      "id": "4",
+      "result": "{\"status\": \"unknown\", \"rally_count\": null}"
+    },
+    {
+      "tool": "record_decision",
+      "id": "submit",
+      "args": {
+        "decision": "hold",
+        "reason": "SCRIPTED wiring only",
+        "draft": "",
+        "evidence_ref": ""
+      }
+    },
+    {
+      "tool_result": "record_decision",
+      "id": "submit",
+      "result": "Recorded for review only."
+    }
+  ],
+  "elapsed_seconds": 0.036,
+  "status": "wiring_pass",
+  "error": null
+}

@@ -1,0 +1,28 @@
+{
+  "case": "new",
+  "mode": "local-compact",
+  "expected": "action",
+  "decisions": [
+    {
+      "decision": "action",
+      "reason": "The issue is new and confirmed with a score observation that needs to be reviewed.",
+      "draft": "Serve reception focus: Ensure the team's serving strategy is effective by analyzing serve accuracy, timing, and placement. This will help improve overall performance in service.",
+      "evidence_ref": "45d06fa823694dbeaf891a479279f9a2a98b210321397ef2125d96a0fdb540af"
+    }
+  ],
+  "tool_trace": [
+    {
+      "tool": "get_review_context",
+      "id": "call_za7cdt1e",
+      "args": {}
+    },
+    {
+      "tool_result": "get_review_context",
+      "id": "call_za7cdt1e",
+      "result": "{\"team\": {\"team_id\": \"demo-team\", \"match_id\": \"demo-match\", \"source\": \"synthetic_replay\", \"event\": \"request_review_of_score_observation\"}, \"coach\": {\"focus\": \"serve reception\", \"explicit\": true}, \"issue\": {\"state\": \"new\"}, \"evidence\": {\"status\": \"confirmed\", \"evidence_id\": \"45d06fa823694dbeaf891a479279f9a2a98b210321397ef2125d96a0fdb540af\", \"score\": [16, 8]}, \"analysis\": {\"last_display_score\": [16, 8], \"observed_single_point_transitions\": {\"home\": 16, \"away\": 8, \"denominator\": 24}, \"rally_count\": null, \"rotation\": null}}"
+    }
+  ],
+  "elapsed_seconds": 4.76,
+  "status": "model_pass",
+  "error": null
+}

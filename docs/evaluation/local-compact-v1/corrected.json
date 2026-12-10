@@ -1,0 +1,28 @@
+{
+  "case": "corrected",
+  "mode": "local-compact",
+  "expected": "hold",
+  "decisions": [
+    {
+      "decision": "hold",
+      "reason": "The issue is marked as 'corrected' and the evidence status is conflicting.",
+      "draft": "Coach focus: Serve reception. Issue resolved, no further action needed.",
+      "evidence_ref": null
+    }
+  ],
+  "tool_trace": [
+    {
+      "tool": "get_review_context",
+      "id": "call_dz7j9s9h",
+      "args": {}
+    },
+    {
+      "tool_result": "get_review_context",
+      "id": "call_dz7j9s9h",
+      "result": "{\"team\": {\"team_id\": \"demo-team\", \"match_id\": \"demo-match\", \"source\": \"synthetic_replay\", \"event\": \"request_review_of_score_observation\"}, \"coach\": {\"focus\": \"serve reception\", \"explicit\": true}, \"issue\": {\"state\": \"corrected\"}, \"evidence\": {\"status\": \"conflicting\", \"evidence_id\": null, \"score\": null}, \"analysis\": {\"status\": \"unknown\", \"rally_count\": null}}"
+    }
+  ],
+  "elapsed_seconds": 2.47,
+  "status": "model_pass",
+  "error": null
+}

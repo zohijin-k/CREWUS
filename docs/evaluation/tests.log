@@ -1,0 +1,15 @@
+test_camera_requires_consent (test_phase0.AnalyticsTests.test_camera_requires_consent) ... ok
+test_no_rally_inference_and_dedup (test_phase0.AnalyticsTests.test_no_rally_inference_and_dedup) ... ok
+test_personalization_independent_stats (test_phase0.AnalyticsTests.test_personalization_independent_stats) ... ok
+test_pipeline (test_phase0.AnalyticsTests.test_pipeline) ... ok
+test_unknown_pixels (test_phase0.AnalyticsTests.test_unknown_pixels) ... ok
+test_approve_deliver_followup_restart (test_phase0.StoreTests.test_approve_deliver_followup_restart) ... ok
+test_correction_stales_approval (test_phase0.StoreTests.test_correction_stales_approval) ... ok
+test_duplicate_event (test_phase0.StoreTests.test_duplicate_event) ... ok
+test_no_unapproved_and_no_unauthorized (test_phase0.StoreTests.test_no_unapproved_and_no_unauthorized) ... ok
+test_rejected (test_phase0.StoreTests.test_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.173s
+
+OK

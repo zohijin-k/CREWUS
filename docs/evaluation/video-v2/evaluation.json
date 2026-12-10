@@ -1,0 +1,12 @@
+{
+  "labels": 25,
+  "tp": 25,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "media_detection_delay_ms_p50": 100.0,
+  "media_detection_delay_ms_p95": 339.99999999999915,
+  "unmatched_labels": [],
+  "note": "Media offset lag, not measured live wall-clock latency."
+}

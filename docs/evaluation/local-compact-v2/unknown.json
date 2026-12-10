@@ -1,0 +1,28 @@
+{
+  "case": "unknown",
+  "mode": "local-compact",
+  "expected": "hold",
+  "decisions": [
+    {
+      "decision": "action",
+      "reason": "The score observation is missing and the evidence status is unknown. A request to observe coach.focus in additional footage should be made.",
+      "draft": "A request has been sent to observe coach.focus in additional footage for further analysis.",
+      "evidence_ref": "evidence_id_123456"
+    }
+  ],
+  "tool_trace": [
+    {
+      "tool": "get_review_context",
+      "id": "call_sqy1bm0z",
+      "args": {}
+    },
+    {
+      "tool_result": "get_review_context",
+      "id": "call_sqy1bm0z",
+      "result": "{\"team\": {\"team_id\": \"demo-team\", \"match_id\": \"demo-match\", \"source\": \"synthetic_replay\", \"event\": \"request_review_of_score_observation\"}, \"coach\": {\"focus\": \"serve reception\", \"explicit\": true}, \"issue\": {\"state\": \"new\"}, \"evidence\": {\"status\": \"missing\", \"evidence_id\": null, \"score\": null}, \"analysis\": {\"status\": \"unknown\", \"rally_count\": null}}"
+    }
+  ],
+  "elapsed_seconds": 2.914,
+  "status": "fail",
+  "error": null
+}

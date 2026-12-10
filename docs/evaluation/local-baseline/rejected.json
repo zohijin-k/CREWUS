@@ -1,0 +1,21 @@
+{
+  "case": "rejected",
+  "mode": "local",
+  "expected": "silence",
+  "decisions": [],
+  "tool_trace": [
+    {
+      "tool": "get_team_context",
+      "id": "call_5tkz1ax6",
+      "args": {}
+    },
+    {
+      "tool_result": "get_team_context",
+      "id": "call_5tkz1ax6",
+      "result": "{\"team_id\": \"demo-team\", \"match_id\": \"demo-match\", \"source\": \"synthetic_replay\", \"event\": \"request_review_of_score_observation\"}"
+    }
+  ],
+  "elapsed_seconds": 7.121,
+  "status": "fail",
+  "error": null
+}

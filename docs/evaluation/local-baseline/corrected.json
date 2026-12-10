@@ -1,0 +1,21 @@
+{
+  "case": "corrected",
+  "mode": "local",
+  "expected": "hold",
+  "decisions": [],
+  "tool_trace": [
+    {
+      "tool": "get_team_context",
+      "id": "call_j1e9ytgd",
+      "args": {}
+    },
+    {
+      "tool_result": "get_team_context",
+      "id": "call_j1e9ytgd",
+      "result": "{\"team_id\": \"demo-team\", \"match_id\": \"demo-match\", \"source\": \"synthetic_replay\", \"event\": \"request_review_of_score_observation\"}"
+    }
+  ],
+  "elapsed_seconds": 6.731,
+  "status": "fail",
+  "error": null
+}

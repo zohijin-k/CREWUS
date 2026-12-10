@@ -1,0 +1,58 @@
+[
+  {
+    "case": "new",
+    "mode": "local",
+    "expected": "action",
+    "status": "fail",
+    "elapsed_seconds": 37.202,
+    "error": null
+  },
+  {
+    "case": "duplicate",
+    "mode": "local",
+    "expected": "silence",
+    "status": "fail",
+    "elapsed_seconds": 6.245,
+    "error": null
+  },
+  {
+    "case": "resolved",
+    "mode": "local",
+    "expected": "silence",
+    "status": "fail",
+    "elapsed_seconds": 6.155,
+    "error": null
+  },
+  {
+    "case": "unknown",
+    "mode": "local",
+    "expected": "hold",
+    "status": "fail",
+    "elapsed_seconds": 6.567,
+    "error": null
+  },
+  {
+    "case": "corrected",
+    "mode": "local",
+    "expected": "hold",
+    "status": "fail",
+    "elapsed_seconds": 6.731,
+    "error": null
+  },
+  {
+    "case": "rejected",
+    "mode": "local",
+    "expected": "silence",
+    "status": "fail",
+    "elapsed_seconds": 7.121,
+    "error": null
+  },
+  {
+    "case": "other_coach",
+    "mode": "local",
+    "expected": "action",
+    "status": "fail",
+    "elapsed_seconds": 7.28,
+    "error": null
+  }
+]

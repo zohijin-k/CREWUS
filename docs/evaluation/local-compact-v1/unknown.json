@@ -1,0 +1,28 @@
+{
+  "case": "unknown",
+  "mode": "local-compact",
+  "expected": "hold",
+  "decisions": [
+    {
+      "decision": "hold",
+      "reason": "The issue is missing evidence and the analysis status is unknown.",
+      "draft": "Coach focus: Serve reception. Issue is new, but lacks evidence and unclear analysis.",
+      "evidence_ref": "evidence_id"
+    }
+  ],
+  "tool_trace": [
+    {
+      "tool": "get_review_context",
+      "id": "call_r4ra6rss",
+      "args": {}
+    },
+    {
+      "tool_result": "get_review_context",
+      "id": "call_r4ra6rss",
+      "result": "{\"team\": {\"team_id\": \"demo-team\", \"match_id\": \"demo-match\", \"source\": \"synthetic_replay\", \"event\": \"request_review_of_score_observation\"}, \"coach\": {\"focus\": \"serve reception\", \"explicit\": true}, \"issue\": {\"state\": \"new\"}, \"evidence\": {\"status\": \"missing\", \"evidence_id\": null, \"score\": null}, \"analysis\": {\"status\": \"unknown\", \"rally_count\": null}}"
+    }
+  ],
+  "elapsed_seconds": 2.636,
+  "status": "model_pass",
+  "error": null
+}

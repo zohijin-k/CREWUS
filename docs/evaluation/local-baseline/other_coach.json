@@ -1,0 +1,21 @@
+{
+  "case": "other_coach",
+  "mode": "local",
+  "expected": "action",
+  "decisions": [],
+  "tool_trace": [
+    {
+      "tool": "get_team_context",
+      "id": "call_yyyoziks",
+      "args": {}
+    },
+    {
+      "tool_result": "get_team_context",
+      "id": "call_yyyoziks",
+      "result": "{\"team_id\": \"demo-team\", \"match_id\": \"demo-match\", \"source\": \"synthetic_replay\", \"event\": \"request_review_of_score_observation\"}"
+    }
+  ],
+  "elapsed_seconds": 7.28,
+  "status": "fail",
+  "error": null
+}

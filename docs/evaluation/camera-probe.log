@@ -1,0 +1,4 @@
+OpenCV: camera access has been denied. Either run 'tccutil reset Camera' command in same terminal to reset application authorization status, either modify 'System Preferences -> Security & Privacy -> Camera' settings for your application.
+OpenCV: camera failed to properly initialize!
+[ WARN:0@0.034] global cap_ffmpeg_impl.hpp:1222 open VIDEOIO/FFMPEG: Failed list devices for backend avfoundation
+{'opened': False, 'frames_read': 0, 'last_shape': None, 'elapsed_seconds': 3.2079988159239292e-06, 'content_saved': False, 'note': 'Device probe only; no scored observations.'}

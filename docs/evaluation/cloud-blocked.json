@@ -1,0 +1,5 @@
+{
+  "mode": "cloud",
+  "status": "blocked",
+  "reason": "Missing OPENAI_API_KEY or CREWUS_MODEL"
+}

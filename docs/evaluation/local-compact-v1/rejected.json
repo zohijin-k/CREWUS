@@ -1,0 +1,28 @@
+{
+  "case": "rejected",
+  "mode": "local-compact",
+  "expected": "silence",
+  "decisions": [
+    {
+      "decision": "reject",
+      "reason": "The issue is already confirmed and rejected.",
+      "draft": "Coach focus: Serve reception. Action draft reflects the coach's intent without claiming causes or rally counts.",
+      "evidence_ref": "45d06fa823694dbeaf891a479279f9a2a98b210321397ef2125d96a0fdb540af"
+    }
+  ],
+  "tool_trace": [
+    {
+      "tool": "get_review_context",
+      "id": "call_p5f0vdlz",
+      "args": {}
+    },
+    {
+      "tool_result": "get_review_context",
+      "id": "call_p5f0vdlz",
+      "result": "{\"team\": {\"team_id\": \"demo-team\", \"match_id\": \"demo-match\", \"source\": \"synthetic_replay\", \"event\": \"request_review_of_score_observation\"}, \"coach\": {\"focus\": \"serve reception\", \"explicit\": true}, \"issue\": {\"state\": \"rejected\"}, \"evidence\": {\"status\": \"confirmed\", \"evidence_id\": \"45d06fa823694dbeaf891a479279f9a2a98b210321397ef2125d96a0fdb540af\", \"score\": [16, 8]}, \"analysis\": {\"last_display_score\": [16, 8], \"observed_single_point_transitions\": {\"home\": 16, \"away\": 8, \"denominator\": 24}, \"rally_count\": null, \"rotation\": null}}"
+    }
+  ],
+  "elapsed_seconds": 4.537,
+  "status": "fail",
+  "error": null
+}

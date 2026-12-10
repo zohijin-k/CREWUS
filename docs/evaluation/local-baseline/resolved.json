@@ -1,0 +1,21 @@
+{
+  "case": "resolved",
+  "mode": "local",
+  "expected": "silence",
+  "decisions": [],
+  "tool_trace": [
+    {
+      "tool": "get_team_context",
+      "id": "call_8ags01eu",
+      "args": {}
+    },
+    {
+      "tool_result": "get_team_context",
+      "id": "call_8ags01eu",
+      "result": "{\"team_id\": \"demo-team\", \"match_id\": \"demo-match\", \"source\": \"synthetic_replay\", \"event\": \"request_review_of_score_observation\"}"
+    }
+  ],
+  "elapsed_seconds": 6.155,
+  "status": "fail",
+  "error": null
+}

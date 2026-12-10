@@ -1,0 +1,21 @@
+{
+  "case": "duplicate",
+  "mode": "local",
+  "expected": "silence",
+  "decisions": [],
+  "tool_trace": [
+    {
+      "tool": "get_team_context",
+      "id": "call_8qmv2b25",
+      "args": {}
+    },
+    {
+      "tool_result": "get_team_context",
+      "id": "call_8qmv2b25",
+      "result": "{\"team_id\": \"demo-team\", \"match_id\": \"demo-match\", \"source\": \"synthetic_replay\", \"event\": \"request_review_of_score_observation\"}"
+    }
+  ],
+  "elapsed_seconds": 6.245,
+  "status": "fail",
+  "error": null
+}

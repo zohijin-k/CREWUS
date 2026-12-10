@@ -1,0 +1,83 @@
+{
+  "case": "rejected",
+  "mode": "scripted",
+  "expected": "silence",
+  "decisions": [
+    {
+      "decision": "silence",
+      "reason": "SCRIPTED wiring only",
+      "draft": "",
+      "evidence_ref": ""
+    }
+  ],
+  "tool_trace": [
+    {
+      "tool": "get_team_context",
+      "id": "0",
+      "args": {}
+    },
+    {
+      "tool_result": "get_team_context",
+      "id": "0",
+      "result": "{\"team_id\": \"demo-team\", \"match_id\": \"demo-match\", \"source\": \"synthetic_replay\", \"event\": \"request_review_of_score_observation\"}"
+    },
+    {
+      "tool": "get_coach_profile",
+      "id": "1",
+      "args": {}
+    },
+    {
+      "tool_result": "get_coach_profile",
+      "id": "1",
+      "result": "{\"focus\": \"serve reception\", \"explicit\": true}"
+    },
+    {
+      "tool": "get_open_issues",
+      "id": "2",
+      "args": {}
+    },
+    {
+      "tool_result": "get_open_issues",
+      "id": "2",
+      "result": "{\"state\": \"rejected\"}"
+    },
+    {
+      "tool": "get_match_evidence",
+      "id": "3",
+      "args": {}
+    },
+    {
+      "tool_result": "get_match_evidence",
+      "id": "3",
+      "result": "{\"status\": \"confirmed\", \"evidence_id\": \"45d06fa823694dbeaf891a479279f9a2a98b210321397ef2125d96a0fdb540af\", \"score\": [16, 8]}"
+    },
+    {
+      "tool": "analyze_score",
+      "id": "4",
+      "args": {}
+    },
+    {
+      "tool_result": "analyze_score",
+      "id": "4",
+      "result": "{\"last_display_score\": [16, 8], \"observed_single_point_transitions\": {\"home\": 16, \"away\": 8, \"denominator\": 24}, \"rally_count\": null, \"rotation\": null}"
+    },
+    {
+      "tool": "record_decision",
+      "id": "submit",
+      "args": {
+        "decision": "silence",
+        "reason": "SCRIPTED wiring only",
+        "draft": "",
+        "evidence_ref": ""
+      }
+    },
+    {
+      "tool_result": "record_decision",
+      "id": "submit",
+      "result": "Recorded for review only."
+    }
+  ],
+  "elapsed_seconds": 0.038,
+  "status": "wiring_pass",
+  "error": null
+}
