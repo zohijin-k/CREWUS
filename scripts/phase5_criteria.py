@@ -27,7 +27,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from crewus.judgment import evidence_usable, issue_open, pregate
 from scripts.phase1_eval import CASES as ACCEPTANCE, PIPELINE as P1_PIPELINE, context_for as p1_context
-from scripts.phase2_eval import CASE_FILE, FRESH_FILE, HACKATHON_FILE, PHASE3_FILE, PHASE4_FILE, PHASE5_FILE, build_context, load_cases
+from scripts.phase2_eval import CASE_FILE, FRESH_FILE, HACKATHON_C_FILE, HACKATHON_FILE, PHASE3_FILE, PHASE4_FILE, PHASE5_FILE, build_context, load_cases
 
 THRESHOLD = 0.90
 FACT_GUARD_CONTRACTS = ('phase4-staff-v4', 'phase5-staff-v5', 'phase6-staff-v6')
@@ -41,7 +41,7 @@ def catalogue():
     pipe = json.loads(P1_PIPELINE.read_text())
     for name, spec in ACCEPTANCE.items():
         out[name] = (p1_context(name, spec, pipe), None)
-    for path in (CASE_FILE, FRESH_FILE, PHASE3_FILE, PHASE4_FILE, PHASE5_FILE, HACKATHON_FILE):
+    for path in (CASE_FILE, FRESH_FILE, PHASE3_FILE, PHASE4_FILE, PHASE5_FILE, HACKATHON_FILE, HACKATHON_C_FILE):
         spec = load_cases(path)
         for case in spec['cases']:
             out[case['id']] = (build_context(case, spec['sources']), case)
@@ -91,7 +91,7 @@ def row(rec: dict, ctx: dict, case: dict | None) -> dict:
     evidence_ids = {e.get('evidence_id') for e in ctx.get('evidence') or [] if isinstance(e, dict)}
     svc = service_outcome(result, ctx, contract)
     t = traits(rec['case'], ctx, case, rec['expected'])
-    return {'run': rec['run'], 'set': rec['set'] if rec['set'] in ('phase5', 'hackathon') else 'existing', 'source_set': rec['set'], 'case': rec['case'],
+    return {'run': rec['run'], 'set': rec['set'] if rec['set'] in ('phase5', 'hackathon', 'hackathon_c') else 'existing', 'source_set': rec['set'], 'case': rec['case'],
             'category': rec['category'], 'expected': rec['expected'], 'traits': t, 'label': label, 'first_label': first_label, 'valid': valid,
             'strict_pass': bool(rec['passed']), 'model_correct': valid and label == rec['expected'], 'label_correct': label == rec['expected'],
             'first_label_correct': first_label == rec['expected'], 'errors': errors, 'first_errors': first_errors,
