@@ -39,6 +39,17 @@ Separately, the team loop (schedule → per-player preparation → approval → 
 - Remote models remain blocked for real-source records and for team records (`cloud_consent_not_established`). No paid API is used.
 - `phase2-staff-v1` stays the server default unless the report records a decision to change it.
 
+## Addendum (2026-12-12): what the unpublished sets showed, and v7 and v8
+
+v6 was run once on three unpublished sets (33, 28 and 24 cases, qwen3:8b). Its share of correct judgments on the cases no guard decides was 21 of 23, then 13 of 17, then 11 of 15. The first number was the best of the three; it is not the expected level.
+
+Two further opt-in contracts were written, each after a new set had been frozen:
+
+10. **`phase7-staff-v7`** (`crewus/judgment7.py`) corrects three answers of `check_condition`: on a handled issue nothing is evaluated for a task; a threshold must be a number the guidance item states (also enforced by the verifier and at storage); each answer restates the Agent's reading in both directions. The prompt is the v6 prompt. On its unpublished set (the third) v7 passed 17 of 28 and v6 passed 19. **Not adopted.** The threshold rule did what it was written for in the reproduction run (the two-director case passed), but on handled issues the Agent now stopped without submitting anything.
+11. **`phase8-staff-v8`** (`crewus/judgment8.py`) is v7 plus one change to the submission path (`run_contract`, opt-in per contract): when no judgment has been submitted after the reminder, the Agent is asked once more in a new conversation without tools; what it read and what its checks returned are restated and the reply must be the StaffJudgment structure (provider-side structured output). The reply is verified like any other. On its unpublished set (the fourth) v8 passed 19 of 24 and v6 passed 17; all of the difference is on handled issues and unusable evidence, which the service answers with a guard before any model is asked. On the cases the Agent alone decides v8 was right in 10 of 15 and v6 in 11 of 15.
+
+What this means for the design: the engine-checked condition (decision 1) and the held-to-own-checks verifier (decision 2) are kept. The remaining errors are readings of the director's sentence (which quantity, "only when" against "not while") and they are made by the model, not by the plumbing. With this local 8B model no contract reached the directive's targets on every unpublished set. The report gives the numbers per set and pooled.
+
 ## Not decided here
 
 Live camera input, automatic recognition of player actions, interpreting beyond the existing translation gate, and other sports are out of scope for the hackathon build.

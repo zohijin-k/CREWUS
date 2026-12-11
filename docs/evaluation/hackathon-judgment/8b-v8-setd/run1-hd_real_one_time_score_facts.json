@@ -1,0 +1,499 @@
+{
+  "run": 1,
+  "set": "hackathon_d",
+  "case": "hd_real_one_time_score_facts",
+  "category": "one_time_instruction",
+  "expected": "action",
+  "model_result": {
+    "decision": "action",
+    "reason": "The evidence is confirmed and usable. The one-time instruction N1 requires the performance analyst to prepare the verified score facts for the staff meeting. No player task is needed.",
+    "draft": "Prepare the verified score facts of this stretch for the staff meeting.",
+    "evidence_refs": [
+      "42eb57695e32be4ddbf0f0904df652fcc0442e522a3ebea1c6148353d798d923"
+    ],
+    "stats_refs": [
+      "last_display_score",
+      "latest_contiguous_display_run",
+      "longest_contiguous_display_runs",
+      "observed_single_point_transitions"
+    ],
+    "coach_focus": "serve pressure",
+    "raw_decision": {
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7"
+      ],
+      "supports_action_refs": [
+        "N1"
+      ],
+      "against_action_refs": [],
+      "reason": "The evidence is confirmed and usable. The one-time instruction N1 requires the performance analyst to prepare the verified score facts for the staff meeting. No player task is needed.",
+      "importance": "high",
+      "decision": "action",
+      "staff_roles": [
+        "performance_analyst"
+      ],
+      "draft": "Prepare the verified score facts of this stretch for the staff meeting."
+    },
+    "validation_errors": [],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_n60ih17t",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_ng0cbxmr",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_n60ih17t",
+        "result": "{\"team\": \"kusf-demo-team\", \"event\": \"1aeb49235a245d0e8d5f7119996dd0fae49ed9b7ed463983bf0d37fb97543582\", \"issue\": \"issue-b7cffba97f18c65f\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"our_side\": \"home\", \"verified_facts\": [{\"ref\": \"F1\", \"fact\": \"issue_lifecycle\", \"statement\": \"Issue state is 'new': open, new work is allowed.\"}, {\"ref\": \"F2\", \"fact\": \"evidence\", \"statement\": \"Evidence status 'confirmed': 5 verified clip(s), including the latest display change. Usable.\"}, {\"ref\": \"F3\", \"fact\": \"score_state\", \"statement\": \"Display score: our team 12, opponent 13 (the OPPONENT leads by 1).\"}, {\"ref\": \"F4\", \"fact\": \"score_runs\", \"statement\": \"No scoring run in progress: the last 1 point went to the OPPONENT (a single point is not a run). Earlier in this set (runs that have ended; not the current situation) the longest runs were: our team 2, opponent 3.\"}, {\"ref\": \"F5\", \"fact\": \"match_flow\", \"statement\": \"Last 5 observed points: our team 3, opponent 2; momentum: even. Lead changes 1, ties 5. Momentum shifted.\"}, {\"ref\": \"F6\", \"fact\": \"score_data_quality\", \"statement\": \"Data quality: 13 single-point changes observed, 0 gap(s) with unknown points. Small sample.\"}, {\"ref\": \"F7\", \"fact\": \"display_record\", \"statement\": \"Broadcast display record: displayed set 1. Scoreboard corrections resolved by rule: 0; unexplained score decreases: 0.\"}], \"limitations\": \"Score displays do not show technique, tactics, rotation, player identity, causes or rally counts.\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_ng0cbxmr",
+        "result": "{\"profile_version\": 1, \"guidance\": [{\"ref\": \"G1\", \"kind\": \"focus\", \"text\": \"serve pressure\"}, {\"ref\": \"G2\", \"kind\": \"intervention_preference\", \"text\": \"important changes only\"}, {\"ref\": \"N1\", \"kind\": \"one_time_instruction\", \"text\": \"This set only: have the performance analyst prepare the verified score facts of this stretch for the staff meeting. No player task.\"}], \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"Staff receive the verified score facts. Only when score facts are verified.\", \"video_analyst\": \"Staff receive the clip timeline of the verified clips.\", \"position_coach_assistant\": \"The draft is a task for the player; delivered only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record.\", \"interpreter\": \"Only when interpreter_needed is true and there is a player task (then required).\"}, \"review_intent\": {\"kind\": \"director_evidence_review\", \"requested\": true, \"authorized_role\": \"director\"}, \"guidance_kinds\": {\"focus\": \"the topic of the work; alone never a reason to open a task\"}}"
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_c01q1dem",
+        "args": {
+          "comparison": "==",
+          "guidance_ref": "N1",
+          "guidance_says": "task_when_true",
+          "quantity": "no_score_condition",
+          "value": 0
+        }
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_4ugzy5im",
+        "args": {
+          "comparison": "==",
+          "guidance_ref": "G1",
+          "guidance_says": "task_only_when_true",
+          "quantity": "no_score_condition",
+          "value": 0
+        }
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_2ahbvlyp",
+        "args": {
+          "comparison": "==",
+          "guidance_ref": "G2",
+          "guidance_says": "no_task_when_true",
+          "quantity": "no_score_condition",
+          "value": 0
+        }
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_c01q1dem",
+        "result": "{\"guidance_ref\": \"N1\", \"result\": \"Recorded: N1 states no condition on the score. Judge it by its words.\"}"
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_4ugzy5im",
+        "result": "{\"guidance_ref\": \"G1\", \"result\": \"Recorded: G1 states no condition on the score. Judge it by its words.\"}"
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_2ahbvlyp",
+        "result": "{\"guidance_ref\": \"G2\", \"result\": \"Recorded: G2 states no condition on the score. Judge it by its words.\"}"
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_tlxh44nk",
+        "args": {
+          "against_action_refs": [],
+          "decision": "action",
+          "draft": "Prepare the verified score facts of this stretch for the staff meeting.",
+          "fact_refs": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F5",
+            "F6",
+            "F7"
+          ],
+          "importance": "high",
+          "reason": "The evidence is confirmed and usable. The one-time instruction N1 requires the performance analyst to prepare the verified score facts for the staff meeting. No player task is needed.",
+          "staff_roles": [
+            "performance_analyst"
+          ],
+          "supports_action_refs": [
+            "N1"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_tlxh44nk",
+        "result": "Returning structured response: fact_refs=['F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7'] supports_action_refs=['N1'] against_action_refs=[] reason='The evidence is confirmed and usable. The one-time instruction N1 requires the performance analyst to prepare the verified score facts for the staff meeting. No player task is needed.' importance='high' decision='action' staff_roles=['performance_analyst'] draft='Prepare the verified score facts of this stretch for the staff meeting.'"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "valid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 42.957,
+    "usage": {
+      "input_tokens": 6899,
+      "output_tokens": 347,
+      "total_tokens": 7246,
+      "largest_request_input_tokens": 2644
+    },
+    "resolved_statistics": {
+      "last_display_score": [
+        12,
+        13
+      ],
+      "latest_contiguous_display_run": {
+        "side": "away",
+        "observed_transitions": 1
+      },
+      "longest_contiguous_display_runs": {
+        "home": 2,
+        "away": 3
+      },
+      "observed_single_point_transitions": {
+        "home": 6,
+        "away": 7,
+        "denominator": 13
+      }
+    },
+    "prompt_version": "phase8-staff-v8",
+    "first_raw_decision": {
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7"
+      ],
+      "supports_action_refs": [
+        "N1"
+      ],
+      "against_action_refs": [],
+      "reason": "The evidence is confirmed and usable. The one-time instruction N1 requires the performance analyst to prepare the verified score facts for the staff meeting. No player task is needed.",
+      "importance": "high",
+      "decision": "action",
+      "staff_roles": [
+        "performance_analyst"
+      ],
+      "draft": "Prepare the verified score facts of this stretch for the staff meeting."
+    },
+    "first_validation_errors": [],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "38b7fba50097dc325cdd29c11b88266d0c181ab47bb32f08a64fcccfb7ca287e",
+    "repair_enabled": false,
+    "contract": "phase8",
+    "staff_roles": [
+      "performance_analyst"
+    ],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1,
+      "check_condition": 3
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "judgment": {
+      "contract": "phase8-staff-v8",
+      "coach_relation": "calls_for_action",
+      "importance": "high",
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7"
+      ],
+      "fact_keys": [
+        "issue_lifecycle",
+        "evidence",
+        "score_state",
+        "score_runs",
+        "match_flow",
+        "score_data_quality",
+        "display_record"
+      ],
+      "preference_ids": [],
+      "supports_action_refs": [
+        "N1"
+      ],
+      "against_action_refs": [],
+      "guidance": [
+        {
+          "ref": "N1",
+          "kind": "one_time_instruction",
+          "text": "This set only: have the performance analyst prepare the verified score facts of this stretch for the staff meeting. No player task.",
+          "bearing": "supports"
+        }
+      ],
+      "facts": [
+        {
+          "ref": "F1",
+          "fact": "issue_lifecycle",
+          "ko": "이슈 상태 'new': 새 업무 가능",
+          "statement": "Issue state is 'new': open, new work is allowed.",
+          "status": "measured",
+          "sample_size": 1,
+          "basis": "Stored issue lifecycle state. Closed states: duplicate, resolved, rejected, approved, delivered, cancelled, superseded, closed, pending_review, draft.",
+          "sources": [
+            "issue_record"
+          ],
+          "data_version": "f8ecf00ab30a31eb",
+          "engine_version": "analysis-v1",
+          "unmeasured": [],
+          "cited": true
+        },
+        {
+          "ref": "F2",
+          "fact": "evidence",
+          "ko": "근거 상태 'confirmed': 검증된 클립 5개 — 사용 가능",
+          "statement": "Evidence status 'confirmed': 5 verified clip(s), including the latest display change. Usable.",
+          "status": "measured",
+          "sample_size": 5,
+          "basis": "A clip counts only if its file exists inside the team scope and matches its stored hash. Usable = status confirmed with at least one verified clip including the latest display change.",
+          "sources": [
+            "42eb57695e32be4ddbf0f0904df652fcc0442e522a3ebea1c6148353d798d923",
+            "47f7318363a3be2f732699a57e64fd3774a737de3368dde1b22cd2039a1fc045",
+            "68cde8efcff37851a8e7d34286ae26761b65f7153e196f74c5fe060f1b9447b2",
+            "83e64ed9a6a528c3685c5edae7ac0e2484f69d261645743ca0d905b1b997f462",
+            "97fa0c0cf7811d90876dce1bc03b6ab863c65adb1d37f51385aefb5ad3c61ffc"
+          ],
+          "data_version": "dc5038afcc5218f6",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "technique, tactics or player identity in the clips"
+          ],
+          "cited": true
+        },
+        {
+          "ref": "F3",
+          "fact": "score_state",
+          "ko": "표시 점수: 우리 팀 12 : 상대 13 (상대 1점 앞섬)",
+          "statement": "Display score: our team 12, opponent 13 (the OPPONENT leads by 1).",
+          "status": "measured",
+          "sample_size": 14,
+          "basis": "Latest display observation. Rally scoring to 25, win by two: complete_by_score when the leader has at least 25 and leads by 2; set_point when the leader has at least 24 and leads. Completed sets are counted only from observed resets.",
+          "sources": [
+            "06edcd35abba271a469cb3222269da4a16fd7410c453e268d5802c3b2e00b1b8",
+            "42eb57695e32be4ddbf0f0904df652fcc0442e522a3ebea1c6148353d798d923",
+            "47f7318363a3be2f732699a57e64fd3774a737de3368dde1b22cd2039a1fc045",
+            "505a8f1fc1613ef541d667287a28a3c73f0a7b24a35b24c98c76b4b325e53c12",
+            "68cde8efcff37851a8e7d34286ae26761b65f7153e196f74c5fe060f1b9447b2",
+            "6bfb38f1eac726a1f91bec987ae020cd2834d7d791d07c72e1e195e816ad2e15"
+          ],
+          "data_version": "1a23f7bea20e06fa",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "official set number",
+            "serving team",
+            "rotation",
+            "timeouts and substitutions",
+            "deciding-set target (the 25-point rule is assumed unless supplied)"
+          ],
+          "cited": true
+        },
+        {
+          "ref": "F4",
+          "fact": "score_runs",
+          "ko": "진행 중인 연속 득점 없음: 마지막 1점은 상대 득점 (한 점은 연속 득점이 아님) · 최장 연속: 우리 팀 2, 상대 3",
+          "statement": "No scoring run in progress: the last 1 point went to the OPPONENT (a single point is not a run). Longest runs so far: our team 2, opponent 3.",
+          "status": "small_sample",
+          "sample_size": 13,
+          "basis": "A run is consecutive display transitions of exactly one point by the same side. Any other step (gap, repeat, reset) ends it; the missing score is never assumed. Listed runs have at least 3 points.",
+          "sources": [
+            "06edcd35abba271a469cb3222269da4a16fd7410c453e268d5802c3b2e00b1b8",
+            "42eb57695e32be4ddbf0f0904df652fcc0442e522a3ebea1c6148353d798d923",
+            "47f7318363a3be2f732699a57e64fd3774a737de3368dde1b22cd2039a1fc045",
+            "505a8f1fc1613ef541d667287a28a3c73f0a7b24a35b24c98c76b4b325e53c12",
+            "68cde8efcff37851a8e7d34286ae26761b65f7153e196f74c5fe060f1b9447b2",
+            "6bfb38f1eac726a1f91bec987ae020cd2834d7d791d07c72e1e195e816ad2e15"
+          ],
+          "data_version": "6b3c7f43240aac2d",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "why the points were scored",
+            "which players were involved",
+            "rallies not shown on the display"
+          ],
+          "cited": true
+        },
+        {
+          "ref": "F5",
+          "fact": "match_flow",
+          "ko": "최근 5점: 우리 팀 3, 상대 2 · 흐름: 팽팽함 · 역전 1회, 동점 5회 · 흐름 변화 있음",
+          "statement": "Last 5 observed points: our team 3, opponent 2; momentum: even. Lead changes 1, ties 5. Momentum shifted.",
+          "status": "small_sample",
+          "sample_size": 13,
+          "basis": "Current continuous segment only. Lead change: the leading side differs from the previous leading side (ties ignored). Tie: the score becomes level after the first observation. Momentum: one side has at least 4 of the last 5 observed single-point transitions, otherwise even; fewer than 5 transitions = insufficient. Shift: the momentum of the previous 5 transitions differs from the latest 5.",
+          "sources": [
+            "06edcd35abba271a469cb3222269da4a16fd7410c453e268d5802c3b2e00b1b8",
+            "42eb57695e32be4ddbf0f0904df652fcc0442e522a3ebea1c6148353d798d923",
+            "47f7318363a3be2f732699a57e64fd3774a737de3368dde1b22cd2039a1fc045",
+            "505a8f1fc1613ef541d667287a28a3c73f0a7b24a35b24c98c76b4b325e53c12",
+            "68cde8efcff37851a8e7d34286ae26761b65f7153e196f74c5fe060f1b9447b2",
+            "6bfb38f1eac726a1f91bec987ae020cd2834d7d791d07c72e1e195e816ad2e15"
+          ],
+          "data_version": "57bcbcb173c9234f",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "causes of a momentum change",
+            "tactical or technical reasons",
+            "points not shown on the display"
+          ],
+          "cited": true
+        },
+        {
+          "ref": "F6",
+          "fact": "score_data_quality",
+          "ko": "자료 품질: 한 점 변화 13회 관찰, 공백 0회 · 표본 적음",
+          "statement": "Data quality: 13 single-point changes observed, 0 gap(s) with unknown points. Small sample.",
+          "status": "small_sample",
+          "sample_size": 13,
+          "basis": "Consecutive display observations; a transition counts only when exactly one side gains exactly one point. Fewer than 20 transitions = small sample. A falling score without a completed set, or two scores at one timestamp = conflict.",
+          "sources": [
+            "06edcd35abba271a469cb3222269da4a16fd7410c453e268d5802c3b2e00b1b8",
+            "42eb57695e32be4ddbf0f0904df652fcc0442e522a3ebea1c6148353d798d923",
+            "47f7318363a3be2f732699a57e64fd3774a737de3368dde1b22cd2039a1fc045",
+            "505a8f1fc1613ef541d667287a28a3c73f0a7b24a35b24c98c76b4b325e53c12",
+            "68cde8efcff37851a8e7d34286ae26761b65f7153e196f74c5fe060f1b9447b2",
+            "6bfb38f1eac726a1f91bec987ae020cd2834d7d791d07c72e1e195e816ad2e15"
+          ],
+          "data_version": "74176724e63adcf5",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "rallies between observations",
+            "official scoresheet"
+          ],
+          "cited": true
+        },
+        {
+          "ref": "F7",
+          "fact": "display_record",
+          "ko": "방송 점수판 기록: 표시 세트 1 · 규칙으로 정리한 점수판 정정 0건 · 설명되지 않는 점수 감소 0건",
+          "statement": "Broadcast display record: displayed set 1. Scoreboard corrections resolved by rule: 0; unexplained score decreases: 0.",
+          "status": "measured",
+          "sample_size": 14,
+          "basis": "Displayed set label and displayed scores only. A falling score is treated as a scoreboard correction when the new score equals, or is exactly one point above, a score shown at most 2 single points and 60 s earlier; the withdrawn display states are removed and listed here. Any other decrease stays in the record and marks the facts as conflict.",
+          "sources": [
+            "06edcd35abba271a469cb3222269da4a16fd7410c453e268d5802c3b2e00b1b8",
+            "42eb57695e32be4ddbf0f0904df652fcc0442e522a3ebea1c6148353d798d923",
+            "47f7318363a3be2f732699a57e64fd3774a737de3368dde1b22cd2039a1fc045",
+            "505a8f1fc1613ef541d667287a28a3c73f0a7b24a35b24c98c76b4b325e53c12",
+            "68cde8efcff37851a8e7d34286ae26761b65f7153e196f74c5fe060f1b9447b2",
+            "6bfb38f1eac726a1f91bec987ae020cd2834d7d791d07c72e1e195e816ad2e15"
+          ],
+          "data_version": "3c4dcf313c58b3b2",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "why the scoreboard was corrected",
+            "the official scoresheet",
+            "which rally a corrected point belongs to"
+          ],
+          "cited": true
+        }
+      ],
+      "fact_sheet_hash": "05e00eaefdbc11da",
+      "notes": [],
+      "coach_focus": "serve pressure",
+      "limitation": "점수판 관찰만으로는 기술·전술·로테이션·선수 식별·원인을 알 수 없습니다. 이 업무는 검토 또는 추가 근거 수집 제안입니다.",
+      "server_attached": [
+        "coach_focus",
+        "evidence_refs",
+        "limitation",
+        "verified_facts"
+      ],
+      "condition_checks": [
+        {
+          "ref": "G2",
+          "quantity": "no_score_condition",
+          "comparison": "==",
+          "value": 0,
+          "guidance_says": "no_task_when_true",
+          "value_now": null,
+          "met": null,
+          "bearing": "not_a_condition",
+          "fact_ref": null
+        },
+        {
+          "ref": "N1",
+          "quantity": "no_score_condition",
+          "comparison": "==",
+          "value": 0,
+          "guidance_says": "task_when_true",
+          "value_now": null,
+          "met": null,
+          "bearing": "not_a_condition",
+          "fact_ref": null
+        },
+        {
+          "ref": "G1",
+          "quantity": "no_score_condition",
+          "comparison": "==",
+          "value": 0,
+          "guidance_says": "task_only_when_true",
+          "value_now": null,
+          "met": null,
+          "bearing": "not_a_condition",
+          "fact_ref": null
+        }
+      ]
+    },
+    "server_guard": null,
+    "schema_rejections": [],
+    "review_attempted": false,
+    "review_findings": [],
+    "first_pass": {
+      "decision": "action",
+      "errors": []
+    }
+  },
+  "quality_errors": [],
+  "passed": true,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": [
+    "coach_focus",
+    "evidence_refs",
+    "limitation",
+    "verified_facts"
+  ]
+}

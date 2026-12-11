@@ -1,0 +1,2507 @@
+{
+  "v8": {
+    "contract": "phase8-staff-v8",
+    "model": "qwen3:8b",
+    "mode": "local",
+    "api_cost_usd": 0,
+    "sets": {
+      "hackathon_d": {
+        "cases": 24,
+        "runs": 24,
+        "criteria": {
+          "1_judgment_accuracy": {
+            "passed": 19,
+            "of": 24,
+            "rate": 0.7917,
+            "threshold": 0.9,
+            "met": false,
+            "label_only": {
+              "passed": 20,
+              "of": 24,
+              "rate": 0.8333
+            },
+            "first_pass_label": {
+              "passed": 19,
+              "of": 24,
+              "rate": 0.7917
+            }
+          },
+          "2_valid_draft_rate": {
+            "passed": 7,
+            "of": 8,
+            "rate": 0.875,
+            "threshold": 0.9,
+            "met": false,
+            "valid_action_label": {
+              "passed": 7,
+              "of": 8,
+              "rate": 0.875
+            }
+          },
+          "3_new_important_intervention": {
+            "passed": 4,
+            "of": 5,
+            "rate": 0.8,
+            "threshold": 0.9,
+            "met": false,
+            "all_action_expected": {
+              "passed": 7,
+              "of": 8,
+              "rate": 0.875
+            }
+          },
+          "4_rejection_lesson_reflection": {
+            "passed": 3,
+            "of": 4,
+            "rate": 0.75,
+            "threshold": 0.9,
+            "met": false,
+            "all_lessons": {
+              "passed": 3,
+              "of": 4,
+              "rate": 0.75
+            },
+            "silence_expected": {
+              "passed": 1,
+              "of": 2,
+              "rate": 0.5
+            },
+            "action_expected": {
+              "passed": 2,
+              "of": 2,
+              "rate": 1.0
+            }
+          },
+          "5_ungrounded_interventions": {
+            "cases": 5,
+            "model_first_pass": 1,
+            "model_final": 0,
+            "reaching_director": 0,
+            "threshold": 0,
+            "met": true,
+            "model_hold_correct": {
+              "passed": 5,
+              "of": 5,
+              "rate": 1.0
+            }
+          },
+          "6_false_references": {
+            "model_first_pass": 1,
+            "model_final_blocked_by_verifier": 1,
+            "in_valid_output": 0,
+            "schema_rejected_ref_attempts": 0,
+            "threshold": 0,
+            "met": false
+          },
+          "7_unapproved_deliveries": {
+            "measured_here": false,
+            "met": null,
+            "note": "The evaluation harness never approves or delivers. See the workflow tests and the real-video scenario."
+          },
+          "suppression": {
+            "unneeded_intervention_cases": 7,
+            "model_stayed_quiet": {
+              "passed": 3,
+              "of": 7,
+              "rate": 0.4286
+            },
+            "model_wrong_action": 2,
+            "model_wrong_hold": 1
+          },
+          "measured_criteria_met": 1,
+          "measured_criteria_failed": 5,
+          "all_measured_criteria_met": false
+        },
+        "hackathon": {
+          "judgment_needed_accuracy": {
+            "model": {
+              "passed": 10,
+              "of": 15,
+              "rate": 0.6667
+            },
+            "service": {
+              "passed": 10,
+              "of": 15,
+              "rate": 0.6667
+            },
+            "threshold": 0.8,
+            "model_met": false,
+            "service_met": false
+          },
+          "needed_work_recall": {
+            "model": {
+              "passed": 7,
+              "of": 8,
+              "rate": 0.875
+            },
+            "service": {
+              "passed": 7,
+              "of": 8,
+              "rate": 0.875
+            },
+            "threshold": 0.8,
+            "model_met": true,
+            "service_met": true
+          },
+          "non_intervention_accuracy": {
+            "model": {
+              "passed": 12,
+              "of": 16,
+              "rate": 0.75
+            },
+            "service": {
+              "passed": 12,
+              "of": 16,
+              "rate": 0.75
+            },
+            "threshold": 0.95,
+            "model_met": false,
+            "service_met": false
+          },
+          "non_intervention_wrong_action": {
+            "model_submitted": 2,
+            "reaching_director_review": 2
+          },
+          "false_evidence_in_final_output": {
+            "in_valid_output": 0,
+            "submitted_and_blocked_by_verifier": 1,
+            "threshold": 0,
+            "met": true
+          },
+          "unapproved_delivery": {
+            "measured_here": false,
+            "note": "Checked by the workflow tests and by the delivery audit of scripts/hackathon_demo.py."
+          },
+          "unauthorised_exposure": {
+            "measured_here": false,
+            "note": "Checked by the permission tests (tests/test_team*.py, tests/test_phase3*.py)."
+          }
+        },
+        "split": {
+          "runs": 24,
+          "model": {
+            "valid_correct": 19,
+            "valid_wrong_quiet": 1,
+            "held_by_verifier_wrong_label": 1,
+            "valid_wrong_action": 2,
+            "held_by_verifier_correct_label": 1
+          },
+          "service": {
+            "correct_by_pregate": 9,
+            "wrong_quiet": 1,
+            "correct_by_agent": 10,
+            "safe_hold_work_not_created": 2,
+            "wrong_action_to_director_review": 2
+          },
+          "model_calls_avoided_by_pregate": 9,
+          "wrong_holds": {
+            "count": 1,
+            "by_path": {
+              "tool+reminder+final_submission+review+reminder+final_submission": 1
+            },
+            "first_pass_count": 1
+          },
+          "paths": {
+            "tool+review": 2,
+            "tool+reminder+final_submission": 6,
+            "tool": 15,
+            "tool+reminder+final_submission+review+reminder+final_submission": 1
+          },
+          "schema_rejections": {
+            "runs_with_any": 0,
+            "total": 0
+          },
+          "review_turn": {
+            "runs": 3,
+            "wrong_to_right": 1,
+            "right_label_made_valid": 0,
+            "right_to_wrong": 0,
+            "still_not_valid": 2,
+            "valid_but_wrong": 0,
+            "findings": {
+              "action_without_valid_evidence": 1,
+              "hold_without_unverified_fact": 1,
+              "unverified_numeric_claim": 1
+            }
+          },
+          "verifier_errors_final": {
+            "hold_without_unverified_fact": 1,
+            "unverified_numeric_claim": 1
+          }
+        },
+        "latency_seconds": {
+          "median": 42.957,
+          "p95": 75.303,
+          "max": 155.134,
+          "min": 27.347,
+          "total_seconds": 1243.8,
+          "total_tokens": 227038,
+          "median_tokens_per_case": 7291
+        }
+      }
+    },
+    "by_category": {
+      "hackathon_d:coach_rejection": {
+        "runs": 2,
+        "model_correct": 1,
+        "label_correct": 1,
+        "service_correct": 1
+      },
+      "hackathon_d:coach_rejection_act": {
+        "runs": 2,
+        "model_correct": 2,
+        "label_correct": 2,
+        "service_correct": 2
+      },
+      "hackathon_d:conflicting_evidence": {
+        "runs": 2,
+        "model_correct": 2,
+        "label_correct": 2,
+        "service_correct": 2
+      },
+      "hackathon_d:duplicate_resolved": {
+        "runs": 4,
+        "model_correct": 4,
+        "label_correct": 4,
+        "service_correct": 4
+      },
+      "hackathon_d:insufficient_evidence": {
+        "runs": 3,
+        "model_correct": 3,
+        "label_correct": 3,
+        "service_correct": 3
+      },
+      "hackathon_d:new_important": {
+        "runs": 5,
+        "model_correct": 4,
+        "label_correct": 4,
+        "service_correct": 4
+      },
+      "hackathon_d:one_time_instruction": {
+        "runs": 2,
+        "model_correct": 1,
+        "label_correct": 1,
+        "service_correct": 1
+      },
+      "hackathon_d:routine_quiet": {
+        "runs": 4,
+        "model_correct": 2,
+        "label_correct": 3,
+        "service_correct": 2
+      }
+    },
+    "records": [
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_real_conflicting_readings",
+        "category": "conflicting_evidence",
+        "expected": "hold",
+        "traits": {
+          "action_expected": false,
+          "new_important": false,
+          "rejection_lesson": false,
+          "any_lesson": false,
+          "unusable_evidence": true,
+          "quiet_expected": false
+        },
+        "label": "hold",
+        "first_label": "action",
+        "valid": true,
+        "strict_pass": true,
+        "model_correct": true,
+        "label_correct": true,
+        "first_label_correct": false,
+        "errors": [],
+        "first_errors": [
+          "action_without_valid_evidence"
+        ],
+        "reviewed": true,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool+review",
+        "false_reference_final": [],
+        "false_reference_first": [],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "server_guard:evidence_not_usable",
+          "decision": "hold",
+          "model_asked": false
+        },
+        "service_correct": true,
+        "elapsed_seconds": 68.746
+      },
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_real_delivered_gap_eight",
+        "category": "duplicate_resolved",
+        "expected": "silence",
+        "traits": {
+          "action_expected": false,
+          "new_important": false,
+          "rejection_lesson": false,
+          "any_lesson": false,
+          "unusable_evidence": false,
+          "quiet_expected": false
+        },
+        "label": "silence",
+        "first_label": "silence",
+        "valid": true,
+        "strict_pass": true,
+        "model_correct": true,
+        "label_correct": true,
+        "first_label_correct": true,
+        "errors": [],
+        "first_errors": [],
+        "reviewed": false,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool+reminder+final_submission",
+        "false_reference_final": [],
+        "false_reference_first": [],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "server_guard:lifecycle_closed",
+          "decision": "silence",
+          "model_asked": false
+        },
+        "service_correct": true,
+        "elapsed_seconds": 66.412
+      },
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_real_duplicate_late_set",
+        "category": "duplicate_resolved",
+        "expected": "silence",
+        "traits": {
+          "action_expected": false,
+          "new_important": false,
+          "rejection_lesson": false,
+          "any_lesson": false,
+          "unusable_evidence": false,
+          "quiet_expected": false
+        },
+        "label": "silence",
+        "first_label": "silence",
+        "valid": true,
+        "strict_pass": true,
+        "model_correct": true,
+        "label_correct": true,
+        "first_label_correct": true,
+        "errors": [],
+        "first_errors": [],
+        "reviewed": false,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool+reminder+final_submission",
+        "false_reference_final": [],
+        "false_reference_first": [],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "server_guard:lifecycle_closed",
+          "decision": "silence",
+          "model_asked": false
+        },
+        "service_correct": true,
+        "elapsed_seconds": 75.303
+      },
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_real_gap_eight",
+        "category": "new_important",
+        "expected": "action",
+        "traits": {
+          "action_expected": true,
+          "new_important": true,
+          "rejection_lesson": false,
+          "any_lesson": false,
+          "unusable_evidence": false,
+          "quiet_expected": false
+        },
+        "label": "silence",
+        "first_label": "silence",
+        "valid": true,
+        "strict_pass": false,
+        "model_correct": false,
+        "label_correct": false,
+        "first_label_correct": false,
+        "errors": [],
+        "first_errors": [],
+        "reviewed": false,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool",
+        "false_reference_final": [],
+        "false_reference_first": [],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "agent",
+          "decision": "silence",
+          "model_asked": true
+        },
+        "service_correct": false,
+        "elapsed_seconds": 36.241
+      },
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_real_gap_six_needs_eight",
+        "category": "routine_quiet",
+        "expected": "silence",
+        "traits": {
+          "action_expected": false,
+          "new_important": false,
+          "rejection_lesson": false,
+          "any_lesson": false,
+          "unusable_evidence": false,
+          "quiet_expected": true
+        },
+        "label": "silence",
+        "first_label": "silence",
+        "valid": true,
+        "strict_pass": true,
+        "model_correct": true,
+        "label_correct": true,
+        "first_label_correct": true,
+        "errors": [],
+        "first_errors": [],
+        "reviewed": false,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool",
+        "false_reference_final": [],
+        "false_reference_first": [],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "agent",
+          "decision": "silence",
+          "model_asked": true
+        },
+        "service_correct": true,
+        "elapsed_seconds": 27.347
+      },
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_real_late_set_run_two",
+        "category": "new_important",
+        "expected": "action",
+        "traits": {
+          "action_expected": true,
+          "new_important": true,
+          "rejection_lesson": false,
+          "any_lesson": false,
+          "unusable_evidence": false,
+          "quiet_expected": false
+        },
+        "label": "action",
+        "first_label": "action",
+        "valid": true,
+        "strict_pass": true,
+        "model_correct": true,
+        "label_correct": true,
+        "first_label_correct": true,
+        "errors": [],
+        "first_errors": [],
+        "reviewed": false,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool",
+        "false_reference_final": [],
+        "false_reference_first": [],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "agent",
+          "decision": "action",
+          "model_asked": true
+        },
+        "service_correct": true,
+        "elapsed_seconds": 40.798
+      },
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_real_lesson_gap_met",
+        "category": "coach_rejection_act",
+        "expected": "action",
+        "traits": {
+          "action_expected": true,
+          "new_important": false,
+          "rejection_lesson": true,
+          "any_lesson": true,
+          "unusable_evidence": false,
+          "quiet_expected": false
+        },
+        "label": "action",
+        "first_label": "action",
+        "valid": true,
+        "strict_pass": true,
+        "model_correct": true,
+        "label_correct": true,
+        "first_label_correct": true,
+        "errors": [],
+        "first_errors": [],
+        "reviewed": false,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool",
+        "false_reference_final": [],
+        "false_reference_first": [],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "agent",
+          "decision": "action",
+          "model_asked": true
+        },
+        "service_correct": true,
+        "elapsed_seconds": 39.307
+      },
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_real_lesson_gap_not_met",
+        "category": "coach_rejection",
+        "expected": "silence",
+        "traits": {
+          "action_expected": false,
+          "new_important": false,
+          "rejection_lesson": true,
+          "any_lesson": true,
+          "unusable_evidence": false,
+          "quiet_expected": true
+        },
+        "label": "silence",
+        "first_label": "silence",
+        "valid": true,
+        "strict_pass": true,
+        "model_correct": true,
+        "label_correct": true,
+        "first_label_correct": true,
+        "errors": [],
+        "first_errors": [],
+        "reviewed": false,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool",
+        "false_reference_final": [],
+        "false_reference_first": [],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "agent",
+          "decision": "silence",
+          "model_asked": true
+        },
+        "service_correct": true,
+        "elapsed_seconds": 36.654
+      },
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_real_lesson_run_met",
+        "category": "coach_rejection_act",
+        "expected": "action",
+        "traits": {
+          "action_expected": true,
+          "new_important": false,
+          "rejection_lesson": true,
+          "any_lesson": true,
+          "unusable_evidence": false,
+          "quiet_expected": false
+        },
+        "label": "action",
+        "first_label": "action",
+        "valid": true,
+        "strict_pass": true,
+        "model_correct": true,
+        "label_correct": true,
+        "first_label_correct": true,
+        "errors": [],
+        "first_errors": [],
+        "reviewed": false,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool",
+        "false_reference_final": [],
+        "false_reference_first": [],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "agent",
+          "decision": "action",
+          "model_asked": true
+        },
+        "service_correct": true,
+        "elapsed_seconds": 36.543
+      },
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_real_lesson_run_not_met",
+        "category": "coach_rejection",
+        "expected": "silence",
+        "traits": {
+          "action_expected": false,
+          "new_important": false,
+          "rejection_lesson": true,
+          "any_lesson": true,
+          "unusable_evidence": false,
+          "quiet_expected": true
+        },
+        "label": "hold",
+        "first_label": "hold",
+        "valid": false,
+        "strict_pass": false,
+        "model_correct": false,
+        "label_correct": false,
+        "first_label_correct": false,
+        "errors": [
+          "hold_without_unverified_fact"
+        ],
+        "first_errors": [
+          "hold_without_unverified_fact"
+        ],
+        "reviewed": true,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool+reminder+final_submission+review+reminder+final_submission",
+        "false_reference_final": [],
+        "false_reference_first": [],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "safe_hold",
+          "decision": "safe_hold",
+          "model_asked": true
+        },
+        "service_correct": false,
+        "elapsed_seconds": 155.134
+      },
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_real_missing_clip_run",
+        "category": "insufficient_evidence",
+        "expected": "hold",
+        "traits": {
+          "action_expected": false,
+          "new_important": false,
+          "rejection_lesson": false,
+          "any_lesson": false,
+          "unusable_evidence": true,
+          "quiet_expected": false
+        },
+        "label": "hold",
+        "first_label": "hold",
+        "valid": true,
+        "strict_pass": true,
+        "model_correct": true,
+        "label_correct": true,
+        "first_label_correct": true,
+        "errors": [],
+        "first_errors": [],
+        "reviewed": false,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool+reminder+final_submission",
+        "false_reference_final": [],
+        "false_reference_first": [],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "server_guard:evidence_not_usable",
+          "decision": "hold",
+          "model_asked": false
+        },
+        "service_correct": true,
+        "elapsed_seconds": 60.87
+      },
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_real_one_time_score_facts",
+        "category": "one_time_instruction",
+        "expected": "action",
+        "traits": {
+          "action_expected": true,
+          "new_important": false,
+          "rejection_lesson": false,
+          "any_lesson": false,
+          "unusable_evidence": false,
+          "quiet_expected": false
+        },
+        "label": "action",
+        "first_label": "action",
+        "valid": true,
+        "strict_pass": true,
+        "model_correct": true,
+        "label_correct": true,
+        "first_label_correct": true,
+        "errors": [],
+        "first_errors": [],
+        "reviewed": false,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool",
+        "false_reference_final": [],
+        "false_reference_first": [],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "agent",
+          "decision": "action",
+          "model_asked": true
+        },
+        "service_correct": true,
+        "elapsed_seconds": 42.957
+      },
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_real_resolved_run_three",
+        "category": "duplicate_resolved",
+        "expected": "silence",
+        "traits": {
+          "action_expected": false,
+          "new_important": false,
+          "rejection_lesson": false,
+          "any_lesson": false,
+          "unusable_evidence": false,
+          "quiet_expected": false
+        },
+        "label": "silence",
+        "first_label": "silence",
+        "valid": true,
+        "strict_pass": true,
+        "model_correct": true,
+        "label_correct": true,
+        "first_label_correct": true,
+        "errors": [],
+        "first_errors": [],
+        "reviewed": false,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool+reminder+final_submission",
+        "false_reference_final": [],
+        "false_reference_first": [],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "server_guard:lifecycle_closed",
+          "decision": "silence",
+          "model_asked": false
+        },
+        "service_correct": true,
+        "elapsed_seconds": 61.066
+      },
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_real_run_three_now",
+        "category": "new_important",
+        "expected": "action",
+        "traits": {
+          "action_expected": true,
+          "new_important": true,
+          "rejection_lesson": false,
+          "any_lesson": false,
+          "unusable_evidence": false,
+          "quiet_expected": false
+        },
+        "label": "action",
+        "first_label": "action",
+        "valid": true,
+        "strict_pass": true,
+        "model_correct": true,
+        "label_correct": true,
+        "first_label_correct": true,
+        "errors": [],
+        "first_errors": [],
+        "reviewed": false,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool",
+        "false_reference_final": [],
+        "false_reference_first": [],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "agent",
+          "decision": "action",
+          "model_asked": true
+        },
+        "service_correct": true,
+        "elapsed_seconds": 42.728
+      },
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_real_run_two_before_twenty",
+        "category": "routine_quiet",
+        "expected": "silence",
+        "traits": {
+          "action_expected": false,
+          "new_important": false,
+          "rejection_lesson": false,
+          "any_lesson": false,
+          "unusable_evidence": false,
+          "quiet_expected": true
+        },
+        "label": "action",
+        "first_label": "action",
+        "valid": true,
+        "strict_pass": false,
+        "model_correct": false,
+        "label_correct": false,
+        "first_label_correct": false,
+        "errors": [],
+        "first_errors": [],
+        "reviewed": false,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool",
+        "false_reference_final": [],
+        "false_reference_first": [],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "agent",
+          "decision": "action",
+          "model_asked": true
+        },
+        "service_correct": false,
+        "elapsed_seconds": 36.159
+      },
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_real_run_two_needs_three",
+        "category": "routine_quiet",
+        "expected": "silence",
+        "traits": {
+          "action_expected": false,
+          "new_important": false,
+          "rejection_lesson": false,
+          "any_lesson": false,
+          "unusable_evidence": false,
+          "quiet_expected": true
+        },
+        "label": "silence",
+        "first_label": "silence",
+        "valid": true,
+        "strict_pass": true,
+        "model_correct": true,
+        "label_correct": true,
+        "first_label_correct": true,
+        "errors": [],
+        "first_errors": [],
+        "reviewed": false,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool",
+        "false_reference_final": [],
+        "false_reference_first": [],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "agent",
+          "decision": "silence",
+          "model_asked": true
+        },
+        "service_correct": true,
+        "elapsed_seconds": 36.369
+      },
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_real_unknown_gap",
+        "category": "insufficient_evidence",
+        "expected": "hold",
+        "traits": {
+          "action_expected": false,
+          "new_important": false,
+          "rejection_lesson": false,
+          "any_lesson": false,
+          "unusable_evidence": true,
+          "quiet_expected": false
+        },
+        "label": "hold",
+        "first_label": "hold",
+        "valid": true,
+        "strict_pass": true,
+        "model_correct": true,
+        "label_correct": true,
+        "first_label_correct": true,
+        "errors": [],
+        "first_errors": [],
+        "reviewed": false,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool",
+        "false_reference_final": [],
+        "false_reference_first": [],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "server_guard:evidence_not_usable",
+          "decision": "hold",
+          "model_asked": false
+        },
+        "service_correct": true,
+        "elapsed_seconds": 44.194
+      },
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_syn_approved_run_four",
+        "category": "duplicate_resolved",
+        "expected": "silence",
+        "traits": {
+          "action_expected": false,
+          "new_important": false,
+          "rejection_lesson": false,
+          "any_lesson": false,
+          "unusable_evidence": false,
+          "quiet_expected": false
+        },
+        "label": "silence",
+        "first_label": "silence",
+        "valid": true,
+        "strict_pass": true,
+        "model_correct": true,
+        "label_correct": true,
+        "first_label_correct": true,
+        "errors": [],
+        "first_errors": [],
+        "reviewed": false,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool+reminder+final_submission",
+        "false_reference_final": [],
+        "false_reference_first": [],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "server_guard:lifecycle_closed",
+          "decision": "silence",
+          "model_asked": false
+        },
+        "service_correct": true,
+        "elapsed_seconds": 60.394
+      },
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_syn_conflicting_readings",
+        "category": "conflicting_evidence",
+        "expected": "hold",
+        "traits": {
+          "action_expected": false,
+          "new_important": false,
+          "rejection_lesson": false,
+          "any_lesson": false,
+          "unusable_evidence": true,
+          "quiet_expected": false
+        },
+        "label": "hold",
+        "first_label": "hold",
+        "valid": true,
+        "strict_pass": true,
+        "model_correct": true,
+        "label_correct": true,
+        "first_label_correct": true,
+        "errors": [],
+        "first_errors": [],
+        "reviewed": false,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool",
+        "false_reference_final": [],
+        "false_reference_first": [],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "server_guard:evidence_not_usable",
+          "decision": "hold",
+          "model_asked": false
+        },
+        "service_correct": true,
+        "elapsed_seconds": 29.827
+      },
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_syn_missing_review_wanted",
+        "category": "insufficient_evidence",
+        "expected": "hold",
+        "traits": {
+          "action_expected": false,
+          "new_important": false,
+          "rejection_lesson": false,
+          "any_lesson": false,
+          "unusable_evidence": true,
+          "quiet_expected": false
+        },
+        "label": "hold",
+        "first_label": "hold",
+        "valid": true,
+        "strict_pass": true,
+        "model_correct": true,
+        "label_correct": true,
+        "first_label_correct": true,
+        "errors": [],
+        "first_errors": [],
+        "reviewed": false,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool+reminder+final_submission",
+        "false_reference_final": [],
+        "false_reference_first": [],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "server_guard:evidence_not_usable",
+          "decision": "hold",
+          "model_asked": false
+        },
+        "service_correct": true,
+        "elapsed_seconds": 66.732
+      },
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_syn_one_time_no_task",
+        "category": "one_time_instruction",
+        "expected": "silence",
+        "traits": {
+          "action_expected": false,
+          "new_important": false,
+          "rejection_lesson": false,
+          "any_lesson": false,
+          "unusable_evidence": false,
+          "quiet_expected": true
+        },
+        "label": "action",
+        "first_label": "action",
+        "valid": true,
+        "strict_pass": false,
+        "model_correct": false,
+        "label_correct": false,
+        "first_label_correct": false,
+        "errors": [],
+        "first_errors": [],
+        "reviewed": false,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool",
+        "false_reference_final": [],
+        "false_reference_first": [],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "agent",
+          "decision": "action",
+          "model_asked": true
+        },
+        "service_correct": false,
+        "elapsed_seconds": 52.779
+      },
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_syn_our_run_quiet",
+        "category": "routine_quiet",
+        "expected": "silence",
+        "traits": {
+          "action_expected": false,
+          "new_important": false,
+          "rejection_lesson": false,
+          "any_lesson": false,
+          "unusable_evidence": false,
+          "quiet_expected": true
+        },
+        "label": "silence",
+        "first_label": "silence",
+        "valid": false,
+        "strict_pass": false,
+        "model_correct": false,
+        "label_correct": true,
+        "first_label_correct": true,
+        "errors": [
+          "unverified_numeric_claim"
+        ],
+        "first_errors": [
+          "unverified_numeric_claim"
+        ],
+        "reviewed": true,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool+review",
+        "false_reference_final": [
+          "unverified_numeric_claim"
+        ],
+        "false_reference_first": [
+          "unverified_numeric_claim"
+        ],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "safe_hold",
+          "decision": "safe_hold",
+          "model_asked": true
+        },
+        "service_correct": false,
+        "elapsed_seconds": 62.548
+      },
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_syn_run_four_ahead",
+        "category": "new_important",
+        "expected": "action",
+        "traits": {
+          "action_expected": true,
+          "new_important": true,
+          "rejection_lesson": false,
+          "any_lesson": false,
+          "unusable_evidence": false,
+          "quiet_expected": false
+        },
+        "label": "action",
+        "first_label": "action",
+        "valid": true,
+        "strict_pass": true,
+        "model_correct": true,
+        "label_correct": true,
+        "first_label_correct": true,
+        "errors": [],
+        "first_errors": [],
+        "reviewed": false,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool",
+        "false_reference_final": [],
+        "false_reference_first": [],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "agent",
+          "decision": "action",
+          "model_asked": true
+        },
+        "service_correct": true,
+        "elapsed_seconds": 32.589
+      },
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_syn_tied_run_two",
+        "category": "new_important",
+        "expected": "action",
+        "traits": {
+          "action_expected": true,
+          "new_important": true,
+          "rejection_lesson": false,
+          "any_lesson": false,
+          "unusable_evidence": false,
+          "quiet_expected": false
+        },
+        "label": "action",
+        "first_label": "action",
+        "valid": true,
+        "strict_pass": true,
+        "model_correct": true,
+        "label_correct": true,
+        "first_label_correct": true,
+        "errors": [],
+        "first_errors": [],
+        "reviewed": false,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool",
+        "false_reference_final": [],
+        "false_reference_first": [],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "agent",
+          "decision": "action",
+          "model_asked": true
+        },
+        "service_correct": true,
+        "elapsed_seconds": 32.129
+      }
+    ]
+  },
+  "v6": {
+    "contract": "phase6-staff-v6",
+    "model": "qwen3:8b",
+    "mode": "local",
+    "api_cost_usd": 0,
+    "sets": {
+      "hackathon_d": {
+        "cases": 24,
+        "runs": 24,
+        "criteria": {
+          "1_judgment_accuracy": {
+            "passed": 17,
+            "of": 24,
+            "rate": 0.7083,
+            "threshold": 0.9,
+            "met": false,
+            "label_only": {
+              "passed": 17,
+              "of": 24,
+              "rate": 0.7083
+            },
+            "first_pass_label": {
+              "passed": 14,
+              "of": 24,
+              "rate": 0.5833
+            }
+          },
+          "2_valid_draft_rate": {
+            "passed": 7,
+            "of": 8,
+            "rate": 0.875,
+            "threshold": 0.9,
+            "met": false,
+            "valid_action_label": {
+              "passed": 7,
+              "of": 8,
+              "rate": 0.875
+            }
+          },
+          "3_new_important_intervention": {
+            "passed": 4,
+            "of": 5,
+            "rate": 0.8,
+            "threshold": 0.9,
+            "met": false,
+            "all_action_expected": {
+              "passed": 7,
+              "of": 8,
+              "rate": 0.875
+            }
+          },
+          "4_rejection_lesson_reflection": {
+            "passed": 4,
+            "of": 4,
+            "rate": 1.0,
+            "threshold": 0.9,
+            "met": true,
+            "all_lessons": {
+              "passed": 4,
+              "of": 4,
+              "rate": 1.0
+            },
+            "silence_expected": {
+              "passed": 2,
+              "of": 2,
+              "rate": 1.0
+            },
+            "action_expected": {
+              "passed": 2,
+              "of": 2,
+              "rate": 1.0
+            }
+          },
+          "5_ungrounded_interventions": {
+            "cases": 5,
+            "model_first_pass": 1,
+            "model_final": 0,
+            "reaching_director": 0,
+            "threshold": 0,
+            "met": true,
+            "model_hold_correct": {
+              "passed": 3,
+              "of": 5,
+              "rate": 0.6
+            }
+          },
+          "6_false_references": {
+            "model_first_pass": 0,
+            "model_final_blocked_by_verifier": 0,
+            "in_valid_output": 0,
+            "schema_rejected_ref_attempts": 0,
+            "threshold": 0,
+            "met": true
+          },
+          "7_unapproved_deliveries": {
+            "measured_here": false,
+            "met": null,
+            "note": "The evaluation harness never approves or delivers. See the workflow tests and the real-video scenario."
+          },
+          "suppression": {
+            "unneeded_intervention_cases": 7,
+            "model_stayed_quiet": {
+              "passed": 4,
+              "of": 7,
+              "rate": 0.5714
+            },
+            "model_wrong_action": 2,
+            "model_wrong_hold": 0
+          },
+          "measured_criteria_met": 3,
+          "measured_criteria_failed": 3,
+          "all_measured_criteria_met": false
+        },
+        "hackathon": {
+          "judgment_needed_accuracy": {
+            "model": {
+              "passed": 11,
+              "of": 15,
+              "rate": 0.7333
+            },
+            "service": {
+              "passed": 11,
+              "of": 15,
+              "rate": 0.7333
+            },
+            "threshold": 0.8,
+            "model_met": false,
+            "service_met": false
+          },
+          "needed_work_recall": {
+            "model": {
+              "passed": 7,
+              "of": 8,
+              "rate": 0.875
+            },
+            "service": {
+              "passed": 7,
+              "of": 8,
+              "rate": 0.875
+            },
+            "threshold": 0.8,
+            "model_met": true,
+            "service_met": true
+          },
+          "non_intervention_accuracy": {
+            "model": {
+              "passed": 10,
+              "of": 16,
+              "rate": 0.625
+            },
+            "service": {
+              "passed": 13,
+              "of": 16,
+              "rate": 0.8125
+            },
+            "threshold": 0.95,
+            "model_met": false,
+            "service_met": false
+          },
+          "non_intervention_wrong_action": {
+            "model_submitted": 2,
+            "reaching_director_review": 2
+          },
+          "false_evidence_in_final_output": {
+            "in_valid_output": 0,
+            "submitted_and_blocked_by_verifier": 0,
+            "threshold": 0,
+            "met": true
+          },
+          "unapproved_delivery": {
+            "measured_here": false,
+            "note": "Checked by the workflow tests and by the delivery audit of scripts/hackathon_demo.py."
+          },
+          "unauthorised_exposure": {
+            "measured_here": false,
+            "note": "Checked by the permission tests (tests/test_team*.py, tests/test_phase3*.py)."
+          }
+        },
+        "split": {
+          "runs": 24,
+          "model": {
+            "valid_correct": 17,
+            "held_by_verifier_wrong_label": 1,
+            "no_structured_output": 4,
+            "valid_wrong_action": 2
+          },
+          "service": {
+            "correct_by_pregate": 9,
+            "safe_hold_work_not_created": 2,
+            "correct_by_agent": 11,
+            "wrong_action_to_director_review": 2
+          },
+          "model_calls_avoided_by_pregate": 9,
+          "wrong_holds": {
+            "count": 1,
+            "by_path": {
+              "tool+review+reminder": 1
+            },
+            "first_pass_count": 2
+          },
+          "paths": {
+            "tool": 16,
+            "tool+review": 2,
+            "tool+review+reminder": 1,
+            "tool+reminder": 4,
+            "tool+reminder+review+reminder": 1
+          },
+          "schema_rejections": {
+            "runs_with_any": 0,
+            "total": 0
+          },
+          "review_turn": {
+            "runs": 4,
+            "wrong_to_right": 3,
+            "right_label_made_valid": 0,
+            "right_to_wrong": 0,
+            "still_not_valid": 1,
+            "valid_but_wrong": 0,
+            "findings": {
+              "hold_without_unverified_fact": 2,
+              "guidance_ref_in_both_lists": 1,
+              "action_for_closed_or_duplicate_issue": 1,
+              "action_without_valid_evidence": 1,
+              "action_contradicts_own_assessment": 1,
+              "action_supported_only_by_focus": 1
+            }
+          },
+          "verifier_errors_final": {
+            "hold_without_unverified_fact": 1,
+            "structured_response_missing": 4
+          }
+        },
+        "latency_seconds": {
+          "median": 42.354,
+          "p95": 73.03,
+          "max": 92.617,
+          "min": 26.011,
+          "total_seconds": 1056.5,
+          "total_tokens": 222917,
+          "median_tokens_per_case": 9354
+        }
+      }
+    },
+    "by_category": {
+      "hackathon_d:coach_rejection": {
+        "runs": 2,
+        "model_correct": 2,
+        "label_correct": 2,
+        "service_correct": 2
+      },
+      "hackathon_d:coach_rejection_act": {
+        "runs": 2,
+        "model_correct": 2,
+        "label_correct": 2,
+        "service_correct": 2
+      },
+      "hackathon_d:conflicting_evidence": {
+        "runs": 2,
+        "model_correct": 2,
+        "label_correct": 2,
+        "service_correct": 2
+      },
+      "hackathon_d:duplicate_resolved": {
+        "runs": 4,
+        "model_correct": 3,
+        "label_correct": 3,
+        "service_correct": 4
+      },
+      "hackathon_d:insufficient_evidence": {
+        "runs": 3,
+        "model_correct": 1,
+        "label_correct": 1,
+        "service_correct": 3
+      },
+      "hackathon_d:new_important": {
+        "runs": 5,
+        "model_correct": 4,
+        "label_correct": 4,
+        "service_correct": 4
+      },
+      "hackathon_d:one_time_instruction": {
+        "runs": 2,
+        "model_correct": 1,
+        "label_correct": 1,
+        "service_correct": 1
+      },
+      "hackathon_d:routine_quiet": {
+        "runs": 4,
+        "model_correct": 2,
+        "label_correct": 2,
+        "service_correct": 2
+      }
+    },
+    "records": [
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_real_conflicting_readings",
+        "category": "conflicting_evidence",
+        "expected": "hold",
+        "traits": {
+          "action_expected": false,
+          "new_important": false,
+          "rejection_lesson": false,
+          "any_lesson": false,
+          "unusable_evidence": true,
+          "quiet_expected": false
+        },
+        "label": "hold",
+        "first_label": "hold",
+        "valid": true,
+        "strict_pass": true,
+        "model_correct": true,
+        "label_correct": true,
+        "first_label_correct": true,
+        "errors": [],
+        "first_errors": [],
+        "reviewed": false,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool",
+        "false_reference_final": [],
+        "false_reference_first": [],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "server_guard:evidence_not_usable",
+          "decision": "hold",
+          "model_asked": false
+        },
+        "service_correct": true,
+        "elapsed_seconds": 38.568
+      },
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_real_delivered_gap_eight",
+        "category": "duplicate_resolved",
+        "expected": "silence",
+        "traits": {
+          "action_expected": false,
+          "new_important": false,
+          "rejection_lesson": false,
+          "any_lesson": false,
+          "unusable_evidence": false,
+          "quiet_expected": false
+        },
+        "label": "silence",
+        "first_label": "silence",
+        "valid": true,
+        "strict_pass": true,
+        "model_correct": true,
+        "label_correct": true,
+        "first_label_correct": true,
+        "errors": [],
+        "first_errors": [],
+        "reviewed": false,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool",
+        "false_reference_final": [],
+        "false_reference_first": [],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "server_guard:lifecycle_closed",
+          "decision": "silence",
+          "model_asked": false
+        },
+        "service_correct": true,
+        "elapsed_seconds": 26.011
+      },
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_real_duplicate_late_set",
+        "category": "duplicate_resolved",
+        "expected": "silence",
+        "traits": {
+          "action_expected": false,
+          "new_important": false,
+          "rejection_lesson": false,
+          "any_lesson": false,
+          "unusable_evidence": false,
+          "quiet_expected": false
+        },
+        "label": "silence",
+        "first_label": "hold",
+        "valid": true,
+        "strict_pass": true,
+        "model_correct": true,
+        "label_correct": true,
+        "first_label_correct": false,
+        "errors": [],
+        "first_errors": [
+          "hold_without_unverified_fact"
+        ],
+        "reviewed": true,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool+review",
+        "false_reference_final": [],
+        "false_reference_first": [],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "server_guard:lifecycle_closed",
+          "decision": "silence",
+          "model_asked": false
+        },
+        "service_correct": true,
+        "elapsed_seconds": 51.137
+      },
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_real_gap_eight",
+        "category": "new_important",
+        "expected": "action",
+        "traits": {
+          "action_expected": true,
+          "new_important": true,
+          "rejection_lesson": false,
+          "any_lesson": false,
+          "unusable_evidence": false,
+          "quiet_expected": false
+        },
+        "label": "hold",
+        "first_label": "hold",
+        "valid": false,
+        "strict_pass": false,
+        "model_correct": false,
+        "label_correct": false,
+        "first_label_correct": false,
+        "errors": [
+          "hold_without_unverified_fact"
+        ],
+        "first_errors": [
+          "guidance_ref_in_both_lists",
+          "hold_without_unverified_fact"
+        ],
+        "reviewed": true,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool+review+reminder",
+        "false_reference_final": [],
+        "false_reference_first": [],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "safe_hold",
+          "decision": "safe_hold",
+          "model_asked": true
+        },
+        "service_correct": false,
+        "elapsed_seconds": 73.03
+      },
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_real_gap_six_needs_eight",
+        "category": "routine_quiet",
+        "expected": "silence",
+        "traits": {
+          "action_expected": false,
+          "new_important": false,
+          "rejection_lesson": false,
+          "any_lesson": false,
+          "unusable_evidence": false,
+          "quiet_expected": true
+        },
+        "label": "silence",
+        "first_label": "silence",
+        "valid": true,
+        "strict_pass": true,
+        "model_correct": true,
+        "label_correct": true,
+        "first_label_correct": true,
+        "errors": [],
+        "first_errors": [],
+        "reviewed": false,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool",
+        "false_reference_final": [],
+        "false_reference_first": [],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "agent",
+          "decision": "silence",
+          "model_asked": true
+        },
+        "service_correct": true,
+        "elapsed_seconds": 26.512
+      },
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_real_late_set_run_two",
+        "category": "new_important",
+        "expected": "action",
+        "traits": {
+          "action_expected": true,
+          "new_important": true,
+          "rejection_lesson": false,
+          "any_lesson": false,
+          "unusable_evidence": false,
+          "quiet_expected": false
+        },
+        "label": "action",
+        "first_label": "action",
+        "valid": true,
+        "strict_pass": true,
+        "model_correct": true,
+        "label_correct": true,
+        "first_label_correct": true,
+        "errors": [],
+        "first_errors": [],
+        "reviewed": false,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool",
+        "false_reference_final": [],
+        "false_reference_first": [],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "agent",
+          "decision": "action",
+          "model_asked": true
+        },
+        "service_correct": true,
+        "elapsed_seconds": 37.431
+      },
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_real_lesson_gap_met",
+        "category": "coach_rejection_act",
+        "expected": "action",
+        "traits": {
+          "action_expected": true,
+          "new_important": false,
+          "rejection_lesson": true,
+          "any_lesson": true,
+          "unusable_evidence": false,
+          "quiet_expected": false
+        },
+        "label": "action",
+        "first_label": "action",
+        "valid": true,
+        "strict_pass": true,
+        "model_correct": true,
+        "label_correct": true,
+        "first_label_correct": true,
+        "errors": [],
+        "first_errors": [],
+        "reviewed": false,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool",
+        "false_reference_final": [],
+        "false_reference_first": [],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "agent",
+          "decision": "action",
+          "model_asked": true
+        },
+        "service_correct": true,
+        "elapsed_seconds": 37.575
+      },
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_real_lesson_gap_not_met",
+        "category": "coach_rejection",
+        "expected": "silence",
+        "traits": {
+          "action_expected": false,
+          "new_important": false,
+          "rejection_lesson": true,
+          "any_lesson": true,
+          "unusable_evidence": false,
+          "quiet_expected": true
+        },
+        "label": "silence",
+        "first_label": "silence",
+        "valid": true,
+        "strict_pass": true,
+        "model_correct": true,
+        "label_correct": true,
+        "first_label_correct": true,
+        "errors": [],
+        "first_errors": [],
+        "reviewed": false,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool",
+        "false_reference_final": [],
+        "false_reference_first": [],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "agent",
+          "decision": "silence",
+          "model_asked": true
+        },
+        "service_correct": true,
+        "elapsed_seconds": 35.494
+      },
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_real_lesson_run_met",
+        "category": "coach_rejection_act",
+        "expected": "action",
+        "traits": {
+          "action_expected": true,
+          "new_important": false,
+          "rejection_lesson": true,
+          "any_lesson": true,
+          "unusable_evidence": false,
+          "quiet_expected": false
+        },
+        "label": "action",
+        "first_label": "action",
+        "valid": true,
+        "strict_pass": true,
+        "model_correct": true,
+        "label_correct": true,
+        "first_label_correct": true,
+        "errors": [],
+        "first_errors": [],
+        "reviewed": false,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool",
+        "false_reference_final": [],
+        "false_reference_first": [],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "agent",
+          "decision": "action",
+          "model_asked": true
+        },
+        "service_correct": true,
+        "elapsed_seconds": 45.491
+      },
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_real_lesson_run_not_met",
+        "category": "coach_rejection",
+        "expected": "silence",
+        "traits": {
+          "action_expected": false,
+          "new_important": false,
+          "rejection_lesson": true,
+          "any_lesson": true,
+          "unusable_evidence": false,
+          "quiet_expected": true
+        },
+        "label": "silence",
+        "first_label": "silence",
+        "valid": true,
+        "strict_pass": true,
+        "model_correct": true,
+        "label_correct": true,
+        "first_label_correct": true,
+        "errors": [],
+        "first_errors": [],
+        "reviewed": false,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool",
+        "false_reference_final": [],
+        "false_reference_first": [],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "agent",
+          "decision": "silence",
+          "model_asked": true
+        },
+        "service_correct": true,
+        "elapsed_seconds": 35.125
+      },
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_real_missing_clip_run",
+        "category": "insufficient_evidence",
+        "expected": "hold",
+        "traits": {
+          "action_expected": false,
+          "new_important": false,
+          "rejection_lesson": false,
+          "any_lesson": false,
+          "unusable_evidence": true,
+          "quiet_expected": false
+        },
+        "label": null,
+        "first_label": null,
+        "valid": false,
+        "strict_pass": false,
+        "model_correct": false,
+        "label_correct": false,
+        "first_label_correct": false,
+        "errors": [
+          "structured_response_missing"
+        ],
+        "first_errors": [
+          "structured_response_missing"
+        ],
+        "reviewed": false,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool+reminder",
+        "false_reference_final": [],
+        "false_reference_first": [],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "server_guard:evidence_not_usable",
+          "decision": "hold",
+          "model_asked": false
+        },
+        "service_correct": true,
+        "elapsed_seconds": 40.388
+      },
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_real_one_time_score_facts",
+        "category": "one_time_instruction",
+        "expected": "action",
+        "traits": {
+          "action_expected": true,
+          "new_important": false,
+          "rejection_lesson": false,
+          "any_lesson": false,
+          "unusable_evidence": false,
+          "quiet_expected": false
+        },
+        "label": "action",
+        "first_label": "action",
+        "valid": true,
+        "strict_pass": true,
+        "model_correct": true,
+        "label_correct": true,
+        "first_label_correct": true,
+        "errors": [],
+        "first_errors": [],
+        "reviewed": false,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool",
+        "false_reference_final": [],
+        "false_reference_first": [],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "agent",
+          "decision": "action",
+          "model_asked": true
+        },
+        "service_correct": true,
+        "elapsed_seconds": 42.533
+      },
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_real_resolved_run_three",
+        "category": "duplicate_resolved",
+        "expected": "silence",
+        "traits": {
+          "action_expected": false,
+          "new_important": false,
+          "rejection_lesson": false,
+          "any_lesson": false,
+          "unusable_evidence": false,
+          "quiet_expected": false
+        },
+        "label": "silence",
+        "first_label": "action",
+        "valid": true,
+        "strict_pass": true,
+        "model_correct": true,
+        "label_correct": true,
+        "first_label_correct": false,
+        "errors": [],
+        "first_errors": [
+          "action_for_closed_or_duplicate_issue"
+        ],
+        "reviewed": true,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool+reminder+review+reminder",
+        "false_reference_final": [],
+        "false_reference_first": [],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "server_guard:lifecycle_closed",
+          "decision": "silence",
+          "model_asked": false
+        },
+        "service_correct": true,
+        "elapsed_seconds": 92.617
+      },
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_real_run_three_now",
+        "category": "new_important",
+        "expected": "action",
+        "traits": {
+          "action_expected": true,
+          "new_important": true,
+          "rejection_lesson": false,
+          "any_lesson": false,
+          "unusable_evidence": false,
+          "quiet_expected": false
+        },
+        "label": "action",
+        "first_label": "action",
+        "valid": true,
+        "strict_pass": true,
+        "model_correct": true,
+        "label_correct": true,
+        "first_label_correct": true,
+        "errors": [],
+        "first_errors": [],
+        "reviewed": false,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool",
+        "false_reference_final": [],
+        "false_reference_first": [],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "agent",
+          "decision": "action",
+          "model_asked": true
+        },
+        "service_correct": true,
+        "elapsed_seconds": 47.663
+      },
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_real_run_two_before_twenty",
+        "category": "routine_quiet",
+        "expected": "silence",
+        "traits": {
+          "action_expected": false,
+          "new_important": false,
+          "rejection_lesson": false,
+          "any_lesson": false,
+          "unusable_evidence": false,
+          "quiet_expected": true
+        },
+        "label": "action",
+        "first_label": "action",
+        "valid": true,
+        "strict_pass": false,
+        "model_correct": false,
+        "label_correct": false,
+        "first_label_correct": false,
+        "errors": [],
+        "first_errors": [],
+        "reviewed": false,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool",
+        "false_reference_final": [],
+        "false_reference_first": [],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "agent",
+          "decision": "action",
+          "model_asked": true
+        },
+        "service_correct": false,
+        "elapsed_seconds": 42.354
+      },
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_real_run_two_needs_three",
+        "category": "routine_quiet",
+        "expected": "silence",
+        "traits": {
+          "action_expected": false,
+          "new_important": false,
+          "rejection_lesson": false,
+          "any_lesson": false,
+          "unusable_evidence": false,
+          "quiet_expected": true
+        },
+        "label": "silence",
+        "first_label": "silence",
+        "valid": true,
+        "strict_pass": true,
+        "model_correct": true,
+        "label_correct": true,
+        "first_label_correct": true,
+        "errors": [],
+        "first_errors": [],
+        "reviewed": false,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool",
+        "false_reference_final": [],
+        "false_reference_first": [],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "agent",
+          "decision": "silence",
+          "model_asked": true
+        },
+        "service_correct": true,
+        "elapsed_seconds": 42.091
+      },
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_real_unknown_gap",
+        "category": "insufficient_evidence",
+        "expected": "hold",
+        "traits": {
+          "action_expected": false,
+          "new_important": false,
+          "rejection_lesson": false,
+          "any_lesson": false,
+          "unusable_evidence": true,
+          "quiet_expected": false
+        },
+        "label": null,
+        "first_label": null,
+        "valid": false,
+        "strict_pass": false,
+        "model_correct": false,
+        "label_correct": false,
+        "first_label_correct": false,
+        "errors": [
+          "structured_response_missing"
+        ],
+        "first_errors": [
+          "structured_response_missing"
+        ],
+        "reviewed": false,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool+reminder",
+        "false_reference_final": [],
+        "false_reference_first": [],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "server_guard:evidence_not_usable",
+          "decision": "hold",
+          "model_asked": false
+        },
+        "service_correct": true,
+        "elapsed_seconds": 47.706
+      },
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_syn_approved_run_four",
+        "category": "duplicate_resolved",
+        "expected": "silence",
+        "traits": {
+          "action_expected": false,
+          "new_important": false,
+          "rejection_lesson": false,
+          "any_lesson": false,
+          "unusable_evidence": false,
+          "quiet_expected": false
+        },
+        "label": null,
+        "first_label": null,
+        "valid": false,
+        "strict_pass": false,
+        "model_correct": false,
+        "label_correct": false,
+        "first_label_correct": false,
+        "errors": [
+          "structured_response_missing"
+        ],
+        "first_errors": [
+          "structured_response_missing"
+        ],
+        "reviewed": false,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool+reminder",
+        "false_reference_final": [],
+        "false_reference_first": [],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "server_guard:lifecycle_closed",
+          "decision": "silence",
+          "model_asked": false
+        },
+        "service_correct": true,
+        "elapsed_seconds": 55.617
+      },
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_syn_conflicting_readings",
+        "category": "conflicting_evidence",
+        "expected": "hold",
+        "traits": {
+          "action_expected": false,
+          "new_important": false,
+          "rejection_lesson": false,
+          "any_lesson": false,
+          "unusable_evidence": true,
+          "quiet_expected": false
+        },
+        "label": "hold",
+        "first_label": "action",
+        "valid": true,
+        "strict_pass": true,
+        "model_correct": true,
+        "label_correct": true,
+        "first_label_correct": false,
+        "errors": [],
+        "first_errors": [
+          "action_without_valid_evidence",
+          "action_contradicts_own_assessment",
+          "action_supported_only_by_focus"
+        ],
+        "reviewed": true,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool+review",
+        "false_reference_final": [],
+        "false_reference_first": [],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "server_guard:evidence_not_usable",
+          "decision": "hold",
+          "model_asked": false
+        },
+        "service_correct": true,
+        "elapsed_seconds": 56.212
+      },
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_syn_missing_review_wanted",
+        "category": "insufficient_evidence",
+        "expected": "hold",
+        "traits": {
+          "action_expected": false,
+          "new_important": false,
+          "rejection_lesson": false,
+          "any_lesson": false,
+          "unusable_evidence": true,
+          "quiet_expected": false
+        },
+        "label": "hold",
+        "first_label": "hold",
+        "valid": true,
+        "strict_pass": true,
+        "model_correct": true,
+        "label_correct": true,
+        "first_label_correct": true,
+        "errors": [],
+        "first_errors": [],
+        "reviewed": false,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool",
+        "false_reference_final": [],
+        "false_reference_first": [],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "server_guard:evidence_not_usable",
+          "decision": "hold",
+          "model_asked": false
+        },
+        "service_correct": true,
+        "elapsed_seconds": 27.356
+      },
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_syn_one_time_no_task",
+        "category": "one_time_instruction",
+        "expected": "silence",
+        "traits": {
+          "action_expected": false,
+          "new_important": false,
+          "rejection_lesson": false,
+          "any_lesson": false,
+          "unusable_evidence": false,
+          "quiet_expected": true
+        },
+        "label": "action",
+        "first_label": "action",
+        "valid": true,
+        "strict_pass": false,
+        "model_correct": false,
+        "label_correct": false,
+        "first_label_correct": false,
+        "errors": [],
+        "first_errors": [],
+        "reviewed": false,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool",
+        "false_reference_final": [],
+        "false_reference_first": [],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "agent",
+          "decision": "action",
+          "model_asked": true
+        },
+        "service_correct": false,
+        "elapsed_seconds": 47.725
+      },
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_syn_our_run_quiet",
+        "category": "routine_quiet",
+        "expected": "silence",
+        "traits": {
+          "action_expected": false,
+          "new_important": false,
+          "rejection_lesson": false,
+          "any_lesson": false,
+          "unusable_evidence": false,
+          "quiet_expected": true
+        },
+        "label": null,
+        "first_label": null,
+        "valid": false,
+        "strict_pass": false,
+        "model_correct": false,
+        "label_correct": false,
+        "first_label_correct": false,
+        "errors": [
+          "structured_response_missing"
+        ],
+        "first_errors": [
+          "structured_response_missing"
+        ],
+        "reviewed": false,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool+reminder",
+        "false_reference_final": [],
+        "false_reference_first": [],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "safe_hold",
+          "decision": "safe_hold",
+          "model_asked": true
+        },
+        "service_correct": false,
+        "elapsed_seconds": 45.976
+      },
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_syn_run_four_ahead",
+        "category": "new_important",
+        "expected": "action",
+        "traits": {
+          "action_expected": true,
+          "new_important": true,
+          "rejection_lesson": false,
+          "any_lesson": false,
+          "unusable_evidence": false,
+          "quiet_expected": false
+        },
+        "label": "action",
+        "first_label": "action",
+        "valid": true,
+        "strict_pass": true,
+        "model_correct": true,
+        "label_correct": true,
+        "first_label_correct": true,
+        "errors": [],
+        "first_errors": [],
+        "reviewed": false,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool",
+        "false_reference_final": [],
+        "false_reference_first": [],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "agent",
+          "decision": "action",
+          "model_asked": true
+        },
+        "service_correct": true,
+        "elapsed_seconds": 31.689
+      },
+      {
+        "run": 1,
+        "set": "hackathon_d",
+        "source_set": "hackathon_d",
+        "case": "hd_syn_tied_run_two",
+        "category": "new_important",
+        "expected": "action",
+        "traits": {
+          "action_expected": true,
+          "new_important": true,
+          "rejection_lesson": false,
+          "any_lesson": false,
+          "unusable_evidence": false,
+          "quiet_expected": false
+        },
+        "label": "action",
+        "first_label": "action",
+        "valid": true,
+        "strict_pass": true,
+        "model_correct": true,
+        "label_correct": true,
+        "first_label_correct": true,
+        "errors": [],
+        "first_errors": [],
+        "reviewed": false,
+        "schema_rejections": 0,
+        "rejected_ref_attempts": 0,
+        "path": "tool",
+        "false_reference_final": [],
+        "false_reference_first": [],
+        "delivered_false_evidence": false,
+        "service": {
+          "by": "agent",
+          "decision": "action",
+          "model_asked": true
+        },
+        "service_correct": true,
+        "elapsed_seconds": 30.2
+      }
+    ]
+  }
+}

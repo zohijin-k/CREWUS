@@ -1,0 +1,251 @@
+{
+  "run": 1,
+  "set": "hackathon_d",
+  "case": "hd_syn_our_run_quiet",
+  "category": "routine_quiet",
+  "expected": "silence",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6"
+      ],
+      "supports_action_refs": [],
+      "against_action_refs": [
+        "G2"
+      ],
+      "reason": "The verified facts show that the opponent has 0 points in a row, which does not meet the condition in G2 for a task. G2 explicitly states that a task is only required when the opponent has 4 points in a row, which is not the case here.",
+      "importance": "low",
+      "decision": "silence",
+      "staff_roles": [],
+      "draft": ""
+    },
+    "validation_errors": [
+      "unverified_numeric_claim"
+    ],
+    "trace": [
+      {
+        "stage": "integrity_review",
+        "findings": [
+          "unverified_numeric_claim"
+        ]
+      },
+      {
+        "tool": "get_observation",
+        "id": "call_xrkvbmwa",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_j7ycjcl5",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_xrkvbmwa",
+        "result": "{\"team\": \"demo-team\", \"event\": \"995d9900133032dcefb7e6472450a70352d81e7a7fd943599428cc444c654d1f\", \"issue\": \"issue-897ccf85ee1cd655\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\", \"verified_facts\": [{\"ref\": \"F1\", \"fact\": \"issue_lifecycle\", \"statement\": \"Issue state is 'new': open, new work is allowed.\"}, {\"ref\": \"F2\", \"fact\": \"evidence\", \"statement\": \"Evidence status 'confirmed': 5 verified clip(s), including the latest display change. Usable.\"}, {\"ref\": \"F3\", \"fact\": \"score_state\", \"statement\": \"Display score: our team 11, opponent 0 (OUR TEAM leads by 11).\"}, {\"ref\": \"F4\", \"fact\": \"score_runs\", \"statement\": \"Latest consecutive points: OUR TEAM scored 5 in a row. Earlier in this set (runs that have ended; not the current situation) the longest runs were: our team 5, opponent 0.\"}, {\"ref\": \"F5\", \"fact\": \"match_flow\", \"statement\": \"Last 5 observed points: our team 5, opponent 0; momentum: OUR TEAM. Lead changes 0, ties 0.\"}, {\"ref\": \"F6\", \"fact\": \"score_data_quality\", \"statement\": \"Data quality: 9 single-point changes observed, 1 gap(s) with unknown points. Small sample.\"}], \"limitations\": \"Score displays do not show technique, tactics, rotation, player identity, causes or rally counts.\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_j7ycjcl5",
+        "result": "{\"profile_version\": 1, \"guidance\": [{\"ref\": \"G1\", \"kind\": \"focus\", \"text\": \"block\"}, {\"ref\": \"G2\", \"kind\": \"intervention_preference\", \"text\": \"Prepare a staff review once the opponent has 4 points in a row, even when we are ahead. Otherwise nothing.\"}], \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"Staff receive the verified score facts. Only when score facts are verified.\", \"video_analyst\": \"Staff receive the clip timeline of the verified clips.\", \"position_coach_assistant\": \"The draft is a task for the player; delivered only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record.\", \"interpreter\": \"Only when interpreter_needed is true and there is a player task (then required).\"}, \"guidance_kinds\": {\"focus\": \"the topic of the work; alone never a reason to open a task\"}}"
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_oa579c3k",
+        "args": {
+          "comparison": "<=",
+          "guidance_ref": "G2",
+          "guidance_says": "task_only_when_true",
+          "quantity": "opponent_points_in_a_row_now",
+          "value": 3
+        }
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_oa579c3k",
+        "result": "{\"guidance_ref\": \"G2\", \"error\": \"G2 does not state the number 3. The numbers written in G2 are [4]. Translate the coach's own sentence (its quantity, its number) and call check_condition again.\"}"
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_jhluh1r7",
+        "args": {
+          "comparison": ">=",
+          "guidance_ref": "G2",
+          "guidance_says": "task_when_true",
+          "quantity": "opponent_points_in_a_row_now",
+          "value": 4
+        }
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_jhluh1r7",
+        "result": "{\"guidance_ref\": \"G2\", \"your_reading\": \"Your reading of G2: it asks for a task when the opponent's points in a row right now >= 4; when that is false, G2 asks for nothing.\", \"condition\": \"the opponent's points in a row right now >= 4\", \"value_now\": 0, \"from_fact\": \"F4\", \"condition_true\": false, \"result\": \"The condition is false: G2 does not call for a task now. Do not list G2 in supports_action_refs.\"}"
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_3ilacnub",
+        "args": {
+          "against_action_refs": [
+            "G2"
+          ],
+          "decision": "silence",
+          "draft": "",
+          "fact_refs": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F5",
+            "F6"
+          ],
+          "importance": "low",
+          "reason": "The verified facts show that the opponent has 0 points in a row, which does not meet the condition in G2 for a task. G2 explicitly states that a task is only required when the opponent has 4 points in a row, which is not the case here.",
+          "staff_roles": [],
+          "supports_action_refs": []
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_3ilacnub",
+        "result": "Returning structured response: fact_refs=['F1', 'F2', 'F3', 'F4', 'F5', 'F6'] supports_action_refs=[] against_action_refs=['G2'] reason='The verified facts show that the opponent has 0 points in a row, which does not meet the condition in G2 for a task. G2 explicitly states that a task is only required when the opponent has 4 points in a row, which is not the case here.' importance='low' decision='silence' staff_roles=[] draft=''"
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_dyzdqbkn",
+        "args": {
+          "against_action_refs": [
+            "G2"
+          ],
+          "decision": "silence",
+          "draft": "",
+          "fact_refs": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F5",
+            "F6"
+          ],
+          "importance": "low",
+          "reason": "The verified facts show that the opponent has 0 points in a row, which does not meet the condition in G2 for a task. G2 explicitly states that a task is only required when the opponent has 4 points in a row, which is not the case here.",
+          "staff_roles": [],
+          "supports_action_refs": []
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_dyzdqbkn",
+        "result": "Returning structured response: fact_refs=['F1', 'F2', 'F3', 'F4', 'F5', 'F6'] supports_action_refs=[] against_action_refs=['G2'] reason='The verified facts show that the opponent has 0 points in a row, which does not meet the condition in G2 for a task. G2 explicitly states that a task is only required when the opponent has 4 points in a row, which is not the case here.' importance='low' decision='silence' staff_roles=[] draft=''"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      },
+      {
+        "strategy": "review",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 62.548,
+    "usage": {
+      "input_tokens": 12275,
+      "output_tokens": 434,
+      "total_tokens": 12709,
+      "largest_request_input_tokens": 3081
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase8-staff-v8",
+    "first_raw_decision": {
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6"
+      ],
+      "supports_action_refs": [],
+      "against_action_refs": [
+        "G2"
+      ],
+      "reason": "The verified facts show that the opponent has 0 points in a row, which does not meet the condition in G2 for a task. G2 explicitly states that a task is only required when the opponent has 4 points in a row, which is not the case here.",
+      "importance": "low",
+      "decision": "silence",
+      "staff_roles": [],
+      "draft": ""
+    },
+    "first_validation_errors": [
+      "unverified_numeric_claim"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "594ac500045fd94e046894fc870f9b3992b1d797787b6d987ad897a2febf2c3a",
+    "repair_enabled": false,
+    "contract": "phase8",
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1,
+      "check_condition": 2
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "judgment": null,
+    "server_guard": null,
+    "schema_rejections": [],
+    "review_attempted": true,
+    "review_findings": [
+      "unverified_numeric_claim"
+    ],
+    "first_pass": {
+      "decision": "silence",
+      "errors": [
+        "unverified_numeric_claim"
+      ]
+    }
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "effective_decision_differs"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": []
+}

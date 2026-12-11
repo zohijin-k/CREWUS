@@ -1,0 +1,184 @@
+{
+  "run_id": "run-6de2ade32c0545bb",
+  "recorded_at": 1796997107.09,
+  "case": "5_insufficient_evidence",
+  "kind": "observation_judgment",
+  "path": "agent_only",
+  "input_event": {
+    "kind": "score_display_change",
+    "source": "recorded reader output of licensed broadcast footage (local replay)",
+    "set_number": 1,
+    "display": {
+      "our_team(home)": 9,
+      "opponent(away)": 9
+    },
+    "media_ms": 129400,
+    "note": "the clip for the latest display change is missing"
+  },
+  "user": {
+    "actor_id": "director",
+    "role": "director"
+  },
+  "data_read": [
+    "get_observation",
+    "get_coach_context"
+  ],
+  "tool_calls": [
+    {
+      "tool": "get_observation",
+      "args": {},
+      "result": {
+        "team": "demo-team",
+        "event": "5ad0fffd20c77889680d6c9e1f089568df6c7b4b503676ac6b4f23a2f00f8995",
+        "issue": "7fd0172ecff1d8d1dbce647c9c914e39bd45a8f189efe7400f269e02eb2b70ad",
+        "issue_state": "hold",
+        "evidence_status": "missing",
+        "source_kind": "replay",
+        "content_kind": "consented",
+        "our_side": "home",
+        "verified_facts": [
+          {
+            "ref": "F1",
+            "fact": "issue_lifecycle",
+            "statement": "Issue state is 'hold': open, new work is allowed."
+          },
+          {
+            "ref": "F2",
+            "fact": "evidence",
+            "statement": "Evidence status 'missing': the clip for the latest display change is missing or failed its integrity check. NOT usable until verified."
+          },
+          {
+            "ref": "F3",
+            "fact": "score_facts_withheld",
+            "statement": "Score facts are withheld: the server does not state numbers from unverified evidence."
+          }
+        ],
+        "limitations": "Score displays do not show technique, tactics, rotation, player identity, causes or rally counts."
+      }
+    },
+    {
+      "tool": "get_coach_context",
+      "args": {},
+      "result": {
+        "profile_version": 2,
+        "guidance": [
+          {
+            "ref": "G1",
+            "kind": "focus",
+            "text": "리시브 라인"
+          },
+          {
+            "ref": "G2",
+            "kind": "intervention_preference",
+            "text": "상대가 3점 이상 연속 득점하면 스태프 검토를 준비한다. 그 밖에는 조용히 있는다."
+          },
+          {
+            "ref": "G3",
+            "kind": "feedback_style",
+            "text": "concise, evidence-based"
+          }
+        ],
+        "recipient": {
+          "language": "ko",
+          "coach_language": "ko",
+          "interpreter_needed": false
+        },
+        "staff_roles": {
+          "performance_analyst": "Staff receive the verified score facts. Only when score facts are verified.",
+          "video_analyst": "Staff receive the clip timeline of the verified clips.",
+          "position_coach_assistant": "The draft is a task for the player; delivered only after director approval.",
+          "team_manager": "Schedules a follow-up observation and outcome record.",
+          "interpreter": "Only when interpreter_needed is true and there is a player task (then required)."
+        },
+        "guidance_kinds": {
+          "focus": "the topic of the work; alone never a reason to open a task"
+        }
+      }
+    },
+    {
+      "tool": "check_condition",
+      "args": {
+        "comparison": ">=",
+        "guidance_ref": "G2",
+        "guidance_says": "task_only_when_true",
+        "quantity": "opponent_points_in_a_row_now",
+        "value": 3
+      },
+      "result": {
+        "guidance_ref": "G2",
+        "result": "Cannot be checked: the score facts are withheld because the evidence is not usable; the observation is unverified."
+      }
+    }
+  ],
+  "references": {
+    "fact_refs": [],
+    "evidence_refs": [],
+    "statistics": [],
+    "facts": null,
+    "condition_checks": [
+      {
+        "args": {
+          "comparison": ">=",
+          "guidance_ref": "G2",
+          "guidance_says": "task_only_when_true",
+          "quantity": "opponent_points_in_a_row_now",
+          "value": 3
+        },
+        "answer": {
+          "guidance_ref": "G2",
+          "result": "Cannot be checked: the score facts are withheld because the evidence is not usable; the observation is unverified."
+        }
+      }
+    ]
+  },
+  "applied_guidance": [],
+  "applied_preference_ids": [],
+  "judgment": {
+    "state": "DEFER",
+    "state_ko": "보류",
+    "decision": null,
+    "decided_by": "safe_hold:agent_output_not_valid",
+    "importance": null,
+    "reason": null,
+    "agent_output_valid": false,
+    "validation_errors": [
+      "structured_response_missing"
+    ],
+    "first_pass": null,
+    "review_turn": false,
+    "review_findings": [],
+    "schema_rejections": 0
+  },
+  "output": null,
+  "approval": null,
+  "delivery": null,
+  "followup": null,
+  "model": "qwen3:8b",
+  "mode": "local",
+  "contract": "phase6-staff-v6",
+  "elapsed_seconds": 49.871,
+  "usage": {
+    "input_tokens": 9006,
+    "output_tokens": 309,
+    "total_tokens": 9315,
+    "largest_request_input_tokens": 2589
+  },
+  "api_cost_usd": 0,
+  "model_attempts": [
+    "tool",
+    "reminder"
+  ],
+  "context": {
+    "issue_state": "hold",
+    "evidence_status": "missing",
+    "content_kind": "consented",
+    "source_kind": "replay",
+    "score_policy": "broadcast_display",
+    "context_hash": "0297a93790a3acc95627c7ec8e32d9dcfd2a8a39139f01b4f8de6441e2b9cbe1"
+  },
+  "tracing": {
+    "langsmith": false,
+    "note": "Local structured record. LangSmith tracing is disabled (LANGSMITH_TRACING=false); no trace left this machine."
+  },
+  "fact_sheet_hash": "2edeac007718e0b5"
+}
