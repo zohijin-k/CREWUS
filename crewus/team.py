@@ -73,8 +73,10 @@ def _ref(value, label='id'):
 
 
 class TeamOps(Phase4Mixin):
-    def __init__(self, wf):
-        self.wf, self.db = wf, wf.db
+    def __init__(self, wf, agent=None):
+        """`agent` turns on the Deep Agents pass for per-player preparation: {'mode': 'local', 'model': ..., 'model_instance': None}.
+        Without it every routine is the deterministic template (Phase 3/4 behaviour, unchanged)."""
+        self.wf, self.db, self.agent = wf, wf.db, agent
         with wf.lock:
             self.db.executescript('''
             CREATE TABLE IF NOT EXISTS tm_person(team_id TEXT,actor_id TEXT,display_name TEXT NOT NULL,position TEXT,specialty TEXT,
@@ -137,6 +139,10 @@ class TeamOps(Phase4Mixin):
                 created_at REAL NOT NULL,PRIMARY KEY(team_id,work_id));
             CREATE TABLE IF NOT EXISTS tm_chat(team_id TEXT,chat_id TEXT,actor_id TEXT NOT NULL,question TEXT NOT NULL,answer TEXT NOT NULL,
                 created_at REAL NOT NULL,PRIMARY KEY(team_id,chat_id));
+            CREATE TABLE IF NOT EXISTS ag_run(team_id TEXT,run_id TEXT,kind TEXT NOT NULL,subject_id TEXT NOT NULL,player_id TEXT,scope_hash TEXT NOT NULL,
+                status TEXT NOT NULL,model TEXT,contract TEXT NOT NULL,elapsed_seconds REAL,record TEXT NOT NULL,origin TEXT NOT NULL,created_at REAL NOT NULL,
+                wall_at REAL NOT NULL,PRIMARY KEY(team_id,run_id));
+            CREATE INDEX IF NOT EXISTS ag_run_scope ON ag_run(team_id,kind,subject_id,player_id,scope_hash);
             ''' + P4_SCHEMA)
 
     # ------------------------------------------------------------------ basics
@@ -489,6 +495,8 @@ class TeamOps(Phase4Mixin):
         """Scheduler tick for one team. Each job's work and its completion commit atomically."""
         now = self._now(team) if now is None else now
         self.recover(team, wall)
+        if self.agent:
+            self._agent_prep_pass(team, now)     # model calls happen here, outside any transaction; the jobs below only read the verified selections
         done = []
         for job in self._claim(team, now, wall=wall):
             try:
@@ -1238,17 +1246,93 @@ class TeamOps(Phase4Mixin):
             out.append({'player_id': player['actor_id'], 'work_id': wid, 'created': created})
         return {'preps': out}
 
-    def _prep_payload(self, team, player, match):
+    def _prep_inputs(self, team, player, match):
         knowledge = self._knowledge(team)
         conflicted = {k['knowledge_id'] for k in knowledge if k['in_open_conflict']}
         excluded = sum(1 for k in applicable_knowledge([{**k, 'in_open_conflict': False} for k in knowledge], player=player, match=match)
                        if k['knowledge_id'] in conflicted)
-        payload = compose_player_prep(player=player, match=match, report=self._report(team, player, before=match['starts_at']),
-                                   goals=self._goals(team, player['actor_id'], approved_only=True), knowledge=knowledge,
-                                   assigned_coaches=self._coaches_of(team, player['actor_id']), names=self._names(team),
-                                   excluded_conflicts=excluded, coach_language='ko', carry=self._training_carry(team, player['actor_id']))
+        return {'player': player, 'match': match, 'report': self._report(team, player, before=match['starts_at']),
+                'goals': self._goals(team, player['actor_id'], approved_only=True), 'knowledge': knowledge,
+                'assigned_coaches': self._coaches_of(team, player['actor_id']), 'names': self._names(team),
+                'excluded_conflicts': excluded, 'coach_language': 'ko', 'carry': self._training_carry(team, player['actor_id'])}
+
+    def _prep_scope(self, inputs):
+        from .crew_agent import prep_scope
+        return prep_scope(player=inputs['player'], match=inputs['match'], report=inputs['report'], goals=inputs['goals'],
+                          knowledge=applicable_knowledge(inputs['knowledge'], player=inputs['player'], match=inputs['match']), carry=inputs['carry'])
+
+    def _prep_payload(self, team, player, match):
+        inputs = self._prep_inputs(team, player, match)
+        selection = held = None
+        if self.agent:
+            # The Agent's verified selection for exactly these inputs, if a run exists. No run is started here (this is inside a transaction).
+            row = self.db.execute("SELECT run_id,status,model,record FROM ag_run WHERE team_id=? AND kind='player_prep' AND subject_id=? AND player_id=? AND scope_hash=? "
+                                  "ORDER BY wall_at DESC LIMIT 1", (team, match['match_id'], player['actor_id'], self._prep_scope(inputs)['scope_hash'])).fetchone()
+            if row and row['status'] in ('valid', 'wiring_only'):
+                selection = {**json.loads(row['record'])['selection'], 'run_id': row['run_id'], 'model': row['model']}
+            elif row:
+                held = {'run_id': row['run_id'], 'contract': 'crew-prep-v1', 'model': row['model'], 'status': 'held',
+                        'errors': json.loads(row['record']).get('validation_errors', [])}
+        payload = compose_player_prep(**inputs, selection=selection)
+        if held:
+            payload['agent'] = held      # the Agent's output did not pass the integrity check: the template below is shown, and labelled as such
         payload['source_hash'] = digest(payload)  # identifies the inputs; a refresh compares this, so human edits are never silently replaced
         return payload
+
+    def _agent_prep_pass(self, team, now):
+        """Run the Deep Agent for every player preparation that is due or whose inputs changed, once per distinct input.
+        Reads under the lock, calls the model without it, stores the run record in its own short transaction."""
+        from .crew_agent import decide_prep
+        todo = []
+        with self.wf.lock:
+            due = {r['subject_id'] for r in self.db.execute("SELECT subject_id FROM tm_job WHERE team_id=? AND routine='player_prep' AND state='pending' AND due_at<=?", (team, now))}
+            existing = {r['match_id'] for r in self.db.execute("SELECT DISTINCT match_id FROM tm_work WHERE team_id=? AND routine='player_prep' AND state IN ('draft','approved','stale')", (team,))}
+            for match_id in sorted(due | existing):
+                try:
+                    match = self._match(team, match_id)
+                except KeyError:
+                    continue
+                if match['status'] != 'scheduled':
+                    continue
+                for player in self._players(team):
+                    if not player['position']:
+                        continue
+                    scope = self._prep_scope(self._prep_inputs(team, player, match))
+                    seen = self.db.execute("SELECT 1 FROM ag_run WHERE team_id=? AND kind='player_prep' AND subject_id=? AND player_id=? AND scope_hash=?",
+                                           (team, match_id, player['actor_id'], scope['scope_hash'])).fetchone()
+                    if not seen:
+                        todo.append((match, player, scope))
+        runs = []
+        for match, player, scope in todo:
+            factory = self.agent.get('model_factory')      # tests only: a scripted chat model per run (wiring, never model quality)
+            run = decide_prep(scope, mode=self.agent.get('mode', 'local'), model=self.agent.get('model'),
+                              model_instance=factory(scope) if factory else None, usage_label='player_prep')
+            run['input_event'] = {'kind': 'player_prep_due', 'match_id': match['match_id'], 'opponent': match['opponent'], 'player_id': player['actor_id']}
+            run['scope'] = scope
+            with self._tx():
+                self.db.execute('INSERT INTO ag_run VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+                                (team, run['run_id'], 'player_prep', match['match_id'], player['actor_id'], scope['scope_hash'], run['model_status'], run['model'],
+                                 run['contract'], run['elapsed_seconds'], _j(run), self._origin(team), now, time.time()))
+            runs.append({'run_id': run['run_id'], 'player_id': player['actor_id'], 'match_id': match['match_id'], 'status': run['model_status']})
+        return runs
+
+    def agent_runs(self, token, run_id=None):
+        """Execution records of the Agent in the team loop. Staff only; a coach sees runs for assigned players."""
+        with self.wf.lock:
+            person = self._auth(token, STAFF)
+            team = person['team_id']
+            allowed = None if person['role'] == 'director' else self._assigned(team, person['actor_id'])
+            rows = self.db.execute('SELECT * FROM ag_run WHERE team_id=? ORDER BY wall_at', (team,)).fetchall()
+            rows = [r for r in rows if allowed is None or r['player_id'] in allowed]
+            if run_id is not None:
+                row = next((r for r in rows if r['run_id'] == run_id), None)
+                if row is None:
+                    raise KeyError('run not found')
+                work = self.db.execute("SELECT work_id,state,version FROM tm_work WHERE team_id=? AND routine='player_prep' AND match_id=? AND player_id=?",
+                                       (team, row['subject_id'], row['player_id'])).fetchone()
+                return {**{k: row[k] for k in ('run_id', 'kind', 'subject_id', 'player_id', 'status', 'model', 'contract', 'elapsed_seconds', 'origin', 'created_at', 'wall_at')},
+                        'record': json.loads(row['record']), 'work': dict(work) if work else None}
+            return [{k: r[k] for k in ('run_id', 'kind', 'subject_id', 'player_id', 'status', 'model', 'contract', 'elapsed_seconds', 'created_at')} for r in rows]
 
     def _r_prematch_brief(self, team, job, now):
         match = self._match(team, job['subject_id'])

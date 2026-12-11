@@ -1,6 +1,6 @@
 """Personalization evaluation for the per-player preparation contract `crew-prep-v1` (real Deep Agents runs).
 
-Cases are frozen in evals/hackathon_prep_cases.json (hash-pinned by tests/test_hackathon_prep.py). Player records
+Cases are frozen in evals/prep/hackathon_prep_cases.json (hash-pinned by tests/test_hackathon_prep.py). Player records
 come from the synthetic demo season; guidance texts are fictional. The same player record is judged under
 different director philosophies; the objective record never changes with the philosophy.
 
@@ -19,7 +19,7 @@ from crewus.usage import contains_secret
 from crewus.workflow import Workflow
 
 ROOT = Path(__file__).resolve().parents[1]
-CASES = ROOT / 'evals/hackathon_prep_cases.json'
+CASES = ROOT / 'evals/prep/hackathon_prep_cases.json'
 
 
 def fixtures():
@@ -85,8 +85,16 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('--model', default='qwen3:8b'); p.add_argument('--out', required=True); p.add_argument('--repeat', type=int, default=1)
     p.add_argument('--case', action='append', help='Explicit subset probe; not a result.')
+    p.add_argument('--resummarize', action='store_true', help='Recompute summary.json from the stored run records.')
     args = p.parse_args()
     out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
+    if args.resummarize:      # recompute the summary from stored records; no model is called
+        spec = json.loads(CASES.read_text(encoding='utf-8'))
+        records = [json.loads(f.read_text()) for f in sorted(out.glob('run*-*.json'))]
+        summary = summarize(records, spec, records[0]['agent_run']['model'])
+        (out / 'summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2))
+        print(json.dumps({k: v for k, v in summary.items() if k != 'cases'}, ensure_ascii=False, indent=2))
+        return
     os.environ.setdefault('CREWUS_USAGE_LOG', str(out / 'usage.jsonl'))
     spec = json.loads(CASES.read_text(encoding='utf-8'))
     wf, team = fixtures()
@@ -110,6 +118,13 @@ def main():
                       f"checks={g['checks']} errs={run['validation_errors']} review={run['review_attempted']} rej={len(run['schema_rejections'])} t={run['elapsed_seconds']}s", flush=True)
     finally:
         wf.close()
+    summary = summarize(records, spec, args.model)
+    if not args.case:
+        (out / 'summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2))
+    print(json.dumps({k: v for k, v in summary.items() if k != 'cases'}, ensure_ascii=False, indent=2))
+
+
+def summarize(records, spec, model):
     scored = [r for r in records if not r['expect'].get('validity_only')]
     by = {(r['run'], r['case']): r for r in records}
     pairs = []
@@ -121,23 +136,19 @@ def main():
                 pairs.append({'run': run_no, 'pair': pair['id'], 'focus_skills': skills,
                               'passed': all(r['grade'].get('focus_correct') for r in rows) and len(set(skills)) == len(skills)})
     times = sorted(r['agent_run']['elapsed_seconds'] for r in records)
-    summary = {'contract': PREP_V1, 'prompt_sha': digest(PROMPT_PREP)[:16], 'case_file_sha': digest(CASES.read_text(encoding='utf-8'))[:16], 'model': args.model, 'mode': 'local',
-               'runs': len(records), 'api_cost_usd': 0,
-               'valid_outputs': sum(r['grade']['valid'] for r in records),
-               'focus_correct': {'passed': sum(bool(r['grade'].get('focus_correct')) for r in scored), 'of': len(scored)},
-               'all_checks': {'passed': sum(r['grade']['passed'] for r in scored), 'of': len(scored)},
-               'first_pass_focus_correct': {'passed': sum(r['first_pass_focus_skill'] in r['expect']['focus_skills'] for r in scored), 'of': len(scored)},
-               'philosophy_pairs': {'passed': sum(p['passed'] for p in pairs), 'of': len(pairs), 'rows': pairs},
-               'review_turns': sum(r['agent_run']['review_attempted'] for r in records), 'schema_rejections': sum(len(r['agent_run']['schema_rejections']) for r in records),
-               'verifier_errors_final': sorted({e for r in records for e in r['agent_run']['validation_errors']}),
-               'latency_seconds': {'median': times[len(times) // 2] if times else None, 'max': times[-1] if times else None},
-               'total_tokens': sum(r['agent_run']['usage'].get('total_tokens', 0) for r in records),
-               'cases': [{'run': r['run'], 'case': r['case'], 'passed': r['grade']['passed'], 'valid': r['grade']['valid'], 'focus_skill': r['grade']['focus_skill'],
-                          'checks': r['grade']['checks'], 'errors': r['agent_run']['validation_errors']} for r in records]}
-    if not args.case:
-        (out / 'summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2))
-    print(json.dumps({k: v for k, v in summary.items() if k != 'cases'}, ensure_ascii=False, indent=2))
-
+    return {'contract': PREP_V1, 'prompt_sha': digest(PROMPT_PREP)[:16], 'case_file_sha': digest(CASES.read_text(encoding='utf-8'))[:16], 'model': model, 'mode': 'local',
+            'runs': len(records), 'api_cost_usd': 0,
+            'valid_outputs': sum(r['grade']['valid'] for r in records),
+            'focus_correct': {'passed': sum(bool(r['grade'].get('focus_correct')) for r in scored), 'of': len(scored)},
+            'all_checks': {'passed': sum(r['grade']['passed'] for r in scored), 'of': len(scored)},
+            'first_pass_focus_correct': {'passed': sum(r['first_pass_focus_skill'] in r['expect']['focus_skills'] for r in scored), 'of': len(scored)},
+            'philosophy_pairs': {'passed': sum(p['passed'] for p in pairs), 'of': len(pairs), 'rows': pairs},
+            'review_turns': sum(r['agent_run']['review_attempted'] for r in records), 'schema_rejections': sum(len(r['agent_run']['schema_rejections']) for r in records),
+            'verifier_errors_final': sorted({e for r in records for e in r['agent_run']['validation_errors']}),
+            'latency_seconds': {'median': times[len(times) // 2] if times else None, 'max': times[-1] if times else None},
+            'total_tokens': sum(r['agent_run']['usage'].get('total_tokens', 0) for r in records),
+            'cases': [{'run': r['run'], 'case': r['case'], 'passed': r['grade']['passed'], 'valid': r['grade']['valid'], 'focus_skill': r['grade']['focus_skill'],
+                       'checks': r['grade']['checks'], 'errors': r['agent_run']['validation_errors']} for r in records]}
 
 if __name__ == '__main__':
     raise SystemExit(main())

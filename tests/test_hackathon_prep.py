@@ -141,5 +141,89 @@ class SDKWiringTests(Fixture):
         self.assertFalse(grade({**run, 'model_status': 'invalid'}, case)['passed'])
 
 
+class TeamLoopTests(unittest.TestCase):
+    """The Agent pass inside the durable routine loop: one run per distinct input, selections reused, held output labelled."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.wf = Workflow(Path(self.tmp.name) / 't.db')
+        self.tokens = self.wf.seed_demo()
+        TeamOps(self.wf).seed_demo_team()
+        self.calls = []
+
+    def tearDown(self):
+        self.wf.close()
+        self.tmp.cleanup()
+
+    def factory(self, pick=None):
+        def make(scope):
+            self.calls.append(scope['scope_hash'])
+            if pick is None:      # a valid selection: the largest decline (or none), most specific guidance
+                worse = [m for m in scope['measured'] if m['trend'] == 'got_worse']
+                focus = max(worse, key=lambda m: (m['decline_size'], m['metric'])) if worse else None
+                guidance = [k['ref'] for k in scope['guidance'] if focus and (k['topic'] in (None, focus['skill']))][:2]
+                return scripted({'focus_ref': focus['ref'] if focus else 'none', 'basis_refs': [], 'guidance_refs': guidance, 'reason': 'Largest measured decline.'})
+            return scripted(*pick(scope))
+        return make
+
+    def team(self, pick=None):
+        return TeamOps(self.wf, agent={'mode': 'local', 'model_factory': self.factory(pick)})
+
+    def preps(self, t):
+        return [w for w in t.list_work(self.tokens['director']) if w['routine'] == 'player_prep']
+
+    def test_agent_selection_becomes_the_draft_and_is_recorded(self):
+        t = self.team()
+        t.advance_clock(self.tokens['director'], 48)          # the demo match is 3 days ahead; preps are due 24 h before
+        works = self.preps(t)
+        self.assertEqual(len(works), 3)
+        self.assertEqual(len(self.calls), 3)                   # one run per player
+        for w in works:
+            full = t.get_work(self.tokens['director'], w['work_id'])
+            payload = full['payload']
+            self.assertEqual((payload['generator'], payload['agent']['status'], payload['focus']['reason']), ('deep_agent_selection:crew-prep-v1', 'valid', 'agent_selected'))
+            self.assertEqual(full['state'], 'draft')            # nothing is delivered without the director
+        runs = t.agent_runs(self.tokens['director'])
+        self.assertEqual(len(runs), 3)
+        detail = t.agent_runs(self.tokens['director'], runs[0]['run_id'])
+        self.assertEqual(detail['record']['input_event']['kind'], 'player_prep_due')
+        self.assertEqual([x['tool'] for x in detail['record']['trace'] if 'tool' in x], ['get_player_record', 'get_team_guidance', 'PlayerPrep'])
+        self.assertIsNotNone(detail['work'])
+        with self.assertRaises(PermissionError):
+            t.agent_runs(self.tokens['player'])
+
+    def test_same_inputs_are_never_judged_twice_and_changed_inputs_are(self):
+        t = self.team()
+        t.advance_clock(self.tokens['director'], 48)
+        t.run_due(self.tokens['director'])
+        t.run_due(self.tokens['director'])
+        self.assertEqual(len(self.calls), 3)
+        before = {w['work_id']: w['version'] for w in self.preps(t)}
+        t.add_knowledge(self.tokens['director'], kind='philosophy', text='이번 주는 서브 범실을 먼저 본다.', topic='serve', stance='emphasize')
+        t.run_due(self.tokens['director'])
+        self.assertEqual(len(self.calls), 6)                   # the guidance changed for all three players
+        after = {w['work_id']: w['version'] for w in self.preps(t)}
+        self.assertEqual(set(before), set(after))               # same work items, no duplicates
+
+    def test_held_agent_output_is_labelled_and_the_template_is_used(self):
+        bad = lambda scope: [{'focus_ref': 'M1', 'basis_refs': [], 'guidance_refs': [], 'reason': 'Reception fell to 3% last week.'}] * 2
+        t = self.team(bad)
+        t.advance_clock(self.tokens['director'], 48)
+        for w in self.preps(t):
+            payload = t.get_work(self.tokens['director'], w['work_id'])['payload']
+            self.assertEqual((payload['generator'], payload['agent']['status']), ('deterministic_template_v1', 'held'))
+            self.assertIn('unverified_numeric_claim', payload['agent']['errors'])
+        self.assertEqual({r['status'] for r in t.agent_runs(self.tokens['director'])}, {'invalid'})
+
+    def test_without_agent_option_nothing_changes(self):
+        t = TeamOps(self.wf)
+        t.advance_clock(self.tokens['director'], 48)
+        for w in self.preps(t):
+            payload = t.get_work(self.tokens['director'], w['work_id'])['payload']
+            self.assertEqual(payload['generator'], 'deterministic_template_v1')
+            self.assertNotIn('agent', payload)
+        self.assertEqual(t.agent_runs(self.tokens['director']), [])
+
+
 if __name__ == '__main__':
     unittest.main()

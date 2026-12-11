@@ -48,7 +48,7 @@ def demo_video(base: Path, followup: bool = False) -> Path:
 
 
 class Application:
-    def __init__(self, db: Path, work_dir: Path, *, mode: str, model: str | None, demo: bool, allow_test_decisions: bool = False, prompt_version: str | None = None, capture_synthetic_model_output: bool = False, repair: bool = False):
+    def __init__(self, db: Path, work_dir: Path, *, mode: str, model: str | None, demo: bool, allow_test_decisions: bool = False, prompt_version: str | None = None, capture_synthetic_model_output: bool = False, repair: bool = False, team_agent: dict | None = None):
         from .workflow import Workflow
         self.db = db
         self.work_dir = work_dir
@@ -58,6 +58,7 @@ class Application:
         self.prompt_version = prompt_version
         self.capture_synthetic_model_output = capture_synthetic_model_output
         self.repair = repair
+        self.team_agent = team_agent   # None: per-player preparation stays the deterministic template
         self.model_lock = threading.Lock()
         self.db.parent.mkdir(parents=True, exist_ok=True)
         wf = Workflow(self.db)
@@ -262,8 +263,10 @@ class Handler(BaseHTTPRequestHandler):
     def _team_route(self, wf, token, route, body, post):
         """Phase 3 routes. Returns None when the route is not a Phase 3 route."""
         from .team import TeamOps
-        t = TeamOps(wf)
+        t = TeamOps(wf, agent=self.app.team_agent)
         if not post:
+            if route == "agent-runs": return t.agent_runs(token)
+            if route.startswith("agent-runs/"): return t.agent_runs(token, unquote(route[11:]))
             if route == "home": return t.home(token)
             if route == "roster": return t.roster(token)
             if route == "schedule": return t.schedule(token)
@@ -453,6 +456,7 @@ def build_parser():
                    help="Default: the Phase 2 baseline contract phase2-staff-v1. phase4-staff-v4 is opt-in: server-verified facts + model judgment.")
     p.add_argument("--repair", action="store_true", help="Experimental one bounded local repair, only on invalid structured output.")
     p.add_argument("--demo", action="store_true", help="Explicitly enable local synthetic demo accounts.")
+    p.add_argument("--team-agent", action="store_true", help="Per-player preparation is judged by the local Deep Agent (crew-prep-v1) instead of the fixed template. Local model only.")
     return p
 
 
@@ -462,7 +466,8 @@ def main():
     load_env(Path(".env"))
     if not a.demo:
         p.error("Phase 1 is a loopback demo only; pass --demo. No production authentication is configured.")
-    app = Application(Path(a.db), Path(a.work_dir), mode=a.mode, model=a.model, demo=a.demo, prompt_version=a.prompt_version, repair=a.repair)
+    app = Application(Path(a.db), Path(a.work_dir), mode=a.mode, model=a.model, demo=a.demo, prompt_version=a.prompt_version, repair=a.repair,
+                      team_agent={'mode': 'local', 'model': a.model} if a.team_agent else None)
     server = build_server(app, a.port)
     print(f"CREWUS local demo: http://127.0.0.1:{server.server_address[1]}", flush=True)
     try:
