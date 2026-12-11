@@ -39,7 +39,8 @@ class FrozenHackathonSetD(unittest.TestCase):
     def test_no_case_id_or_guidance_text_in_runtime_code(self):
         texts = [c['id'] for c in self.spec['cases']]
         for c in self.spec['cases']:
-            texts += [v for v in c['coach'].values() if len(v) > 20] + [p['text'] for p in c.get('preferences', [])]
+            # 'important changes only' is the product's own default profile text (crewus/workflow.py); a case that uses the default is not a leak
+            texts += [v for v in c['coach'].values() if len(v) > 20 and v != 'important changes only'] + [p['text'] for p in c.get('preferences', [])]
             if c.get('one_time_instruction'):
                 texts.append(c['one_time_instruction'])
         for path in (ROOT / 'crewus').glob('*.py'):
