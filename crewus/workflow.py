@@ -365,6 +365,14 @@ class Workflow:
                     'is_real_match_verified':False,'observation_type':latest.observation_type,
                     'input_kind':'controlled_video' if latest.content_kind=='synthetic' else 'consented_video'}
         # Source labels describe acquisition, not independent match authenticity.
+        metrics=report.get('metrics') if isinstance(report.get('metrics'),dict) else {}
+        if str(metrics.get('reader_version','')).startswith('broadcast-board'):
+            # Phase 5 broadcast display record: the displayed set label travels with each observation and the
+            # analysis engine applies its published correction rule (crewus.analysis.broadcast_score_facts).
+            sets={e['evidence_id']:e['set_number'] for e in raw if isinstance(e,dict) and type(e.get('set_number')) is int and 1<=e['set_number']<=9}
+            rights=metrics.get('rights') if isinstance(metrics.get('rights'),dict) else {}
+            provenance.update(score_policy='broadcast_display',set_numbers=sets,input_kind='licensed_broadcast_video',
+                              rights_basis=str(rights.get('basis',''))[:80],reader_version=str(metrics['reader_version'])[:40])
         return events,latest,stats,checked,unknowns,provenance
 
     def _insert_report(self, team, normalized):
@@ -533,16 +541,20 @@ class Workflow:
                  'recipient':{'actor_id':issue['recipient_id'],'language':self._language(team,issue['recipient_id']),'coach_language':self._language(team,issue['coach_id'])},
                  'our_side':latest['provenance'].get('our_side','unknown'),
                  'score_sequence':self._score_sequence(team,latest)}
+        if latest['provenance'].get('score_policy'):
+            context['score_policy']=latest['provenance']['score_policy']   # only present for a broadcast display record
         context['context_hash']=digest(context)
         return context
 
     def _score_sequence(self, team, observation):
         """Display observations of exactly this observation's report, in time order (input of crewus.analysis)."""
-        refs=set(observation['evidence_refs']); rows=[]
+        refs=set(observation['evidence_refs']); rows=[]; sets=observation['provenance'].get('set_numbers') or {}
         for r in self.db.execute("SELECT body FROM wf_event WHERE team_id=? AND json_extract(body,'$.source_id')=?",(team,observation['provenance']['source_id'])):
             e=_load(r['body'])
             if e['evidence_id'] in refs:
-                rows.append({k:e[k] for k in ('timestamp_ms','home','away','confidence','evidence_id')})
+                row={k:e[k] for k in ('timestamp_ms','home','away','confidence','evidence_id')}
+                if e['evidence_id'] in sets: row['set_number']=sets[e['evidence_id']]
+                rows.append(row)
         return sorted(rows,key=lambda e:(e['timestamp_ms'],e['evidence_id']))
 
     def record_guard(self, token, issue_id, guard):

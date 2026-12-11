@@ -1,0 +1,27 @@
+{
+  "_about": "Operator calibration for the KUSF 2017 university league broadcast graphic (1280x720). Boxes are pixel rectangles x0,y0,x1,y1 confirmed by looking at frames of the set-1 clip. The roster maps a team id to the name shown on the graphic. No score or label is stored here.",
+  "frame_size": [1280, 720],
+  "boxes": {
+    "left_name": [92, 76, 194, 111],
+    "left_score": [198, 77, 257, 109],
+    "right_score": [290, 77, 349, 109],
+    "right_name": [352, 76, 454, 111],
+    "set_label": [198, 119, 350, 140]
+  },
+  "roster": {"gntech": "경남과기대", "inha": "인하대"},
+  "home_team": "gntech",
+  "match_id": "kusf-2017-0909-gntech-inha",
+  "rights": {
+    "basis": "CC BY 3.0 Unported",
+    "work": "[2017 대학배구리그] 170909 경남과기대vs인하대",
+    "author": "KUSF SPORT (한국대학스포츠협의회)",
+    "source": "https://commons.wikimedia.org/wiki/File:(2017_대학배구리그)_170909_경남과기대vs인하대.webm",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "changes": "segments extracted, audio removed, re-encoded to H.264 MP4 (validation pack); evidence clips are further cut and downscaled",
+    "confirmed_by_operator": true
+  },
+  "sources": {
+    "set1": {"file": "KUSF_set1_15m00s-25m00s.mp4", "sha256": "0a98fa18bebf6a2eba9b822bb47a249f8cddd11dbf132cf9c8f4e502b16587f3", "original_offset_s": 900, "role": "calibration clip (layout and preprocessing were chosen on this clip)"},
+    "set2": {"file": "KUSF_set2_40m00s-50m00s.mp4", "sha256": "9ee808f20e62a4558d150bda0388086dd941fa489dbd7ea350c68acb6853585f", "original_offset_s": 2400, "role": "holdout clip (not used to choose layout, preprocessing or thresholds)"}
+  }
+}

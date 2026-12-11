@@ -322,6 +322,95 @@ def score_facts(observations, our_side=None, *, target: int = SET_TARGET) -> dic
                                    match_flow(observations, our_side, target=target), data_quality(observations, target=target))}
 
 
+# --------------------------------------------------------------------------- broadcast display record (Phase 5)
+
+CORRECTION_POLICY = 'display-correction-v1'
+CORRECTION_WINDOW_MS = 60000   # a correction must come within this time of the first point it withdraws
+CORRECTION_MAX_WITHDRAWN = 2   # a correction may withdraw at most this many displayed points
+
+
+def resolve_corrections(observations, *, window_ms: int = CORRECTION_WINDOW_MS, max_withdrawn: int = CORRECTION_MAX_WITHDRAWN,
+                        target: int = SET_TARGET) -> tuple[list[dict], list[dict], list[dict]]:
+    """Read a falling display score as a scoreboard correction when, and only when, the rule below explains it.
+
+    Returns (effective points, resolved corrections, unresolved decreases).
+
+    Rule: the display shows A, then one or two single points later it shows a score in which a side went DOWN.
+    If the new score is A itself, or exactly one point above A, and the withdrawn points were shown no longer
+    than `window_ms` before, the withdrawn display states are removed from the effective record and the new
+    score stands as "A plus at most one point". Nothing is invented: the effective record only ever contains
+    scores that were displayed. A decrease the rule cannot explain is left in place, so the facts built on it
+    are reported as a conflict exactly as before. A reset after a completed set is not a correction."""
+    points, _conflicts = normalize_points(observations)
+    effective: list[dict] = []
+    resolved, unresolved = [], []
+    for p in points:
+        if not effective:
+            effective.append(p)
+            continue
+        prev = effective[-1]
+        dh, da = p['home'] - prev['home'], p['away'] - prev['away']
+        reset = p['home'] + p['away'] <= 1 and _phase(prev['home'], prev['away'], target) == 'complete_by_score'
+        if (dh >= 0 and da >= 0) or reset:
+            effective.append(p)
+            continue
+        found = None
+        for k in range(1, max_withdrawn + 1):
+            if len(effective) <= k:
+                break
+            base, withdrawn = effective[-1 - k], effective[-k:]
+            chain = [base] + withdrawn
+            single = all((b['home'] - a['home'], b['away'] - a['away']) in ((1, 0), (0, 1)) for a, b in zip(chain, chain[1:]))
+            if not single or p['timestamp_ms'] - withdrawn[0]['timestamp_ms'] > window_ms:
+                break
+            step = (p['home'] - base['home'], p['away'] - base['away'])
+            if step in ((0, 0), (1, 0), (0, 1)):
+                found = (k, base, withdrawn, step)
+                break
+        if not found:
+            unresolved.append({'at_ms': p['timestamp_ms'], 'displayed_before': [prev['home'], prev['away']], 'displayed_after': [p['home'], p['away']],
+                               'evidence_id': p['evidence_id']})
+            effective.append(p)
+            continue
+        k, base, withdrawn, step = found
+        del effective[-k:]
+        kind = 'point_withdrawn' if step == (0, 0) else 'point_reassigned'
+        if step != (0, 0):
+            effective.append(p)
+        resolved.append({'kind': kind, 'at_ms': p['timestamp_ms'], 'base_score': [base['home'], base['away']],
+                         'withdrawn': [{'at_ms': w['timestamp_ms'], 'score': [w['home'], w['away']], 'evidence_id': w['evidence_id']} for w in withdrawn],
+                         'corrected_score': [p['home'], p['away']], 'credited_side': {(1, 0): 'home', (0, 1): 'away'}.get(step),
+                         'evidence_id': p['evidence_id']})
+    return effective, resolved, unresolved
+
+
+def broadcast_score_facts(observations, our_side=None, *, target: int = SET_TARGET) -> dict:
+    """Score facts for a real broadcast display record: the current displayed set only, corrections resolved by
+    the published rule. Adds a `display_record` fact that says what was excluded, withdrawn or left unresolved.
+
+    Observations may carry `set_number` (the set label shown on the broadcast). Rows of earlier sets are not
+    mixed into runs or flow. `home`/`away` are teams, never screen sides."""
+    rows = sorted(observations, key=lambda r: _get(r, 'timestamp_ms'))
+    numbers = [_get(r, 'set_number') for r in rows]
+    current = numbers[-1] if rows else None
+    in_set = [r for r in rows if _get(r, 'set_number') == current] if current is not None else rows
+    effective, resolved, unresolved = resolve_corrections(in_set, target=target)
+    facts = score_facts(effective, our_side, target=target)
+    raw_points, conflicts = normalize_points(in_set)
+    value = {'policy': CORRECTION_POLICY, 'displayed_set_number': current, 'observations_in_set': len(raw_points),
+             'observations_of_other_sets_excluded': len(rows) - len(in_set), 'effective_observations': len(effective),
+             'corrections_resolved': resolved, 'decreases_unresolved': unresolved, 'timestamp_conflicts': len(conflicts)}
+    status = 'conflict' if unresolved or conflicts else ('unmeasured' if not raw_points else 'measured')
+    facts['display_record'] = fact(
+        'display_record', value, status=status, sample_size=len(raw_points),
+        basis=(f'Displayed set label and displayed scores only. A falling score is treated as a scoreboard correction when the new score equals, '
+               f'or is exactly one point above, a score shown at most {CORRECTION_MAX_WITHDRAWN} single points and {CORRECTION_WINDOW_MS // 1000} s earlier; '
+               f'the withdrawn display states are removed and listed here. Any other decrease stays in the record and marks the facts as conflict.'),
+        sources=_score_sources(raw_points), inputs=['display_record', CORRECTION_POLICY, current, [(p['timestamp_ms'], p['home'], p['away']) for p in raw_points], our_side, target],
+        unmeasured=('why the scoreboard was corrected', 'the official scoresheet', 'which rally a corrected point belongs to'))
+    return facts
+
+
 # --------------------------------------------------------------------------- evidence
 
 def evidence_check(required: list[str], available: dict[str, dict]) -> dict:

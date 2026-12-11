@@ -11,3 +11,6 @@ fixtures/generated/
 .models/
 artifacts/model-download.log
 artifacts/
+
+# Phase 5 real-match validation pack (CC BY 3.0 video; kept out of Git, verified by SHA-256)
+CREWUS_KUSF_Validation_Pack.zip

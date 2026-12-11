@@ -11,6 +11,14 @@ struct Response: Codable {
     let error: String?
 }
 
+// Phase 5: optional `--languages ko-KR,en-US` (default en-US, the Phase 1 behaviour) so broadcast team names
+// and set labels written in Hangul can be read. Still local-only.
+var languages = ["en-US"]
+if let i = CommandLine.arguments.firstIndex(of: "--languages"), i + 1 < CommandLine.arguments.count {
+    let wanted = CommandLine.arguments[i + 1].split(separator: ",").map(String.init).filter { !$0.isEmpty }
+    if !wanted.isEmpty { languages = wanted }
+}
+
 func recognize(_ encoded: String) -> Response {
     guard let data = Data(base64Encoded: encoded),
           let imageSource = CGImageSourceCreateWithData(data as CFData, nil),
@@ -19,7 +27,7 @@ func recognize(_ encoded: String) -> Response {
     }
     let request = VNRecognizeTextRequest()
     request.recognitionLevel = .accurate
-    request.recognitionLanguages = ["en-US"]
+    request.recognitionLanguages = languages
     request.usesLanguageCorrection = false
     do {
         try VNImageRequestHandler(cgImage: image, options: [:]).perform([request])

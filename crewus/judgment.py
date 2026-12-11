@@ -160,7 +160,10 @@ def fact_sheet(context: dict) -> list[dict]:
             cite=False, usable=False)
         return rows
     seq, side = _sequence(context), context.get('our_side')
-    facts = analysis.score_facts(seq, side) if seq else _legacy_score_facts(context)
+    if seq and context.get('score_policy') == 'broadcast_display':
+        facts = analysis.broadcast_score_facts(seq, side)       # current displayed set, corrections resolved by the published rule
+    else:
+        facts = analysis.score_facts(seq, side) if seq else _legacy_score_facts(context)
     s = facts.get('score_state')
     if s and s['value']:
         v = s['value']
@@ -204,6 +207,15 @@ def fact_sheet(context: dict) -> list[dict]:
         note = {'small_sample': ' Small sample.', 'conflict': ' Readings contradict each other.'}.get(q['status'], '')
         add('score_data_quality', f"Data quality: {v['single_point_transitions']} single-point changes observed, {gaps} gap(s) with unknown points.{note}",
             f"자료 품질: 한 점 변화 {v['single_point_transitions']}회 관찰, 공백 {gaps}회" + {'small_sample': ' · 표본 적음', 'conflict': ' · 판독 충돌'}.get(q['status'], ''), q)
+    d = facts.get('display_record')
+    if d and d['value']:
+        v = d['value']
+        fixed, open_ = len(v['corrections_resolved']), len(v['decreases_unresolved'])
+        en = 'Broadcast display record' + (f": displayed set {v['displayed_set_number']}" if v['displayed_set_number'] else ': set label not read')
+        ko = '방송 점수판 기록' + (f": 표시 세트 {v['displayed_set_number']}" if v['displayed_set_number'] else ': 세트 표시 미판독')
+        en += f". Scoreboard corrections resolved by rule: {fixed}; unexplained score decreases: {open_}."
+        ko += f" · 규칙으로 정리한 점수판 정정 {fixed}건 · 설명되지 않는 점수 감소 {open_}건"
+        add('display_record', en, ko, d)
     return rows
 
 
