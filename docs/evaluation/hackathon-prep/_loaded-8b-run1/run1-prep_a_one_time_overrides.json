@@ -1,0 +1,199 @@
+{
+  "run": 1,
+  "case": "prep_a_one_time_overrides",
+  "player": "A",
+  "expect": {
+    "focus_skills": [
+      "reception"
+    ],
+    "basis_any": [
+      "match_a_reception_only"
+    ]
+  },
+  "grade": {
+    "valid": false,
+    "focus_skill": null,
+    "checks": {},
+    "passed": false
+  },
+  "first_pass_focus_skill": null,
+  "scope": {
+    "player": {
+      "position": "OH",
+      "position_ko": "아웃사이드 히터"
+    },
+    "match": {
+      "opponent": "상대 D",
+      "days_until": 3.0
+    },
+    "measured": [
+      {
+        "ref": "M1",
+        "metric": "reception_positive_rate",
+        "skill": "reception",
+        "item": "리시브 효율(정확+양호)",
+        "record": "리시브 효율(정확+양호): 지난 경기 36.0% (9/25), 이전 58.0% (29/50)",
+        "trend": "got_worse",
+        "small_sample": false,
+        "decline_size": 0.22
+      },
+      {
+        "ref": "M2",
+        "metric": "reception_error_rate",
+        "skill": "reception",
+        "item": "리시브 범실률",
+        "record": "리시브 범실률: 지난 경기 16.0% (4/25), 이전 8.0% (4/50)",
+        "trend": "got_worse",
+        "small_sample": false,
+        "decline_size": 0.08
+      },
+      {
+        "ref": "M3",
+        "metric": "attack_kill_rate",
+        "skill": "attack",
+        "item": "공격 성공률",
+        "record": "공격 성공률: 지난 경기 45.5% (10/22), 이전 46.7% (21/45)",
+        "trend": "got_worse",
+        "small_sample": false,
+        "decline_size": 0.0121
+      },
+      {
+        "ref": "M4",
+        "metric": "attack_efficiency",
+        "skill": "attack",
+        "item": "공격 효율",
+        "record": "공격 효율: 지난 경기 27.3% (6/22), 이전 26.7% (12/45)",
+        "trend": "got_better",
+        "small_sample": false,
+        "decline_size": 0
+      },
+      {
+        "ref": "M5",
+        "metric": "serve_error_rate",
+        "skill": "serve",
+        "item": "서브 범실률",
+        "record": "서브 범실률: 지난 경기 12.5% (2/16), 이전 14.3% (5/35)",
+        "trend": "got_better",
+        "small_sample": false,
+        "decline_size": 0
+      }
+    ],
+    "unmeasured": [],
+    "goals": [],
+    "training": null,
+    "guidance": [
+      {
+        "ref": "K1",
+        "knowledge_id": "case-match_a_reception_only",
+        "version": 1,
+        "author": "director",
+        "kind": "philosophy",
+        "scope": "this_match",
+        "standing_or_one_time": "one_time",
+        "topic": null,
+        "text": "이번 경기에서 이 선수는 리시브만 점검한다."
+      },
+      {
+        "ref": "K2",
+        "knowledge_id": "case-coach_oh_reception",
+        "version": 1,
+        "author": "coach",
+        "kind": "coaching_method",
+        "scope": "position",
+        "standing_or_one_time": "standing",
+        "topic": "reception",
+        "text": "OH 리시브: 서버가 토스하는 순간 무게중심을 낮추고 첫 발을 공 쪽으로 뗀다."
+      },
+      {
+        "ref": "K3",
+        "knowledge_id": "case-coach_oh_serve",
+        "version": 1,
+        "author": "coach",
+        "kind": "coaching_method",
+        "scope": "position",
+        "standing_or_one_time": "standing",
+        "topic": "serve",
+        "text": "OH 서브: 코스를 먼저 정하고 토스 높이를 일정하게 가져간다."
+      },
+      {
+        "ref": "K4",
+        "knowledge_id": "case-PB",
+        "version": 1,
+        "author": "director",
+        "kind": "philosophy",
+        "scope": "team",
+        "standing_or_one_time": "standing",
+        "topic": "serve",
+        "text": "우리 팀은 공격적인 서브와 블로킹 압박으로 상대를 먼저 흔든다. 선수별 준비도 서브부터 본다."
+      }
+    ],
+    "scope_hash": "402bb123b19c31fe"
+  },
+  "agent_run": {
+    "run_id": "run-7eba13b2a2664e10",
+    "contract": "crew-prep-v1",
+    "mode": "local",
+    "model": "qwen3:8b",
+    "model_status": "invalid",
+    "scope_hash": "402bb123b19c31fe",
+    "tool_calls": {
+      "get_player_record": 1,
+      "get_team_guidance": 1
+    },
+    "trace": [
+      {
+        "tool": "get_player_record",
+        "id": "call_unbhd9j6",
+        "args": {}
+      },
+      {
+        "tool": "get_team_guidance",
+        "id": "call_sqxjycer",
+        "args": {}
+      },
+      {
+        "tool_result": "get_player_record",
+        "id": "call_unbhd9j6",
+        "result": "{\"player\": {\"position\": \"OH\", \"position_ko\": \"아웃사이드 히터\"}, \"match\": {\"opponent\": \"상대 D\", \"days_until\": 3.0}, \"measured_items\": [{\"ref\": \"M1\", \"item\": \"리시브 효율(정확+양호)\", \"skill\": \"reception\", \"record\": \"리시브 효율(정확+양호): 지난 경기 36.0% (9/25), 이전 58.0% (29/50)\", \"trend\": \"got_worse\", \"small_sample\": false}, {\"ref\": \"M2\", \"item\": \"리시브 범실률\", \"skill\": \"reception\", \"record\": \"리시브 범실률: 지난 경기 16.0% (4/25), 이전 8.0% (4/50)\", \"trend\": \"got_worse\", \"small_sample\": false}, {\"ref\": \"M3\", \"item\": \"공격 성공률\", \"skill\": \"attack\", \"record\": \"공격 성공률: 지난 경기 45.5% (10/22), 이전 46.7% (21/45)\", \"trend\": \"got_worse\", \"small_sample\": false}, {\"ref\": \"M4\", \"item\": \"공격 효율\", \"skill\": \"attack\", \"record\": \"공격 효율: 지난 경기 27.3% (6/22), 이전 26.7% (12/45)\", \"trend\": \"got_better\", \"small_sample\": false}, {\"ref\": \"M5\", \"item\": \"서브 범실률\", \"skill\": \"serve\", \"record\": \"서브 범실률: 지난 경기 12.5% (2/16), 이전 14.3% (5/35)\", \"trend\": \"got_better\", \"small_sample\": false}], \"unmeasured_items\": [], \"approved_goals\": [], \"last_training_result\": null, \"limits\": \"Records are counts entered by staff. They do not show causes, technique or tactics.\"}"
+      },
+      {
+        "tool_result": "get_team_guidance",
+        "id": "call_sqxjycer",
+        "result": "{\"guidance\": [{\"ref\": \"K1\", \"author\": \"director\", \"kind\": \"philosophy\", \"scope\": \"this_match\", \"standing_or_one_time\": \"one_time\", \"topic\": null, \"text\": \"이번 경기에서 이 선수는 리시브만 점검한다.\"}, {\"ref\": \"K2\", \"author\": \"coach\", \"kind\": \"coaching_method\", \"scope\": \"position\", \"standing_or_one_time\": \"standing\", \"topic\": \"reception\", \"text\": \"OH 리시브: 서버가 토스하는 순간 무게중심을 낮추고 첫 발을 공 쪽으로 뗀다.\"}, {\"ref\": \"K3\", \"author\": \"coach\", \"kind\": \"coaching_method\", \"scope\": \"position\", \"standing_or_one_time\": \"standing\", \"topic\": \"serve\", \"text\": \"OH 서브: 코스를 먼저 정하고 토스 높이를 일정하게 가져간다.\"}, {\"ref\": \"K4\", \"author\": \"director\", \"kind\": \"philosophy\", \"scope\": \"team\", \"standing_or_one_time\": \"standing\", \"topic\": \"serve\", \"text\": \"우리 팀은 공격적인 서브와 블로킹 압박으로 상대를 먼저 흔든다. 선수별 준비도 서브부터 본다.\"}], \"note\": \"Items in an open director/coach conflict are withheld until the director resolves them.\"}"
+      }
+    ],
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": false,
+        "reads": {
+          "get_player_record": 1,
+          "get_team_guidance": 1
+        },
+        "schema_rejections": 0,
+        "errors": [
+          "model_execution_failed:OpenAITimeoutError"
+        ]
+      }
+    ],
+    "schema_rejections": [],
+    "review_attempted": false,
+    "review_findings": [],
+    "first_pass": null,
+    "raw_output": null,
+    "validation_errors": [
+      "model_execution_failed:OpenAITimeoutError",
+      "structured_response_missing"
+    ],
+    "selection": null,
+    "usage": {
+      "input_tokens": 916,
+      "output_tokens": 39,
+      "total_tokens": 955
+    },
+    "quota_exhausted": false,
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "elapsed_seconds": 209.639
+  }
+}

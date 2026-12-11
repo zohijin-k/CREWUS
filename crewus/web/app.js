@@ -364,9 +364,9 @@ async function schedule(){
 
 /* ---------- staff (work review, knowledge, agent proposals, personalization, chat) ---------- */
 async function staffPage(){
- const items=[['work','업무 검토'],['knowledge','팀 지식'],['proposals','Agent 판단 제안'],['chat','스태프 채팅']];if(isDirector())items.splice(3,0,['profile','감독 개인화']);
+ const items=[['work','업무 검토'],['knowledge','팀 지식'],['proposals','Agent 판단 제안'],['runs','실행 기록'],['chat','스태프 채팅']];if(isDirector())items.splice(3,0,['profile','감독 개인화']);
  if(!state.sub)state.sub='work';subNav(items);
- if(state.sub==='work')return workList();if(state.sub==='knowledge')return knowledge();if(state.sub==='proposals')return proposals();if(state.sub==='profile')return profile();return chat();
+ if(state.sub==='work')return workList();if(state.sub==='knowledge')return knowledge();if(state.sub==='proposals')return proposals();if(state.sub==='runs')return runs();if(state.sub==='profile')return profile();return chat();
 }
 async function playerStaff(){return chat()}
 async function workList(){
@@ -379,7 +379,8 @@ function workCard(w){
  const p=w.payload;const base={work_id:w.work_id,version:w.version,payload_hash:w.payload_hash};
  const chips=[chip(status(w.state)),chip(p.domain_ko||''),...(p.capabilities||[]).map(r=>chip(roleLabel[r]||r,'accent')),w.player_id?chip(labels[w.player_id]||w.player_id):null,originChip(p.origin),chip('v'+w.version,'muted')];
  const body=node('div');if(p.interpreter)body.append(node('p','통역: '+p.interpreter.source_language+' → '+p.interpreter.target_language+' · '+(p.interpreter.translation?'감독 번역 포함':'감독 번역 필요 (전달 전)'),'meta'));
- if(p.generator)body.append(node('p','작성: CREWUS 규칙 기반 초안 ('+p.generator+') · 수치는 기록에서 계산','meta'));
+ if(p.agent)body.append(agentPrepBlock(p.agent));
+ else if(p.generator)body.append(node('p','작성: CREWUS 규칙 기반 초안 ('+p.generator+') · 수치는 기록에서 계산','meta'));
  const det=node('div');if(p.details?.metrics){for(const m of p.details.metrics.filter(m=>m.metric===p.focus?.metric))det.append(metricBlock(m))}
  if(p.details?.knowledge_used?.length){det.append(node('h4','사용한 팀 지식'));for(const k of p.details.knowledge_used)det.append(node('p','['+(kindLabel[k.kind]||k.kind)+' · '+(labels[k.author_id]||k.author_id)+' · v'+k.version+'] '+k.text,'meta'))}
  if(p.details?.synthesis?.length){const layer={record:'경기 기록',goal:'승인된 목표',training_outcome:'훈련 결과',director:'감독 지식',coach:'코치 지식'};const ch=node('div',null,'chips');for(const k of [...new Set(p.details.synthesis.map(x=>x.layer))])ch.append(chip(layer[k]||k,'accent'));det.prepend(node('h4','이 자료에 쓰인 출처'),ch)}
@@ -425,7 +426,7 @@ async function chat(){
 }
 
 /* ---------- Phase 1/2 screens kept: live score observation loop, agent proposals, director personalization ---------- */
-function provenanceText(p){if(!p)return '출처 확인 필요';if(p.content_kind==='synthetic')return p.input_kind==='controlled_video'?'통제 렌더 영상 · 실제 경기 아님':'합성 입력 · 실제 경기 아님';if(p.content_kind==='consented')return '운영자 권한 확인 영상 · 독립 경기 인증 미완료';return '출처 확인 필요'}
+function provenanceText(p){if(!p)return '출처 확인 필요';if(p.content_kind==='synthetic')return p.input_kind==='controlled_video'?'합성 · 통제 렌더 영상 · 실제 경기 아님':'합성 입력 · 실제 경기 아님';if(p.content_kind==='consented')return '실측 · 권한 확인 영상의 점수판 판독 (녹화 재생) · 선수·기술은 미측정';return '출처 확인 필요'}
 function evidenceVideo(parent,id){const v=node('video');v.controls=true;v.preload='metadata';v.src='/api/evidence/'+encodeURIComponent(id);parent.append(node('p','근거 '+id.slice(0,12)+'…','meta'),v)}
 function roles(list){const x=node('div',null,'chips');for(const r of list)x.append(chip(roleLabel[r]||r,'accent'));return x}
 async function replay(followup=null,observationNotes='',reviewRequested=false,ourSide=null){notice('영상 프레임을 읽고 있습니다. 실제 Agent 실행에는 시간이 걸릴 수 있습니다.');const d=await api(followup?'followup-replay':'replay',followup?{issue_id:followup}:{observation_notes:observationNotes,review_requested:reviewRequested,our_side:ourSide});
@@ -471,7 +472,32 @@ function judgmentBlock(parent,j){
  const ul=node('ul',null,'facts');for(const f of j.facts||[]){const li=node('li',f.ko+' ');if(f.cited)li.append(chip('Agent가 인용','accent'));if(f.status==='small_sample')li.append(chip('표본 적음','muted'));ul.append(li)}box.append(ul);
  const imp={high:'높음',medium:'보통',low:'낮음'},rel={calls_for_action:'감독 철학상 개입 필요',calls_for_no_action:'감독 철학상 개입 불필요',not_addressed:'감독 선호에 해당 없음'};
  box.append(node('p','Agent 판단 · 중요도 '+(imp[j.importance]||j.importance)+' · '+(rel[j.coach_relation]||j.coach_relation),'meta'));
+ if(j.guidance?.length){box.append(node('h4','Agent가 적용한 감독 지침'));for(const g of j.guidance){const row=node('p',null,'meta');row.append(chip(g.bearing==='supports'?'개입 근거':'개입 반대',g.bearing==='supports'?'accent':'muted'),document.createTextNode('['+(guidanceKind[g.kind]||g.kind)+'] '+g.text));box.append(row)}}
+ if(j.condition_checks?.length){box.append(node('h4','조건 확인 · 분석 엔진 계산'));for(const c of j.condition_checks){if(c.bearing==='not_a_condition')continue;const row=node('p',null,'meta');row.append(chip(c.met?'충족':'미충족',c.met?'accent':'muted'),document.createTextNode((quantityKo[c.quantity]||c.quantity)+' '+c.value_now+' (기준 '+c.comparison+' '+c.value+') · 지침 '+c.ref));box.append(row)}}
  if(j.coach_focus)box.append(node('p','서버가 붙인 감독 중점: '+j.coach_focus,'meta'));if(j.limitation)box.append(node('p',j.limitation,'meta'));parent.append(box)}
+const guidanceKind={focus:'중점',tactical_philosophy:'전술 철학',intervention_preference:'개입 기준',priority_metrics:'우선 지표',feedback_style:'피드백 방식',standing_preference:'감독 직접 입력',revision_lesson:'초안 수정 교훈',rejection_lesson:'거절 교훈',one_time_instruction:'일회성 지시'};
+const quantityKo={opponent_points_in_a_row_now:'상대 현재 연속 득점',our_points_in_a_row_now:'우리 팀 현재 연속 득점',points_in_a_row_now_by_either_team:'현재 연속 득점',opponent_lead_in_points:'상대 리드',our_lead_in_points:'우리 팀 리드',opponent_total_score:'상대 점수',our_total_score:'우리 팀 점수',highest_total_score:'높은 쪽 점수'};
+/* Per-player preparation: who chose the focus. The text and numbers are always composed by the server from verified records. */
+function agentPrepBlock(a){
+ const box=node('div');
+ if(a.status==='valid'){box.append(chip('CREWUS Agent 선택','accent'),chip(a.contract||'','muted'));box.append(node('p','초점과 지침은 Agent가 골랐고, 문장과 수치는 서버가 검증된 기록에서 구성했습니다.','meta'));if(a.reason)box.append(node('p','선택 이유: '+a.reason,'meta'))}
+ else{box.append(chip('Agent 출력 보류 · 규칙 기반 초안 표시','warn'));box.append(node('p','Agent 출력이 무결성 검사를 통과하지 못해 사용하지 않았습니다. 아래는 규칙 기반 초안입니다.','meta'))}
+ if(a.run_id&&isStaff())box.append(btn('실행 기록',async()=>{const r=await api('agent-runs/'+encodeURIComponent(a.run_id));const old=box.querySelector('details');if(old)old.remove();box.append(runFold(r))}));
+ return box}
+function runFold(r){
+ const rec=r.record||{};const f=node('details',null,'fold');f.open=true;f.append(node('summary','실행 기록 '+r.run_id));
+ f.append(node('p','모델 '+r.model+' · 계약 '+r.contract+' · '+(r.elapsed_seconds??'—')+'초 · 상태 '+(r.status==='valid'?'유효':'보류')+' · 로컬 구조화 기록 (LangSmith 미연결)','meta'));
+ const calls=(rec.trace||[]).filter(t=>t.tool);if(calls.length){const ol=node('ol',null,'steps');for(const t of calls){const li=node('li',t.tool+(t.args&&Object.keys(t.args).length?' '+JSON.stringify(t.args):''),'done');ol.append(li)}f.append(node('h4','도구 호출 순서'),ol)}
+ if(rec.review_attempted)f.append(node('p','무결성 재검토 1회: '+(rec.review_findings||[]).join(', '),'meta'));
+ if(rec.validation_errors?.length)f.append(node('p','검증 오류: '+rec.validation_errors.join(', '),'meta'));
+ details(f,'전체 기록',rec);return f}
+async function runs(){
+ const list=await api('agent-runs');const b=block('Agent 실행 기록 '+list.length+'건');
+ b.append(node('p','선수별 준비 자료를 만들 때 Agent가 읽은 자료, 도구 호출, 선택과 검증 결과입니다. 이 기기 안에만 저장됩니다.','meta'));
+ if(!list.length)b.append(empty('아직 실행 기록이 없습니다. 서버를 --team-agent 로 실행하면 기록됩니다.'));
+ for(const r of list.slice().reverse()){const row=node('div',null,'row');put(row,chip(r.status==='valid'||r.status==='wiring_only'?'유효':'보류',r.status==='valid'||r.status==='wiring_only'?'accent':'warn'),chip(labels[r.player_id]||r.player_id||''),chip(r.contract,'muted'),node('p',r.model+' · '+(r.elapsed_seconds??'—')+'초','meta'),
+  btn('상세 보기',async()=>{const d=await api('agent-runs/'+encodeURIComponent(r.run_id));const old=row.querySelector('details');if(old)old.remove();row.append(runFold(d))}));b.append(row)}
+ $('content').append(b)}
 async function proposals(){
  const list=await api('proposals');const section=block('Agent 판단 제안 (점수판 관찰)');if(!list.length)section.append(empty('검토 가능한 초안이 없습니다. Agent 판단이 검증을 통과하지 못하면 초안이 생성되지 않습니다.'));
  for(const p of list){const r=node('div',null,'row');r.append(chip(status(p.state)),node('p','업무 '+(p.proposal_id||'').slice(0,12)+' · v'+p.version,'meta'));addDraft(r,p);

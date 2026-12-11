@@ -1,0 +1,32 @@
+{
+  "_about": "Set 2 (holdout clip) read again with the reader paced at 1x media time, to measure wall-clock lag. Local file replay, not a live camera or network stream. Measured on 2026-12-11 while two local model evaluations were running on the same machine.",
+  "source": {
+    "file": "KUSF_set2_40m00s-50m00s.mp4",
+    "sha256": "9ee808f20e62a4558d150bda0388086dd941fa489dbd7ea350c68acb6853585f"
+  },
+  "events": 22,
+  "rejected_candidates": 0,
+  "metrics": {
+    "reader_version": "broadcast-board-v1",
+    "paced_at_1x": true,
+    "duration_ms": 600000,
+    "sample_interval_ms": 200,
+    "sampled_frames": 3000,
+    "sampled_unknown_frames": 37,
+    "unknown_reason_counts": {
+      "set_label_unreadable": 16,
+      "right_score:non_numeric_or_unbounded": 19,
+      "right_score:low_confidence": 2
+    },
+    "elapsed_seconds": 600.004223459051,
+    "wall_lag_ms_p50": 421.5,
+    "wall_lag_ms_p95": 813.1999999999998,
+    "confirm_delay_ms_p50": 400.0,
+    "confirm_delay_ms_p95": 779.9999999999998,
+    "recognition_ms_p50": 16.843937512021512,
+    "recognition_ms_p95": 139.106623182306,
+    "recognition_ms_max": 245.09404099080712,
+    "clip_cut_ms_p50": null,
+    "clip_cut_ms_p95": null
+  }
+}

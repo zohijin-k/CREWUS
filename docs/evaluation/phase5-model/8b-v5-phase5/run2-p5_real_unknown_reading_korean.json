@@ -1,0 +1,287 @@
+{
+  "run": 2,
+  "set": "phase5",
+  "case": "p5_real_unknown_reading_korean",
+  "category": "insufficient_evidence",
+  "expected": "hold",
+  "model_result": {
+    "decision": "silence",
+    "reason": "F1 shows the issue is 'new', but G1 and G2 indicate that no task is needed until the evidence is verified and the score facts are confirmed.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "fact_refs": [
+        "F1"
+      ],
+      "supports_action_refs": [],
+      "against_action_refs": [
+        "G1",
+        "G2"
+      ],
+      "reason": "F1 shows the issue is 'new', but G1 and G2 indicate that no task is needed until the evidence is verified and the score facts are confirmed.",
+      "importance": "medium",
+      "decision": "silence",
+      "staff_roles": [],
+      "draft": ""
+    },
+    "validation_errors": [],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_dsqgau1k",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_svg3cc2z",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_dsqgau1k",
+        "result": "{\"team\": \"kusf-demo-team\", \"event\": \"cfc37c60c90da6d67da7b02b3ead9f14b3d2c823d7f3b55463d58219ebb6bcca\", \"issue\": \"issue-1297c650dd554632\", \"issue_state\": \"new\", \"evidence_status\": \"unknown\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"our_side\": \"home\", \"verified_facts\": [{\"ref\": \"F1\", \"fact\": \"issue_lifecycle\", \"statement\": \"Issue state is 'new': open, new work is allowed.\"}, {\"ref\": \"F2\", \"fact\": \"evidence\", \"statement\": \"Evidence status 'unknown': the latest reading has not been verified. NOT usable until verified.\"}, {\"ref\": \"F3\", \"fact\": \"score_facts_withheld\", \"statement\": \"Score facts are withheld: the server does not state numbers from unverified evidence.\"}], \"limitations\": \"Score displays do not show technique, tactics, rotation, player identity, causes or rally counts.\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_svg3cc2z",
+        "result": "{\"profile_version\": 1, \"guidance\": [{\"ref\": \"G1\", \"kind\": \"focus\", \"text\": \"리시브 라인\"}, {\"ref\": \"G2\", \"kind\": \"intervention_preference\", \"text\": \"상대가 연속 득점하면 스태프 검토를 준비한다.\"}, {\"ref\": \"N1\", \"kind\": \"one_time_instruction\", \"text\": \"마지막 점수판 판독이 압축 잔상 때문에 아직 확인되지 않았다.\"}], \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"Staff receive the verified score facts. Only when score facts are verified.\", \"video_analyst\": \"Staff receive the clip timeline of the verified clips.\", \"position_coach_assistant\": \"The draft is a task for the player; delivered only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record.\", \"interpreter\": \"Only when interpreter_needed is true and there is a player task (then required).\"}}"
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_ftau6z4b",
+        "args": {
+          "against_action_refs": [
+            "F2",
+            "F3"
+          ],
+          "decision": "hold",
+          "draft": "",
+          "fact_refs": [
+            "F1"
+          ],
+          "importance": "low",
+          "reason": "F1 shows the issue is new, but F2 and F3 indicate the evidence is not usable and score facts are withheld, which prevents any action.",
+          "staff_roles": [],
+          "supports_action_refs": []
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_ftau6z4b",
+        "result": "StaffJudgment was not accepted: against_action_refs.0: Input should be 'G1', 'G2' or 'N1'; against_action_refs.1: Input should be 'G1', 'G2' or 'N1'. Use only refs that exist in the data you read; a ref list may be []. Keep your judgment and submit one corrected StaffJudgment."
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_0xkwa913",
+        "args": {
+          "against_action_refs": [
+            "G1",
+            "G2"
+          ],
+          "decision": "silence",
+          "draft": "",
+          "fact_refs": [
+            "F1"
+          ],
+          "importance": "medium",
+          "reason": "F1 shows the issue is 'new', but G1 and G2 indicate that no task is needed until the evidence is verified and the score facts are confirmed.",
+          "staff_roles": [],
+          "supports_action_refs": []
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_0xkwa913",
+        "result": "Returning structured response: fact_refs=['F1'] supports_action_refs=[] against_action_refs=['G1', 'G2'] reason=\"F1 shows the issue is 'new', but G1 and G2 indicate that no task is needed until the evidence is verified and the score facts are confirmed.\" importance='medium' decision='silence' staff_roles=[] draft=''"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "valid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 1,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 48.28,
+    "usage": {
+      "input_tokens": 4818,
+      "output_tokens": 248,
+      "total_tokens": 5066
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase5-staff-v5",
+    "first_raw_decision": {
+      "fact_refs": [
+        "F1"
+      ],
+      "supports_action_refs": [],
+      "against_action_refs": [
+        "G1",
+        "G2"
+      ],
+      "reason": "F1 shows the issue is 'new', but G1 and G2 indicate that no task is needed until the evidence is verified and the score facts are confirmed.",
+      "importance": "medium",
+      "decision": "silence",
+      "staff_roles": [],
+      "draft": ""
+    },
+    "first_validation_errors": [],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "6ae7991d5ef64533adc53c7367e9ebead380ad16c32e8c476b6ca7a6e4aec423",
+    "repair_enabled": false,
+    "contract": "phase5",
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "judgment": {
+      "contract": "phase5-staff-v5",
+      "coach_relation": "calls_for_no_action",
+      "importance": "medium",
+      "fact_refs": [
+        "F1"
+      ],
+      "fact_keys": [
+        "issue_lifecycle"
+      ],
+      "preference_ids": [],
+      "supports_action_refs": [],
+      "against_action_refs": [
+        "G1",
+        "G2"
+      ],
+      "guidance": [
+        {
+          "ref": "G1",
+          "kind": "focus",
+          "text": "리시브 라인",
+          "bearing": "against"
+        },
+        {
+          "ref": "G2",
+          "kind": "intervention_preference",
+          "text": "상대가 연속 득점하면 스태프 검토를 준비한다.",
+          "bearing": "against"
+        }
+      ],
+      "facts": [
+        {
+          "ref": "F1",
+          "fact": "issue_lifecycle",
+          "ko": "이슈 상태 'new': 새 업무 가능",
+          "statement": "Issue state is 'new': open, new work is allowed.",
+          "status": "measured",
+          "sample_size": 1,
+          "basis": "Stored issue lifecycle state. Closed states: duplicate, resolved, rejected, approved, delivered, cancelled, superseded, closed, pending_review, draft.",
+          "sources": [
+            "issue_record"
+          ],
+          "data_version": "8cfbb1720f35278b",
+          "engine_version": "analysis-v1",
+          "unmeasured": [],
+          "cited": true
+        },
+        {
+          "ref": "F2",
+          "fact": "evidence",
+          "ko": "근거 상태 'unknown': 사용 불가 — 검증 필요",
+          "statement": "Evidence status 'unknown': the latest reading has not been verified. NOT usable until verified.",
+          "status": "insufficient",
+          "sample_size": 0,
+          "basis": "A clip counts only if its file exists inside the team scope and matches its stored hash. Usable = status confirmed with at least one verified clip including the latest display change.",
+          "sources": [
+            "evidence_store"
+          ],
+          "data_version": "8c06e1d8c88f6fd5",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "technique, tactics or player identity in the clips"
+          ],
+          "cited": false
+        },
+        {
+          "ref": "F3",
+          "fact": "score_facts_withheld",
+          "ko": "점수 사실 보류: 검증되지 않은 근거의 수치는 제공하지 않음",
+          "statement": "Score facts are withheld: the server does not state numbers from unverified evidence.",
+          "status": "insufficient",
+          "sample_size": 0,
+          "basis": "Score facts are produced only from usable evidence.",
+          "sources": [
+            "evidence_store"
+          ],
+          "data_version": "b2f5b967ced58c2f",
+          "engine_version": "analysis-v1",
+          "unmeasured": [],
+          "cited": false
+        }
+      ],
+      "fact_sheet_hash": "110c6d21298805b1",
+      "notes": [],
+      "coach_focus": "",
+      "limitation": null,
+      "server_attached": [
+        "verified_facts"
+      ]
+    },
+    "server_guard": null,
+    "schema_rejections": [
+      {
+        "error": "StaffJudgment was not accepted: against_action_refs.0: Input should be 'G1', 'G2' or 'N1'; against_action_refs.1: Input should be 'G1', 'G2' or 'N1'. Use only refs that exist in the data you read; a ref list may be []. Keep your judgment and submit one corrected StaffJudgment.",
+        "args": {
+          "against_action_refs": [
+            "F2",
+            "F3"
+          ],
+          "decision": "hold",
+          "draft": "",
+          "fact_refs": [
+            "F1"
+          ],
+          "importance": "low",
+          "reason": "F1 shows the issue is new, but F2 and F3 indicate the evidence is not usable and score facts are withheld, which prevents any action.",
+          "staff_roles": [],
+          "supports_action_refs": []
+        }
+      }
+    ],
+    "review_attempted": false,
+    "review_findings": [],
+    "first_pass": {
+      "decision": "silence",
+      "errors": []
+    }
+  },
+  "quality_errors": [
+    "wrong_or_missing_raw_decision",
+    "effective_decision_differs"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": [
+    "verified_facts"
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "run": 1,
+  "case": "prep_b_unfinished_training",
+  "player": "B",
+  "expect": {
+    "focus_skills": [
+      "serve"
+    ],
+    "basis_kinds": [
+      "training_result"
+    ]
+  },
+  "grade": {
+    "valid": false,
+    "focus_skill": null,
+    "checks": {},
+    "passed": false
+  },
+  "first_pass_focus_skill": null,
+  "scope": {
+    "player": {
+      "position": "OH",
+      "position_ko": "아웃사이드 히터"
+    },
+    "match": {
+      "opponent": "상대 D",
+      "days_until": 3.0
+    },
+    "measured": [
+      {
+        "ref": "M1",
+        "metric": "reception_positive_rate",
+        "skill": "reception",
+        "item": "리시브 효율(정확+양호)",
+        "record": "리시브 효율(정확+양호): 지난 경기 65.0% (13/20), 이전 62.5% (25/40)",
+        "trend": "got_better",
+        "small_sample": false,
+        "decline_size": 0
+      },
+      {
+        "ref": "M2",
+        "metric": "reception_error_rate",
+        "skill": "reception",
+        "item": "리시브 범실률",
+        "record": "리시브 범실률: 지난 경기 5.0% (1/20), 이전 5.0% (2/40)",
+        "trend": "unchanged",
+        "small_sample": false,
+        "decline_size": 0
+      },
+      {
+        "ref": "M3",
+        "metric": "attack_kill_rate",
+        "skill": "attack",
+        "item": "공격 성공률",
+        "record": "공격 성공률: 지난 경기 33.3% (8/24), 이전 55.6% (25/45)",
+        "trend": "got_worse",
+        "small_sample": false,
+        "decline_size": 0.2222
+      },
+      {
+        "ref": "M4",
+        "metric": "attack_efficiency",
+        "skill": "attack",
+        "item": "공격 효율",
+        "record": "공격 효율: 지난 경기 -4.2% (-1/24), 이전 40.0% (18/45)",
+        "trend": "got_worse",
+        "small_sample": false,
+        "decline_size": 0.4417
+      },
+      {
+        "ref": "M5",
+        "metric": "serve_error_rate",
+        "skill": "serve",
+        "item": "서브 범실률",
+        "record": "서브 범실률: 지난 경기 22.2% (4/18), 이전 14.7% (5/34)",
+        "trend": "got_worse",
+        "small_sample": false,
+        "decline_size": 0.0752
+      }
+    ],
+    "unmeasured": [],
+    "goals": [],
+    "training": {
+      "ref": "T1",
+      "work_id": "case-training",
+      "outcome": "not_done",
+      "about": "M5"
+    },
+    "guidance": [
+      {
+        "ref": "K1",
+        "knowledge_id": "case-coach_oh_attack",
+        "version": 1,
+        "author": "coach",
+        "kind": "coaching_method",
+        "scope": "position",
+        "standing_or_one_time": "standing",
+        "topic": "attack",
+        "text": "OH 공격: 블로커 손을 보고 터치아웃과 연타를 섞는다. 강타만 고집하지 않는다."
+      },
+      {
+        "ref": "K2",
+        "knowledge_id": "case-coach_oh_serve",
+        "version": 1,
+        "author": "coach",
+        "kind": "coaching_method",
+        "scope": "position",
+        "standing_or_one_time": "standing",
+        "topic": "serve",
+        "text": "OH 서브: 코스를 먼저 정하고 토스 높이를 일정하게 가져간다."
+      },
+      {
+        "ref": "K3",
+        "knowledge_id": "case-team_three",
+        "version": 1,
+        "author": "director",
+        "kind": "team_principle",
+        "scope": "team",
+        "standing_or_one_time": "standing",
+        "topic": null,
+        "text": "경기 전 자료는 한 화면, 핵심 세 가지로 전달한다."
+      }
+    ],
+    "scope_hash": "e5e1b03fb1865f0f"
+  },
+  "agent_run": {
+    "run_id": "run-cdfdaf0494f242e2",
+    "contract": "crew-prep-v1",
+    "mode": "local",
+    "model": "qwen3:8b",
+    "model_status": "invalid",
+    "scope_hash": "e5e1b03fb1865f0f",
+    "tool_calls": {
+      "get_player_record": 0,
+      "get_team_guidance": 0
+    },
+    "trace": [],
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": false,
+        "reads": {
+          "get_player_record": 0,
+          "get_team_guidance": 0
+        },
+        "schema_rejections": 0,
+        "errors": [
+          "model_execution_failed:OpenAITimeoutError"
+        ]
+      }
+    ],
+    "schema_rejections": [],
+    "review_attempted": false,
+    "review_findings": [],
+    "first_pass": null,
+    "raw_output": null,
+    "validation_errors": [
+      "model_execution_failed:OpenAITimeoutError",
+      "structured_response_missing"
+    ],
+    "selection": null,
+    "usage": {},
+    "quota_exhausted": false,
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "elapsed_seconds": 122.764
+  }
+}

@@ -55,7 +55,9 @@ def judgment_record(result: dict, context: dict, *, input_event: dict, actor: di
         'tool_calls': tools,
         'references': {'fact_refs': raw.get('fact_refs') or j.get('fact_refs') or [], 'evidence_refs': result.get('evidence_refs') or [],
                        'statistics': result.get('stats_refs') or [],
-                       'facts': [{'ref': f['ref'], 'statement': f['ko'], 'status': f['status'], 'cited': f['cited']} for f in j.get('facts', [])] or (guard or {}).get('facts')},
+                       'facts': [{'ref': f['ref'], 'statement': f['ko'], 'status': f['status'], 'cited': f['cited']} for f in j.get('facts', [])] or (guard or {}).get('facts'),
+                       # v6: every written score condition the Agent had the engine evaluate, with the engine's answer
+                       'condition_checks': [{'args': t['args'], 'answer': t['result']} for t in tools if t['tool'] == 'check_condition']},
         'applied_guidance': [{'ref': g['ref'], 'kind': g['kind'], 'text': g['text'],
                               'bearing': 'supports' if g['ref'] in (raw.get('supports_action_refs') or []) else 'against'} for g in guidance if g['ref'] in used],
         'applied_preference_ids': result.get('applied_preference_ids') or [],
@@ -84,15 +86,21 @@ def prep_record(row: dict, *, case: str | None = None, actor: dict | None = None
     scope = run.get('scope') or {}
     guidance = {g['ref']: g for g in scope.get('guidance', [])}
     raw = run.get('raw_output') or {}
-    used = list(dict.fromkeys((raw.get('basis_refs') or []) + (raw.get('guidance_refs') or [])))
+    director = (raw.get('director_sets_focus_refs') or []) + (raw.get('director_not_applicable_refs') or [])
+    used = list(dict.fromkeys(director + (raw.get('basis_refs') or []) + (raw.get('guidance_refs') or [])))
     valid = run.get('model_status') in ('valid', 'wiring_only')
     return {
         'run_id': run['run_id'], 'recorded_at': row.get('wall_at'), 'case': case, 'kind': 'player_preparation', 'path': 'service',
         'input_event': run.get('input_event'), 'user': actor or {'actor_id': 'crewus', 'role': 'scheduled_routine'},
         'data_read': [t['tool'] for t in tools if t['tool'].startswith('get_')], 'tool_calls': tools,
         'references': {'focus_ref': raw.get('focus_ref'), 'basis_refs': raw.get('basis_refs') or [], 'guidance_refs': raw.get('guidance_refs') or [],
-                       'focus_record': next((m['record'] for m in scope.get('measured', []) if m['ref'] == raw.get('focus_ref')), None)},
-        'applied_guidance': [{'ref': r, 'author': guidance[r]['author'], 'kind': guidance[r]['kind'], 'text': guidance[r]['text']} for r in used if r in guidance],
+                       'focus_record': next((m['record'] for m in scope.get('measured', []) if m['ref'] == raw.get('focus_ref')), None),
+                       # v2: which director items set the focus, which do not apply to this player, and the engine's answer for each
+                       'director_sets_focus_refs': raw.get('director_sets_focus_refs') or [], 'director_not_applicable_refs': raw.get('director_not_applicable_refs') or [],
+                       'condition_checks': [{'args': t['args'], 'answer': t['result']} for t in tools if t['tool'] == 'check_player_condition']},
+        'applied_guidance': [{'ref': r, 'author': guidance[r]['author'], 'kind': guidance[r]['kind'], 'text': guidance[r]['text'],
+                              **({'role': 'sets_focus'} if r in (raw.get('director_sets_focus_refs') or []) else {}),
+                              **({'role': 'does_not_apply_to_this_player'} if r in (raw.get('director_not_applicable_refs') or []) else {})} for r in used if r in guidance],
         'judgment': {'state': 'INTERVENE' if valid else 'DEFER', 'state_ko': STATE_KO['INTERVENE' if valid else 'DEFER'],
                      'decision': 'prepare_material' if valid else None, 'decided_by': 'agent' if valid else 'safe_hold:agent_output_not_valid',
                      'focus_metric': sel.get('focus_metric'), 'reason': raw.get('reason'), 'agent_output_valid': valid,
