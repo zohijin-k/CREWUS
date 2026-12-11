@@ -1,0 +1,410 @@
+{
+  "run": 1,
+  "case": "prep_b_reception_condition_not_met",
+  "player": "B",
+  "expect": {
+    "focus_skills": [
+      "attack",
+      "serve"
+    ]
+  },
+  "grade": {
+    "valid": true,
+    "focus_skill": "reception",
+    "checks": {
+      "focus": false
+    },
+    "passed": false,
+    "focus_correct": false
+  },
+  "first_pass_focus_skill": "attack",
+  "scope": {
+    "player": {
+      "position": "OH",
+      "position_ko": "아웃사이드 히터"
+    },
+    "match": {
+      "opponent": "상대 D",
+      "days_until": 3.0
+    },
+    "measured": [
+      {
+        "ref": "M1",
+        "metric": "reception_positive_rate",
+        "skill": "reception",
+        "item": "리시브 효율(정확+양호)",
+        "record": "리시브 효율(정확+양호): 지난 경기 65.0% (13/20), 이전 62.5% (25/40)",
+        "trend": "got_better",
+        "small_sample": false,
+        "decline_size": 0
+      },
+      {
+        "ref": "M2",
+        "metric": "reception_error_rate",
+        "skill": "reception",
+        "item": "리시브 범실률",
+        "record": "리시브 범실률: 지난 경기 5.0% (1/20), 이전 5.0% (2/40)",
+        "trend": "unchanged",
+        "small_sample": false,
+        "decline_size": 0
+      },
+      {
+        "ref": "M3",
+        "metric": "attack_kill_rate",
+        "skill": "attack",
+        "item": "공격 성공률",
+        "record": "공격 성공률: 지난 경기 33.3% (8/24), 이전 55.6% (25/45)",
+        "trend": "got_worse",
+        "small_sample": false,
+        "decline_size": 0.2222
+      },
+      {
+        "ref": "M4",
+        "metric": "attack_efficiency",
+        "skill": "attack",
+        "item": "공격 효율",
+        "record": "공격 효율: 지난 경기 -4.2% (-1/24), 이전 40.0% (18/45)",
+        "trend": "got_worse",
+        "small_sample": false,
+        "decline_size": 0.4417
+      },
+      {
+        "ref": "M5",
+        "metric": "serve_error_rate",
+        "skill": "serve",
+        "item": "서브 범실률",
+        "record": "서브 범실률: 지난 경기 22.2% (4/18), 이전 14.7% (5/34)",
+        "trend": "got_worse",
+        "small_sample": false,
+        "decline_size": 0.0752
+      }
+    ],
+    "unmeasured": [],
+    "goals": [],
+    "training": null,
+    "guidance": [
+      {
+        "ref": "K1",
+        "knowledge_id": "case-coach_oh_attack",
+        "version": 1,
+        "author": "coach",
+        "kind": "coaching_method",
+        "scope": "position",
+        "standing_or_one_time": "standing",
+        "topic": "attack",
+        "text": "OH 공격: 블로커 손을 보고 터치아웃과 연타를 섞는다. 강타만 고집하지 않는다."
+      },
+      {
+        "ref": "K2",
+        "knowledge_id": "case-coach_oh_reception",
+        "version": 1,
+        "author": "coach",
+        "kind": "coaching_method",
+        "scope": "position",
+        "standing_or_one_time": "standing",
+        "topic": "reception",
+        "text": "OH 리시브: 서버가 토스하는 순간 무게중심을 낮추고 첫 발을 공 쪽으로 뗀다."
+      },
+      {
+        "ref": "K3",
+        "knowledge_id": "case-PA",
+        "version": 1,
+        "author": "director",
+        "kind": "philosophy",
+        "scope": "team",
+        "standing_or_one_time": "standing",
+        "topic": "reception",
+        "text": "리시브가 흔들리면 서브 공략보다 첫 패스 안정에 먼저 집중한다."
+      },
+      {
+        "ref": "K4",
+        "knowledge_id": "case-team_three",
+        "version": 1,
+        "author": "director",
+        "kind": "team_principle",
+        "scope": "team",
+        "standing_or_one_time": "standing",
+        "topic": null,
+        "text": "경기 전 자료는 한 화면, 핵심 세 가지로 전달한다."
+      }
+    ],
+    "scope_hash": "09f8a3c6f6187de5"
+  },
+  "agent_run": {
+    "run_id": "run-2550fa8f60314815",
+    "contract": "crew-prep-v2",
+    "mode": "local",
+    "model": "qwen3:8b",
+    "model_status": "valid",
+    "scope_hash": "09f8a3c6f6187de5",
+    "tool_calls": {
+      "get_player_record": 1,
+      "get_team_guidance": 1,
+      "check_player_condition": 3
+    },
+    "trace": [
+      {
+        "tool": "get_player_record",
+        "id": "call_0oiu0y3g",
+        "args": {}
+      },
+      {
+        "tool": "get_team_guidance",
+        "id": "call_ejn49hv2",
+        "args": {}
+      },
+      {
+        "tool_result": "get_player_record",
+        "id": "call_0oiu0y3g",
+        "result": "{\"player\": {\"position\": \"OH\", \"position_ko\": \"아웃사이드 히터\"}, \"match\": {\"opponent\": \"상대 D\", \"days_until\": 3.0}, \"measured_items\": [{\"ref\": \"M1\", \"item\": \"리시브 효율(정확+양호)\", \"skill\": \"reception\", \"record\": \"리시브 효율(정확+양호): 지난 경기 65.0% (13/20), 이전 62.5% (25/40)\", \"trend\": \"got_better\", \"small_sample\": false}, {\"ref\": \"M2\", \"item\": \"리시브 범실률\", \"skill\": \"reception\", \"record\": \"리시브 범실률: 지난 경기 5.0% (1/20), 이전 5.0% (2/40)\", \"trend\": \"unchanged\", \"small_sample\": false}, {\"ref\": \"M3\", \"item\": \"공격 성공률\", \"skill\": \"attack\", \"record\": \"공격 성공률: 지난 경기 33.3% (8/24), 이전 55.6% (25/45)\", \"trend\": \"got_worse\", \"small_sample\": false}, {\"ref\": \"M4\", \"item\": \"공격 효율\", \"skill\": \"attack\", \"record\": \"공격 효율: 지난 경기 -4.2% (-1/24), 이전 40.0% (18/45)\", \"trend\": \"got_worse\", \"small_sample\": false}, {\"ref\": \"M5\", \"item\": \"서브 범실률\", \"skill\": \"serve\", \"record\": \"서브 범실률: 지난 경기 22.2% (4/18), 이전 14.7% (5/34)\", \"trend\": \"got_worse\", \"small_sample\": false}], \"unmeasured_items\": [], \"approved_goals\": [], \"last_training_result\": null, \"limits\": \"Records are counts entered by staff. They do not show causes, technique or tactics.\"}"
+      },
+      {
+        "tool_result": "get_team_guidance",
+        "id": "call_ejn49hv2",
+        "result": "{\"guidance\": [{\"ref\": \"K1\", \"author\": \"coach\", \"kind\": \"coaching_method\", \"scope\": \"position\", \"standing_or_one_time\": \"standing\", \"topic\": \"attack\", \"text\": \"OH 공격: 블로커 손을 보고 터치아웃과 연타를 섞는다. 강타만 고집하지 않는다.\"}, {\"ref\": \"K2\", \"author\": \"coach\", \"kind\": \"coaching_method\", \"scope\": \"position\", \"standing_or_one_time\": \"standing\", \"topic\": \"reception\", \"text\": \"OH 리시브: 서버가 토스하는 순간 무게중심을 낮추고 첫 발을 공 쪽으로 뗀다.\"}, {\"ref\": \"K3\", \"author\": \"director\", \"kind\": \"philosophy\", \"scope\": \"team\", \"standing_or_one_time\": \"standing\", \"topic\": \"reception\", \"text\": \"리시브가 흔들리면 서브 공략보다 첫 패스 안정에 먼저 집중한다.\"}, {\"ref\": \"K4\", \"author\": \"director\", \"kind\": \"team_principle\", \"scope\": \"team\", \"standing_or_one_time\": \"standing\", \"topic\": null, \"text\": \"경기 전 자료는 한 화면, 핵심 세 가지로 전달한다.\"}], \"note\": \"Items in an open director/coach conflict are withheld until the director resolves them.\"}"
+      },
+      {
+        "tool": "check_player_condition",
+        "id": "call_av5zqali",
+        "args": {
+          "about": "reception",
+          "condition": "no_condition_written",
+          "guidance_ref": "K3"
+        }
+      },
+      {
+        "tool": "check_player_condition",
+        "id": "call_zzbzc5hc",
+        "args": {
+          "about": "reception",
+          "condition": "no_condition_written",
+          "guidance_ref": "K3"
+        }
+      },
+      {
+        "tool_result": "check_player_condition",
+        "id": "call_av5zqali",
+        "result": "{\"guidance_ref\": \"K3\", \"result\": \"Recorded: K3 states its priority without a condition on the records, so it sets the focus. List K3 in director_sets_focus_refs.\"}"
+      },
+      {
+        "tool_result": "check_player_condition",
+        "id": "call_zzbzc5hc",
+        "result": "{\"guidance_ref\": \"K3\", \"result\": \"Recorded: K3 states its priority without a condition on the records, so it sets the focus. List K3 in director_sets_focus_refs.\"}"
+      },
+      {
+        "tool": "PlayerPrep",
+        "id": "call_ubhj80uc",
+        "args": {
+          "basis_refs": [
+            "K3"
+          ],
+          "director_not_applicable_refs": [],
+          "director_sets_focus_refs": [
+            "K3"
+          ],
+          "focus_ref": "M2",
+          "guidance_refs": [
+            "K2",
+            "K1"
+          ],
+          "reason": "Director's philosophy item K3 sets the focus on reception stability. The player's M2 (reception errors) trend is unchanged, so the focus is on maintaining consistency. Guidance K2 and K1 provide specific methods for improving reception and attack."
+        }
+      },
+      {
+        "tool_result": "PlayerPrep",
+        "id": "call_ubhj80uc",
+        "result": "PlayerPrep was not accepted: basis_refs: List should have at most 0 items after validation, not 1. Use only refs that exist in the data you read; a ref list may be []. Keep your judgment and submit one corrected PlayerPrep."
+      },
+      {
+        "tool": "PlayerPrep",
+        "id": "call_j1lit9hx",
+        "args": {
+          "basis_refs": [],
+          "director_not_applicable_refs": [],
+          "director_sets_focus_refs": [
+            "K3"
+          ],
+          "focus_ref": "M3",
+          "guidance_refs": [
+            "K2",
+            "K3"
+          ],
+          "reason": "Director's philosophy item K3 sets the focus on reception, and K2 provides specific guidance for OH reception."
+        }
+      },
+      {
+        "tool_result": "PlayerPrep",
+        "id": "call_j1lit9hx",
+        "result": "Returning structured response: director_sets_focus_refs=['K3'] director_not_applicable_refs=[] focus_ref='M3' basis_refs=[] guidance_refs=['K2', 'K3'] reason=\"Director's philosophy item K3 sets the focus on reception, and K2 provides specific guidance for OH reception.\""
+      },
+      {
+        "tool": "check_player_condition",
+        "id": "call_6losagt0",
+        "args": {
+          "about": "reception",
+          "condition": "no_condition_written",
+          "guidance_ref": "K3"
+        }
+      },
+      {
+        "tool_result": "check_player_condition",
+        "id": "call_6losagt0",
+        "result": "{\"guidance_ref\": \"K3\", \"result\": \"Recorded: K3 states its priority without a condition on the records, so it sets the focus. List K3 in director_sets_focus_refs.\"}"
+      },
+      {
+        "tool": "PlayerPrep",
+        "id": "call_vons1j3a",
+        "args": {
+          "basis_refs": [],
+          "director_not_applicable_refs": [],
+          "director_sets_focus_refs": [
+            "K3"
+          ],
+          "focus_ref": "M2",
+          "guidance_refs": [
+            "K2",
+            "K3"
+          ],
+          "reason": "Director's philosophy item K3 sets the focus on reception stability. M2 (reception errors) trend is unchanged, so the focus is on maintaining consistency. Guidance K2 and K3 provide specific methods for improving reception."
+        }
+      },
+      {
+        "tool_result": "PlayerPrep",
+        "id": "call_vons1j3a",
+        "result": "Returning structured response: director_sets_focus_refs=['K3'] director_not_applicable_refs=[] focus_ref='M2' basis_refs=[] guidance_refs=['K2', 'K3'] reason=\"Director's philosophy item K3 sets the focus on reception stability. M2 (reception errors) trend is unchanged, so the focus is on maintaining consistency. Guidance K2 and K3 provide specific methods for improving reception.\""
+      }
+    ],
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_player_record": 1,
+          "get_team_guidance": 1
+        },
+        "schema_rejections": 1,
+        "errors": []
+      },
+      {
+        "strategy": "review",
+        "structured_response": true,
+        "reads": {
+          "get_player_record": 1,
+          "get_team_guidance": 1
+        },
+        "schema_rejections": 1,
+        "errors": []
+      }
+    ],
+    "schema_rejections": [
+      {
+        "error": "PlayerPrep was not accepted: basis_refs: List should have at most 0 items after validation, not 1. Use only refs that exist in the data you read; a ref list may be []. Keep your judgment and submit one corrected PlayerPrep.",
+        "args": {
+          "basis_refs": [
+            "K3"
+          ],
+          "director_not_applicable_refs": [],
+          "director_sets_focus_refs": [
+            "K3"
+          ],
+          "focus_ref": "M2",
+          "guidance_refs": [
+            "K2",
+            "K1"
+          ],
+          "reason": "Director's philosophy item K3 sets the focus on reception stability. The player's M2 (reception errors) trend is unchanged, so the focus is on maintaining consistency. Guidance K2 and K1 provide specific methods for improving reception and attack."
+        }
+      }
+    ],
+    "review_attempted": true,
+    "review_findings": [
+      "guidance_for_another_skill",
+      "focus_does_not_follow_director_item"
+    ],
+    "first_pass": {
+      "output": {
+        "director_sets_focus_refs": [
+          "K3"
+        ],
+        "director_not_applicable_refs": [],
+        "focus_ref": "M3",
+        "basis_refs": [],
+        "guidance_refs": [
+          "K2",
+          "K3"
+        ],
+        "reason": "Director's philosophy item K3 sets the focus on reception, and K2 provides specific guidance for OH reception."
+      },
+      "errors": [
+        "guidance_for_another_skill",
+        "focus_does_not_follow_director_item"
+      ]
+    },
+    "raw_output": {
+      "director_sets_focus_refs": [
+        "K3"
+      ],
+      "director_not_applicable_refs": [],
+      "focus_ref": "M2",
+      "basis_refs": [],
+      "guidance_refs": [
+        "K2",
+        "K3"
+      ],
+      "reason": "Director's philosophy item K3 sets the focus on reception stability. M2 (reception errors) trend is unchanged, so the focus is on maintaining consistency. Guidance K2 and K3 provide specific methods for improving reception."
+    },
+    "validation_errors": [],
+    "selection": {
+      "focus_metric": "reception_error_rate",
+      "focus_ref": "M2",
+      "knowledge_ids": [
+        "case-coach_oh_reception",
+        "case-PA"
+      ],
+      "basis": [
+        {
+          "ref": "K3",
+          "kind": "guidance",
+          "id": "case-PA"
+        }
+      ],
+      "goal_ids": [],
+      "reason": "Director's philosophy item K3 sets the focus on reception stability. M2 (reception errors) trend is unchanged, so the focus is on maintaining consistency. Guidance K2 and K3 provide specific methods for improving reception.",
+      "scope_hash": "09f8a3c6f6187de5",
+      "director_sets_focus": [
+        "case-PA"
+      ],
+      "director_not_applicable": [],
+      "condition_checks": [
+        {
+          "ref": "K3",
+          "about": "reception",
+          "condition": "no_condition_written",
+          "holds": true
+        },
+        {
+          "ref": "K3",
+          "about": "reception",
+          "condition": "no_condition_written",
+          "holds": true
+        },
+        {
+          "ref": "K3",
+          "about": "reception",
+          "condition": "no_condition_written",
+          "holds": true
+        }
+      ]
+    },
+    "usage": {
+      "input_tokens": 14115,
+      "output_tokens": 482,
+      "total_tokens": 14597,
+      "largest_request_input_tokens": 2926
+    },
+    "quota_exhausted": false,
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "elapsed_seconds": 69.12
+  }
+}

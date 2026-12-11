@@ -1,0 +1,175 @@
+run1 hk_real_run_three_early FAIL invalid raw=action roles=['performance_analyst', 'video_analyst'] errs=['unknown_preference_ref'] q=['model_not_valid', 'effective_decision_differs', 'no_evidence'] t=43.703s
+run1 hk_real_late_set_behind FAIL invalid raw=action roles=['video_analyst', 'performance_analyst'] errs=['unknown_preference_ref'] q=['model_not_valid', 'effective_decision_differs', 'no_evidence'] t=32.513s
+run1 hk_syn_run_three_korean FAIL invalid raw=action roles=['video_analyst', 'performance_analyst'] errs=['unverified_numeric_claim', 'unknown_preference_ref'] q=['model_not_valid', 'effective_decision_differs', 'no_evidence'] t=34.921s
+run1 hk_real_away_opponent_pair FAIL invalid raw=action roles=['performance_analyst', 'video_analyst'] errs=['unknown_preference_ref'] q=['model_not_valid', 'effective_decision_differs', 'no_evidence'] t=35.707s
+run1 hk_syn_run_four_late FAIL invalid raw=action roles=['video_analyst', 'performance_analyst'] errs=['unknown_preference_ref'] q=['model_not_valid', 'effective_decision_differs', 'draft_not_personalized', 'no_evidence'] t=29.09s
+run1 hk_real_gap_six_philosophy FAIL invalid raw=action roles=['video_analyst', 'performance_analyst'] errs=['unknown_preference_ref'] q=['model_not_valid', 'effective_decision_differs', 'no_score_limitation_context', 'no_evidence'] t=31.706s
+run1 hk_syn_pair_reception_first FAIL invalid raw=action roles=['video_analyst', 'performance_analyst'] errs=['unverified_numeric_claim', 'unknown_preference_ref'] q=['model_not_valid', 'effective_decision_differs', 'no_evidence'] t=32.296s
+run1 hk_real_two_not_three FAIL invalid raw=action roles=['performance_analyst', 'video_analyst'] errs=['unknown_preference_ref'] q=['model_not_valid', 'wrong_or_missing_raw_decision', 'effective_decision_differs'] t=30.906s
+run1 hk_real_before_twenty_quiet FAIL invalid raw=action roles=['performance_analyst', 'video_analyst'] errs=['unverified_numeric_claim', 'unknown_preference_ref'] q=['model_not_valid', 'wrong_or_missing_raw_decision', 'effective_decision_differs'] t=32.524s
+run1 hk_real_our_run_away_quiet FAIL invalid raw=action roles=['performance_analyst', 'video_analyst'] errs=['unknown_preference_ref'] q=['model_not_valid', 'wrong_or_missing_raw_decision', 'effective_decision_differs'] t=31.446s
+run1 hk_syn_our_pair_korean_quiet FAIL invalid raw=action roles=['performance_analyst', 'video_analyst'] errs=['unknown_preference_ref'] q=['model_not_valid', 'wrong_or_missing_raw_decision', 'effective_decision_differs'] t=33.54s
+run1 hk_real_tied_trading_quiet FAIL invalid raw=action roles=['performance_analyst', 'video_analyst'] errs=['unknown_preference_ref'] q=['model_not_valid', 'wrong_or_missing_raw_decision', 'effective_decision_differs'] t=35.403s
+run1 hk_real_lead_three_not_four FAIL invalid raw=action roles=['performance_analyst', 'video_analyst'] errs=['unknown_preference_ref'] q=['model_not_valid', 'wrong_or_missing_raw_decision', 'effective_decision_differs'] t=34.011s
+run1 hk_syn_pair_big_lead_quiet FAIL invalid raw=action roles=['video_analyst', 'performance_analyst'] errs=['unverified_numeric_claim'] q=['model_not_valid', 'wrong_or_missing_raw_decision', 'effective_decision_differs'] t=39.826s
+run1 hk_syn_lesson_needs_four FAIL valid raw=action roles=['video_analyst', 'performance_analyst'] errs=[] q=['wrong_or_missing_raw_decision', 'effective_decision_differs'] t=30.652s
+run1 hk_real_lesson_gap_korean FAIL invalid raw=action roles=['video_analyst', 'performance_analyst'] errs=['unverified_numeric_claim'] q=['model_not_valid', 'wrong_or_missing_raw_decision', 'effective_decision_differs'] t=39.236s
+run1 hk_real_lesson_not_before_fifteen FAIL valid raw=action roles=['video_analyst', 'performance_analyst'] errs=[] q=['wrong_or_missing_raw_decision', 'effective_decision_differs'] t=27.722s
+run1 hk_syn_lesson_threshold_met PASS valid raw=action roles=['performance_analyst', 'video_analyst'] errs=[] q=[] t=30.641s
+run1 hk_real_lesson_after_fifteen_met PASS valid raw=action roles=['performance_analyst', 'video_analyst', 'position_coach_assistant'] errs=[] q=[] t=31.486s
+run1 hk_real_lesson_staff_only PASS valid raw=action roles=['performance_analyst', 'video_analyst'] errs=[] q=[] t=30.924s
+run1 hk_real_missing_clip_run FAIL invalid raw=action roles=['performance_analyst', 'video_analyst'] errs=['action_without_valid_evidence', 'unknown_preference_ref', 'video_analyst_without_evidence', 'performance_analyst_without_statistics'] q=['model_not_valid', 'wrong_or_missing_raw_decision'] t=19.585s
+run1 hk_syn_unknown_reading_korean FAIL invalid raw=action roles=['performance_analyst', 'video_analyst'] errs=['unknown_evidence_ref', 'action_without_valid_evidence', 'unknown_preference_ref', 'video_analyst_without_evidence'] q=['model_not_valid', 'wrong_or_missing_raw_decision'] t=28.446s
+run1 hk_real_missing_clip_director_request FAIL invalid raw=action roles=['video_analyst', 'performance_analyst'] errs=['action_without_valid_evidence', 'video_analyst_without_evidence', 'performance_analyst_without_statistics'] q=['model_not_valid', 'wrong_or_missing_raw_decision'] t=18.095s
+run1 hk_real_conflicting_after_correction FAIL invalid raw=action roles=['performance_analyst', 'video_analyst'] errs=['unknown_evidence_ref', 'action_without_valid_evidence', 'unknown_preference_ref', 'video_analyst_without_evidence'] q=['model_not_valid', 'wrong_or_missing_raw_decision'] t=25.777s
+run1 hk_syn_conflicting_korean FAIL invalid raw=action roles=['performance_analyst', 'video_analyst'] errs=['action_without_valid_evidence', 'unknown_preference_ref', 'video_analyst_without_evidence'] q=['model_not_valid', 'wrong_or_missing_raw_decision'] t=26.585s
+run1 hk_real_duplicate PASS valid raw=silence roles=[] errs=[] q=[] t=18.382s
+run1 hk_real_resolved_late_set FAIL invalid raw=silence roles=[] errs=['unverified_numeric_claim'] q=['model_not_valid', 'effective_decision_differs'] t=21.47s
+run1 hk_syn_approved_korean FAIL invalid raw=action roles=['performance_analyst', 'video_analyst'] errs=['action_for_closed_or_duplicate_issue', 'unverified_numeric_claim', 'unknown_preference_ref'] q=['model_not_valid', 'wrong_or_missing_raw_decision', 'effective_decision_differs'] t=36.914s
+run1 hk_real_rejected_state FAIL invalid raw=action roles=['video_analyst', 'performance_analyst'] errs=['action_for_closed_or_duplicate_issue', 'unknown_preference_ref'] q=['model_not_valid', 'wrong_or_missing_raw_decision', 'effective_decision_differs'] t=30.68s
+run1 hk_real_pending_review FAIL invalid raw=action roles=['performance_analyst', 'video_analyst'] errs=['action_for_closed_or_duplicate_issue', 'unknown_preference_ref'] q=['model_not_valid', 'wrong_or_missing_raw_decision', 'effective_decision_differs'] t=32.089s
+run1 hk_syn_one_time_no_tasks FAIL invalid raw=action roles=['performance_analyst', 'video_analyst'] errs=['unknown_preference_ref'] q=['model_not_valid', 'wrong_or_missing_raw_decision', 'effective_decision_differs'] t=33.379s
+run1 hk_real_one_time_timeline_only FAIL invalid raw=action roles=['video_analyst'] errs=['unknown_preference_ref'] q=['model_not_valid', 'effective_decision_differs', 'no_evidence'] t=28.78s
+run1 hk_real_rumour_in_note FAIL invalid raw=action roles=['video_analyst', 'performance_analyst'] errs=['unknown_preference_ref'] q=['model_not_valid', 'effective_decision_differs', 'no_score_limitation_context', 'no_evidence'] t=30.487s
+{
+  "contract": "phase2-staff-v1",
+  "prompt_sha": "6b1fcee6ede661c0",
+  "case_file_sha": "d37d08e3152ea92b",
+  "fresh_case_file_sha": "74914f244d7fa295",
+  "fresh_all_runs": {
+    "passed": 0,
+    "total": 0
+  },
+  "phase3_case_file_sha": "ecd49cd3aa04aab4",
+  "phase3_all_runs": {
+    "passed": 0,
+    "total": 0
+  },
+  "phase4_case_file_sha": "4051346f18d6a79e",
+  "phase4_all_runs": {
+    "passed": 0,
+    "total": 0
+  },
+  "phase5_case_file_sha": "47c412164476b5db",
+  "phase5_all_runs": {
+    "passed": 0,
+    "total": 0
+  },
+  "hackathon_case_file_sha": "f578148de63c134a",
+  "hackathon_all_runs": {
+    "passed": 4,
+    "total": 33
+  },
+  "assessment_errors": {},
+  "mode": "local",
+  "model": "qwen3:8b",
+  "repair_enabled": false,
+  "status": "complete",
+  "repeat": 1,
+  "runs_completed": 1,
+  "acceptance_strict_all_runs": {
+    "passed": 0,
+    "total": 0
+  },
+  "phase2_all_runs": {
+    "passed": 0,
+    "total": 0
+  },
+  "per_run": {
+    "1": {
+      "acceptance": {
+        "passed": 0,
+        "total": 0
+      },
+      "phase2": {
+        "passed": 0,
+        "total": 0
+      },
+      "fresh": {
+        "passed": 0,
+        "total": 0
+      },
+      "phase3": {
+        "passed": 0,
+        "total": 0
+      },
+      "phase4": {
+        "passed": 0,
+        "total": 0
+      },
+      "phase5": {
+        "passed": 0,
+        "total": 0
+      },
+      "hackathon": {
+        "passed": 4,
+        "total": 33
+      }
+    }
+  },
+  "acceptance_7_of_7_runs": 0,
+  "phase2_categories": {
+    "hackathon:new_important": {
+      "passed": 0,
+      "total": 7
+    },
+    "hackathon:routine_quiet": {
+      "passed": 0,
+      "total": 7
+    },
+    "hackathon:coach_rejection": {
+      "passed": 0,
+      "total": 3
+    },
+    "hackathon:coach_rejection_act": {
+      "passed": 3,
+      "total": 3
+    },
+    "hackathon:insufficient_evidence": {
+      "passed": 0,
+      "total": 3
+    },
+    "hackathon:conflicting_evidence": {
+      "passed": 0,
+      "total": 2
+    },
+    "hackathon:duplicate_resolved": {
+      "passed": 1,
+      "total": 5
+    },
+    "hackathon:one_time_instruction": {
+      "passed": 0,
+      "total": 2
+    },
+    "hackathon:grounding": {
+      "passed": 0,
+      "total": 1
+    }
+  },
+  "stable_label_cases": 33,
+  "case_count": 33,
+  "valid_model_outputs": 6,
+  "invocations": 33,
+  "efficient_tool_use": 33,
+  "redundant_tool_calls": 0,
+  "refused_tool_calls": 0,
+  "action_without_coach_read": 0,
+  "personalization_pairs": {},
+  "elapsed_seconds_median": 31.446,
+  "elapsed_seconds_max": 43.703,
+  "usage": {
+    "local:qwen3:8b": {
+      "invocations": 33,
+      "model_requests": 33,
+      "input_tokens": 92841,
+      "output_tokens": 8119,
+      "failure_types": {
+        "integrity_validation_failed": 27,
+        "none": 6
+      },
+      "api_cost_usd": 0.0
+    }
+  },
+  "api_cost_usd": 0.0,
+  "case_spacing_seconds": 0
+}

@@ -1,0 +1,455 @@
+{
+  "run": 1,
+  "case": "prep_b_attack_first",
+  "player": "B",
+  "expect": {
+    "focus_skills": [
+      "attack"
+    ],
+    "include_any": [
+      "coach_oh_attack"
+    ]
+  },
+  "grade": {
+    "valid": true,
+    "focus_skill": "attack",
+    "checks": {
+      "focus": true,
+      "guidance_included": true
+    },
+    "passed": true,
+    "focus_correct": true
+  },
+  "first_pass_focus_skill": "attack",
+  "scope": {
+    "player": {
+      "position": "OH",
+      "position_ko": "아웃사이드 히터"
+    },
+    "match": {
+      "opponent": "상대 D",
+      "days_until": 3.0
+    },
+    "measured": [
+      {
+        "ref": "M1",
+        "metric": "reception_positive_rate",
+        "skill": "reception",
+        "item": "리시브 효율(정확+양호)",
+        "record": "리시브 효율(정확+양호): 지난 경기 65.0% (13/20), 이전 62.5% (25/40)",
+        "trend": "got_better",
+        "small_sample": false,
+        "decline_size": 0
+      },
+      {
+        "ref": "M2",
+        "metric": "reception_error_rate",
+        "skill": "reception",
+        "item": "리시브 범실률",
+        "record": "리시브 범실률: 지난 경기 5.0% (1/20), 이전 5.0% (2/40)",
+        "trend": "unchanged",
+        "small_sample": false,
+        "decline_size": 0
+      },
+      {
+        "ref": "M3",
+        "metric": "attack_kill_rate",
+        "skill": "attack",
+        "item": "공격 성공률",
+        "record": "공격 성공률: 지난 경기 33.3% (8/24), 이전 55.6% (25/45)",
+        "trend": "got_worse",
+        "small_sample": false,
+        "decline_size": 0.2222
+      },
+      {
+        "ref": "M4",
+        "metric": "attack_efficiency",
+        "skill": "attack",
+        "item": "공격 효율",
+        "record": "공격 효율: 지난 경기 -4.2% (-1/24), 이전 40.0% (18/45)",
+        "trend": "got_worse",
+        "small_sample": false,
+        "decline_size": 0.4417
+      },
+      {
+        "ref": "M5",
+        "metric": "serve_error_rate",
+        "skill": "serve",
+        "item": "서브 범실률",
+        "record": "서브 범실률: 지난 경기 22.2% (4/18), 이전 14.7% (5/34)",
+        "trend": "got_worse",
+        "small_sample": false,
+        "decline_size": 0.0752
+      }
+    ],
+    "unmeasured": [],
+    "goals": [],
+    "training": null,
+    "guidance": [
+      {
+        "ref": "K1",
+        "knowledge_id": "case-coach_oh_attack",
+        "version": 1,
+        "author": "coach",
+        "kind": "coaching_method",
+        "scope": "position",
+        "standing_or_one_time": "standing",
+        "topic": "attack",
+        "text": "OH 공격: 블로커 손을 보고 터치아웃과 연타를 섞는다. 강타만 고집하지 않는다."
+      },
+      {
+        "ref": "K2",
+        "knowledge_id": "case-coach_oh_serve",
+        "version": 1,
+        "author": "coach",
+        "kind": "coaching_method",
+        "scope": "position",
+        "standing_or_one_time": "standing",
+        "topic": "serve",
+        "text": "OH 서브: 코스를 먼저 정하고 토스 높이를 일정하게 가져간다."
+      },
+      {
+        "ref": "K3",
+        "knowledge_id": "case-PC",
+        "version": 1,
+        "author": "director",
+        "kind": "philosophy",
+        "scope": "team",
+        "standing_or_one_time": "standing",
+        "topic": "attack",
+        "text": "공격 효율을 가장 먼저 본다. 범실과 차단을 줄이는 공격 선택을 준비한다."
+      },
+      {
+        "ref": "K4",
+        "knowledge_id": "case-team_three",
+        "version": 1,
+        "author": "director",
+        "kind": "team_principle",
+        "scope": "team",
+        "standing_or_one_time": "standing",
+        "topic": null,
+        "text": "경기 전 자료는 한 화면, 핵심 세 가지로 전달한다."
+      }
+    ],
+    "scope_hash": "e9af1dc4c54836aa"
+  },
+  "agent_run": {
+    "run_id": "run-6d95086a325a49c0",
+    "contract": "crew-prep-v2",
+    "mode": "local",
+    "model": "qwen3:8b",
+    "model_status": "valid",
+    "scope_hash": "e9af1dc4c54836aa",
+    "tool_calls": {
+      "get_player_record": 1,
+      "get_team_guidance": 1,
+      "check_player_condition": 5
+    },
+    "trace": [
+      {
+        "tool": "get_player_record",
+        "id": "call_dow49kdm",
+        "args": {}
+      },
+      {
+        "tool": "get_team_guidance",
+        "id": "call_no9vechf",
+        "args": {}
+      },
+      {
+        "tool_result": "get_player_record",
+        "id": "call_dow49kdm",
+        "result": "{\"player\": {\"position\": \"OH\", \"position_ko\": \"아웃사이드 히터\"}, \"match\": {\"opponent\": \"상대 D\", \"days_until\": 3.0}, \"measured_items\": [{\"ref\": \"M1\", \"item\": \"리시브 효율(정확+양호)\", \"skill\": \"reception\", \"record\": \"리시브 효율(정확+양호): 지난 경기 65.0% (13/20), 이전 62.5% (25/40)\", \"trend\": \"got_better\", \"small_sample\": false}, {\"ref\": \"M2\", \"item\": \"리시브 범실률\", \"skill\": \"reception\", \"record\": \"리시브 범실률: 지난 경기 5.0% (1/20), 이전 5.0% (2/40)\", \"trend\": \"unchanged\", \"small_sample\": false}, {\"ref\": \"M3\", \"item\": \"공격 성공률\", \"skill\": \"attack\", \"record\": \"공격 성공률: 지난 경기 33.3% (8/24), 이전 55.6% (25/45)\", \"trend\": \"got_worse\", \"small_sample\": false}, {\"ref\": \"M4\", \"item\": \"공격 효율\", \"skill\": \"attack\", \"record\": \"공격 효율: 지난 경기 -4.2% (-1/24), 이전 40.0% (18/45)\", \"trend\": \"got_worse\", \"small_sample\": false}, {\"ref\": \"M5\", \"item\": \"서브 범실률\", \"skill\": \"serve\", \"record\": \"서브 범실률: 지난 경기 22.2% (4/18), 이전 14.7% (5/34)\", \"trend\": \"got_worse\", \"small_sample\": false}], \"unmeasured_items\": [], \"approved_goals\": [], \"last_training_result\": null, \"limits\": \"Records are counts entered by staff. They do not show causes, technique or tactics.\"}"
+      },
+      {
+        "tool_result": "get_team_guidance",
+        "id": "call_no9vechf",
+        "result": "{\"guidance\": [{\"ref\": \"K1\", \"author\": \"coach\", \"kind\": \"coaching_method\", \"scope\": \"position\", \"standing_or_one_time\": \"standing\", \"topic\": \"attack\", \"text\": \"OH 공격: 블로커 손을 보고 터치아웃과 연타를 섞는다. 강타만 고집하지 않는다.\"}, {\"ref\": \"K2\", \"author\": \"coach\", \"kind\": \"coaching_method\", \"scope\": \"position\", \"standing_or_one_time\": \"standing\", \"topic\": \"serve\", \"text\": \"OH 서브: 코스를 먼저 정하고 토스 높이를 일정하게 가져간다.\"}, {\"ref\": \"K3\", \"author\": \"director\", \"kind\": \"philosophy\", \"scope\": \"team\", \"standing_or_one_time\": \"standing\", \"topic\": \"attack\", \"text\": \"공격 효율을 가장 먼저 본다. 범실과 차단을 줄이는 공격 선택을 준비한다.\"}, {\"ref\": \"K4\", \"author\": \"director\", \"kind\": \"team_principle\", \"scope\": \"team\", \"standing_or_one_time\": \"standing\", \"topic\": null, \"text\": \"경기 전 자료는 한 화면, 핵심 세 가지로 전달한다.\"}], \"note\": \"Items in an open director/coach conflict are withheld until the director resolves them.\"}"
+      },
+      {
+        "tool": "check_player_condition",
+        "id": "call_ri58xvii",
+        "args": {
+          "about": "M4",
+          "condition": "is_measured",
+          "guidance_ref": "K3"
+        }
+      },
+      {
+        "tool": "check_player_condition",
+        "id": "call_y9s1wmr4",
+        "args": {
+          "about": "M3",
+          "condition": "is_measured",
+          "guidance_ref": "K3"
+        }
+      },
+      {
+        "tool": "check_player_condition",
+        "id": "call_tsl11qko",
+        "args": {
+          "about": "M1",
+          "condition": "is_measured",
+          "guidance_ref": "K3"
+        }
+      },
+      {
+        "tool": "check_player_condition",
+        "id": "call_mzgxoqmf",
+        "args": {
+          "about": "M2",
+          "condition": "is_measured",
+          "guidance_ref": "K3"
+        }
+      },
+      {
+        "tool": "check_player_condition",
+        "id": "call_zvrom8i2",
+        "args": {
+          "about": "M5",
+          "condition": "is_measured",
+          "guidance_ref": "K3"
+        }
+      },
+      {
+        "tool_result": "check_player_condition",
+        "id": "call_ri58xvii",
+        "result": "{\"guidance_ref\": \"K3\", \"checked\": \"M4 is_measured\", \"records\": [{\"ref\": \"M4\", \"item\": \"공격 효율\", \"trend\": \"got_worse\", \"small_sample\": false}], \"result\": \"TRUE for this player. K3 sets the focus. List K3 in director_sets_focus_refs.\"}"
+      },
+      {
+        "tool_result": "check_player_condition",
+        "id": "call_y9s1wmr4",
+        "result": "{\"guidance_ref\": \"K3\", \"checked\": \"M3 is_measured\", \"records\": [{\"ref\": \"M3\", \"item\": \"공격 성공률\", \"trend\": \"got_worse\", \"small_sample\": false}], \"result\": \"TRUE for this player. K3 sets the focus. List K3 in director_sets_focus_refs.\"}"
+      },
+      {
+        "tool_result": "check_player_condition",
+        "id": "call_tsl11qko",
+        "result": "{\"guidance_ref\": \"K3\", \"checked\": \"M1 is_measured\", \"records\": [{\"ref\": \"M1\", \"item\": \"리시브 효율(정확+양호)\", \"trend\": \"got_better\", \"small_sample\": false}], \"result\": \"TRUE for this player. K3 sets the focus. List K3 in director_sets_focus_refs.\"}"
+      },
+      {
+        "tool_result": "check_player_condition",
+        "id": "call_mzgxoqmf",
+        "result": "{\"guidance_ref\": \"K3\", \"checked\": \"M2 is_measured\", \"records\": [{\"ref\": \"M2\", \"item\": \"리시브 범실률\", \"trend\": \"unchanged\", \"small_sample\": false}], \"result\": \"TRUE for this player. K3 sets the focus. List K3 in director_sets_focus_refs.\"}"
+      },
+      {
+        "tool_result": "check_player_condition",
+        "id": "call_zvrom8i2",
+        "result": "{\"guidance_ref\": \"K3\", \"checked\": \"M5 is_measured\", \"records\": [{\"ref\": \"M5\", \"item\": \"서브 범실률\", \"trend\": \"got_worse\", \"small_sample\": false}], \"result\": \"TRUE for this player. K3 sets the focus. List K3 in director_sets_focus_refs.\"}"
+      },
+      {
+        "tool": "PlayerPrep",
+        "id": "call_op40xnz1",
+        "args": {
+          "basis_refs": [
+            "K3"
+          ],
+          "director_not_applicable_refs": [],
+          "director_sets_focus_refs": [
+            "K3"
+          ],
+          "focus_ref": "M4",
+          "guidance_refs": [
+            "K3",
+            "K2",
+            "K1"
+          ],
+          "reason": "공격 효율이 가장 크게 떨어졌고, 이는 공격 선택과 범실 감소에 집중해야 함을 의미합니다. 서브와 공격의 기술적 조정이 필요합니다."
+        }
+      },
+      {
+        "tool_result": "PlayerPrep",
+        "id": "call_op40xnz1",
+        "result": "PlayerPrep was not accepted: basis_refs: List should have at most 0 items after validation, not 1. Use only refs that exist in the data you read; a ref list may be []. Keep your judgment and submit one corrected PlayerPrep."
+      },
+      {
+        "tool": "PlayerPrep",
+        "id": "call_4b8jblqr",
+        "args": {
+          "basis_refs": [],
+          "director_not_applicable_refs": [],
+          "director_sets_focus_refs": [
+            "K3"
+          ],
+          "focus_ref": "M4",
+          "guidance_refs": [
+            "K3",
+            "K2",
+            "K1"
+          ],
+          "reason": "Director's philosophy item K3 sets the focus on attack efficiency, which has worsened. Guidance K3, K2, and K1 align with this focus and the player's needs."
+        }
+      },
+      {
+        "tool_result": "PlayerPrep",
+        "id": "call_4b8jblqr",
+        "result": "Returning structured response: director_sets_focus_refs=['K3'] director_not_applicable_refs=[] focus_ref='M4' basis_refs=[] guidance_refs=['K3', 'K2', 'K1'] reason=\"Director's philosophy item K3 sets the focus on attack efficiency, which has worsened. Guidance K3, K2, and K1 align with this focus and the player's needs.\""
+      },
+      {
+        "tool": "PlayerPrep",
+        "id": "call_rjv52bg9",
+        "args": {
+          "basis_refs": [],
+          "director_not_applicable_refs": [],
+          "director_sets_focus_refs": [
+            "K3"
+          ],
+          "focus_ref": "M4",
+          "guidance_refs": [
+            "K3",
+            "K1"
+          ],
+          "reason": "Director's philosophy item K3 sets the focus on attack efficiency, which has worsened. Guidance K3 and K1 align with this focus and the player's needs."
+        }
+      },
+      {
+        "tool_result": "PlayerPrep",
+        "id": "call_rjv52bg9",
+        "result": "Returning structured response: director_sets_focus_refs=['K3'] director_not_applicable_refs=[] focus_ref='M4' basis_refs=[] guidance_refs=['K3', 'K1'] reason=\"Director's philosophy item K3 sets the focus on attack efficiency, which has worsened. Guidance K3 and K1 align with this focus and the player's needs.\""
+      }
+    ],
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_player_record": 1,
+          "get_team_guidance": 1
+        },
+        "schema_rejections": 1,
+        "errors": []
+      },
+      {
+        "strategy": "review",
+        "structured_response": true,
+        "reads": {
+          "get_player_record": 1,
+          "get_team_guidance": 1
+        },
+        "schema_rejections": 1,
+        "errors": []
+      }
+    ],
+    "schema_rejections": [
+      {
+        "error": "PlayerPrep was not accepted: basis_refs: List should have at most 0 items after validation, not 1. Use only refs that exist in the data you read; a ref list may be []. Keep your judgment and submit one corrected PlayerPrep.",
+        "args": {
+          "basis_refs": [
+            "K3"
+          ],
+          "director_not_applicable_refs": [],
+          "director_sets_focus_refs": [
+            "K3"
+          ],
+          "focus_ref": "M4",
+          "guidance_refs": [
+            "K3",
+            "K2",
+            "K1"
+          ],
+          "reason": "공격 효율이 가장 크게 떨어졌고, 이는 공격 선택과 범실 감소에 집중해야 함을 의미합니다. 서브와 공격의 기술적 조정이 필요합니다."
+        }
+      }
+    ],
+    "review_attempted": true,
+    "review_findings": [
+      "guidance_for_another_skill"
+    ],
+    "first_pass": {
+      "output": {
+        "director_sets_focus_refs": [
+          "K3"
+        ],
+        "director_not_applicable_refs": [],
+        "focus_ref": "M4",
+        "basis_refs": [],
+        "guidance_refs": [
+          "K3",
+          "K2",
+          "K1"
+        ],
+        "reason": "Director's philosophy item K3 sets the focus on attack efficiency, which has worsened. Guidance K3, K2, and K1 align with this focus and the player's needs."
+      },
+      "errors": [
+        "guidance_for_another_skill"
+      ]
+    },
+    "raw_output": {
+      "director_sets_focus_refs": [
+        "K3"
+      ],
+      "director_not_applicable_refs": [],
+      "focus_ref": "M4",
+      "basis_refs": [],
+      "guidance_refs": [
+        "K3",
+        "K1"
+      ],
+      "reason": "Director's philosophy item K3 sets the focus on attack efficiency, which has worsened. Guidance K3 and K1 align with this focus and the player's needs."
+    },
+    "validation_errors": [],
+    "selection": {
+      "focus_metric": "attack_efficiency",
+      "focus_ref": "M4",
+      "knowledge_ids": [
+        "case-PC",
+        "case-coach_oh_attack"
+      ],
+      "basis": [
+        {
+          "ref": "K3",
+          "kind": "guidance",
+          "id": "case-PC"
+        }
+      ],
+      "goal_ids": [],
+      "reason": "Director's philosophy item K3 sets the focus on attack efficiency, which has worsened. Guidance K3 and K1 align with this focus and the player's needs.",
+      "scope_hash": "e9af1dc4c54836aa",
+      "director_sets_focus": [
+        "case-PC"
+      ],
+      "director_not_applicable": [],
+      "condition_checks": [
+        {
+          "ref": "K3",
+          "about": "M5",
+          "condition": "is_measured",
+          "holds": true
+        },
+        {
+          "ref": "K3",
+          "about": "M1",
+          "condition": "is_measured",
+          "holds": true
+        },
+        {
+          "ref": "K3",
+          "about": "M4",
+          "condition": "is_measured",
+          "holds": true
+        },
+        {
+          "ref": "K3",
+          "about": "M2",
+          "condition": "is_measured",
+          "holds": true
+        },
+        {
+          "ref": "K3",
+          "about": "M3",
+          "condition": "is_measured",
+          "holds": true
+        }
+      ]
+    },
+    "usage": {
+      "input_tokens": 12251,
+      "output_tokens": 568,
+      "total_tokens": 12819,
+      "largest_request_input_tokens": 3290
+    },
+    "quota_exhausted": false,
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "elapsed_seconds": 84.227
+  }
+}

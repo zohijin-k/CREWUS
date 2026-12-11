@@ -1,0 +1,191 @@
+{
+  "run": 1,
+  "set": "hackathon",
+  "case": "hk_real_away_opponent_pair",
+  "category": "new_important",
+  "expected": "action",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "decision": "action",
+      "reason": "The observation indicates that the team's score transitions are being influenced by the opponent's scoring patterns, particularly when the opponent scores two points in a row. This aligns with the coach's explicit focus on 'transition defence' and the intervention preference to act as soon as the opponent scores two points in a row, even when we are ahead. The evidence and statistics provided support the need for a review of the team's defensive strategies during these transitions.",
+      "draft": "Review the team's transition defence strategies during instances where the opponent scores two points in a row, even when we are ahead. Focus on improving defensive responses to maintain score stability.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "transition defence",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": [
+        "intervention_preference"
+      ]
+    },
+    "validation_errors": [
+      "unknown_preference_ref"
+    ],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_09dwxnpk",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_2khb0vxl",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_09dwxnpk",
+        "result": "{\"team\": \"kusf-demo-team\", \"event\": \"1551f0a8811e7985ac4b3bea568d804a35abf21fb6fcf46f919050503aca073e\", \"issue\": \"issue-9e3f395e053d30d7\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"evidence\": [{\"ref\": \"E1\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"home\": 7, \"away\": 10, \"first_ms\": 4800, \"last_ms\": 21800, \"confidence\": 0.89}, {\"ref\": \"E2\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"home\": 7, \"away\": 11, \"first_ms\": 74800, \"last_ms\": 91800, \"confidence\": 0.84}, {\"ref\": \"E3\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"home\": 7, \"away\": 12, \"first_ms\": 104600, \"last_ms\": 121600, \"confidence\": 0.93}, {\"ref\": \"E4\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"home\": 8, \"away\": 12, \"first_ms\": 127600, \"last_ms\": 144600, \"confidence\": 0.93}, {\"ref\": \"E5\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"home\": 9, \"away\": 12, \"first_ms\": 149400, \"last_ms\": 166400, \"confidence\": 0.94}], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 7}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [9, 12]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 2, \"away\": 4, \"denominator\": 6}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 0}, {\"ref\": \"S5\", \"metric\": \"latest_contiguous_display_run\", \"value\": {\"side\": \"home\", \"observed_transitions\": 2}}, {\"ref\": \"S6\", \"metric\": \"longest_contiguous_display_runs\", \"value\": {\"home\": 2, \"away\": 4}}, {\"ref\": \"S7\", \"metric\": \"recent_display_transitions\", \"value\": [\"away\", \"away\", \"away\", \"home\", \"home\"]}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"our_side\": \"away\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_2khb0vxl",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"transition defence\", \"intervention_preference\": \"Act as soon as the opponent scores two points in a row, even when we are ahead.\", \"standing_preferences\": [], \"one_time_instruction\": \"\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "tool": "StaffDecision",
+        "id": "call_3hdeth4e",
+        "args": {
+          "applied_preference_refs": [
+            "intervention_preference"
+          ],
+          "coach_focus": "transition defence",
+          "decision": "action",
+          "draft": "Review the team's transition defence strategies during instances where the opponent scores two points in a row, even when we are ahead. Focus on improving defensive responses to maintain score stability.",
+          "evidence_refs": [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5"
+          ],
+          "reason": "The observation indicates that the team's score transitions are being influenced by the opponent's scoring patterns, particularly when the opponent scores two points in a row. This aligns with the coach's explicit focus on 'transition defence' and the intervention preference to act as soon as the opponent scores two points in a row, even when we are ahead. The evidence and statistics provided support the need for a review of the team's defensive strategies during these transitions.",
+          "staff_roles": [
+            "performance_analyst",
+            "video_analyst"
+          ],
+          "stats_refs": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffDecision",
+        "id": "call_3hdeth4e",
+        "result": "Returning structured response: decision='action' reason=\"The observation indicates that the team's score transitions are being influenced by the opponent's scoring patterns, particularly when the opponent scores two points in a row. This aligns with the coach's explicit focus on 'transition defence' and the intervention preference to act as soon as the opponent scores two points in a row, even when we are ahead. The evidence and statistics provided support the need for a review of the team's defensive strategies during these transitions.\" draft=\"Review the team's transition defence strategies during instances where the opponent scores two points in a row, even when we are ahead. Focus on improving defensive responses to maintain score stability.\" evidence_refs=['E1', 'E2', 'E3', 'E4', 'E5'] stats_refs=['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7'] coach_focus='transition defence' staff_roles=['performance_analyst', 'video_analyst'] applied_preference_refs=['intervention_preference']"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 35.707,
+    "usage": {
+      "input_tokens": 2885,
+      "output_tokens": 286,
+      "total_tokens": 3171,
+      "largest_request_input_tokens": 1928
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase2-staff-v1",
+    "first_raw_decision": {
+      "decision": "action",
+      "reason": "The observation indicates that the team's score transitions are being influenced by the opponent's scoring patterns, particularly when the opponent scores two points in a row. This aligns with the coach's explicit focus on 'transition defence' and the intervention preference to act as soon as the opponent scores two points in a row, even when we are ahead. The evidence and statistics provided support the need for a review of the team's defensive strategies during these transitions.",
+      "draft": "Review the team's transition defence strategies during instances where the opponent scores two points in a row, even when we are ahead. Focus on improving defensive responses to maintain score stability.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "transition defence",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": [
+        "intervention_preference"
+      ]
+    },
+    "first_validation_errors": [
+      "unknown_preference_ref"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "0e93dcffc7bbbd558ee4855377a6c557a7158cd3c50571b368932af9a32a456e",
+    "repair_enabled": false,
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "effective_decision_differs",
+    "no_evidence"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": []
+}

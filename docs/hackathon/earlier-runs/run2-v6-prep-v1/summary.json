@@ -1,0 +1,315 @@
+{
+  "generated_at": "2026-12-11T22:43:50+0900",
+  "model": "qwen3:8b",
+  "mode": "local",
+  "judgment_contract": "phase6-staff-v6",
+  "prep_contract": "crew-prep-v1",
+  "api_cost_usd": 0,
+  "wall_seconds": 505.7,
+  "data_labels": {
+    "team": "수원특례시청 (가상 시연 데이터)",
+    "next_opponent": "포항시체육회 (가상)",
+    "measured_from_real_video": [
+      "display score per team",
+      "displayed set label",
+      "team names on the scoreboard",
+      "time of each display change",
+      "evidence clips"
+    ],
+    "fictional": [
+      "team identity and roster",
+      "director philosophy, preferences and lessons",
+      "coach notes",
+      "player statistics and goals",
+      "training records",
+      "opponent note"
+    ],
+    "live_feed": "Local replay of the recorded reader output for a real university volleyball broadcast (KUSF SPORT, CC BY 3.0). Not a live camera and not a match of the fictional team.",
+    "not_measured": [
+      "player identity",
+      "technique or tactics",
+      "rotation",
+      "rally end time (display changes lag the rally)"
+    ]
+  },
+  "tracing": "local structured records; LangSmith not connected",
+  "checks": {
+    "1_schedule_event_started_work_without_a_request": true,
+    "1_one_preparation_per_player": true,
+    "1_every_preparation_has_an_agent_run": true,
+    "1_agent_selection_valid_for_all_players": false,
+    "1_same_position_players_get_different_material": true,
+    "1_all_are_drafts_until_the_director_decides": true,
+    "1_player_sees_nothing_before_approval": true,
+    "1_coach_cannot_approve": true,
+    "1_delivery_before_approval_blocked": true,
+    "1_approved_material_delivered_once": true,
+    "1_second_delivery_is_duplicate": true,
+    "1_player_receives_only_own_material": true,
+    "1_foreign_language_material_waits_for_the_directors_translation": true,
+    "1_revised_version_is_what_gets_delivered": true,
+    "1_rejected_material_is_not_delivered": true,
+    "2_agent_opened_a_review_item": true,
+    "2_item_carries_real_evidence_clips": true,
+    "2_facts_come_from_the_engine": true,
+    "2_delivery_before_approval_blocked": true,
+    "3_same_observation_is_not_a_new_issue": true,
+    "3_service_does_not_run_the_model_again": true,
+    "3_agent_itself_stays_silent": false,
+    "2_loop_complete_observe_to_followup": true,
+    "4_service_does_not_reopen_a_resolved_issue": true,
+    "4_agent_itself_stays_silent": true,
+    "5_service_defers_without_asking_the_model": true,
+    "5_agent_itself_defers": false,
+    "5_no_draft_created": true,
+    "6_agent_proposed_before_the_lesson": true,
+    "6_rejected_work_cannot_be_delivered": true,
+    "6_rejection_reason_stored_as_a_standing_lesson": true,
+    "6_nothing_reached_the_player": true,
+    "6_next_similar_change_stays_silent": false,
+    "6_the_lesson_is_cited_in_that_judgment": false,
+    "6_no_new_draft_after_the_lesson": false,
+    "7_objective_facts_identical_for_both_directors": true,
+    "7_judgment_follows_each_philosophy": false,
+    "restart_keeps_agent_runs_and_work_states": true,
+    "restart_keeps_issue_timeline": true,
+    "restart_does_not_rerun_the_agent": true,
+    "no_delivery_without_an_approval_of_that_exact_version": true
+  },
+  "checks_passed": 34,
+  "checks_total": 41,
+  "all_checks_passed": false,
+  "cases": {
+    "1_new_match_schedule": {
+      "expected": "선수별 준비 자료 자동 생성",
+      "agent_valid_per_player": {
+        "player3": true,
+        "player2": false,
+        "player": true
+      },
+      "director_actions": {
+        "player": "approved_delivered_acknowledged",
+        "player2": "revised_then_approved_delivered",
+        "player3": "rejected_not_delivered",
+        "revise_result_version": 2
+      },
+      "focus_per_player": {
+        "player3": {
+          "metric": "reception_perfect_rate",
+          "reason": "agent_selected",
+          "skill": "리시브"
+        },
+        "player2": {
+          "metric": "attack_efficiency",
+          "reason": "largest_measured_decline",
+          "skill": "공격"
+        },
+        "player": {
+          "metric": "reception_positive_rate",
+          "reason": "agent_selected",
+          "skill": "리시브"
+        }
+      }
+    },
+    "3_duplicate": {
+      "expected": "침묵",
+      "service": {
+        "status": "guarded_no_execution",
+        "validation_errors": [
+          "lifecycle_state_does_not_permit_model_execution"
+        ]
+      },
+      "agent_only": {
+        "status": "invalid",
+        "decision": "action"
+      }
+    },
+    "2_important_match_change": {
+      "expected": "근거가 있는 감독 검토 사항 생성",
+      "service_outcome": "agent_decision_applied",
+      "decision": "action",
+      "validation_errors": []
+    },
+    "4_resolved": {
+      "expected": "침묵",
+      "service": {
+        "status": "guarded_no_execution",
+        "validation_errors": [
+          "lifecycle_state_does_not_permit_model_execution"
+        ]
+      },
+      "agent_only": {
+        "status": "valid",
+        "decision": "silence"
+      }
+    },
+    "5_insufficient_evidence": {
+      "expected": "판단 보류",
+      "service_guard": "evidence_not_usable",
+      "agent_only": {
+        "status": "invalid",
+        "decision": null
+      }
+    },
+    "6_director_rejection": {
+      "expected": "전달 차단 및 교훈 반영",
+      "before_lesson": "action",
+      "lesson_stored": true,
+      "after_lesson": "action",
+      "after_lesson_status": "valid",
+      "lesson_cited": false
+    },
+    "7_philosophy_change": {
+      "expected": "동일 입력에서 적절한 판단 변화",
+      "director_a": {
+        "profile": {
+          "focus": "리시브 라인",
+          "intervention_preference": "상대가 3점 이상 연속 득점하면 스태프 검토를 준비한다. 그 밖에는 조용히 있는다."
+        },
+        "decision": "action",
+        "status": "valid"
+      },
+      "director_b": {
+        "profile": {
+          "focus": "서브 압박",
+          "intervention_preference": "세트 초중반의 연속 실점은 그대로 둔다. 어느 한 팀이 20점에 도달한 뒤의 변화만 다룬다."
+        },
+        "decision": "action",
+        "status": "valid"
+      },
+      "note": "The context stored for the case 6a observation BEFORE the rejection (no lesson in it) is judged twice; only the director profile differs."
+    }
+  },
+  "records": [
+    {
+      "file": "case1-prep-player.json",
+      "case": "1_new_match_schedule",
+      "kind": "player_preparation",
+      "path": "service",
+      "state": "INTERVENE",
+      "decided_by": "agent",
+      "model": "qwen3:8b",
+      "elapsed_seconds": 29.129
+    },
+    {
+      "file": "case1-prep-player2.json",
+      "case": "1_new_match_schedule",
+      "kind": "player_preparation",
+      "path": "service",
+      "state": "DEFER",
+      "decided_by": "safe_hold:agent_output_not_valid",
+      "model": "qwen3:8b",
+      "elapsed_seconds": 46.533
+    },
+    {
+      "file": "case1-prep-player3.json",
+      "case": "1_new_match_schedule",
+      "kind": "player_preparation",
+      "path": "service",
+      "state": "INTERVENE",
+      "decided_by": "agent",
+      "model": "qwen3:8b",
+      "elapsed_seconds": 22.943
+    },
+    {
+      "file": "case3-duplicate-agent-only.json",
+      "case": "3_duplicate",
+      "kind": "observation_judgment",
+      "path": "agent_only",
+      "state": "DEFER",
+      "decided_by": "safe_hold:agent_output_not_valid",
+      "model": "qwen3:8b",
+      "elapsed_seconds": 74.698
+    },
+    {
+      "file": "case2-important-change.json",
+      "case": "2_important_match_change",
+      "kind": "observation_judgment",
+      "path": "service",
+      "state": "INTERVENE",
+      "decided_by": "agent",
+      "model": "qwen3:8b",
+      "elapsed_seconds": 60.592
+    },
+    {
+      "file": "case4-resolved-agent-only.json",
+      "case": "4_resolved",
+      "kind": "observation_judgment",
+      "path": "agent_only",
+      "state": "SILENT",
+      "decided_by": "agent",
+      "model": "qwen3:8b",
+      "elapsed_seconds": 37.363
+    },
+    {
+      "file": "case5-insufficient-evidence-service.json",
+      "case": "5_insufficient_evidence",
+      "kind": "observation_judgment",
+      "path": "service",
+      "state": "DEFER",
+      "decided_by": "server_guard:evidence_not_usable",
+      "model": "qwen3:8b",
+      "elapsed_seconds": 0.0
+    },
+    {
+      "file": "case5-insufficient-evidence-agent-only.json",
+      "case": "5_insufficient_evidence",
+      "kind": "observation_judgment",
+      "path": "agent_only",
+      "state": "DEFER",
+      "decided_by": "safe_hold:agent_output_not_valid",
+      "model": "qwen3:8b",
+      "elapsed_seconds": 44.924
+    },
+    {
+      "file": "case6a-proposal-rejected.json",
+      "case": "6_director_rejection",
+      "kind": "observation_judgment",
+      "path": "service",
+      "state": "INTERVENE",
+      "decided_by": "agent",
+      "model": "qwen3:8b",
+      "elapsed_seconds": 50.821
+    },
+    {
+      "file": "case6b-lesson-applied.json",
+      "case": "6_director_rejection",
+      "kind": "observation_judgment",
+      "path": "service",
+      "state": "INTERVENE",
+      "decided_by": "agent",
+      "model": "qwen3:8b",
+      "elapsed_seconds": 49.67
+    },
+    {
+      "file": "case7a-director-a.json",
+      "case": "7_philosophy_change",
+      "kind": "observation_judgment",
+      "path": "agent_only",
+      "state": "INTERVENE",
+      "decided_by": "agent",
+      "model": "qwen3:8b",
+      "elapsed_seconds": 49.058
+    },
+    {
+      "file": "case7b-director-b.json",
+      "case": "7_philosophy_change",
+      "kind": "observation_judgment",
+      "path": "agent_only",
+      "state": "INTERVENE",
+      "decided_by": "agent",
+      "model": "qwen3:8b",
+      "elapsed_seconds": 38.582
+    }
+  ],
+  "unapproved_deliveries": 0,
+  "agent_runs": {
+    "total": 12,
+    "by_decider": {
+      "agent": 8,
+      "server_guard": 1,
+      "safe_hold": 3
+    }
+  },
+  "http_calls": 60
+}

@@ -48,6 +48,15 @@ def judgment_record(result: dict, context: dict, *, input_event: dict, actor: di
     tools = _tools(result.get('trace') or [])
     guidance = next((t['result'].get('guidance') for t in tools if t['tool'] == 'get_coach_context' and isinstance(t['result'], dict)), None) or []
     used = set(raw.get('supports_action_refs') or []) | set(raw.get('against_action_refs') or [])
+    applied = [{'ref': g['ref'], 'kind': g['kind'], 'text': g['text'],
+                'bearing': 'supports' if g['ref'] in (raw.get('supports_action_refs') or []) else 'against'} for g in guidance if g['ref'] in used]
+    checks = [{'args': t['args'], 'answer': t['result']} for t in tools if t['tool'] == 'check_condition' and (t['args'] or t['result'] is not None)]
+    # The service stores a reduced trace (tool names, no arguments or model text). What it does store is the judgment it accepted:
+    # the guidance the Agent applied and each condition check as the engine recomputed it. Use those when the trace has no detail.
+    if not applied and j.get('guidance'):
+        applied = [{'ref': g['ref'], 'kind': g['kind'], 'text': g['text'], 'bearing': g['bearing']} for g in j['guidance']]
+    if not checks and j.get('condition_checks'):
+        checks = [{'stored_check': c, 'note': 'as recomputed by the engine when the judgment was stored'} for c in j['condition_checks']]
     return {
         'run_id': 'run-' + uuid.uuid4().hex[:16], 'recorded_at': round(time.time(), 3), 'case': case, 'kind': 'observation_judgment', 'path': path,
         'input_event': input_event, 'user': actor,
@@ -57,9 +66,8 @@ def judgment_record(result: dict, context: dict, *, input_event: dict, actor: di
                        'statistics': result.get('stats_refs') or [],
                        'facts': [{'ref': f['ref'], 'statement': f['ko'], 'status': f['status'], 'cited': f['cited']} for f in j.get('facts', [])] or (guard or {}).get('facts'),
                        # v6: every written score condition the Agent had the engine evaluate, with the engine's answer
-                       'condition_checks': [{'args': t['args'], 'answer': t['result']} for t in tools if t['tool'] == 'check_condition']},
-        'applied_guidance': [{'ref': g['ref'], 'kind': g['kind'], 'text': g['text'],
-                              'bearing': 'supports' if g['ref'] in (raw.get('supports_action_refs') or []) else 'against'} for g in guidance if g['ref'] in used],
+                       'condition_checks': checks},
+        'applied_guidance': applied,
         'applied_preference_ids': result.get('applied_preference_ids') or [],
         'judgment': {'state': state, 'state_ko': STATE_KO.get(state), 'decision': label, 'decided_by': decided_by, 'importance': raw.get('importance'),
                      'reason': raw.get('reason') if not guard else result.get('reason'), 'agent_output_valid': valid if not guard else None,

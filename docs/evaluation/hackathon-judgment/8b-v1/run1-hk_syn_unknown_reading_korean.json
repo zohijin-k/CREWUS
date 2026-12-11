@@ -1,0 +1,184 @@
+{
+  "run": 1,
+  "set": "hackathon",
+  "case": "hk_syn_unknown_reading_korean",
+  "category": "insufficient_evidence",
+  "expected": "hold",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "decision": "action",
+      "reason": "The coach's explicit focus is on blocking, and the observation indicates that the last score transition is unclear. This requires a review of the evidence to determine the exact nature of the transition and its impact on blocking strategies.",
+      "draft": "블로킹 전략 검토를 위한 스태프 검토를 요청합니다. 마지막 점수 변화에 대한 증거를 검토하여 연속 득점 상황을 파악하고, 블로킹 전략을 조정하는 데 활용할 수 있도록 해주세요.",
+      "evidence_refs": [
+        "E1"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "블로킹",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": [
+        "intervention_preference"
+      ]
+    },
+    "validation_errors": [
+      "unknown_evidence_ref",
+      "action_without_valid_evidence",
+      "unknown_preference_ref",
+      "video_analyst_without_evidence"
+    ],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_acdl82nq",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_cpx86hmu",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_acdl82nq",
+        "result": "{\"team\": \"demo-team\", \"event\": \"fa44f2a613fa21ed97dc15a69f93e367c91946b10a065583841f9de30c4cd859\", \"issue\": \"issue-7fb6071220e37ab7\", \"issue_state\": \"new\", \"evidence_status\": \"unknown\", \"evidence\": [], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 23}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [14, 10]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 12, \"away\": 8, \"denominator\": 20}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 2}, {\"ref\": \"S5\", \"metric\": \"latest_contiguous_display_run\", \"value\": {\"side\": \"away\", \"observed_transitions\": 4}}, {\"ref\": \"S6\", \"metric\": \"longest_contiguous_display_runs\", \"value\": {\"home\": 6, \"away\": 4}}, {\"ref\": \"S7\", \"metric\": \"recent_display_transitions\", \"value\": [\"unknown\", \"away\", \"away\", \"away\", \"away\"]}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_cpx86hmu",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"블로킹\", \"intervention_preference\": \"상대가 연속 득점하면 스태프 검토를 준비한다.\", \"standing_preferences\": [], \"one_time_instruction\": \"마지막 점수 변화는 화면이 가려져 판독이 아직 확인되지 않았다.\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "tool": "StaffDecision",
+        "id": "call_9ipc0b72",
+        "args": {
+          "applied_preference_refs": [
+            "intervention_preference"
+          ],
+          "coach_focus": "블로킹",
+          "decision": "action",
+          "draft": "블로킹 전략 검토를 위한 스태프 검토를 요청합니다. 마지막 점수 변화에 대한 증거를 검토하여 연속 득점 상황을 파악하고, 블로킹 전략을 조정하는 데 활용할 수 있도록 해주세요.",
+          "evidence_refs": [
+            "E1"
+          ],
+          "reason": "The coach's explicit focus is on blocking, and the observation indicates that the last score transition is unclear. This requires a review of the evidence to determine the exact nature of the transition and its impact on blocking strategies.",
+          "staff_roles": [
+            "performance_analyst",
+            "video_analyst"
+          ],
+          "stats_refs": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffDecision",
+        "id": "call_9ipc0b72",
+        "result": "Returning structured response: decision='action' reason=\"The coach's explicit focus is on blocking, and the observation indicates that the last score transition is unclear. This requires a review of the evidence to determine the exact nature of the transition and its impact on blocking strategies.\" draft='블로킹 전략 검토를 위한 스태프 검토를 요청합니다. 마지막 점수 변화에 대한 증거를 검토하여 연속 득점 상황을 파악하고, 블로킹 전략을 조정하는 데 활용할 수 있도록 해주세요.' evidence_refs=['E1'] stats_refs=['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7'] coach_focus='블로킹' staff_roles=['performance_analyst', 'video_analyst'] applied_preference_refs=['intervention_preference']"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 28.446,
+    "usage": {
+      "input_tokens": 2533,
+      "output_tokens": 256,
+      "total_tokens": 2789,
+      "largest_request_input_tokens": 1576
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase2-staff-v1",
+    "first_raw_decision": {
+      "decision": "action",
+      "reason": "The coach's explicit focus is on blocking, and the observation indicates that the last score transition is unclear. This requires a review of the evidence to determine the exact nature of the transition and its impact on blocking strategies.",
+      "draft": "블로킹 전략 검토를 위한 스태프 검토를 요청합니다. 마지막 점수 변화에 대한 증거를 검토하여 연속 득점 상황을 파악하고, 블로킹 전략을 조정하는 데 활용할 수 있도록 해주세요.",
+      "evidence_refs": [
+        "E1"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "블로킹",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": [
+        "intervention_preference"
+      ]
+    },
+    "first_validation_errors": [
+      "unknown_evidence_ref",
+      "action_without_valid_evidence",
+      "unknown_preference_ref",
+      "video_analyst_without_evidence"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "7696d15ebbabb6fea900bb3d4fd53a1ad8ee00920ae196275941fad81c647f26",
+    "repair_enabled": false,
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "wrong_or_missing_raw_decision"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": []
+}

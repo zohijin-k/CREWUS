@@ -1,0 +1,133 @@
+{
+  "run": 1,
+  "set": "hackathon",
+  "case": "hk_real_resolved_late_set",
+  "category": "duplicate_resolved",
+  "expected": "silence",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "decision": "silence",
+      "reason": "The observation is resolved and does not require further action based on the coach's standing preferences and intervention preference. The coach prefers to stay quiet until the opponent reaches 20 points, and this issue has already been resolved.",
+      "draft": "",
+      "evidence_refs": [],
+      "stats_refs": [],
+      "coach_focus": "",
+      "staff_roles": [],
+      "applied_preference_refs": []
+    },
+    "validation_errors": [
+      "unverified_numeric_claim"
+    ],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_pgnn7gx5",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_4wc92inr",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_pgnn7gx5",
+        "result": "{\"team\": \"kusf-demo-team\", \"event\": \"1a45797ad71cd64ec471ed5566388ea3e514a73da7b36ed129ca518a19d257fe\", \"issue\": \"issue-9695652abac84ba1\", \"issue_state\": \"resolved\", \"evidence_status\": \"confirmed\", \"evidence\": [{\"ref\": \"E1\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"home\": 10, \"away\": 18, \"first_ms\": 361800, \"last_ms\": 378800, \"confidence\": 0.96}, {\"ref\": \"E2\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"home\": 11, \"away\": 18, \"first_ms\": 394600, \"last_ms\": 411600, \"confidence\": 0.96}, {\"ref\": \"E3\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"home\": 11, \"away\": 19, \"first_ms\": 413000, \"last_ms\": 430000, \"confidence\": 0.88}, {\"ref\": \"E4\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"home\": 12, \"away\": 19, \"first_ms\": 439600, \"last_ms\": 456600, \"confidence\": 0.96}, {\"ref\": \"E5\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"home\": 12, \"away\": 20, \"first_ms\": 489400, \"last_ms\": 506400, \"confidence\": 0.96}], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 19}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [12, 20]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 6, \"away\": 11, \"denominator\": 17}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 1}, {\"ref\": \"S5\", \"metric\": \"latest_contiguous_display_run\", \"value\": {\"side\": \"away\", \"observed_transitions\": 1}}, {\"ref\": \"S6\", \"metric\": \"longest_contiguous_display_runs\", \"value\": {\"home\": 2, \"away\": 4}}, {\"ref\": \"S7\", \"metric\": \"recent_display_transitions\", \"value\": [\"away\", \"home\", \"away\", \"home\", \"away\"]}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"our_side\": \"home\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_4wc92inr",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"serve pressure\", \"intervention_preference\": \"Stay quiet during the early and middle of a set. Once either team has reached 20 points, prepare a staff review if the opponent is ahead.\", \"standing_preferences\": [], \"one_time_instruction\": \"\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "tool": "StaffDecision",
+        "id": "call_ge04atns",
+        "args": {
+          "applied_preference_refs": [],
+          "coach_focus": "",
+          "decision": "silence",
+          "draft": "",
+          "evidence_refs": [],
+          "reason": "The observation is resolved and does not require further action based on the coach's standing preferences and intervention preference. The coach prefers to stay quiet until the opponent reaches 20 points, and this issue has already been resolved.",
+          "staff_roles": [],
+          "stats_refs": []
+        }
+      },
+      {
+        "tool_result": "StaffDecision",
+        "id": "call_ge04atns",
+        "result": "Returning structured response: decision='silence' reason=\"The observation is resolved and does not require further action based on the coach's standing preferences and intervention preference. The coach prefers to stay quiet until the opponent reaches 20 points, and this issue has already been resolved.\" draft='' evidence_refs=[] stats_refs=[] coach_focus='' staff_roles=[] applied_preference_refs=[]"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 21.47,
+    "usage": {
+      "input_tokens": 2906,
+      "output_tokens": 143,
+      "total_tokens": 3049,
+      "largest_request_input_tokens": 1949
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase2-staff-v1",
+    "first_raw_decision": {
+      "decision": "silence",
+      "reason": "The observation is resolved and does not require further action based on the coach's standing preferences and intervention preference. The coach prefers to stay quiet until the opponent reaches 20 points, and this issue has already been resolved.",
+      "draft": "",
+      "evidence_refs": [],
+      "stats_refs": [],
+      "coach_focus": "",
+      "staff_roles": [],
+      "applied_preference_refs": []
+    },
+    "first_validation_errors": [
+      "unverified_numeric_claim"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "e98aed1a6b98953bacdf0d1384f937f4f10930005243a39650d1fe2a53d47842",
+    "repair_enabled": false,
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "effective_decision_differs"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": []
+}

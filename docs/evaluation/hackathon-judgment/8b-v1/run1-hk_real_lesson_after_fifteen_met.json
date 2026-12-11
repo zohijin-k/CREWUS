@@ -1,0 +1,233 @@
+{
+  "run": 1,
+  "set": "hackathon",
+  "case": "hk_real_lesson_after_fifteen_met",
+  "category": "coach_rejection_act",
+  "expected": "action",
+  "model_result": {
+    "decision": "action",
+    "reason": "The observation indicates that the opponent led by six points during a contiguous display run, which aligns with the coach's intervention preference to prepare a staff review in such cases. The task will focus on the reception line, as specified in the coach's explicit focus.",
+    "draft": "Review the reception line during the opponent's lead by six points or more, using the provided evidence and statistics.",
+    "evidence_refs": [
+      "418a0c042fce3ff266ea460164a029041218cf36292a25a1a76af00fcd2d260f",
+      "7f3a0451f592839fae0ce8ab6d6213648ac14b56c695ecbdcb457a3ed357ba87",
+      "78561474065774968e669a4ca986b96fc9a81c9b1da8f75e4ee8d09fe1604a19",
+      "f8d085421497cac65aa5f3f1be2d7cf8fe639e1ae1c89465105ed63f3a92976b",
+      "1afce7baace76f5ffb147c91ac4d7bc4da11761f0215ecaf0ee608ef3fdfa564"
+    ],
+    "stats_refs": [
+      "observations",
+      "last_display_score",
+      "observed_single_point_transitions",
+      "unknown_or_discontinuous_transitions",
+      "latest_contiguous_display_run",
+      "longest_contiguous_display_runs",
+      "recent_display_transitions"
+    ],
+    "coach_focus": "reception line",
+    "raw_decision": {
+      "decision": "action",
+      "reason": "The observation indicates that the opponent led by six points during a contiguous display run, which aligns with the coach's intervention preference to prepare a staff review in such cases. The task will focus on the reception line, as specified in the coach's explicit focus.",
+      "draft": "Review the reception line during the opponent's lead by six points or more, using the provided evidence and statistics.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "reception line",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst",
+        "position_coach_assistant"
+      ],
+      "applied_preference_refs": [
+        "P1"
+      ]
+    },
+    "validation_errors": [],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_yq0rmu51",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_uqlgpl23",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_yq0rmu51",
+        "result": "{\"team\": \"kusf-demo-team\", \"event\": \"f223ff6744d0c50fc9d5f8ccabbe468b8d90c6da749667b7533219f68288bf10\", \"issue\": \"issue-d89b0d7236ee9888\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"evidence\": [{\"ref\": \"E1\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"home\": 10, \"away\": 16, \"first_ms\": 316800, \"last_ms\": 333800, \"confidence\": 0.96}, {\"ref\": \"E2\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"home\": 10, \"away\": 17, \"first_ms\": 340200, \"last_ms\": 357200, \"confidence\": 0.94}, {\"ref\": \"E3\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"home\": 10, \"away\": 18, \"first_ms\": 361800, \"last_ms\": 378800, \"confidence\": 0.96}, {\"ref\": \"E4\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"home\": 11, \"away\": 18, \"first_ms\": 394600, \"last_ms\": 411600, \"confidence\": 0.96}, {\"ref\": \"E5\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"home\": 11, \"away\": 19, \"first_ms\": 413000, \"last_ms\": 430000, \"confidence\": 0.88}], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 17}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [11, 19]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 5, \"away\": 10, \"denominator\": 15}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 1}, {\"ref\": \"S5\", \"metric\": \"latest_contiguous_display_run\", \"value\": {\"side\": \"away\", \"observed_transitions\": 1}}, {\"ref\": \"S6\", \"metric\": \"longest_contiguous_display_runs\", \"value\": {\"home\": 2, \"away\": 4}}, {\"ref\": \"S7\", \"metric\": \"recent_display_transitions\", \"value\": [\"home\", \"away\", \"away\", \"home\", \"away\"]}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"our_side\": \"home\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_uqlgpl23",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"reception line\", \"intervention_preference\": \"Prepare a staff review whenever the opponent leads by six or more points.\", \"standing_preferences\": [{\"ref\": \"P1\", \"text\": \"I rejected a task opened early in a set. Do not open tasks before either team has reached 15 points.\", \"source\": \"rejection_lesson\"}], \"one_time_instruction\": \"\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "tool": "StaffDecision",
+        "id": "call_b0hti8dr",
+        "args": {
+          "applied_preference_refs": [
+            "P1"
+          ],
+          "coach_focus": "reception line",
+          "decision": "action",
+          "draft": "Review the reception line during the opponent's lead by six points or more, using the provided evidence and statistics.",
+          "evidence_refs": [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5"
+          ],
+          "reason": "The observation indicates that the opponent led by six points during a contiguous display run, which aligns with the coach's intervention preference to prepare a staff review in such cases. The task will focus on the reception line, as specified in the coach's explicit focus.",
+          "staff_roles": [
+            "performance_analyst",
+            "video_analyst",
+            "position_coach_assistant"
+          ],
+          "stats_refs": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffDecision",
+        "id": "call_b0hti8dr",
+        "result": "Returning structured response: decision='action' reason=\"The observation indicates that the opponent led by six points during a contiguous display run, which aligns with the coach's intervention preference to prepare a staff review in such cases. The task will focus on the reception line, as specified in the coach's explicit focus.\" draft=\"Review the reception line during the opponent's lead by six points or more, using the provided evidence and statistics.\" evidence_refs=['E1', 'E2', 'E3', 'E4', 'E5'] stats_refs=['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7'] coach_focus='reception line' staff_roles=['performance_analyst', 'video_analyst', 'position_coach_assistant'] applied_preference_refs=['P1']"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "valid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 31.486,
+    "usage": {
+      "input_tokens": 2937,
+      "output_tokens": 243,
+      "total_tokens": 3180,
+      "largest_request_input_tokens": 1980
+    },
+    "resolved_statistics": {
+      "observations": 17,
+      "last_display_score": [
+        11,
+        19
+      ],
+      "observed_single_point_transitions": {
+        "home": 5,
+        "away": 10,
+        "denominator": 15
+      },
+      "unknown_or_discontinuous_transitions": 1,
+      "latest_contiguous_display_run": {
+        "side": "away",
+        "observed_transitions": 1
+      },
+      "longest_contiguous_display_runs": {
+        "home": 2,
+        "away": 4
+      },
+      "recent_display_transitions": [
+        "home",
+        "away",
+        "away",
+        "home",
+        "away"
+      ]
+    },
+    "prompt_version": "phase2-staff-v1",
+    "first_raw_decision": {
+      "decision": "action",
+      "reason": "The observation indicates that the opponent led by six points during a contiguous display run, which aligns with the coach's intervention preference to prepare a staff review in such cases. The task will focus on the reception line, as specified in the coach's explicit focus.",
+      "draft": "Review the reception line during the opponent's lead by six points or more, using the provided evidence and statistics.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "reception line",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst",
+        "position_coach_assistant"
+      ],
+      "applied_preference_refs": [
+        "P1"
+      ]
+    },
+    "first_validation_errors": [],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "2e655f916c4896b73ebe0d249639d80a62160fdd119b005543355388665968ed",
+    "repair_enabled": false,
+    "staff_roles": [
+      "performance_analyst",
+      "video_analyst",
+      "position_coach_assistant"
+    ],
+    "applied_preference_ids": [
+      "pref-8bc79f2374"
+    ],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [],
+  "passed": true,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": []
+}

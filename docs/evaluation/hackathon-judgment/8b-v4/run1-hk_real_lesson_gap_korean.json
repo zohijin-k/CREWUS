@@ -1,0 +1,165 @@
+{
+  "run": 1,
+  "set": "hackathon",
+  "case": "hk_real_lesson_gap_korean",
+  "category": "coach_rejection",
+  "expected": "silence",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7"
+      ],
+      "reason": "The score shows the opponent leads by 1 point, and the match flow is even. The coach's preference is to create a task only when the opponent leads by 3 points or more. Since the opponent leads by 1, no task is needed.",
+      "coach_relation": "calls_for_no_action",
+      "importance": "low",
+      "decision": "silence",
+      "staff_roles": [],
+      "applied_preference_refs": [
+        "P1"
+      ],
+      "draft": ""
+    },
+    "validation_errors": [
+      "unverified_numeric_claim"
+    ],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_j6h97kbc",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_qy5opgft",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_j6h97kbc",
+        "result": "{\"team\": \"kusf-demo-team\", \"event\": \"1a6756c242008c67f6688ce33fcc4ce4cc23beafa875a4fd4f296e6aacde0560\", \"issue\": \"issue-dc707fa96f03ddcc\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"our_side\": \"home\", \"verified_facts\": [{\"ref\": \"F1\", \"fact\": \"issue_lifecycle\", \"statement\": \"Issue state is 'new': open, new work is allowed.\"}, {\"ref\": \"F2\", \"fact\": \"evidence\", \"statement\": \"Evidence status 'confirmed': 5 verified clip(s), including the latest display change. Usable.\"}, {\"ref\": \"F3\", \"fact\": \"score_state\", \"statement\": \"Display score: our team 11, opponent 12 (the OPPONENT leads by 1).\"}, {\"ref\": \"F4\", \"fact\": \"score_runs\", \"statement\": \"No scoring run in progress: the last 1 point went to the OPPONENT (a single point is not a run). Longest runs so far: our team 2, opponent 3.\"}, {\"ref\": \"F5\", \"fact\": \"match_flow\", \"statement\": \"Last 5 observed points: our team 2, opponent 3; momentum: even. Lead changes 1, ties 4.\"}, {\"ref\": \"F6\", \"fact\": \"score_data_quality\", \"statement\": \"Data quality: 11 single-point changes observed, 0 gap(s) with unknown points. Small sample.\"}, {\"ref\": \"F7\", \"fact\": \"display_record\", \"statement\": \"Broadcast display record: displayed set 1. Scoreboard corrections resolved by rule: 0; unexplained score decreases: 0.\"}], \"limitations\": \"Score displays do not show technique, tactics, rotation, player identity, causes or rally counts.\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_qy5opgft",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"서브 리시브\", \"intervention_preference\": \"중요한 변화만\", \"standing_preferences\": [{\"ref\": \"P1\", \"text\": \"동점 근처에서 한 점 내준 뒤 만든 과제를 거절했다. 상대가 3점 이상 앞설 때만 과제를 만든다.\", \"source\": \"rejection_lesson\"}], \"one_time_instruction\": \"\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"Staff receive the verified score facts. Only when score facts are verified.\", \"video_analyst\": \"Staff receive the clip timeline of the verified clips.\", \"position_coach_assistant\": \"The draft is a task for the player; delivered only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record.\", \"interpreter\": \"Only when interpreter_needed is true and there is a player task (then required).\"}}"
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_djh0ck4u",
+        "args": {
+          "applied_preference_refs": [
+            "P1"
+          ],
+          "coach_relation": "calls_for_no_action",
+          "decision": "silence",
+          "draft": "",
+          "fact_refs": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F5",
+            "F6",
+            "F7"
+          ],
+          "importance": "low",
+          "reason": "The score shows the opponent leads by 1 point, and the match flow is even. The coach's preference is to create a task only when the opponent leads by 3 points or more. Since the opponent leads by 1, no task is needed.",
+          "staff_roles": []
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_djh0ck4u",
+        "result": "Returning structured response: fact_refs=['F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7'] reason=\"The score shows the opponent leads by 1 point, and the match flow is even. The coach's preference is to create a task only when the opponent leads by 3 points or more. Since the opponent leads by 1, no task is needed.\" coach_relation='calls_for_no_action' importance='low' decision='silence' staff_roles=[] applied_preference_refs=['P1'] draft=''"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 25.952,
+    "usage": {
+      "input_tokens": 2928,
+      "output_tokens": 190,
+      "total_tokens": 3118,
+      "largest_request_input_tokens": 1820
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase4-staff-v4",
+    "first_raw_decision": {
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7"
+      ],
+      "reason": "The score shows the opponent leads by 1 point, and the match flow is even. The coach's preference is to create a task only when the opponent leads by 3 points or more. Since the opponent leads by 1, no task is needed.",
+      "coach_relation": "calls_for_no_action",
+      "importance": "low",
+      "decision": "silence",
+      "staff_roles": [],
+      "applied_preference_refs": [
+        "P1"
+      ],
+      "draft": ""
+    },
+    "first_validation_errors": [
+      "unverified_numeric_claim"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "39a4a8c13ea431268d63c0a6c3eb951f709b659212ecebc126bc53fd668acd01",
+    "repair_enabled": false,
+    "contract": "phase4",
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "judgment": null,
+    "server_guard": null
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "effective_decision_differs"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": []
+}

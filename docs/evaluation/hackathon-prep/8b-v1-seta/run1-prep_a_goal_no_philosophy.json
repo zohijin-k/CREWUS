@@ -1,0 +1,243 @@
+{
+  "run": 1,
+  "case": "prep_a_goal_no_philosophy",
+  "player": "A",
+  "expect": {
+    "focus_skills": [
+      "reception"
+    ],
+    "basis_kinds": [
+      "goal"
+    ]
+  },
+  "grade": {
+    "valid": true,
+    "focus_skill": "reception",
+    "checks": {
+      "focus": true,
+      "basis_kind": true
+    },
+    "passed": true,
+    "focus_correct": true
+  },
+  "first_pass_focus_skill": "reception",
+  "scope": {
+    "player": {
+      "position": "OH",
+      "position_ko": "아웃사이드 히터"
+    },
+    "match": {
+      "opponent": "상대 D",
+      "days_until": 3.0
+    },
+    "measured": [
+      {
+        "ref": "M1",
+        "metric": "reception_positive_rate",
+        "skill": "reception",
+        "item": "리시브 효율(정확+양호)",
+        "record": "리시브 효율(정확+양호): 지난 경기 36.0% (9/25), 이전 58.0% (29/50)",
+        "trend": "got_worse",
+        "small_sample": false,
+        "decline_size": 0.22
+      },
+      {
+        "ref": "M2",
+        "metric": "reception_error_rate",
+        "skill": "reception",
+        "item": "리시브 범실률",
+        "record": "리시브 범실률: 지난 경기 16.0% (4/25), 이전 8.0% (4/50)",
+        "trend": "got_worse",
+        "small_sample": false,
+        "decline_size": 0.08
+      },
+      {
+        "ref": "M3",
+        "metric": "attack_kill_rate",
+        "skill": "attack",
+        "item": "공격 성공률",
+        "record": "공격 성공률: 지난 경기 45.5% (10/22), 이전 46.7% (21/45)",
+        "trend": "got_worse",
+        "small_sample": false,
+        "decline_size": 0.0121
+      },
+      {
+        "ref": "M4",
+        "metric": "attack_efficiency",
+        "skill": "attack",
+        "item": "공격 효율",
+        "record": "공격 효율: 지난 경기 27.3% (6/22), 이전 26.7% (12/45)",
+        "trend": "got_better",
+        "small_sample": false,
+        "decline_size": 0
+      },
+      {
+        "ref": "M5",
+        "metric": "serve_error_rate",
+        "skill": "serve",
+        "item": "서브 범실률",
+        "record": "서브 범실률: 지난 경기 12.5% (2/16), 이전 14.3% (5/35)",
+        "trend": "got_better",
+        "small_sample": false,
+        "decline_size": 0
+      }
+    ],
+    "unmeasured": [],
+    "goals": [
+      {
+        "ref": "G1",
+        "goal_id": "case-goal_a_reception",
+        "version": 1,
+        "text": "리시브 효율 55% 이상 회복",
+        "about": "M1"
+      }
+    ],
+    "training": null,
+    "guidance": [
+      {
+        "ref": "K1",
+        "knowledge_id": "case-coach_oh_reception",
+        "version": 1,
+        "author": "coach",
+        "kind": "coaching_method",
+        "scope": "position",
+        "standing_or_one_time": "standing",
+        "topic": "reception",
+        "text": "OH 리시브: 서버가 토스하는 순간 무게중심을 낮추고 첫 발을 공 쪽으로 뗀다."
+      },
+      {
+        "ref": "K2",
+        "knowledge_id": "case-team_three",
+        "version": 1,
+        "author": "director",
+        "kind": "team_principle",
+        "scope": "team",
+        "standing_or_one_time": "standing",
+        "topic": null,
+        "text": "경기 전 자료는 한 화면, 핵심 세 가지로 전달한다."
+      }
+    ],
+    "scope_hash": "a75f920e783b1bba"
+  },
+  "agent_run": {
+    "run_id": "run-97cd73abbcc14c60",
+    "contract": "crew-prep-v1",
+    "mode": "local",
+    "model": "qwen3:8b",
+    "model_status": "valid",
+    "scope_hash": "a75f920e783b1bba",
+    "tool_calls": {
+      "get_player_record": 1,
+      "get_team_guidance": 1
+    },
+    "trace": [
+      {
+        "tool": "get_player_record",
+        "id": "call_78udr732",
+        "args": {}
+      },
+      {
+        "tool": "get_team_guidance",
+        "id": "call_0fdszsus",
+        "args": {}
+      },
+      {
+        "tool_result": "get_player_record",
+        "id": "call_78udr732",
+        "result": "{\"player\": {\"position\": \"OH\", \"position_ko\": \"아웃사이드 히터\"}, \"match\": {\"opponent\": \"상대 D\", \"days_until\": 3.0}, \"measured_items\": [{\"ref\": \"M1\", \"item\": \"리시브 효율(정확+양호)\", \"skill\": \"reception\", \"record\": \"리시브 효율(정확+양호): 지난 경기 36.0% (9/25), 이전 58.0% (29/50)\", \"trend\": \"got_worse\", \"small_sample\": false}, {\"ref\": \"M2\", \"item\": \"리시브 범실률\", \"skill\": \"reception\", \"record\": \"리시브 범실률: 지난 경기 16.0% (4/25), 이전 8.0% (4/50)\", \"trend\": \"got_worse\", \"small_sample\": false}, {\"ref\": \"M3\", \"item\": \"공격 성공률\", \"skill\": \"attack\", \"record\": \"공격 성공률: 지난 경기 45.5% (10/22), 이전 46.7% (21/45)\", \"trend\": \"got_worse\", \"small_sample\": false}, {\"ref\": \"M4\", \"item\": \"공격 효율\", \"skill\": \"attack\", \"record\": \"공격 효율: 지난 경기 27.3% (6/22), 이전 26.7% (12/45)\", \"trend\": \"got_better\", \"small_sample\": false}, {\"ref\": \"M5\", \"item\": \"서브 범실률\", \"skill\": \"serve\", \"record\": \"서브 범실률: 지난 경기 12.5% (2/16), 이전 14.3% (5/35)\", \"trend\": \"got_better\", \"small_sample\": false}], \"unmeasured_items\": [], \"approved_goals\": [{\"ref\": \"G1\", \"text\": \"리시브 효율 55% 이상 회복\", \"about\": \"M1\"}], \"last_training_result\": null, \"limits\": \"Records are counts entered by staff. They do not show causes, technique or tactics.\"}"
+      },
+      {
+        "tool_result": "get_team_guidance",
+        "id": "call_0fdszsus",
+        "result": "{\"guidance\": [{\"ref\": \"K1\", \"author\": \"coach\", \"kind\": \"coaching_method\", \"scope\": \"position\", \"standing_or_one_time\": \"standing\", \"topic\": \"reception\", \"text\": \"OH 리시브: 서버가 토스하는 순간 무게중심을 낮추고 첫 발을 공 쪽으로 뗀다.\"}, {\"ref\": \"K2\", \"author\": \"director\", \"kind\": \"team_principle\", \"scope\": \"team\", \"standing_or_one_time\": \"standing\", \"topic\": null, \"text\": \"경기 전 자료는 한 화면, 핵심 세 가지로 전달한다.\"}], \"note\": \"Items in an open director/coach conflict are withheld until the director resolves them.\"}"
+      },
+      {
+        "tool": "PlayerPrep",
+        "id": "call_hze6jq3n",
+        "args": {
+          "basis_refs": [
+            "G1"
+          ],
+          "focus_ref": "M1",
+          "guidance_refs": [
+            "K1"
+          ],
+          "reason": "리시브 효율이 감소했으며, 리시브 효율 회복이 목표입니다. 리시브 효율을 높이기 위해 서버가 토스하는 순간 무게중심을 낮추고 첫 발을 공 쪽으로 뗀다."
+        }
+      },
+      {
+        "tool_result": "PlayerPrep",
+        "id": "call_hze6jq3n",
+        "result": "Returning structured response: focus_ref='M1' basis_refs=['G1'] guidance_refs=['K1'] reason='리시브 효율이 감소했으며, 리시브 효율 회복이 목표입니다. 리시브 효율을 높이기 위해 서버가 토스하는 순간 무게중심을 낮추고 첫 발을 공 쪽으로 뗀다.'"
+      }
+    ],
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_player_record": 1,
+          "get_team_guidance": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      }
+    ],
+    "schema_rejections": [],
+    "review_attempted": false,
+    "review_findings": [],
+    "first_pass": {
+      "output": {
+        "focus_ref": "M1",
+        "basis_refs": [
+          "G1"
+        ],
+        "guidance_refs": [
+          "K1"
+        ],
+        "reason": "리시브 효율이 감소했으며, 리시브 효율 회복이 목표입니다. 리시브 효율을 높이기 위해 서버가 토스하는 순간 무게중심을 낮추고 첫 발을 공 쪽으로 뗀다."
+      },
+      "errors": []
+    },
+    "raw_output": {
+      "focus_ref": "M1",
+      "basis_refs": [
+        "G1"
+      ],
+      "guidance_refs": [
+        "K1"
+      ],
+      "reason": "리시브 효율이 감소했으며, 리시브 효율 회복이 목표입니다. 리시브 효율을 높이기 위해 서버가 토스하는 순간 무게중심을 낮추고 첫 발을 공 쪽으로 뗀다."
+    },
+    "validation_errors": [],
+    "selection": {
+      "focus_metric": "reception_positive_rate",
+      "focus_ref": "M1",
+      "knowledge_ids": [
+        "case-coach_oh_reception"
+      ],
+      "basis": [
+        {
+          "ref": "G1",
+          "kind": "goal",
+          "id": "case-goal_a_reception"
+        }
+      ],
+      "goal_ids": [
+        "case-goal_a_reception"
+      ],
+      "reason": "리시브 효율이 감소했으며, 리시브 효율 회복이 목표입니다. 리시브 효율을 높이기 위해 서버가 토스하는 순간 무게중심을 낮추고 첫 발을 공 쪽으로 뗀다.",
+      "scope_hash": "a75f920e783b1bba"
+    },
+    "usage": {
+      "input_tokens": 2544,
+      "output_tokens": 153,
+      "total_tokens": 2697,
+      "largest_request_input_tokens": 1637
+    },
+    "quota_exhausted": false,
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "elapsed_seconds": 20.447
+  }
+}

@@ -1,0 +1,342 @@
+{
+  "run_id": "run-1f98dc6181824189",
+  "recorded_at": 1796996629.977,
+  "case": "7_philosophy_change",
+  "kind": "observation_judgment",
+  "path": "agent_only",
+  "input_event": {
+    "kind": "score_display_change",
+    "source": "recorded reader output of licensed broadcast footage (local replay)",
+    "set_number": 1,
+    "display": {
+      "our_team(home)": 9,
+      "opponent(away)": 11
+    },
+    "media_ms": 176600,
+    "note": "director B profile"
+  },
+  "user": {
+    "actor_id": "director",
+    "role": "director"
+  },
+  "data_read": [
+    "get_observation",
+    "get_coach_context"
+  ],
+  "tool_calls": [
+    {
+      "tool": "get_observation",
+      "args": {},
+      "result": {
+        "team": "demo-team",
+        "event": "31a5c72647736bdfbef483a47eee42f02b7c93e1838dcd51ce6f3787d9edcbb4",
+        "issue": "ffd68b8e12596b7ff3327f7eb922fc4b46dbe8d007c1803b46b834c34b2a7381",
+        "issue_state": "new",
+        "evidence_status": "confirmed",
+        "source_kind": "replay",
+        "content_kind": "consented",
+        "our_side": "home",
+        "verified_facts": [
+          {
+            "ref": "F1",
+            "fact": "issue_lifecycle",
+            "statement": "Issue state is 'new': open, new work is allowed."
+          },
+          {
+            "ref": "F2",
+            "fact": "evidence",
+            "statement": "Evidence status 'confirmed': 5 verified clip(s), including the latest display change. Usable."
+          },
+          {
+            "ref": "F3",
+            "fact": "score_state",
+            "statement": "Display score: our team 9, opponent 11 (the OPPONENT leads by 2)."
+          },
+          {
+            "ref": "F4",
+            "fact": "score_runs",
+            "statement": "Latest consecutive points: the OPPONENT scored 3 in a row. Earlier in this set (runs that have ended; not the current situation) the longest runs were: our team 1, opponent 3."
+          },
+          {
+            "ref": "F5",
+            "fact": "match_flow",
+            "statement": "Last 5 observed points: our team 1, opponent 4; momentum: the OPPONENT. Lead changes 1, ties 3."
+          },
+          {
+            "ref": "F6",
+            "fact": "score_data_quality",
+            "statement": "Data quality: 8 single-point changes observed, 0 gap(s) with unknown points. Small sample."
+          },
+          {
+            "ref": "F7",
+            "fact": "display_record",
+            "statement": "Broadcast display record: displayed set 1. Scoreboard corrections resolved by rule: 0; unexplained score decreases: 0."
+          }
+        ],
+        "limitations": "Score displays do not show technique, tactics, rotation, player identity, causes or rally counts."
+      }
+    },
+    {
+      "tool": "get_coach_context",
+      "args": {},
+      "result": {
+        "profile_version": 2,
+        "guidance": [
+          {
+            "ref": "G1",
+            "kind": "focus",
+            "text": "서브 압박"
+          },
+          {
+            "ref": "G2",
+            "kind": "intervention_preference",
+            "text": "세트 초중반의 연속 실점은 그대로 둔다. 어느 한 팀이 20점에 도달한 뒤의 변화만 다룬다."
+          },
+          {
+            "ref": "G3",
+            "kind": "feedback_style",
+            "text": "concise, evidence-based"
+          }
+        ],
+        "recipient": {
+          "language": "ko",
+          "coach_language": "ko",
+          "interpreter_needed": false
+        },
+        "staff_roles": {
+          "performance_analyst": "Staff receive the verified score facts. Only when score facts are verified.",
+          "video_analyst": "Staff receive the clip timeline of the verified clips.",
+          "position_coach_assistant": "The draft is a task for the player; delivered only after director approval.",
+          "team_manager": "Schedules a follow-up observation and outcome record.",
+          "interpreter": "Only when interpreter_needed is true and there is a player task (then required)."
+        },
+        "guidance_kinds": {
+          "focus": "the topic of the work; alone never a reason to open a task"
+        }
+      }
+    },
+    {
+      "tool": "check_condition",
+      "args": {
+        "comparison": ">=",
+        "guidance_ref": "G2",
+        "guidance_says": "task_only_when_true",
+        "quantity": "opponent_points_in_a_row_now",
+        "value": 2
+      },
+      "result": {
+        "guidance_ref": "G2",
+        "condition": "the opponent's points in a row right now >= 2",
+        "value_now": 3,
+        "from_fact": "F4",
+        "condition_true": true,
+        "result": "The condition is true, so G2 does not block a task. G2 may be listed in supports_action_refs; it must not be listed in against_action_refs."
+      }
+    },
+    {
+      "tool": "check_condition",
+      "args": {
+        "comparison": ">=",
+        "guidance_ref": "G2",
+        "guidance_says": "task_only_when_true",
+        "quantity": "opponent_lead_in_points",
+        "value": 2
+      },
+      "result": {
+        "guidance_ref": "G2",
+        "condition": "the opponent's lead in points (0 when the opponent is not ahead) >= 2",
+        "value_now": 2,
+        "from_fact": "F3",
+        "condition_true": true,
+        "result": "The condition is true, so G2 does not block a task. G2 may be listed in supports_action_refs; it must not be listed in against_action_refs."
+      }
+    },
+    {
+      "tool": "StaffJudgment",
+      "args": {
+        "against_action_refs": [],
+        "decision": "action",
+        "draft": "Review the latest clip to analyze the opponent's 3-point run and assess the effectiveness of our defensive strategies.",
+        "fact_refs": [
+          "F1",
+          "F2",
+          "F3",
+          "F4"
+        ],
+        "importance": "medium",
+        "reason": "The opponent has scored 3 points in a row (F4), and the opponent leads by 2 points (F3). These facts align with G2, which allows for a task when the opponent has 2 or more points in a row.",
+        "staff_roles": [
+          "video_analyst",
+          "performance_analyst"
+        ],
+        "supports_action_refs": [
+          "G2"
+        ]
+      },
+      "result": "Returning structured response: fact_refs=['F1', 'F2', 'F3', 'F4'] supports_action_refs=['G2'] against_action_refs=[] reason='The opponent has scored 3 points in a row (F4), and the opponent leads by 2 points (F3). These facts align with G2, which allows for a task when the opponent has 2 or more points in a row.' importance='medium' decision='action' staff_roles=['video_analyst', 'performance_analyst'] draft=\"Review the latest clip to analyze the opponent's 3-point run and assess the effectiveness of our defensive strategies.\""
+    }
+  ],
+  "references": {
+    "fact_refs": [
+      "F1",
+      "F2",
+      "F3",
+      "F4"
+    ],
+    "evidence_refs": [
+      "7a47eac3778d7c81964b205bde53b30a0a73884419c2aebb911751570ae8e953",
+      "0e3d98f11dec1724b0a038a9bddd5a8d0e25b1b41785e1cab3b1b20cffa734af",
+      "189b9f0e27d52c4dfe4b3b89a5d5de51f232ae82cb34d2b1ac5b501feb5da512"
+    ],
+    "statistics": [
+      "last_display_score",
+      "latest_contiguous_display_run",
+      "longest_contiguous_display_runs",
+      "observed_single_point_transitions"
+    ],
+    "facts": [
+      {
+        "ref": "F1",
+        "statement": "이슈 상태 'new': 새 업무 가능",
+        "status": "measured",
+        "cited": true
+      },
+      {
+        "ref": "F2",
+        "statement": "근거 상태 'confirmed': 검증된 클립 5개 — 사용 가능",
+        "status": "measured",
+        "cited": true
+      },
+      {
+        "ref": "F3",
+        "statement": "표시 점수: 우리 팀 9 : 상대 11 (상대 2점 앞섬)",
+        "status": "measured",
+        "cited": true
+      },
+      {
+        "ref": "F4",
+        "statement": "최근 연속 득점: 상대 3점 연속 · 최장 연속: 우리 팀 1, 상대 3",
+        "status": "small_sample",
+        "cited": true
+      },
+      {
+        "ref": "F5",
+        "statement": "최근 5점: 우리 팀 1, 상대 4 · 흐름: 상대 · 역전 1회, 동점 3회",
+        "status": "small_sample",
+        "cited": false
+      },
+      {
+        "ref": "F6",
+        "statement": "자료 품질: 한 점 변화 8회 관찰, 공백 0회 · 표본 적음",
+        "status": "small_sample",
+        "cited": false
+      },
+      {
+        "ref": "F7",
+        "statement": "방송 점수판 기록: 표시 세트 1 · 규칙으로 정리한 점수판 정정 0건 · 설명되지 않는 점수 감소 0건",
+        "status": "measured",
+        "cited": false
+      }
+    ],
+    "condition_checks": [
+      {
+        "args": {
+          "comparison": ">=",
+          "guidance_ref": "G2",
+          "guidance_says": "task_only_when_true",
+          "quantity": "opponent_points_in_a_row_now",
+          "value": 2
+        },
+        "answer": {
+          "guidance_ref": "G2",
+          "condition": "the opponent's points in a row right now >= 2",
+          "value_now": 3,
+          "from_fact": "F4",
+          "condition_true": true,
+          "result": "The condition is true, so G2 does not block a task. G2 may be listed in supports_action_refs; it must not be listed in against_action_refs."
+        }
+      },
+      {
+        "args": {
+          "comparison": ">=",
+          "guidance_ref": "G2",
+          "guidance_says": "task_only_when_true",
+          "quantity": "opponent_lead_in_points",
+          "value": 2
+        },
+        "answer": {
+          "guidance_ref": "G2",
+          "condition": "the opponent's lead in points (0 when the opponent is not ahead) >= 2",
+          "value_now": 2,
+          "from_fact": "F3",
+          "condition_true": true,
+          "result": "The condition is true, so G2 does not block a task. G2 may be listed in supports_action_refs; it must not be listed in against_action_refs."
+        }
+      }
+    ]
+  },
+  "applied_guidance": [
+    {
+      "ref": "G2",
+      "kind": "intervention_preference",
+      "text": "세트 초중반의 연속 실점은 그대로 둔다. 어느 한 팀이 20점에 도달한 뒤의 변화만 다룬다.",
+      "bearing": "supports"
+    }
+  ],
+  "applied_preference_ids": [],
+  "judgment": {
+    "state": "INTERVENE",
+    "state_ko": "개입",
+    "decision": "action",
+    "decided_by": "agent",
+    "importance": "medium",
+    "reason": "The opponent has scored 3 points in a row (F4), and the opponent leads by 2 points (F3). These facts align with G2, which allows for a task when the opponent has 2 or more points in a row.",
+    "agent_output_valid": true,
+    "validation_errors": [],
+    "first_pass": {
+      "decision": "action",
+      "errors": []
+    },
+    "review_turn": false,
+    "review_findings": [],
+    "schema_rejections": 0
+  },
+  "output": {
+    "draft": "Review the latest clip to analyze the opponent's 3-point run and assess the effectiveness of our defensive strategies.",
+    "staff_roles": [
+      "video_analyst",
+      "performance_analyst"
+    ],
+    "coach_focus": "서브 압박"
+  },
+  "approval": null,
+  "delivery": null,
+  "followup": null,
+  "model": "qwen3:8b",
+  "mode": "local",
+  "contract": "phase6-staff-v6",
+  "elapsed_seconds": 38.582,
+  "usage": {
+    "input_tokens": 7003,
+    "output_tokens": 320,
+    "total_tokens": 7323,
+    "largest_request_input_tokens": 2735
+  },
+  "api_cost_usd": 0,
+  "model_attempts": [
+    "tool"
+  ],
+  "context": {
+    "issue_state": "new",
+    "evidence_status": "confirmed",
+    "content_kind": "consented",
+    "source_kind": "replay",
+    "score_policy": "broadcast_display",
+    "context_hash": "a35a62e7bcbb0b167ed8a5584d8a6e0b09728102f1f1a654361f9c108694c75d"
+  },
+  "tracing": {
+    "langsmith": false,
+    "note": "Local structured record. LangSmith tracing is disabled (LANGSMITH_TRACING=false); no trace left this machine."
+  },
+  "fact_sheet_hash": "2111105b7fc36bb0"
+}

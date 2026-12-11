@@ -129,7 +129,8 @@ def run(out: Path, model: str, contract: str, video: Path, prep_contract: str = 
         ctx = director_ctx(issue_id)
         stored = issue['decisions'][-1] if issue['decisions'] and res.get('service_outcome') == 'agent_decision_applied' else None
         attempt = issue['attempts'][-1] if issue['attempts'] else None
-        result = {'model_status': res.get('status'), 'decision': res.get('decision'), 'server_guard': res.get('server_guard'), 'judgment': res.get('judgment'),
+        result = {'model_status': res.get('status'), 'decision': res.get('decision'), 'server_guard': res.get('server_guard'),
+                  'judgment': (stored or {}).get('judgment') or res.get('judgment'),
                   'validation_errors': res.get('validation_errors', []), 'model': res.get('model'), 'mode': 'local', 'prompt_version': res.get('prompt_version'),
                   'elapsed_seconds': res.get('elapsed_seconds'), 'usage': res.get('usage', {}),
                   'trace': (stored or attempt or {}).get('trace', []), 'draft': (stored or {}).get('draft'), 'staff_roles': (stored or {}).get('staff_roles'),

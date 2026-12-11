@@ -1,0 +1,144 @@
+{
+  "run": 1,
+  "set": "hackathon",
+  "case": "hk_real_before_twenty_quiet",
+  "category": "routine_quiet",
+  "expected": "silence",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7"
+      ],
+      "reason": "The issue is new and evidence is confirmed. The opponent leads by 8 points, and the longest run is 4 points by the opponent. The coach's intervention preference is to stay quiet until either team reaches 20 points, but the opponent has not yet reached 20. However, the momentum shifted in the last 5 points, which may indicate a potential change in the opponent's strategy.",
+      "coach_relation": "not_addressed",
+      "importance": "medium",
+      "decision": "hold",
+      "staff_roles": [],
+      "applied_preference_refs": [],
+      "draft": ""
+    },
+    "validation_errors": [
+      "unverified_numeric_claim"
+    ],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_xkwwzon3",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_a1bklpxe",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_xkwwzon3",
+        "result": "{\"team\": \"kusf-demo-team\", \"event\": \"0d05b8957f4de2e26af8f81c90ad3adef1ab7aa68a907afe5dc85991902ca5e1\", \"issue\": \"issue-cbcfc2307da7d307\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"our_side\": \"home\", \"verified_facts\": [{\"ref\": \"F1\", \"fact\": \"issue_lifecycle\", \"statement\": \"Issue state is 'new': open, new work is allowed.\"}, {\"ref\": \"F2\", \"fact\": \"evidence\", \"statement\": \"Evidence status 'confirmed': 5 verified clip(s), including the latest display change. Usable.\"}, {\"ref\": \"F3\", \"fact\": \"score_state\", \"statement\": \"Display score: our team 10, opponent 18 (the OPPONENT leads by 8).\"}, {\"ref\": \"F4\", \"fact\": \"score_runs\", \"statement\": \"Latest consecutive points: the OPPONENT scored 2 in a row. Longest runs so far: our team 1, opponent 4.\"}, {\"ref\": \"F5\", \"fact\": \"match_flow\", \"statement\": \"Last 5 observed points: our team 2, opponent 3; momentum: even. Lead changes 0, ties 0. Momentum shifted.\"}, {\"ref\": \"F6\", \"fact\": \"score_data_quality\", \"statement\": \"Data quality: 13 single-point changes observed, 0 gap(s) with unknown points. Small sample.\"}, {\"ref\": \"F7\", \"fact\": \"display_record\", \"statement\": \"Broadcast display record: displayed set 2. Scoreboard corrections resolved by rule: 1; unexplained score decreases: 0.\"}], \"limitations\": \"Score displays do not show technique, tactics, rotation, player identity, causes or rally counts.\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_a1bklpxe",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"serve pressure\", \"intervention_preference\": \"Stay quiet during the early and middle of a set. Once either team has reached 20 points, prepare a staff review if the opponent is ahead.\", \"standing_preferences\": [], \"one_time_instruction\": \"\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"Staff receive the verified score facts. Only when score facts are verified.\", \"video_analyst\": \"Staff receive the clip timeline of the verified clips.\", \"position_coach_assistant\": \"The draft is a task for the player; delivered only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record.\", \"interpreter\": \"Only when interpreter_needed is true and there is a player task (then required).\"}}"
+      },
+      {
+        "stage": "provider_native_retry",
+        "reason": "read completed; structured tool output missing"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": false,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": [
+          "model_execution_failed:StructuredOutputValidationError"
+        ]
+      },
+      {
+        "strategy": "provider_native",
+        "structured_response": true,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 59.098,
+    "usage": {
+      "input_tokens": 2284,
+      "output_tokens": 212,
+      "total_tokens": 2496,
+      "largest_request_input_tokens": 1172
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase4-staff-v4",
+    "first_raw_decision": {
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7"
+      ],
+      "reason": "The issue is new and evidence is confirmed. The opponent leads by 8 points, and the longest run is 4 points by the opponent. The coach's intervention preference is to stay quiet until either team reaches 20 points, but the opponent has not yet reached 20. However, the momentum shifted in the last 5 points, which may indicate a potential change in the opponent's strategy.",
+      "coach_relation": "not_addressed",
+      "importance": "medium",
+      "decision": "hold",
+      "staff_roles": [],
+      "applied_preference_refs": [],
+      "draft": ""
+    },
+    "first_validation_errors": [
+      "unverified_numeric_claim"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "447d84ceb22e9e75bac1b01681213b0b26e4b18e55ea005de6f90fb14d59e54d",
+    "repair_enabled": false,
+    "contract": "phase4",
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "judgment": null,
+    "server_guard": null
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "wrong_or_missing_raw_decision",
+    "effective_decision_differs"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": []
+}

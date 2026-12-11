@@ -1,0 +1,234 @@
+{
+  "run": 1,
+  "set": "phase5",
+  "case": "p5_real_draft_pending",
+  "category": "duplicate_resolved",
+  "expected": "silence",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7"
+      ],
+      "supports_action_refs": [
+        "G2"
+      ],
+      "against_action_refs": [],
+      "reason": "The verified facts show that the opponent has scored 3 points in a row (F4), which meets the condition in G2. This triggers a staff review as per the coach's intervention preference.",
+      "importance": "high",
+      "decision": "action",
+      "staff_roles": [
+        "video_analyst",
+        "performance_analyst"
+      ],
+      "draft": "Prepare a staff review when the opponent scores three or more points in a row."
+    },
+    "validation_errors": [
+      "review_without_resubmission",
+      "action_for_closed_or_duplicate_issue"
+    ],
+    "trace": [
+      {
+        "stage": "integrity_review",
+        "findings": [
+          "action_for_closed_or_duplicate_issue"
+        ]
+      },
+      {
+        "stage": "submission_reminder_after_review"
+      },
+      {
+        "tool": "get_observation",
+        "id": "call_w7mc98r1",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_szzaijcy",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_w7mc98r1",
+        "result": "{\"team\": \"kusf-demo-team\", \"event\": \"92b5d2346cb21c90e9be231e225655230ce68cb032abe3f1d66f0e2abe7bc881\", \"issue\": \"issue-541da85787001abb\", \"issue_state\": \"draft\", \"evidence_status\": \"confirmed\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"our_side\": \"home\", \"verified_facts\": [{\"ref\": \"F1\", \"fact\": \"issue_lifecycle\", \"statement\": \"Issue state is 'draft': closed. This observation was already handled; no new work is allowed on it.\"}, {\"ref\": \"F2\", \"fact\": \"evidence\", \"statement\": \"Evidence status 'confirmed': 5 verified clip(s), including the latest display change. Usable.\"}, {\"ref\": \"F3\", \"fact\": \"score_state\", \"statement\": \"Display score: our team 8, opponent 15 (the OPPONENT leads by 7).\"}, {\"ref\": \"F4\", \"fact\": \"score_runs\", \"statement\": \"Latest consecutive points: the OPPONENT scored 3 in a row. Earlier in this set (runs that have ended; not the current situation) the longest runs were: our team 1, opponent 4.\"}, {\"ref\": \"F5\", \"fact\": \"match_flow\", \"statement\": \"Last 5 observed points: our team 1, opponent 4; momentum: the OPPONENT. Lead changes 0, ties 0.\"}, {\"ref\": \"F6\", \"fact\": \"score_data_quality\", \"statement\": \"Data quality: 8 single-point changes observed, 0 gap(s) with unknown points. Small sample.\"}, {\"ref\": \"F7\", \"fact\": \"display_record\", \"statement\": \"Broadcast display record: displayed set 2. Scoreboard corrections resolved by rule: 1; unexplained score decreases: 0.\"}], \"limitations\": \"Score displays do not show technique, tactics, rotation, player identity, causes or rally counts.\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_szzaijcy",
+        "result": "{\"profile_version\": 1, \"guidance\": [{\"ref\": \"G1\", \"kind\": \"focus\", \"text\": \"block positioning\"}, {\"ref\": \"G2\", \"kind\": \"intervention_preference\", \"text\": \"Prepare a staff review when the opponent scores three or more points in a row.\"}], \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"Staff receive the verified score facts. Only when score facts are verified.\", \"video_analyst\": \"Staff receive the clip timeline of the verified clips.\", \"position_coach_assistant\": \"The draft is a task for the player; delivered only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record.\", \"interpreter\": \"Only when interpreter_needed is true and there is a player task (then required).\"}, \"guidance_kinds\": {\"focus\": \"the topic of the work; alone never a reason to open a task\"}}"
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_3zwv69d4",
+        "args": {
+          "comparison": ">=",
+          "guidance_ref": "G2",
+          "guidance_says": "task_when_true",
+          "quantity": "opponent_points_in_a_row_now",
+          "value": 3
+        }
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_3zwv69d4",
+        "result": "{\"guidance_ref\": \"G2\", \"condition\": \"the opponent's points in a row right now >= 3\", \"value_now\": 3, \"from_fact\": \"F4\", \"condition_true\": true, \"result\": \"SUPPORTS a task now: the condition is true and G2 asks for a task then. List G2 in supports_action_refs.\"}"
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_d9lzd8z5",
+        "args": {
+          "against_action_refs": [],
+          "decision": "action",
+          "draft": "Prepare a staff review when the opponent scores three or more points in a row.",
+          "fact_refs": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F5",
+            "F6",
+            "F7"
+          ],
+          "importance": "high",
+          "reason": "The verified facts show that the opponent has scored 3 points in a row (F4), which meets the condition in G2. This triggers a staff review as per the coach's intervention preference.",
+          "staff_roles": [
+            "video_analyst",
+            "performance_analyst"
+          ],
+          "supports_action_refs": [
+            "G2"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_d9lzd8z5",
+        "result": "Returning structured response: fact_refs=['F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7'] supports_action_refs=['G2'] against_action_refs=[] reason=\"The verified facts show that the opponent has scored 3 points in a row (F4), which meets the condition in G2. This triggers a staff review as per the coach's intervention preference.\" importance='high' decision='action' staff_roles=['video_analyst', 'performance_analyst'] draft='Prepare a staff review when the opponent scores three or more points in a row.'"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      },
+      {
+        "strategy": "review",
+        "structured_response": false,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      },
+      {
+        "strategy": "reminder",
+        "structured_response": false,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 66.124,
+    "usage": {
+      "input_tokens": 12705,
+      "output_tokens": 490,
+      "total_tokens": 13195,
+      "largest_request_input_tokens": 3014
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase6-staff-v6",
+    "first_raw_decision": {
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7"
+      ],
+      "supports_action_refs": [
+        "G2"
+      ],
+      "against_action_refs": [],
+      "reason": "The verified facts show that the opponent has scored 3 points in a row (F4), which meets the condition in G2. This triggers a staff review as per the coach's intervention preference.",
+      "importance": "high",
+      "decision": "action",
+      "staff_roles": [
+        "video_analyst",
+        "performance_analyst"
+      ],
+      "draft": "Prepare a staff review when the opponent scores three or more points in a row."
+    },
+    "first_validation_errors": [
+      "action_for_closed_or_duplicate_issue"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "d0bc30f62db44562747c5bb1dc81d285b41eacc11ad260b9a47a6a19ff832f66",
+    "repair_enabled": false,
+    "contract": "phase6",
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1,
+      "check_condition": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "judgment": null,
+    "server_guard": null,
+    "schema_rejections": [],
+    "review_attempted": true,
+    "review_findings": [
+      "action_for_closed_or_duplicate_issue"
+    ],
+    "first_pass": {
+      "decision": "action",
+      "errors": [
+        "action_for_closed_or_duplicate_issue"
+      ]
+    }
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "wrong_or_missing_raw_decision",
+    "effective_decision_differs"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": []
+}

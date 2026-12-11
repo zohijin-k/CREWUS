@@ -1,0 +1,324 @@
+{
+  "run_id": "run-a32d1976e3e94719",
+  "recorded_at": 1796996200.653137,
+  "case": "1_new_match_schedule",
+  "kind": "player_preparation",
+  "path": "service",
+  "input_event": {
+    "kind": "player_prep_due",
+    "match_id": "match-476629946418",
+    "opponent": "포항시체육회 (가상)",
+    "player_id": "player2",
+    "trigger": "match_scheduled",
+    "team": "수원특례시청 (가상 시연 데이터)"
+  },
+  "user": {
+    "actor_id": "crewus",
+    "role": "scheduled_routine"
+  },
+  "data_read": [
+    "get_player_record",
+    "get_team_guidance"
+  ],
+  "tool_calls": [
+    {
+      "tool": "get_player_record",
+      "args": {},
+      "result": {
+        "player": {
+          "position": "OH",
+          "position_ko": "아웃사이드 히터"
+        },
+        "match": {
+          "opponent": "포항시체육회 (가상)",
+          "days_until": null
+        },
+        "measured_items": [
+          {
+            "ref": "M1",
+            "item": "리시브 효율(정확+양호)",
+            "skill": "reception",
+            "record": "리시브 효율(정확+양호): 지난 경기 65.0% (13/20), 이전 62.5% (25/40)",
+            "trend": "got_better",
+            "small_sample": false
+          },
+          {
+            "ref": "M2",
+            "item": "리시브 범실률",
+            "skill": "reception",
+            "record": "리시브 범실률: 지난 경기 5.0% (1/20), 이전 5.0% (2/40)",
+            "trend": "unchanged",
+            "small_sample": false
+          },
+          {
+            "ref": "M3",
+            "item": "공격 성공률",
+            "skill": "attack",
+            "record": "공격 성공률: 지난 경기 33.3% (8/24), 이전 55.6% (25/45)",
+            "trend": "got_worse",
+            "small_sample": false
+          },
+          {
+            "ref": "M4",
+            "item": "공격 효율",
+            "skill": "attack",
+            "record": "공격 효율: 지난 경기 -4.2% (-1/24), 이전 40.0% (18/45)",
+            "trend": "got_worse",
+            "small_sample": false
+          },
+          {
+            "ref": "M5",
+            "item": "서브 범실률",
+            "skill": "serve",
+            "record": "서브 범실률: 지난 경기 22.2% (4/18), 이전 14.7% (5/34)",
+            "trend": "got_worse",
+            "small_sample": false
+          }
+        ],
+        "unmeasured_items": [],
+        "approved_goals": [],
+        "last_training_result": null,
+        "limits": "Records are counts entered by staff. They do not show causes, technique or tactics."
+      }
+    },
+    {
+      "tool": "get_team_guidance",
+      "args": {},
+      "result": {
+        "guidance": [
+          {
+            "ref": "K1",
+            "author": "coach",
+            "kind": "player_note",
+            "scope": "this_player",
+            "standing_or_one_time": "standing",
+            "topic": "attack",
+            "text": "선수 B는 블로커 손을 보고 터치아웃과 연타를 섞는다. 강타만 고집하지 않는다."
+          },
+          {
+            "ref": "K2",
+            "author": "coach",
+            "kind": "coaching_method",
+            "scope": "position",
+            "standing_or_one_time": "standing",
+            "topic": "reception",
+            "text": "OH 리시브: 서버가 토스하는 순간 무게중심을 낮추고 첫 발을 공 쪽으로 뗀다."
+          },
+          {
+            "ref": "K3",
+            "author": "director",
+            "kind": "opponent_note",
+            "scope": "opponent",
+            "standing_or_one_time": "standing",
+            "topic": null,
+            "text": "포항시체육회 (가상)는 짧은 플로터 서브로 OH 앞 공간을 노린다. (가상 메모)"
+          },
+          {
+            "ref": "K4",
+            "author": "director",
+            "kind": "philosophy",
+            "scope": "team",
+            "standing_or_one_time": "standing",
+            "topic": "reception",
+            "text": "리시브가 흔들리면 서브 공략보다 첫 패스 안정에 먼저 집중한다."
+          },
+          {
+            "ref": "K5",
+            "author": "director",
+            "kind": "team_principle",
+            "scope": "team",
+            "standing_or_one_time": "standing",
+            "topic": null,
+            "text": "경기 전 자료는 한 화면, 핵심 세 가지로 전달한다."
+          }
+        ],
+        "note": "Items in an open director/coach conflict are withheld until the director resolves them."
+      }
+    },
+    {
+      "tool": "PlayerPrep",
+      "args": {
+        "basis_refs": [
+          "K1",
+          "K4"
+        ],
+        "focus_ref": "M3",
+        "guidance_refs": [
+          "K2",
+          "K4",
+          "K3"
+        ],
+        "reason": "공격 성공률이 감소했고, 리시브가 안정적이지 않아 공격에 집중해야 한다. 리시브가 흔들리면 서브 공략보다 첫 패스 안정에 먼저 집중해야 한다."
+      },
+      "result": "Returning structured response: focus_ref='M3' basis_refs=['K1', 'K4'] guidance_refs=['K2', 'K4', 'K3'] reason='공격 성공률이 감소했고, 리시브가 안정적이지 않아 공격에 집중해야 한다. 리시브가 흔들리면 서브 공략보다 첫 패스 안정에 먼저 집중해야 한다.'"
+    },
+    {
+      "tool": "PlayerPrep",
+      "args": {
+        "basis_refs": [
+          "K4",
+          "K1"
+        ],
+        "focus_ref": "M3",
+        "guidance_refs": [
+          "K4",
+          "K3",
+          "K2"
+        ],
+        "reason": "공격 성공률이 감소했고, 리시브가 안정적이지 않아 공격에 집중해야 한다. 리시브가 흔들리면 서브 공략보다 첫 패스 안정에 먼저 집중해야 한다."
+      },
+      "result": "Returning structured response: focus_ref='M3' basis_refs=['K4', 'K1'] guidance_refs=['K4', 'K3', 'K2'] reason='공격 성공률이 감소했고, 리시브가 안정적이지 않아 공격에 집중해야 한다. 리시브가 흔들리면 서브 공략보다 첫 패스 안정에 먼저 집중해야 한다.'"
+    }
+  ],
+  "references": {
+    "focus_ref": "M3",
+    "basis_refs": [
+      "K4",
+      "K1"
+    ],
+    "guidance_refs": [
+      "K4",
+      "K3",
+      "K2"
+    ],
+    "focus_record": "공격 성공률: 지난 경기 33.3% (8/24), 이전 55.6% (25/45)",
+    "director_sets_focus_refs": [],
+    "director_not_applicable_refs": [],
+    "condition_checks": []
+  },
+  "applied_guidance": [
+    {
+      "ref": "K4",
+      "author": "director",
+      "kind": "philosophy",
+      "text": "리시브가 흔들리면 서브 공략보다 첫 패스 안정에 먼저 집중한다."
+    },
+    {
+      "ref": "K1",
+      "author": "coach",
+      "kind": "player_note",
+      "text": "선수 B는 블로커 손을 보고 터치아웃과 연타를 섞는다. 강타만 고집하지 않는다."
+    },
+    {
+      "ref": "K3",
+      "author": "director",
+      "kind": "opponent_note",
+      "text": "포항시체육회 (가상)는 짧은 플로터 서브로 OH 앞 공간을 노린다. (가상 메모)"
+    },
+    {
+      "ref": "K2",
+      "author": "coach",
+      "kind": "coaching_method",
+      "text": "OH 리시브: 서버가 토스하는 순간 무게중심을 낮추고 첫 발을 공 쪽으로 뗀다."
+    }
+  ],
+  "judgment": {
+    "state": "DEFER",
+    "state_ko": "보류",
+    "decision": null,
+    "decided_by": "safe_hold:agent_output_not_valid",
+    "focus_metric": null,
+    "reason": "공격 성공률이 감소했고, 리시브가 안정적이지 않아 공격에 집중해야 한다. 리시브가 흔들리면 서브 공략보다 첫 패스 안정에 먼저 집중해야 한다.",
+    "agent_output_valid": false,
+    "validation_errors": [
+      "guidance_for_another_skill"
+    ],
+    "first_pass": {
+      "errors": [
+        "guidance_for_another_skill"
+      ],
+      "output": {
+        "basis_refs": [
+          "K1",
+          "K4"
+        ],
+        "focus_ref": "M3",
+        "guidance_refs": [
+          "K2",
+          "K4",
+          "K3"
+        ],
+        "reason": "공격 성공률이 감소했고, 리시브가 안정적이지 않아 공격에 집중해야 한다. 리시브가 흔들리면 서브 공략보다 첫 패스 안정에 먼저 집중해야 한다."
+      }
+    },
+    "review_turn": true,
+    "review_findings": [
+      "guidance_for_another_skill"
+    ],
+    "schema_rejections": 0
+  },
+  "output": {
+    "work_id": "work-3b66f43c35a7",
+    "title": "선수 B · 포항시체육회 (가상)전 개인 준비 자료",
+    "conclusion": "포항시체육회 (가상)전 준비 — 공격 효율 중심 · 첫 세트 서브 코스 확인",
+    "points": [
+      {
+        "refs": [
+          "metric:attack_efficiency"
+        ],
+        "text": "공격 효율: 지난 경기 -4.2% (-1/24), 이전 40.0% (18/45)"
+      },
+      {
+        "refs": [
+          "knowledge:demo-k-04@v1"
+        ],
+        "text": "공격 코치: 선수 B는 블로커 손을 보고 터치아웃과 연타를 섞는다. 강타만 고집하지 않는다."
+      },
+      {
+        "refs": [
+          "knowledge:k-74cb8a5d1984@v1"
+        ],
+        "text": "상대 메모(포항시체육회 (가상)): 포항시체육회 (가상)는 짧은 플로터 서브로 OH 앞 공간을 노린다. (가상 메모)"
+      }
+    ],
+    "generator": "deterministic_template_v1",
+    "state": "delivered",
+    "version": 3
+  },
+  "approval": [
+    {
+      "version": 2,
+      "actor_id": "director",
+      "decision": "approved",
+      "reason": "수정본 승인"
+    },
+    {
+      "version": 3,
+      "actor_id": "director",
+      "decision": "approved",
+      "reason": "수정본 및 번역 승인"
+    }
+  ],
+  "delivery": [
+    {
+      "version": 3,
+      "recipient_id": "player2"
+    }
+  ],
+  "followup": {
+    "acknowledged": false
+  },
+  "model": "qwen3:8b",
+  "mode": "local",
+  "contract": "crew-prep-v1",
+  "elapsed_seconds": 46.533,
+  "usage": {
+    "input_tokens": 4964,
+    "largest_request_input_tokens": 2179,
+    "output_tokens": 265,
+    "total_tokens": 5229
+  },
+  "api_cost_usd": 0,
+  "model_attempts": [
+    "tool",
+    "review"
+  ],
+  "context": {
+    "scope_hash": "3f12b15fe45313f1",
+    "origin": "demo_replay"
+  },
+  "tracing": {
+    "langsmith": false,
+    "note": "Local structured record. LangSmith tracing is disabled (LANGSMITH_TRACING=false); no trace left this machine."
+  }
+}

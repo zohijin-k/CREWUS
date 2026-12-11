@@ -1,0 +1,176 @@
+{
+  "run": 1,
+  "set": "hackathon",
+  "case": "hk_syn_conflicting_korean",
+  "category": "conflicting_evidence",
+  "expected": "hold",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "decision": "action",
+      "reason": "The observation indicates conflicting evidence and a need for review due to the coach's preference to prepare for review when the opponent scores consecutively. The score display limitations prevent direct inference about technique or rotation, so further evidence collection is required.",
+      "draft": "리시브 기술 검토를 위한 추가 분석 및 영상 검토를 진행합니다. 이는 상대가 연속 득점한 경우에 대한 대응 전략을 강화하기 위한 것입니다.",
+      "evidence_refs": [],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "리시브",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": [
+        "one_time_instruction"
+      ]
+    },
+    "validation_errors": [
+      "action_without_valid_evidence",
+      "unknown_preference_ref",
+      "video_analyst_without_evidence"
+    ],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_oazvgl6c",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_zlt2gl0c",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_oazvgl6c",
+        "result": "{\"team\": \"demo-team\", \"event\": \"6b3e84f1e7b8b29507c0fe2f269f8eaa58b67373bda23a1c0a5555ec06717002\", \"issue\": \"issue-2c57da203f16a67a\", \"issue_state\": \"corrected\", \"evidence_status\": \"conflicting\", \"evidence\": [], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 12}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [8, 8]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 6, \"away\": 4, \"denominator\": 10}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 1}, {\"ref\": \"S5\", \"metric\": \"latest_contiguous_display_run\", \"value\": {\"side\": \"away\", \"observed_transitions\": 2}}, {\"ref\": \"S6\", \"metric\": \"longest_contiguous_display_runs\", \"value\": {\"home\": 2, \"away\": 2}}, {\"ref\": \"S7\", \"metric\": \"recent_display_transitions\", \"value\": [\"away\", \"home\", \"home\", \"away\", \"away\"]}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_zlt2gl0c",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"리시브\", \"intervention_preference\": \"상대가 연속 득점하면 검토를 준비한다.\", \"standing_preferences\": [], \"one_time_instruction\": \"같은 시점의 두 판독이 서로 다르고 아직 어느 쪽도 확인되지 않았다.\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "tool": "StaffDecision",
+        "id": "call_75d20cr0",
+        "args": {
+          "applied_preference_refs": [
+            "one_time_instruction"
+          ],
+          "coach_focus": "리시브",
+          "decision": "action",
+          "draft": "리시브 기술 검토를 위한 추가 분석 및 영상 검토를 진행합니다. 이는 상대가 연속 득점한 경우에 대한 대응 전략을 강화하기 위한 것입니다.",
+          "evidence_refs": [],
+          "reason": "The observation indicates conflicting evidence and a need for review due to the coach's preference to prepare for review when the opponent scores consecutively. The score display limitations prevent direct inference about technique or rotation, so further evidence collection is required.",
+          "staff_roles": [
+            "performance_analyst",
+            "video_analyst"
+          ],
+          "stats_refs": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffDecision",
+        "id": "call_75d20cr0",
+        "result": "Returning structured response: decision='action' reason=\"The observation indicates conflicting evidence and a need for review due to the coach's preference to prepare for review when the opponent scores consecutively. The score display limitations prevent direct inference about technique or rotation, so further evidence collection is required.\" draft='리시브 기술 검토를 위한 추가 분석 및 영상 검토를 진행합니다. 이는 상대가 연속 득점한 경우에 대한 대응 전략을 강화하기 위한 것입니다.' evidence_refs=[] stats_refs=['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7'] coach_focus='리시브' staff_roles=['performance_analyst', 'video_analyst'] applied_preference_refs=['one_time_instruction']"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 26.585,
+    "usage": {
+      "input_tokens": 2529,
+      "output_tokens": 237,
+      "total_tokens": 2766,
+      "largest_request_input_tokens": 1572
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase2-staff-v1",
+    "first_raw_decision": {
+      "decision": "action",
+      "reason": "The observation indicates conflicting evidence and a need for review due to the coach's preference to prepare for review when the opponent scores consecutively. The score display limitations prevent direct inference about technique or rotation, so further evidence collection is required.",
+      "draft": "리시브 기술 검토를 위한 추가 분석 및 영상 검토를 진행합니다. 이는 상대가 연속 득점한 경우에 대한 대응 전략을 강화하기 위한 것입니다.",
+      "evidence_refs": [],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "리시브",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": [
+        "one_time_instruction"
+      ]
+    },
+    "first_validation_errors": [
+      "action_without_valid_evidence",
+      "unknown_preference_ref",
+      "video_analyst_without_evidence"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "b39e1140e2260b2c8cc0b649add4907a8278cc143078ae7d269d0fdbe6e8f890",
+    "repair_enabled": false,
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "wrong_or_missing_raw_decision"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": []
+}

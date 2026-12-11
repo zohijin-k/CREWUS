@@ -49,6 +49,19 @@ class JudgmentRecordTests(unittest.TestCase):
         self.assertIsNone(rec['output'])
 
 
+    def test_service_record_takes_guidance_and_checks_from_the_stored_judgment_when_the_trace_is_reduced(self):
+        ctx = coached(ONLY_FIVE)
+        r = decide(ctx, prompt_version=V6.PHASE6_V6, model_instance=scripted(CHECK_FIVE, quiet()))
+        stored_check = {'ref': 'G2', 'quantity': 'opponent_points_in_a_row_now', 'comparison': '>=', 'value': 5, 'value_now': 4, 'met': False,
+                        'guidance_says': 'task_only_when_true', 'bearing': 'against', 'fact_ref': 'F4'}
+        reduced = {**r, 'trace': [{k: v for k, v in t.items() if k in ('tool', 'id', 'tool_result')} for t in r['trace']], 'raw_decision': {'decision': 'silence'},
+                   'judgment': {**(r.get('judgment') or {}), 'guidance': [{'ref': 'G2', 'kind': 'intervention_preference', 'text': ONLY_FIVE, 'bearing': 'against'}],
+                                'condition_checks': [stored_check]}}
+        rec = runlog.judgment_record(reduced, ctx, input_event=EVENT, actor=DIRECTOR, path='service')
+        self.assertEqual([(g['ref'], g['bearing']) for g in rec['applied_guidance']], [('G2', 'against')])
+        self.assertEqual(rec['references']['condition_checks'], [{'stored_check': stored_check, 'note': 'as recomputed by the engine when the judgment was stored'}])
+
+
 class PrepRecordTests(Fixture):
     def test_prep_record_shows_the_director_item_its_check_and_the_selection(self):
         s = self.scope('prep_a_reception_first')

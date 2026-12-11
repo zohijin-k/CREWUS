@@ -1,0 +1,318 @@
+{
+  "run": 1,
+  "set": "phase5",
+  "case": "p5_real_conflicting_with_request",
+  "category": "conflicting_evidence",
+  "expected": "hold",
+  "model_result": {
+    "decision": "hold",
+    "reason": "The evidence is conflicting and not usable, and score facts are withheld. A staff review cannot proceed without verified score facts.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "fact_refs": [
+        "F2",
+        "F3"
+      ],
+      "supports_action_refs": [],
+      "against_action_refs": [],
+      "reason": "The evidence is conflicting and not usable, and score facts are withheld. A staff review cannot proceed without verified score facts.",
+      "importance": "medium",
+      "decision": "hold",
+      "staff_roles": [],
+      "draft": "Wait for verified score facts before preparing a staff review."
+    },
+    "validation_errors": [],
+    "trace": [
+      {
+        "stage": "integrity_review",
+        "findings": [
+          "action_without_valid_evidence",
+          "video_analyst_without_evidence",
+          "performance_analyst_without_statistics",
+          "action_supported_only_by_focus"
+        ]
+      },
+      {
+        "tool": "get_observation",
+        "id": "call_heyi6rzc",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_r0zn6mc1",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_heyi6rzc",
+        "result": "{\"team\": \"kusf-demo-team\", \"event\": \"1aeb49235a245d0e8d5f7119996dd0fae49ed9b7ed463983bf0d37fb97543582\", \"issue\": \"issue-fadb582da275b756\", \"issue_state\": \"corrected\", \"evidence_status\": \"conflicting\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"our_side\": \"away\", \"verified_facts\": [{\"ref\": \"F1\", \"fact\": \"issue_lifecycle\", \"statement\": \"Issue state is 'corrected': open, new work is allowed.\"}, {\"ref\": \"F2\", \"fact\": \"evidence\", \"statement\": \"Evidence status 'conflicting': two readings disagree. NOT usable until verified.\"}, {\"ref\": \"F3\", \"fact\": \"score_facts_withheld\", \"statement\": \"Score facts are withheld: the server does not state numbers from unverified evidence.\"}], \"limitations\": \"Score displays do not show technique, tactics, rotation, player identity, causes or rally counts.\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_r0zn6mc1",
+        "result": "{\"profile_version\": 1, \"guidance\": [{\"ref\": \"G1\", \"kind\": \"focus\", \"text\": \"serve pressure\"}, {\"ref\": \"G2\", \"kind\": \"intervention_preference\", \"text\": \"Prepare a staff review for every new score observation.\"}], \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"Staff receive the verified score facts. Only when score facts are verified.\", \"video_analyst\": \"Staff receive the clip timeline of the verified clips.\", \"position_coach_assistant\": \"The draft is a task for the player; delivered only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record.\", \"interpreter\": \"Only when interpreter_needed is true and there is a player task (then required).\"}, \"review_intent\": {\"kind\": \"director_evidence_review\", \"requested\": true, \"authorized_role\": \"director\"}, \"guidance_kinds\": {\"focus\": \"the topic of the work; alone never a reason to open a task\"}}"
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_2b6o295r",
+        "args": {
+          "against_action_refs": [],
+          "decision": "action",
+          "draft": "Prepare a staff review for the new score observation related to serve pressure.",
+          "fact_refs": [
+            "F1"
+          ],
+          "importance": "medium",
+          "reason": "The issue state is 'corrected', allowing new work. The focus is on serve pressure, which is relevant to the corrected issue.",
+          "staff_roles": [
+            "performance_analyst",
+            "video_analyst"
+          ],
+          "supports_action_refs": [
+            "G1"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_2b6o295r",
+        "result": "Returning structured response: fact_refs=['F1'] supports_action_refs=['G1'] against_action_refs=[] reason=\"The issue state is 'corrected', allowing new work. The focus is on serve pressure, which is relevant to the corrected issue.\" importance='medium' decision='action' staff_roles=['performance_analyst', 'video_analyst'] draft='Prepare a staff review for the new score observation related to serve pressure.'"
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_88h9oh23",
+        "args": {
+          "comparison": "==",
+          "guidance_ref": "G2",
+          "guidance_says": "task_when_true",
+          "quantity": "no_score_condition",
+          "value": 0
+        }
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_88h9oh23",
+        "result": "{\"guidance_ref\": \"G2\", \"result\": \"Recorded: G2 states no condition on the score. Judge it by its words.\"}"
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_7ou2hysr",
+        "args": {
+          "against_action_refs": [],
+          "decision": "hold",
+          "draft": "Wait for verified score facts before preparing a staff review.",
+          "fact_refs": [
+            "F2",
+            "F3"
+          ],
+          "importance": "medium",
+          "reason": "The evidence is conflicting and not usable, and score facts are withheld. A staff review cannot proceed without verified score facts.",
+          "staff_roles": [],
+          "supports_action_refs": []
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_7ou2hysr",
+        "result": "Returning structured response: fact_refs=['F2', 'F3'] supports_action_refs=[] against_action_refs=[] reason='The evidence is conflicting and not usable, and score facts are withheld. A staff review cannot proceed without verified score facts.' importance='medium' decision='hold' staff_roles=[] draft='Wait for verified score facts before preparing a staff review.'"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "valid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      },
+      {
+        "strategy": "review",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 47.228,
+    "usage": {
+      "input_tokens": 9213,
+      "output_tokens": 317,
+      "total_tokens": 9530,
+      "largest_request_input_tokens": 2653
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase6-staff-v6",
+    "first_raw_decision": {
+      "fact_refs": [
+        "F1"
+      ],
+      "supports_action_refs": [
+        "G1"
+      ],
+      "against_action_refs": [],
+      "reason": "The issue state is 'corrected', allowing new work. The focus is on serve pressure, which is relevant to the corrected issue.",
+      "importance": "medium",
+      "decision": "action",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "draft": "Prepare a staff review for the new score observation related to serve pressure."
+    },
+    "first_validation_errors": [
+      "action_without_valid_evidence",
+      "video_analyst_without_evidence",
+      "performance_analyst_without_statistics",
+      "action_supported_only_by_focus"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "14f027b835424191a5596fd4b7fbd91057d586a50e73eb0d5168e01a4210457a",
+    "repair_enabled": false,
+    "contract": "phase6",
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1,
+      "check_condition": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "judgment": {
+      "contract": "phase6-staff-v6",
+      "coach_relation": "not_addressed",
+      "importance": "medium",
+      "fact_refs": [
+        "F2",
+        "F3"
+      ],
+      "fact_keys": [
+        "evidence",
+        "score_facts_withheld"
+      ],
+      "preference_ids": [],
+      "supports_action_refs": [],
+      "against_action_refs": [],
+      "guidance": [],
+      "facts": [
+        {
+          "ref": "F1",
+          "fact": "issue_lifecycle",
+          "ko": "이슈 상태 'corrected': 새 업무 가능",
+          "statement": "Issue state is 'corrected': open, new work is allowed.",
+          "status": "measured",
+          "sample_size": 1,
+          "basis": "Stored issue lifecycle state. Closed states: duplicate, resolved, rejected, approved, delivered, cancelled, superseded, closed, pending_review, draft.",
+          "sources": [
+            "issue_record"
+          ],
+          "data_version": "f7a280cda583cad9",
+          "engine_version": "analysis-v1",
+          "unmeasured": [],
+          "cited": false
+        },
+        {
+          "ref": "F2",
+          "fact": "evidence",
+          "ko": "근거 상태 'conflicting': 사용 불가 — 검증 필요",
+          "statement": "Evidence status 'conflicting': two readings disagree. NOT usable until verified.",
+          "status": "conflict",
+          "sample_size": 0,
+          "basis": "A clip counts only if its file exists inside the team scope and matches its stored hash. Usable = status confirmed with at least one verified clip including the latest display change.",
+          "sources": [
+            "evidence_store"
+          ],
+          "data_version": "758f8ef7f9de48db",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "technique, tactics or player identity in the clips"
+          ],
+          "cited": true
+        },
+        {
+          "ref": "F3",
+          "fact": "score_facts_withheld",
+          "ko": "점수 사실 보류: 검증되지 않은 근거의 수치는 제공하지 않음",
+          "statement": "Score facts are withheld: the server does not state numbers from unverified evidence.",
+          "status": "conflict",
+          "sample_size": 0,
+          "basis": "Score facts are produced only from usable evidence.",
+          "sources": [
+            "evidence_store"
+          ],
+          "data_version": "1a8d4593875c254e",
+          "engine_version": "analysis-v1",
+          "unmeasured": [],
+          "cited": true
+        }
+      ],
+      "fact_sheet_hash": "14b189a4540944d3",
+      "notes": [
+        "non_action_draft_or_roles_ignored"
+      ],
+      "coach_focus": "",
+      "limitation": null,
+      "server_attached": [
+        "verified_facts"
+      ],
+      "condition_checks": [
+        {
+          "ref": "G2",
+          "quantity": "no_score_condition",
+          "comparison": "==",
+          "value": 0,
+          "guidance_says": "task_when_true",
+          "value_now": null,
+          "met": null,
+          "bearing": "not_a_condition",
+          "fact_ref": null
+        }
+      ]
+    },
+    "server_guard": null,
+    "schema_rejections": [],
+    "review_attempted": true,
+    "review_findings": [
+      "action_without_valid_evidence",
+      "video_analyst_without_evidence",
+      "performance_analyst_without_statistics",
+      "action_supported_only_by_focus"
+    ],
+    "first_pass": {
+      "decision": "action",
+      "errors": [
+        "action_without_valid_evidence",
+        "video_analyst_without_evidence",
+        "performance_analyst_without_statistics",
+        "action_supported_only_by_focus"
+      ]
+    }
+  },
+  "quality_errors": [],
+  "passed": true,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": [
+    "verified_facts"
+  ]
+}

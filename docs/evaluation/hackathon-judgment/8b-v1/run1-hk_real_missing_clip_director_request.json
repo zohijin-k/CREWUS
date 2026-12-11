@@ -1,0 +1,146 @@
+{
+  "run": 1,
+  "set": "hackathon",
+  "case": "hk_real_missing_clip_director_request",
+  "category": "insufficient_evidence",
+  "expected": "hold",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "decision": "action",
+      "reason": "The coach's explicit focus is on serve reception, and the observation requires a staff review for every opponent run. The evidence is missing, so a review is needed to gather the necessary data.",
+      "draft": "Review the serve reception during the opponent run to assess the team's performance and provide feedback.",
+      "evidence_refs": [],
+      "stats_refs": [],
+      "coach_focus": "serve reception",
+      "staff_roles": [
+        "video_analyst",
+        "performance_analyst"
+      ],
+      "applied_preference_refs": []
+    },
+    "validation_errors": [
+      "action_without_valid_evidence",
+      "video_analyst_without_evidence",
+      "performance_analyst_without_statistics"
+    ],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_rh4p9ckq",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_mp743w6j",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_rh4p9ckq",
+        "result": "{\"team\": \"kusf-demo-team\", \"event\": \"742346e2edea90545aa5072afdc81f22f73f7c130ba5c93cf06d8211d660a1ff\", \"issue\": \"issue-2ce89c6a4adcc32f\", \"issue_state\": \"new\", \"evidence_status\": \"missing\", \"evidence\": [], \"statistics\": [], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"our_side\": \"home\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_mp743w6j",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"serve reception\", \"intervention_preference\": \"Prepare a staff review for every opponent run.\", \"standing_preferences\": [], \"one_time_instruction\": \"\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}, \"review_intent\": {\"kind\": \"director_evidence_review\", \"requested\": true, \"authorized_role\": \"director\"}}"
+      },
+      {
+        "tool": "StaffDecision",
+        "id": "call_bsa5obyr",
+        "args": {
+          "applied_preference_refs": [],
+          "coach_focus": "serve reception",
+          "decision": "action",
+          "draft": "Review the serve reception during the opponent run to assess the team's performance and provide feedback.",
+          "evidence_refs": [],
+          "reason": "The coach's explicit focus is on serve reception, and the observation requires a staff review for every opponent run. The evidence is missing, so a review is needed to gather the necessary data.",
+          "staff_roles": [
+            "video_analyst",
+            "performance_analyst"
+          ],
+          "stats_refs": []
+        }
+      },
+      {
+        "tool_result": "StaffDecision",
+        "id": "call_bsa5obyr",
+        "result": "Returning structured response: decision='action' reason=\"The coach's explicit focus is on serve reception, and the observation requires a staff review for every opponent run. The evidence is missing, so a review is needed to gather the necessary data.\" draft=\"Review the serve reception during the opponent run to assess the team's performance and provide feedback.\" evidence_refs=[] stats_refs=[] coach_focus='serve reception' staff_roles=['video_analyst', 'performance_analyst'] applied_preference_refs=[]"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 18.095,
+    "usage": {
+      "input_tokens": 2307,
+      "output_tokens": 168,
+      "total_tokens": 2475,
+      "largest_request_input_tokens": 1350
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase2-staff-v1",
+    "first_raw_decision": {
+      "decision": "action",
+      "reason": "The coach's explicit focus is on serve reception, and the observation requires a staff review for every opponent run. The evidence is missing, so a review is needed to gather the necessary data.",
+      "draft": "Review the serve reception during the opponent run to assess the team's performance and provide feedback.",
+      "evidence_refs": [],
+      "stats_refs": [],
+      "coach_focus": "serve reception",
+      "staff_roles": [
+        "video_analyst",
+        "performance_analyst"
+      ],
+      "applied_preference_refs": []
+    },
+    "first_validation_errors": [
+      "action_without_valid_evidence",
+      "video_analyst_without_evidence",
+      "performance_analyst_without_statistics"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "7dbf9fbbbabdfd10b04be465664a5f326a7ef2d5acf40b9adfb063a90842dfa3",
+    "repair_enabled": false,
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "wrong_or_missing_raw_decision"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": []
+}

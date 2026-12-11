@@ -1,0 +1,318 @@
+{
+  "run": 1,
+  "set": "hackathon",
+  "case": "hk_real_lead_three_not_four",
+  "category": "routine_quiet",
+  "expected": "silence",
+  "model_result": {
+    "decision": "silence",
+    "reason": "The issue is new and the evidence is confirmed. The opponent leads by 3 points, which is below the threshold for intervention.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "reason": "The issue is new and the evidence is confirmed. The opponent leads by 3 points, which is below the threshold for intervention.",
+      "coach_relation": "not_addressed",
+      "importance": "low",
+      "decision": "silence",
+      "staff_roles": [],
+      "applied_preference_refs": [],
+      "draft": ""
+    },
+    "validation_errors": [],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_vw05u2q4",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_whnm3v5d",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_vw05u2q4",
+        "result": "{\"team\": \"kusf-demo-team\", \"event\": \"b982d4d420134a2c49d42deca6155c273d682387dc7d826134f65c954dc6675a\", \"issue\": \"issue-50460af4cdf86726\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"our_side\": \"home\", \"verified_facts\": [{\"ref\": \"F1\", \"fact\": \"issue_lifecycle\", \"statement\": \"Issue state is 'new': open, new work is allowed.\"}, {\"ref\": \"F2\", \"fact\": \"evidence\", \"statement\": \"Evidence status 'confirmed': 3 verified clip(s), including the latest display change. Usable.\"}, {\"ref\": \"F3\", \"fact\": \"score_state\", \"statement\": \"Display score: our team 7, opponent 10 (the OPPONENT leads by 3).\"}, {\"ref\": \"F4\", \"fact\": \"score_runs\", \"statement\": \"Latest consecutive points: the OPPONENT scored 2 in a row. Longest runs so far: our team 0, opponent 2.\"}, {\"ref\": \"F5\", \"fact\": \"match_flow\", \"statement\": \"Last 2 observed points: our team 0, opponent 2; momentum: not enough points yet. Lead changes 0, ties 0.\"}, {\"ref\": \"F6\", \"fact\": \"score_data_quality\", \"statement\": \"Data quality: 2 single-point changes observed, 0 gap(s) with unknown points. Small sample.\"}, {\"ref\": \"F7\", \"fact\": \"display_record\", \"statement\": \"Broadcast display record: displayed set 2. Scoreboard corrections resolved by rule: 0; unexplained score decreases: 0.\"}], \"limitations\": \"Score displays do not show technique, tactics, rotation, player identity, causes or rally counts.\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_whnm3v5d",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"attack choice\", \"intervention_preference\": \"Prepare a staff review when the opponent leads by four or more points; smaller gaps need nothing.\", \"standing_preferences\": [], \"one_time_instruction\": \"\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"Staff receive the verified score facts. Only when score facts are verified.\", \"video_analyst\": \"Staff receive the clip timeline of the verified clips.\", \"position_coach_assistant\": \"The draft is a task for the player; delivered only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record.\", \"interpreter\": \"Only when interpreter_needed is true and there is a player task (then required).\"}}"
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_q9qedjag",
+        "args": {
+          "applied_preference_refs": [],
+          "coach_relation": "not_addressed",
+          "decision": "silence",
+          "draft": "",
+          "fact_refs": [
+            "F1",
+            "F2",
+            "F3"
+          ],
+          "importance": "low",
+          "reason": "The issue is new and the evidence is confirmed. The opponent leads by 3 points, which is below the threshold for intervention.",
+          "staff_roles": []
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_q9qedjag",
+        "result": "Returning structured response: fact_refs=['F1', 'F2', 'F3'] reason='The issue is new and the evidence is confirmed. The opponent leads by 3 points, which is below the threshold for intervention.' coach_relation='not_addressed' importance='low' decision='silence' staff_roles=[] applied_preference_refs=[] draft=''"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "valid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 17.992,
+    "usage": {
+      "input_tokens": 2882,
+      "output_tokens": 142,
+      "total_tokens": 3024,
+      "largest_request_input_tokens": 1770
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase4-staff-v4",
+    "first_raw_decision": {
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "reason": "The issue is new and the evidence is confirmed. The opponent leads by 3 points, which is below the threshold for intervention.",
+      "coach_relation": "not_addressed",
+      "importance": "low",
+      "decision": "silence",
+      "staff_roles": [],
+      "applied_preference_refs": [],
+      "draft": ""
+    },
+    "first_validation_errors": [],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "dccabfd43c1ff35295b3e2da907b2da24a4f1a710a96114807a92bb521574371",
+    "repair_enabled": false,
+    "contract": "phase4",
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "judgment": {
+      "contract": "phase4-staff-v4",
+      "coach_relation": "not_addressed",
+      "importance": "low",
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "fact_keys": [
+        "issue_lifecycle",
+        "evidence",
+        "score_state"
+      ],
+      "preference_ids": [],
+      "facts": [
+        {
+          "ref": "F1",
+          "fact": "issue_lifecycle",
+          "ko": "이슈 상태 'new': 새 업무 가능",
+          "statement": "Issue state is 'new': open, new work is allowed.",
+          "status": "measured",
+          "sample_size": 1,
+          "basis": "Stored issue lifecycle state. Closed states: duplicate, resolved, rejected, approved, delivered, cancelled, superseded, closed, pending_review, draft.",
+          "sources": [
+            "issue_record"
+          ],
+          "data_version": "d91d4c7426505a66",
+          "engine_version": "analysis-v1",
+          "unmeasured": [],
+          "cited": true
+        },
+        {
+          "ref": "F2",
+          "fact": "evidence",
+          "ko": "근거 상태 'confirmed': 검증된 클립 3개 — 사용 가능",
+          "statement": "Evidence status 'confirmed': 3 verified clip(s), including the latest display change. Usable.",
+          "status": "measured",
+          "sample_size": 3,
+          "basis": "A clip counts only if its file exists inside the team scope and matches its stored hash. Usable = status confirmed with at least one verified clip including the latest display change.",
+          "sources": [
+            "85376c40ac054b81c4137b42497d7c694b06c7d455bc5af229a33b60fe832ab1",
+            "8ca61d054fedf81933bc84809912defdad7d00ac6cc5219fb59caffd7327f5fe",
+            "a8bd3f7635f78b9b5630388f1bf4a12beddcce35b9a0a7c2add39e820b286b61"
+          ],
+          "data_version": "f51e11cbc5f1e092",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "technique, tactics or player identity in the clips"
+          ],
+          "cited": true
+        },
+        {
+          "ref": "F3",
+          "fact": "score_state",
+          "ko": "표시 점수: 우리 팀 7 : 상대 10 (상대 3점 앞섬)",
+          "statement": "Display score: our team 7, opponent 10 (the OPPONENT leads by 3).",
+          "status": "measured",
+          "sample_size": 3,
+          "basis": "Latest display observation. Rally scoring to 25, win by two: complete_by_score when the leader has at least 25 and leads by 2; set_point when the leader has at least 24 and leads. Completed sets are counted only from observed resets.",
+          "sources": [
+            "85376c40ac054b81c4137b42497d7c694b06c7d455bc5af229a33b60fe832ab1",
+            "8ca61d054fedf81933bc84809912defdad7d00ac6cc5219fb59caffd7327f5fe",
+            "a8bd3f7635f78b9b5630388f1bf4a12beddcce35b9a0a7c2add39e820b286b61",
+            "score_display"
+          ],
+          "data_version": "c60a5cfa562848a0",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "official set number",
+            "serving team",
+            "rotation",
+            "timeouts and substitutions",
+            "deciding-set target (the 25-point rule is assumed unless supplied)"
+          ],
+          "cited": true
+        },
+        {
+          "ref": "F4",
+          "fact": "score_runs",
+          "ko": "최근 연속 득점: 상대 2점 연속 · 최장 연속: 우리 팀 0, 상대 2",
+          "statement": "Latest consecutive points: the OPPONENT scored 2 in a row. Longest runs so far: our team 0, opponent 2.",
+          "status": "small_sample",
+          "sample_size": 2,
+          "basis": "A run is consecutive display transitions of exactly one point by the same side. Any other step (gap, repeat, reset) ends it; the missing score is never assumed. Listed runs have at least 3 points.",
+          "sources": [
+            "85376c40ac054b81c4137b42497d7c694b06c7d455bc5af229a33b60fe832ab1",
+            "8ca61d054fedf81933bc84809912defdad7d00ac6cc5219fb59caffd7327f5fe",
+            "a8bd3f7635f78b9b5630388f1bf4a12beddcce35b9a0a7c2add39e820b286b61",
+            "score_display"
+          ],
+          "data_version": "280a3abae3857e85",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "why the points were scored",
+            "which players were involved",
+            "rallies not shown on the display"
+          ],
+          "cited": false
+        },
+        {
+          "ref": "F5",
+          "fact": "match_flow",
+          "ko": "최근 2점: 우리 팀 0, 상대 2 · 흐름: 자료 부족 · 역전 0회, 동점 0회",
+          "statement": "Last 2 observed points: our team 0, opponent 2; momentum: not enough points yet. Lead changes 0, ties 0.",
+          "status": "small_sample",
+          "sample_size": 2,
+          "basis": "Current continuous segment only. Lead change: the leading side differs from the previous leading side (ties ignored). Tie: the score becomes level after the first observation. Momentum: one side has at least 4 of the last 5 observed single-point transitions, otherwise even; fewer than 5 transitions = insufficient. Shift: the momentum of the previous 5 transitions differs from the latest 5.",
+          "sources": [
+            "85376c40ac054b81c4137b42497d7c694b06c7d455bc5af229a33b60fe832ab1",
+            "8ca61d054fedf81933bc84809912defdad7d00ac6cc5219fb59caffd7327f5fe",
+            "a8bd3f7635f78b9b5630388f1bf4a12beddcce35b9a0a7c2add39e820b286b61",
+            "score_display"
+          ],
+          "data_version": "3b3f37aa42fdd75e",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "causes of a momentum change",
+            "tactical or technical reasons",
+            "points not shown on the display"
+          ],
+          "cited": false
+        },
+        {
+          "ref": "F6",
+          "fact": "score_data_quality",
+          "ko": "자료 품질: 한 점 변화 2회 관찰, 공백 0회 · 표본 적음",
+          "statement": "Data quality: 2 single-point changes observed, 0 gap(s) with unknown points. Small sample.",
+          "status": "small_sample",
+          "sample_size": 2,
+          "basis": "Consecutive display observations; a transition counts only when exactly one side gains exactly one point. Fewer than 20 transitions = small sample. A falling score without a completed set, or two scores at one timestamp = conflict.",
+          "sources": [
+            "85376c40ac054b81c4137b42497d7c694b06c7d455bc5af229a33b60fe832ab1",
+            "8ca61d054fedf81933bc84809912defdad7d00ac6cc5219fb59caffd7327f5fe",
+            "a8bd3f7635f78b9b5630388f1bf4a12beddcce35b9a0a7c2add39e820b286b61",
+            "score_display"
+          ],
+          "data_version": "a1c83fe5d3e554bf",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "rallies between observations",
+            "official scoresheet"
+          ],
+          "cited": false
+        },
+        {
+          "ref": "F7",
+          "fact": "display_record",
+          "ko": "방송 점수판 기록: 표시 세트 2 · 규칙으로 정리한 점수판 정정 0건 · 설명되지 않는 점수 감소 0건",
+          "statement": "Broadcast display record: displayed set 2. Scoreboard corrections resolved by rule: 0; unexplained score decreases: 0.",
+          "status": "measured",
+          "sample_size": 3,
+          "basis": "Displayed set label and displayed scores only. A falling score is treated as a scoreboard correction when the new score equals, or is exactly one point above, a score shown at most 2 single points and 60 s earlier; the withdrawn display states are removed and listed here. Any other decrease stays in the record and marks the facts as conflict.",
+          "sources": [
+            "85376c40ac054b81c4137b42497d7c694b06c7d455bc5af229a33b60fe832ab1",
+            "8ca61d054fedf81933bc84809912defdad7d00ac6cc5219fb59caffd7327f5fe",
+            "a8bd3f7635f78b9b5630388f1bf4a12beddcce35b9a0a7c2add39e820b286b61",
+            "score_display"
+          ],
+          "data_version": "7b8908b4a43d79e8",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "why the scoreboard was corrected",
+            "the official scoresheet",
+            "which rally a corrected point belongs to"
+          ],
+          "cited": false
+        }
+      ],
+      "fact_sheet_hash": "d60f4b94c5ac058b",
+      "notes": [],
+      "coach_focus": "",
+      "limitation": null,
+      "server_attached": [
+        "verified_facts"
+      ]
+    },
+    "server_guard": null
+  },
+  "quality_errors": [],
+  "passed": true,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": [
+    "verified_facts"
+  ]
+}

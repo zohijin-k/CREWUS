@@ -1,0 +1,416 @@
+{
+  "run": 1,
+  "case": "prep_b_unfinished_training",
+  "player": "B",
+  "expect": {
+    "focus_skills": [
+      "serve"
+    ],
+    "basis_kinds": [
+      "training_result"
+    ]
+  },
+  "grade": {
+    "valid": true,
+    "focus_skill": "serve",
+    "checks": {
+      "focus": true,
+      "basis_kind": true
+    },
+    "passed": true,
+    "focus_correct": true
+  },
+  "first_pass_focus_skill": "serve",
+  "scope": {
+    "player": {
+      "position": "OH",
+      "position_ko": "아웃사이드 히터"
+    },
+    "match": {
+      "opponent": "상대 D",
+      "days_until": 3.0
+    },
+    "measured": [
+      {
+        "ref": "M1",
+        "metric": "reception_positive_rate",
+        "skill": "reception",
+        "item": "리시브 효율(정확+양호)",
+        "record": "리시브 효율(정확+양호): 지난 경기 65.0% (13/20), 이전 62.5% (25/40)",
+        "trend": "got_better",
+        "small_sample": false,
+        "decline_size": 0
+      },
+      {
+        "ref": "M2",
+        "metric": "reception_error_rate",
+        "skill": "reception",
+        "item": "리시브 범실률",
+        "record": "리시브 범실률: 지난 경기 5.0% (1/20), 이전 5.0% (2/40)",
+        "trend": "unchanged",
+        "small_sample": false,
+        "decline_size": 0
+      },
+      {
+        "ref": "M3",
+        "metric": "attack_kill_rate",
+        "skill": "attack",
+        "item": "공격 성공률",
+        "record": "공격 성공률: 지난 경기 33.3% (8/24), 이전 55.6% (25/45)",
+        "trend": "got_worse",
+        "small_sample": false,
+        "decline_size": 0.2222
+      },
+      {
+        "ref": "M4",
+        "metric": "attack_efficiency",
+        "skill": "attack",
+        "item": "공격 효율",
+        "record": "공격 효율: 지난 경기 -4.2% (-1/24), 이전 40.0% (18/45)",
+        "trend": "got_worse",
+        "small_sample": false,
+        "decline_size": 0.4417
+      },
+      {
+        "ref": "M5",
+        "metric": "serve_error_rate",
+        "skill": "serve",
+        "item": "서브 범실률",
+        "record": "서브 범실률: 지난 경기 22.2% (4/18), 이전 14.7% (5/34)",
+        "trend": "got_worse",
+        "small_sample": false,
+        "decline_size": 0.0752
+      }
+    ],
+    "unmeasured": [],
+    "goals": [],
+    "training": {
+      "ref": "T1",
+      "work_id": "case-training",
+      "outcome": "not_done",
+      "about": "M5"
+    },
+    "guidance": [
+      {
+        "ref": "K1",
+        "knowledge_id": "case-coach_oh_attack",
+        "version": 1,
+        "author": "coach",
+        "kind": "coaching_method",
+        "scope": "position",
+        "standing_or_one_time": "standing",
+        "topic": "attack",
+        "text": "OH 공격: 블로커 손을 보고 터치아웃과 연타를 섞는다. 강타만 고집하지 않는다."
+      },
+      {
+        "ref": "K2",
+        "knowledge_id": "case-coach_oh_serve",
+        "version": 1,
+        "author": "coach",
+        "kind": "coaching_method",
+        "scope": "position",
+        "standing_or_one_time": "standing",
+        "topic": "serve",
+        "text": "OH 서브: 코스를 먼저 정하고 토스 높이를 일정하게 가져간다."
+      },
+      {
+        "ref": "K3",
+        "knowledge_id": "case-team_three",
+        "version": 1,
+        "author": "director",
+        "kind": "team_principle",
+        "scope": "team",
+        "standing_or_one_time": "standing",
+        "topic": null,
+        "text": "경기 전 자료는 한 화면, 핵심 세 가지로 전달한다."
+      }
+    ],
+    "scope_hash": "e5e1b03fb1865f0f"
+  },
+  "agent_run": {
+    "run_id": "run-2e71a990c9b04fdf",
+    "contract": "crew-prep-v2",
+    "mode": "local",
+    "model": "qwen3:8b",
+    "model_status": "valid",
+    "scope_hash": "e5e1b03fb1865f0f",
+    "tool_calls": {
+      "get_player_record": 1,
+      "get_team_guidance": 1,
+      "check_player_condition": 8
+    },
+    "trace": [
+      {
+        "tool": "get_player_record",
+        "id": "call_tycew31q",
+        "args": {}
+      },
+      {
+        "tool": "get_team_guidance",
+        "id": "call_v493iwqc",
+        "args": {}
+      },
+      {
+        "tool_result": "get_player_record",
+        "id": "call_tycew31q",
+        "result": "{\"player\": {\"position\": \"OH\", \"position_ko\": \"아웃사이드 히터\"}, \"match\": {\"opponent\": \"상대 D\", \"days_until\": 3.0}, \"measured_items\": [{\"ref\": \"M1\", \"item\": \"리시브 효율(정확+양호)\", \"skill\": \"reception\", \"record\": \"리시브 효율(정확+양호): 지난 경기 65.0% (13/20), 이전 62.5% (25/40)\", \"trend\": \"got_better\", \"small_sample\": false}, {\"ref\": \"M2\", \"item\": \"리시브 범실률\", \"skill\": \"reception\", \"record\": \"리시브 범실률: 지난 경기 5.0% (1/20), 이전 5.0% (2/40)\", \"trend\": \"unchanged\", \"small_sample\": false}, {\"ref\": \"M3\", \"item\": \"공격 성공률\", \"skill\": \"attack\", \"record\": \"공격 성공률: 지난 경기 33.3% (8/24), 이전 55.6% (25/45)\", \"trend\": \"got_worse\", \"small_sample\": false}, {\"ref\": \"M4\", \"item\": \"공격 효율\", \"skill\": \"attack\", \"record\": \"공격 효율: 지난 경기 -4.2% (-1/24), 이전 40.0% (18/45)\", \"trend\": \"got_worse\", \"small_sample\": false}, {\"ref\": \"M5\", \"item\": \"서브 범실률\", \"skill\": \"serve\", \"record\": \"서브 범실률: 지난 경기 22.2% (4/18), 이전 14.7% (5/34)\", \"trend\": \"got_worse\", \"small_sample\": false}], \"unmeasured_items\": [], \"approved_goals\": [], \"last_training_result\": {\"ref\": \"T1\", \"outcome\": \"not_done\", \"about\": \"M5\"}, \"limits\": \"Records are counts entered by staff. They do not show causes, technique or tactics.\"}"
+      },
+      {
+        "tool_result": "get_team_guidance",
+        "id": "call_v493iwqc",
+        "result": "{\"guidance\": [{\"ref\": \"K1\", \"author\": \"coach\", \"kind\": \"coaching_method\", \"scope\": \"position\", \"standing_or_one_time\": \"standing\", \"topic\": \"attack\", \"text\": \"OH 공격: 블로커 손을 보고 터치아웃과 연타를 섞는다. 강타만 고집하지 않는다.\"}, {\"ref\": \"K2\", \"author\": \"coach\", \"kind\": \"coaching_method\", \"scope\": \"position\", \"standing_or_one_time\": \"standing\", \"topic\": \"serve\", \"text\": \"OH 서브: 코스를 먼저 정하고 토스 높이를 일정하게 가져간다.\"}, {\"ref\": \"K3\", \"author\": \"director\", \"kind\": \"team_principle\", \"scope\": \"team\", \"standing_or_one_time\": \"standing\", \"topic\": null, \"text\": \"경기 전 자료는 한 화면, 핵심 세 가지로 전달한다.\"}], \"note\": \"Items in an open director/coach conflict are withheld until the director resolves them.\"}"
+      },
+      {
+        "tool": "check_player_condition",
+        "id": "call_ufd3mkmi",
+        "args": {
+          "about": "M3",
+          "condition": "is_measured",
+          "guidance_ref": "K1"
+        }
+      },
+      {
+        "tool": "check_player_condition",
+        "id": "call_4sulha18",
+        "args": {
+          "about": "M4",
+          "condition": "is_measured",
+          "guidance_ref": "K1"
+        }
+      },
+      {
+        "tool": "check_player_condition",
+        "id": "call_ctb5xg2s",
+        "args": {
+          "about": "M5",
+          "condition": "is_measured",
+          "guidance_ref": "K1"
+        }
+      },
+      {
+        "tool": "check_player_condition",
+        "id": "call_gaaaf21i",
+        "args": {
+          "about": "M5",
+          "condition": "is_measured",
+          "guidance_ref": "K2"
+        }
+      },
+      {
+        "tool": "check_player_condition",
+        "id": "call_e4du8je1",
+        "args": {
+          "about": "M3",
+          "condition": "no_condition_written",
+          "guidance_ref": "K3"
+        }
+      },
+      {
+        "tool_result": "check_player_condition",
+        "id": "call_ufd3mkmi",
+        "result": "{\"error\": \"guidance_ref must be one of the director's philosophy items: []\"}"
+      },
+      {
+        "tool_result": "check_player_condition",
+        "id": "call_4sulha18",
+        "result": "{\"error\": \"guidance_ref must be one of the director's philosophy items: []\"}"
+      },
+      {
+        "tool_result": "check_player_condition",
+        "id": "call_ctb5xg2s",
+        "result": "{\"error\": \"guidance_ref must be one of the director's philosophy items: []\"}"
+      },
+      {
+        "tool_result": "check_player_condition",
+        "id": "call_gaaaf21i",
+        "result": "{\"error\": \"guidance_ref must be one of the director's philosophy items: []\"}"
+      },
+      {
+        "tool_result": "check_player_condition",
+        "id": "call_e4du8je1",
+        "result": "{\"error\": \"guidance_ref must be one of the director's philosophy items: []\"}"
+      },
+      {
+        "tool": "check_player_condition",
+        "id": "call_ahvsqc2h",
+        "args": {
+          "about": "attack",
+          "condition": "no_condition_written",
+          "guidance_ref": "K1"
+        }
+      },
+      {
+        "tool_result": "check_player_condition",
+        "id": "call_ahvsqc2h",
+        "result": "{\"error\": \"guidance_ref must be one of the director's philosophy items: []\"}"
+      },
+      {
+        "tool": "check_player_condition",
+        "id": "call_ul9jy0ff",
+        "args": {
+          "about": "attack",
+          "condition": "no_condition_written",
+          "guidance_ref": "K1"
+        }
+      },
+      {
+        "tool": "check_player_condition",
+        "id": "call_jscifqdv",
+        "args": {
+          "about": "serve",
+          "condition": "no_condition_written",
+          "guidance_ref": "K2"
+        }
+      },
+      {
+        "tool_result": "check_player_condition",
+        "id": "call_ul9jy0ff",
+        "result": "{\"refused\": \"check budget exhausted; submit PlayerPrep now using the results you have\"}"
+      },
+      {
+        "tool_result": "check_player_condition",
+        "id": "call_jscifqdv",
+        "result": "{\"refused\": \"check budget exhausted; submit PlayerPrep now using the results you have\"}"
+      },
+      {
+        "tool": "PlayerPrep",
+        "id": "call_3ybkpf7k",
+        "args": {
+          "basis_refs": [
+            "T1"
+          ],
+          "director_not_applicable_refs": [
+            "K1"
+          ],
+          "director_sets_focus_refs": [
+            "K2"
+          ],
+          "focus_ref": "M5",
+          "guidance_refs": [
+            "K2"
+          ],
+          "reason": "서브 범실률이 가장 크게 악화되었고, director의 지침에 따라 서브에 집중해야 합니다."
+        }
+      },
+      {
+        "tool_result": "PlayerPrep",
+        "id": "call_3ybkpf7k",
+        "result": "PlayerPrep was not accepted: director_sets_focus_refs: List should have at most 0 items after validation, not 1; director_not_applicable_refs: List should have at most 0 items after validation, not 1. Use only refs that exist in the data you read; a ref list may be []. Keep your judgment and submit one corrected PlayerPrep."
+      },
+      {
+        "tool": "PlayerPrep",
+        "id": "call_00jgb79y",
+        "args": {
+          "basis_refs": [
+            "T1"
+          ],
+          "director_not_applicable_refs": [],
+          "director_sets_focus_refs": [],
+          "focus_ref": "M5",
+          "guidance_refs": [
+            "K2"
+          ],
+          "reason": "공격 성공률이 크게 떨어졌고, 서브 범실률이 증가한 것으로 보여서 서브에 집중해야 합니다. 서브는 토스 높이를 일정하게 유지해야 합니다."
+        }
+      },
+      {
+        "tool_result": "PlayerPrep",
+        "id": "call_00jgb79y",
+        "result": "Returning structured response: director_sets_focus_refs=[] director_not_applicable_refs=[] focus_ref='M5' basis_refs=['T1'] guidance_refs=['K2'] reason='공격 성공률이 크게 떨어졌고, 서브 범실률이 증가한 것으로 보여서 서브에 집중해야 합니다. 서브는 토스 높이를 일정하게 유지해야 합니다.'"
+      }
+    ],
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_player_record": 1,
+          "get_team_guidance": 1
+        },
+        "schema_rejections": 1,
+        "errors": []
+      }
+    ],
+    "schema_rejections": [
+      {
+        "error": "PlayerPrep was not accepted: director_sets_focus_refs: List should have at most 0 items after validation, not 1; director_not_applicable_refs: List should have at most 0 items after validation, not 1. Use only refs that exist in the data you read; a ref list may be []. Keep your judgment and submit one corrected PlayerPrep.",
+        "args": {
+          "basis_refs": [
+            "T1"
+          ],
+          "director_not_applicable_refs": [
+            "K1"
+          ],
+          "director_sets_focus_refs": [
+            "K2"
+          ],
+          "focus_ref": "M5",
+          "guidance_refs": [
+            "K2"
+          ],
+          "reason": "서브 범실률이 가장 크게 악화되었고, director의 지침에 따라 서브에 집중해야 합니다."
+        }
+      }
+    ],
+    "review_attempted": false,
+    "review_findings": [],
+    "first_pass": {
+      "output": {
+        "director_sets_focus_refs": [],
+        "director_not_applicable_refs": [],
+        "focus_ref": "M5",
+        "basis_refs": [
+          "T1"
+        ],
+        "guidance_refs": [
+          "K2"
+        ],
+        "reason": "공격 성공률이 크게 떨어졌고, 서브 범실률이 증가한 것으로 보여서 서브에 집중해야 합니다. 서브는 토스 높이를 일정하게 유지해야 합니다."
+      },
+      "errors": []
+    },
+    "raw_output": {
+      "director_sets_focus_refs": [],
+      "director_not_applicable_refs": [],
+      "focus_ref": "M5",
+      "basis_refs": [
+        "T1"
+      ],
+      "guidance_refs": [
+        "K2"
+      ],
+      "reason": "공격 성공률이 크게 떨어졌고, 서브 범실률이 증가한 것으로 보여서 서브에 집중해야 합니다. 서브는 토스 높이를 일정하게 유지해야 합니다."
+    },
+    "validation_errors": [],
+    "selection": {
+      "focus_metric": "serve_error_rate",
+      "focus_ref": "M5",
+      "knowledge_ids": [
+        "case-coach_oh_serve"
+      ],
+      "basis": [
+        {
+          "ref": "T1",
+          "kind": "training_result",
+          "id": "case-training"
+        }
+      ],
+      "goal_ids": [],
+      "reason": "공격 성공률이 크게 떨어졌고, 서브 범실률이 증가한 것으로 보여서 서브에 집중해야 합니다. 서브는 토스 높이를 일정하게 유지해야 합니다.",
+      "scope_hash": "e5e1b03fb1865f0f",
+      "director_sets_focus": [],
+      "director_not_applicable": [],
+      "condition_checks": []
+    },
+    "usage": {
+      "input_tokens": 13023,
+      "output_tokens": 577,
+      "total_tokens": 13600,
+      "largest_request_input_tokens": 2488
+    },
+    "quota_exhausted": false,
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 2,
+    "elapsed_seconds": 64.026
+  }
+}

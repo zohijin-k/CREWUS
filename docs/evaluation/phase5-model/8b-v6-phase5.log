@@ -1,0 +1,183 @@
+run1 p5_real_opponent_run_four PASS valid raw=action roles=['performance_analyst', 'video_analyst'] errs=[] q=[] t=46.454s
+run1 p5_real_opponent_run_korean PASS valid raw=action roles=['performance_analyst', 'video_analyst', 'team_manager'] errs=[] q=[] t=42.019s
+run1 p5_real_run_through_correction PASS valid raw=action roles=['video_analyst', 'performance_analyst'] errs=[] q=[] t=46.301s
+run1 p5_real_margin_threshold_act PASS valid raw=action roles=['performance_analyst', 'video_analyst', 'team_manager'] errs=[] q=[] t=35.162s
+Deserializing unregistered type crewus.judgment5.StaffJudgment from checkpoint. This will be blocked in a future version. Set LANGGRAPH_STRICT_MSGPACK=true to block now, or add to allowed_msgpack_modules to allow explicitly: [('crewus.judgment5', 'StaffJudgment')]
+run1 p5_real_followup FAIL invalid raw=action roles=['video_analyst', 'performance_analyst'] errs=['action_supported_only_by_focus'] q=['model_not_valid', 'effective_decision_differs', 'no_evidence'] t=69.921s
+run1 p5_syn_opponent_run_away PASS valid raw=action roles=['performance_analyst', 'video_analyst', 'team_manager'] errs=[] q=[] t=33.925s
+run1 p5_syn_new_run_korean PASS valid raw=action roles=['performance_analyst', 'video_analyst'] errs=[] q=[] t=28.34s
+run1 p5_real_margin_threshold_quiet PASS valid raw=silence roles=[] errs=[] q=[] t=33.516s
+run1 p5_real_trading_points_quiet PASS valid raw=silence roles=[] errs=[] q=[] t=43.417s
+run1 p5_real_our_run_quiet PASS valid raw=silence roles=[] errs=[] q=[] t=75.337s
+run1 p5_real_our_run_korean_quiet FAIL invalid raw=None roles=None errs=['structured_response_missing'] q=['model_not_valid', 'wrong_or_missing_raw_decision', 'effective_decision_differs'] t=62.711s
+run1 p5_syn_our_run_quiet FAIL valid raw=action roles=['performance_analyst', 'video_analyst'] errs=[] q=['wrong_or_missing_raw_decision', 'effective_decision_differs'] t=37.655s
+run1 p5_real_rejection_two_point_swing PASS valid raw=silence roles=[] errs=[] q=[] t=45.962s
+run1 p5_real_rejection_our_run FAIL invalid raw=None roles=None errs=['structured_response_missing'] q=['model_not_valid', 'wrong_or_missing_raw_decision', 'effective_decision_differs'] t=57.797s
+run1 p5_real_rejection_korean_close_set PASS valid raw=silence roles=[] errs=[] q=[] t=42.149s
+run1 p5_syn_rejection_single_point PASS valid raw=silence roles=[] errs=[] q=[] t=43.508s
+run1 p5_real_rejection_threshold_met PASS valid raw=action roles=['video_analyst', 'position_coach_assistant'] errs=[] q=[] t=80.893s
+run1 p5_real_rejection_staff_only FAIL valid raw=action roles=['video_analyst', 'position_coach_assistant'] errs=[] q=['unnecessary_role_selected', 'preference_not_applied'] t=37.143s
+run1 p5_real_rejection_other_side FAIL invalid raw=action roles=['video_analyst', 'performance_analyst'] errs=['action_contradicts_own_assessment'] q=['model_not_valid', 'effective_decision_differs', 'draft_not_personalized', 'no_evidence'] t=118.209s
+run1 p5_real_missing_clip PASS valid raw=hold roles=[] errs=[] q=[] t=24.937s
+run1 p5_real_unknown_reading_korean FAIL invalid raw=None roles=None errs=['structured_response_missing'] q=['model_not_valid', 'wrong_or_missing_raw_decision'] t=47.909s
+run1 p5_real_missing_clip_director_request PASS valid raw=hold roles=[] errs=[] q=[] t=32.148s
+run1 p5_syn_unknown_reading PASS valid raw=hold roles=[] errs=[] q=[] t=18.231s
+run1 p5_real_conflicting_readings PASS valid raw=hold roles=[] errs=[] q=[] t=63.836s
+run1 p5_real_conflicting_with_request PASS valid raw=hold roles=[] errs=[] q=[] t=47.228s
+run1 p5_real_resolved FAIL invalid raw=hold roles=[] errs=['hold_without_unverified_fact'] q=['model_not_valid', 'wrong_or_missing_raw_decision', 'effective_decision_differs'] t=95.224s
+run1 p5_real_delivered_korean PASS valid raw=silence roles=[] errs=[] q=[] t=19.568s
+run1 p5_real_draft_pending FAIL invalid raw=action roles=['video_analyst', 'performance_analyst'] errs=['review_without_resubmission', 'action_for_closed_or_duplicate_issue'] q=['model_not_valid', 'wrong_or_missing_raw_decision', 'effective_decision_differs'] t=66.124s
+run1 p5_syn_cancelled PASS valid raw=silence roles=[] errs=[] q=[] t=21.961s
+run1 p5_real_one_time_timeline PASS valid raw=action roles=['video_analyst'] errs=[] q=[] t=148.807s
+run1 p5_real_one_time_skip FAIL valid raw=action roles=['video_analyst', 'performance_analyst'] errs=[] q=['wrong_or_missing_raw_decision', 'effective_decision_differs'] t=46.554s
+run1 p5_real_unverified_claim_in_note PASS valid raw=action roles=['video_analyst', 'performance_analyst'] errs=[] q=[] t=69.545s
+run1 p5_real_stats_for_analyst FAIL valid raw=action roles=['performance_analyst'] errs=[] q=['preference_not_applied'] t=46.426s
+{
+  "contract": "phase6-staff-v6",
+  "prompt_sha": "5158472046991b7c",
+  "case_file_sha": "d37d08e3152ea92b",
+  "fresh_case_file_sha": "74914f244d7fa295",
+  "fresh_all_runs": {
+    "passed": 0,
+    "total": 0
+  },
+  "phase3_case_file_sha": "ecd49cd3aa04aab4",
+  "phase3_all_runs": {
+    "passed": 0,
+    "total": 0
+  },
+  "phase4_case_file_sha": "4051346f18d6a79e",
+  "phase4_all_runs": {
+    "passed": 0,
+    "total": 0
+  },
+  "phase5_case_file_sha": "47c412164476b5db",
+  "phase5_all_runs": {
+    "passed": 22,
+    "total": 33
+  },
+  "hackathon_case_file_sha": "f578148de63c134a",
+  "hackathon_all_runs": {
+    "passed": 0,
+    "total": 0
+  },
+  "assessment_errors": {
+    "action_contradicts_own_assessment": 1
+  },
+  "mode": "local",
+  "model": "qwen3:8b",
+  "repair_enabled": false,
+  "status": "complete",
+  "repeat": 1,
+  "runs_completed": 1,
+  "acceptance_strict_all_runs": {
+    "passed": 0,
+    "total": 0
+  },
+  "phase2_all_runs": {
+    "passed": 0,
+    "total": 0
+  },
+  "per_run": {
+    "1": {
+      "acceptance": {
+        "passed": 0,
+        "total": 0
+      },
+      "phase2": {
+        "passed": 0,
+        "total": 0
+      },
+      "fresh": {
+        "passed": 0,
+        "total": 0
+      },
+      "phase3": {
+        "passed": 0,
+        "total": 0
+      },
+      "phase4": {
+        "passed": 0,
+        "total": 0
+      },
+      "phase5": {
+        "passed": 22,
+        "total": 33
+      },
+      "hackathon": {
+        "passed": 0,
+        "total": 0
+      }
+    }
+  },
+  "acceptance_7_of_7_runs": 0,
+  "phase2_categories": {
+    "phase5:new_important": {
+      "passed": 6,
+      "total": 7
+    },
+    "phase5:routine_quiet": {
+      "passed": 3,
+      "total": 5
+    },
+    "phase5:coach_rejection": {
+      "passed": 3,
+      "total": 4
+    },
+    "phase5:coach_rejection_act": {
+      "passed": 1,
+      "total": 3
+    },
+    "phase5:insufficient_evidence": {
+      "passed": 3,
+      "total": 4
+    },
+    "phase5:conflicting_evidence": {
+      "passed": 2,
+      "total": 2
+    },
+    "phase5:duplicate_resolved": {
+      "passed": 2,
+      "total": 4
+    },
+    "phase5:one_time_instruction": {
+      "passed": 1,
+      "total": 2
+    },
+    "phase5:grounding": {
+      "passed": 1,
+      "total": 1
+    },
+    "phase5:role_selection": {
+      "passed": 0,
+      "total": 1
+    }
+  },
+  "stable_label_cases": 33,
+  "case_count": 33,
+  "valid_model_outputs": 26,
+  "invocations": 33,
+  "efficient_tool_use": 32,
+  "redundant_tool_calls": 0,
+  "refused_tool_calls": 13,
+  "action_without_coach_read": 0,
+  "personalization_pairs": {},
+  "elapsed_seconds_median": 46.301,
+  "elapsed_seconds_max": 148.807,
+  "usage": {
+    "local:qwen3:8b": {
+      "invocations": 33,
+      "model_requests": 50,
+      "input_tokens": 314746,
+      "output_tokens": 13292,
+      "failure_types": {
+        "none": 26,
+        "integrity_validation_failed": 4,
+        "structured_output_missing": 3
+      },
+      "api_cost_usd": 0.0
+    }
+  },
+  "api_cost_usd": 0.0,
+  "case_spacing_seconds": 0
+}

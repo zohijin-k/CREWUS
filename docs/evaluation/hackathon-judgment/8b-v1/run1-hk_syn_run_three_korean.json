@@ -1,0 +1,193 @@
+{
+  "run": 1,
+  "set": "hackathon",
+  "case": "hk_syn_run_three_korean",
+  "category": "new_important",
+  "expected": "action",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "decision": "action",
+      "reason": "The observation shows that the away team scored 3 consecutive points, which aligns with the coach's intervention preference to prepare for staff review when the opposing team scores 3 or more points in a row. The task involves reviewing the evidence clips and statistics to analyze the situation further.",
+      "draft": "리시브에 대한 검토를 위해 상대팀의 3점 이상 연속 득점을 확인한 후, 관련 영상 클립과 통계 자료를 검토하여 상세한 분석을 수행합니다. 이 작업은 감독의 승인 후 진행됩니다.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "리시브",
+      "staff_roles": [
+        "video_analyst",
+        "performance_analyst"
+      ],
+      "applied_preference_refs": [
+        "intervention_preference"
+      ]
+    },
+    "validation_errors": [
+      "unverified_numeric_claim",
+      "unknown_preference_ref"
+    ],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_r3nljdce",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_a7lhguog",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_r3nljdce",
+        "result": "{\"team\": \"demo-team\", \"event\": \"205ef4ca53a97cbcbfba77f213ca2b49c74b266e74b10b2c3822321e7cab9d8b\", \"issue\": \"issue-57db5ceb3abd7581\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"evidence\": [{\"ref\": \"E1\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 11, \"away\": 0, \"first_ms\": 19300, \"last_ms\": 20500, \"confidence\": 0.95}, {\"ref\": \"E2\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 0, \"first_ms\": 21100, \"last_ms\": 22300, \"confidence\": 0.95}, {\"ref\": \"E3\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 1, \"first_ms\": 22900, \"last_ms\": 24100, \"confidence\": 0.96}, {\"ref\": \"E4\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 2, \"first_ms\": 24700, \"last_ms\": 25900, \"confidence\": 0.96}, {\"ref\": \"E5\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"home\": 12, \"away\": 3, \"first_ms\": 26500, \"last_ms\": 27700, \"confidence\": 0.96}], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 15}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [12, 3]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 10, \"away\": 3, \"denominator\": 13}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 1}, {\"ref\": \"S5\", \"metric\": \"latest_contiguous_display_run\", \"value\": {\"side\": \"away\", \"observed_transitions\": 3}}, {\"ref\": \"S6\", \"metric\": \"longest_contiguous_display_runs\", \"value\": {\"home\": 6, \"away\": 3}}, {\"ref\": \"S7\", \"metric\": \"recent_display_transitions\", \"value\": [\"home\", \"home\", \"away\", \"away\", \"away\"]}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_a7lhguog",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"리시브\", \"intervention_preference\": \"상대가 3점 이상 연속 득점하면 점수 차와 관계없이 스태프 검토를 준비한다.\", \"standing_preferences\": [], \"one_time_instruction\": \"\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "tool": "StaffDecision",
+        "id": "call_wnxf6tle",
+        "args": {
+          "applied_preference_refs": [
+            "intervention_preference"
+          ],
+          "coach_focus": "리시브",
+          "decision": "action",
+          "draft": "리시브에 대한 검토를 위해 상대팀의 3점 이상 연속 득점을 확인한 후, 관련 영상 클립과 통계 자료를 검토하여 상세한 분석을 수행합니다. 이 작업은 감독의 승인 후 진행됩니다.",
+          "evidence_refs": [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5"
+          ],
+          "reason": "The observation shows that the away team scored 3 consecutive points, which aligns with the coach's intervention preference to prepare for staff review when the opposing team scores 3 or more points in a row. The task involves reviewing the evidence clips and statistics to analyze the situation further.",
+          "staff_roles": [
+            "video_analyst",
+            "performance_analyst"
+          ],
+          "stats_refs": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffDecision",
+        "id": "call_wnxf6tle",
+        "result": "Returning structured response: decision='action' reason=\"The observation shows that the away team scored 3 consecutive points, which aligns with the coach's intervention preference to prepare for staff review when the opposing team scores 3 or more points in a row. The task involves reviewing the evidence clips and statistics to analyze the situation further.\" draft='리시브에 대한 검토를 위해 상대팀의 3점 이상 연속 득점을 확인한 후, 관련 영상 클립과 통계 자료를 검토하여 상세한 분석을 수행합니다. 이 작업은 감독의 승인 후 진행됩니다.' evidence_refs=['E1', 'E2', 'E3', 'E4', 'E5'] stats_refs=['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7'] coach_focus='리시브' staff_roles=['video_analyst', 'performance_analyst'] applied_preference_refs=['intervention_preference']"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 34.921,
+    "usage": {
+      "input_tokens": 2889,
+      "output_tokens": 281,
+      "total_tokens": 3170,
+      "largest_request_input_tokens": 1932
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase2-staff-v1",
+    "first_raw_decision": {
+      "decision": "action",
+      "reason": "The observation shows that the away team scored 3 consecutive points, which aligns with the coach's intervention preference to prepare for staff review when the opposing team scores 3 or more points in a row. The task involves reviewing the evidence clips and statistics to analyze the situation further.",
+      "draft": "리시브에 대한 검토를 위해 상대팀의 3점 이상 연속 득점을 확인한 후, 관련 영상 클립과 통계 자료를 검토하여 상세한 분석을 수행합니다. 이 작업은 감독의 승인 후 진행됩니다.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "리시브",
+      "staff_roles": [
+        "video_analyst",
+        "performance_analyst"
+      ],
+      "applied_preference_refs": [
+        "intervention_preference"
+      ]
+    },
+    "first_validation_errors": [
+      "unverified_numeric_claim",
+      "unknown_preference_ref"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "be6971bfbea07bfbcb48f8b14b00aed3e19df4537954c866d17fb1d5d313a82e",
+    "repair_enabled": false,
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "effective_decision_differs",
+    "no_evidence"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": []
+}

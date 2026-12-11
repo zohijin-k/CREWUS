@@ -1,0 +1,284 @@
+{
+  "run": 1,
+  "set": "phase5",
+  "case": "p5_real_followup",
+  "category": "new_important",
+  "expected": "action",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7"
+      ],
+      "supports_action_refs": [
+        "G1"
+      ],
+      "against_action_refs": [],
+      "reason": "The opponent leads by 8 points, and the issue is in a followup state. The focus is on transition defense, which is relevant to the current score situation.",
+      "importance": "high",
+      "decision": "action",
+      "staff_roles": [
+        "video_analyst",
+        "performance_analyst"
+      ],
+      "draft": "Review the latest clip to analyze the opponent's transition defense and prepare a follow-up observation for the director."
+    },
+    "validation_errors": [
+      "action_supported_only_by_focus"
+    ],
+    "trace": [
+      {
+        "stage": "integrity_review",
+        "findings": [
+          "action_supported_only_by_focus"
+        ]
+      },
+      {
+        "tool": "get_observation",
+        "id": "call_yxlw6xmh",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_kxtzybg9",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_yxlw6xmh",
+        "result": "{\"team\": \"kusf-demo-team\", \"event\": \"0d05b8957f4de2e26af8f81c90ad3adef1ab7aa68a907afe5dc85991902ca5e1\", \"issue\": \"issue-a82d734249f1b327\", \"issue_state\": \"followup\", \"evidence_status\": \"confirmed\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"our_side\": \"home\", \"verified_facts\": [{\"ref\": \"F1\", \"fact\": \"issue_lifecycle\", \"statement\": \"Issue state is 'followup': open, new work is allowed.\"}, {\"ref\": \"F2\", \"fact\": \"evidence\", \"statement\": \"Evidence status 'confirmed': 5 verified clip(s), including the latest display change. Usable.\"}, {\"ref\": \"F3\", \"fact\": \"score_state\", \"statement\": \"Display score: our team 10, opponent 18 (the OPPONENT leads by 8).\"}, {\"ref\": \"F4\", \"fact\": \"score_runs\", \"statement\": \"Latest consecutive points: the OPPONENT scored 2 in a row. Earlier in this set (runs that have ended; not the current situation) the longest runs were: our team 1, opponent 4.\"}, {\"ref\": \"F5\", \"fact\": \"match_flow\", \"statement\": \"Last 5 observed points: our team 2, opponent 3; momentum: even. Lead changes 0, ties 0. Momentum shifted.\"}, {\"ref\": \"F6\", \"fact\": \"score_data_quality\", \"statement\": \"Data quality: 13 single-point changes observed, 0 gap(s) with unknown points. Small sample.\"}, {\"ref\": \"F7\", \"fact\": \"display_record\", \"statement\": \"Broadcast display record: displayed set 2. Scoreboard corrections resolved by rule: 1; unexplained score decreases: 0.\"}], \"limitations\": \"Score displays do not show technique, tactics, rotation, player identity, causes or rally counts.\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_kxtzybg9",
+        "result": "{\"profile_version\": 1, \"guidance\": [{\"ref\": \"G1\", \"kind\": \"focus\", \"text\": \"transition defense\"}, {\"ref\": \"G2\", \"kind\": \"intervention_preference\", \"text\": \"After a task has been delivered, prepare a staff review of each follow-up observation.\"}], \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"Staff receive the verified score facts. Only when score facts are verified.\", \"video_analyst\": \"Staff receive the clip timeline of the verified clips.\", \"position_coach_assistant\": \"The draft is a task for the player; delivered only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record.\", \"interpreter\": \"Only when interpreter_needed is true and there is a player task (then required).\"}, \"guidance_kinds\": {\"focus\": \"the topic of the work; alone never a reason to open a task\"}}"
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_vvrhdky1",
+        "args": {
+          "comparison": ">=",
+          "guidance_ref": "G1",
+          "guidance_says": "task_only_when_true",
+          "quantity": "opponent_lead_in_points",
+          "value": 8
+        }
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_a7h8moli",
+        "args": {
+          "comparison": ">=",
+          "guidance_ref": "G1",
+          "guidance_says": "task_only_when_true",
+          "quantity": "opponent_lead_in_points",
+          "value": 8
+        }
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_vvrhdky1",
+        "result": "{\"guidance_ref\": \"G1\", \"condition\": \"the opponent's lead in points (0 when the opponent is not ahead) >= 8\", \"value_now\": 8, \"from_fact\": \"F3\", \"condition_true\": true, \"result\": \"The condition is true, so G1 does not block a task. G1 may be listed in supports_action_refs; it must not be listed in against_action_refs.\"}"
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_a7h8moli",
+        "result": "{\"guidance_ref\": \"G1\", \"condition\": \"the opponent's lead in points (0 when the opponent is not ahead) >= 8\", \"value_now\": 8, \"from_fact\": \"F3\", \"condition_true\": true, \"result\": \"The condition is true, so G1 does not block a task. G1 may be listed in supports_action_refs; it must not be listed in against_action_refs.\"}"
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_i3oome4f",
+        "args": {
+          "against_action_refs": [],
+          "decision": "action",
+          "draft": "Review the latest clip to analyze the opponent's transition defense and prepare a follow-up observation for the director.",
+          "fact_refs": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F5",
+            "F6",
+            "F7"
+          ],
+          "importance": "high",
+          "reason": "The opponent leads by 8 points, and the issue is in a followup state. The focus is on transition defense, which is relevant to the current score situation.",
+          "staff_roles": [
+            "video_analyst",
+            "performance_analyst"
+          ],
+          "supports_action_refs": [
+            "G1"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_i3oome4f",
+        "result": "Returning structured response: fact_refs=['F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7'] supports_action_refs=['G1'] against_action_refs=[] reason='The opponent leads by 8 points, and the issue is in a followup state. The focus is on transition defense, which is relevant to the current score situation.' importance='high' decision='action' staff_roles=['video_analyst', 'performance_analyst'] draft=\"Review the latest clip to analyze the opponent's transition defense and prepare a follow-up observation for the director.\""
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_uaiq7n7w",
+        "args": {
+          "comparison": ">=",
+          "guidance_ref": "G2",
+          "guidance_says": "task_only_when_true",
+          "quantity": "no_score_condition",
+          "value": 0
+        }
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_uaiq7n7w",
+        "result": "{\"guidance_ref\": \"G2\", \"result\": \"Recorded: G2 states no condition on the score. Judge it by its words.\"}"
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_dduo9m01",
+        "args": {
+          "against_action_refs": [],
+          "decision": "action",
+          "draft": "Review the latest clip to analyze the opponent's transition defense and prepare a follow-up observation for the director.",
+          "fact_refs": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F5",
+            "F6",
+            "F7"
+          ],
+          "importance": "high",
+          "reason": "The opponent leads by 8 points, and the issue is in a followup state. The focus is on transition defense, which is relevant to the current score situation.",
+          "staff_roles": [
+            "video_analyst",
+            "performance_analyst"
+          ],
+          "supports_action_refs": [
+            "G1"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_dduo9m01",
+        "result": "Returning structured response: fact_refs=['F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7'] supports_action_refs=['G1'] against_action_refs=[] reason='The opponent leads by 8 points, and the issue is in a followup state. The focus is on transition defense, which is relevant to the current score situation.' importance='high' decision='action' staff_roles=['video_analyst', 'performance_analyst'] draft=\"Review the latest clip to analyze the opponent's transition defense and prepare a follow-up observation for the director.\""
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      },
+      {
+        "strategy": "review",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 69.921,
+    "usage": {
+      "input_tokens": 13176,
+      "output_tokens": 516,
+      "total_tokens": 13692,
+      "largest_request_input_tokens": 3204
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase6-staff-v6",
+    "first_raw_decision": {
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7"
+      ],
+      "supports_action_refs": [
+        "G1"
+      ],
+      "against_action_refs": [],
+      "reason": "The opponent leads by 8 points, and the issue is in a followup state. The focus is on transition defense, which is relevant to the current score situation.",
+      "importance": "high",
+      "decision": "action",
+      "staff_roles": [
+        "video_analyst",
+        "performance_analyst"
+      ],
+      "draft": "Review the latest clip to analyze the opponent's transition defense and prepare a follow-up observation for the director."
+    },
+    "first_validation_errors": [
+      "action_supported_only_by_focus"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "ceb8e9f6068e61a526c3510b25d32ace83e0d6a8741947e169e9520313335992",
+    "repair_enabled": false,
+    "contract": "phase6",
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1,
+      "check_condition": 3
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "judgment": null,
+    "server_guard": null,
+    "schema_rejections": [],
+    "review_attempted": true,
+    "review_findings": [
+      "action_supported_only_by_focus"
+    ],
+    "first_pass": {
+      "decision": "action",
+      "errors": [
+        "action_supported_only_by_focus"
+      ]
+    }
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "effective_decision_differs",
+    "no_evidence"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": []
+}

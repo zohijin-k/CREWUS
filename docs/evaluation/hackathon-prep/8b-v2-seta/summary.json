@@ -1,0 +1,177 @@
+{
+  "contract": "crew-prep-v2",
+  "prompt_sha": "f585a124f1abbd5e",
+  "case_file": "hackathon_prep_cases.json",
+  "case_file_sha": "2003f2e131af931e",
+  "model": "qwen3:8b",
+  "mode": "local",
+  "runs": 10,
+  "api_cost_usd": 0,
+  "valid_outputs": 7,
+  "focus_correct": {
+    "passed": 5,
+    "of": 9
+  },
+  "all_checks": {
+    "passed": 5,
+    "of": 9
+  },
+  "first_pass_focus_correct": {
+    "passed": 8,
+    "of": 9
+  },
+  "philosophy_pairs": {
+    "passed": 1,
+    "of": 2,
+    "rows": [
+      {
+        "run": 1,
+        "pair": "philosophy_changes_focus_player_a",
+        "focus_skills": [
+          "reception",
+          "serve",
+          null
+        ],
+        "passed": false
+      },
+      {
+        "run": 1,
+        "pair": "philosophy_changes_focus_player_b",
+        "focus_skills": [
+          "serve",
+          "attack"
+        ],
+        "passed": true
+      }
+    ]
+  },
+  "review_turns": 5,
+  "schema_rejections": 9,
+  "verifier_errors_final": [
+    "director_item_not_assessed",
+    "focus_does_not_follow_director_item",
+    "unverified_numeric_claim"
+  ],
+  "latency_seconds": {
+    "median": 69.12,
+    "max": 110.31
+  },
+  "total_tokens": 132847,
+  "cases": [
+    {
+      "run": 1,
+      "case": "prep_a_reception_first",
+      "passed": true,
+      "valid": true,
+      "focus_skill": "reception",
+      "checks": {
+        "focus": true,
+        "guidance_included": true
+      },
+      "errors": []
+    },
+    {
+      "run": 1,
+      "case": "prep_a_serve_pressure",
+      "passed": true,
+      "valid": true,
+      "focus_skill": "serve",
+      "checks": {
+        "focus": true,
+        "guidance_excluded": true
+      },
+      "errors": []
+    },
+    {
+      "run": 1,
+      "case": "prep_a_attack_first",
+      "passed": false,
+      "valid": false,
+      "focus_skill": null,
+      "checks": {},
+      "errors": [
+        "focus_does_not_follow_director_item"
+      ]
+    },
+    {
+      "run": 1,
+      "case": "prep_b_reception_condition_not_met",
+      "passed": false,
+      "valid": true,
+      "focus_skill": "reception",
+      "checks": {
+        "focus": false
+      },
+      "errors": []
+    },
+    {
+      "run": 1,
+      "case": "prep_b_serve_pressure",
+      "passed": true,
+      "valid": true,
+      "focus_skill": "serve",
+      "checks": {
+        "focus": true,
+        "guidance_excluded": true
+      },
+      "errors": []
+    },
+    {
+      "run": 1,
+      "case": "prep_b_attack_first",
+      "passed": true,
+      "valid": true,
+      "focus_skill": "attack",
+      "checks": {
+        "focus": true,
+        "guidance_included": true
+      },
+      "errors": []
+    },
+    {
+      "run": 1,
+      "case": "prep_a_goal_no_philosophy",
+      "passed": false,
+      "valid": false,
+      "focus_skill": null,
+      "checks": {},
+      "errors": [
+        "unverified_numeric_claim"
+      ]
+    },
+    {
+      "run": 1,
+      "case": "prep_a_one_time_overrides",
+      "passed": false,
+      "valid": false,
+      "focus_skill": null,
+      "checks": {},
+      "errors": [
+        "director_item_not_assessed"
+      ]
+    },
+    {
+      "run": 1,
+      "case": "prep_b_unfinished_training",
+      "passed": true,
+      "valid": true,
+      "focus_skill": "serve",
+      "checks": {
+        "focus": true,
+        "basis_kind": true
+      },
+      "errors": []
+    },
+    {
+      "run": 1,
+      "case": "prep_c_nothing_got_worse",
+      "passed": true,
+      "valid": true,
+      "focus_skill": "reception",
+      "checks": {
+        "focus": true
+      },
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,267 @@
+{
+  "run": 1,
+  "case": "prep_b_serve_pressure",
+  "player": "B",
+  "expect": {
+    "focus_skills": [
+      "serve"
+    ],
+    "exclude": [
+      "coach_oh_attack"
+    ]
+  },
+  "grade": {
+    "valid": true,
+    "focus_skill": "attack",
+    "checks": {
+      "focus": false,
+      "guidance_excluded": false
+    },
+    "passed": false,
+    "focus_correct": false
+  },
+  "first_pass_focus_skill": "attack",
+  "scope": {
+    "player": {
+      "position": "OH",
+      "position_ko": "아웃사이드 히터"
+    },
+    "match": {
+      "opponent": "상대 D",
+      "days_until": 3.0
+    },
+    "measured": [
+      {
+        "ref": "M1",
+        "metric": "reception_positive_rate",
+        "skill": "reception",
+        "item": "리시브 효율(정확+양호)",
+        "record": "리시브 효율(정확+양호): 지난 경기 65.0% (13/20), 이전 62.5% (25/40)",
+        "trend": "got_better",
+        "small_sample": false,
+        "decline_size": 0
+      },
+      {
+        "ref": "M2",
+        "metric": "reception_error_rate",
+        "skill": "reception",
+        "item": "리시브 범실률",
+        "record": "리시브 범실률: 지난 경기 5.0% (1/20), 이전 5.0% (2/40)",
+        "trend": "unchanged",
+        "small_sample": false,
+        "decline_size": 0
+      },
+      {
+        "ref": "M3",
+        "metric": "attack_kill_rate",
+        "skill": "attack",
+        "item": "공격 성공률",
+        "record": "공격 성공률: 지난 경기 33.3% (8/24), 이전 55.6% (25/45)",
+        "trend": "got_worse",
+        "small_sample": false,
+        "decline_size": 0.2222
+      },
+      {
+        "ref": "M4",
+        "metric": "attack_efficiency",
+        "skill": "attack",
+        "item": "공격 효율",
+        "record": "공격 효율: 지난 경기 -4.2% (-1/24), 이전 40.0% (18/45)",
+        "trend": "got_worse",
+        "small_sample": false,
+        "decline_size": 0.4417
+      },
+      {
+        "ref": "M5",
+        "metric": "serve_error_rate",
+        "skill": "serve",
+        "item": "서브 범실률",
+        "record": "서브 범실률: 지난 경기 22.2% (4/18), 이전 14.7% (5/34)",
+        "trend": "got_worse",
+        "small_sample": false,
+        "decline_size": 0.0752
+      }
+    ],
+    "unmeasured": [],
+    "goals": [],
+    "training": null,
+    "guidance": [
+      {
+        "ref": "K1",
+        "knowledge_id": "case-coach_oh_attack",
+        "version": 1,
+        "author": "coach",
+        "kind": "coaching_method",
+        "scope": "position",
+        "standing_or_one_time": "standing",
+        "topic": "attack",
+        "text": "OH 공격: 블로커 손을 보고 터치아웃과 연타를 섞는다. 강타만 고집하지 않는다."
+      },
+      {
+        "ref": "K2",
+        "knowledge_id": "case-coach_oh_serve",
+        "version": 1,
+        "author": "coach",
+        "kind": "coaching_method",
+        "scope": "position",
+        "standing_or_one_time": "standing",
+        "topic": "serve",
+        "text": "OH 서브: 코스를 먼저 정하고 토스 높이를 일정하게 가져간다."
+      },
+      {
+        "ref": "K3",
+        "knowledge_id": "case-PB",
+        "version": 1,
+        "author": "director",
+        "kind": "philosophy",
+        "scope": "team",
+        "standing_or_one_time": "standing",
+        "topic": "serve",
+        "text": "우리 팀은 공격적인 서브와 블로킹 압박으로 상대를 먼저 흔든다. 선수별 준비도 서브부터 본다."
+      },
+      {
+        "ref": "K4",
+        "knowledge_id": "case-team_three",
+        "version": 1,
+        "author": "director",
+        "kind": "team_principle",
+        "scope": "team",
+        "standing_or_one_time": "standing",
+        "topic": null,
+        "text": "경기 전 자료는 한 화면, 핵심 세 가지로 전달한다."
+      }
+    ],
+    "scope_hash": "ee3b5c368ea5c130"
+  },
+  "agent_run": {
+    "run_id": "run-996a23427aea4bcb",
+    "contract": "crew-prep-v1",
+    "mode": "local",
+    "model": "qwen3:8b",
+    "model_status": "valid",
+    "scope_hash": "ee3b5c368ea5c130",
+    "tool_calls": {
+      "get_player_record": 1,
+      "get_team_guidance": 1
+    },
+    "trace": [
+      {
+        "tool": "get_player_record",
+        "id": "call_lc96tk4e",
+        "args": {}
+      },
+      {
+        "tool": "get_team_guidance",
+        "id": "call_1e0s67o0",
+        "args": {}
+      },
+      {
+        "tool_result": "get_player_record",
+        "id": "call_lc96tk4e",
+        "result": "{\"player\": {\"position\": \"OH\", \"position_ko\": \"아웃사이드 히터\"}, \"match\": {\"opponent\": \"상대 D\", \"days_until\": 3.0}, \"measured_items\": [{\"ref\": \"M1\", \"item\": \"리시브 효율(정확+양호)\", \"skill\": \"reception\", \"record\": \"리시브 효율(정확+양호): 지난 경기 65.0% (13/20), 이전 62.5% (25/40)\", \"trend\": \"got_better\", \"small_sample\": false}, {\"ref\": \"M2\", \"item\": \"리시브 범실률\", \"skill\": \"reception\", \"record\": \"리시브 범실률: 지난 경기 5.0% (1/20), 이전 5.0% (2/40)\", \"trend\": \"unchanged\", \"small_sample\": false}, {\"ref\": \"M3\", \"item\": \"공격 성공률\", \"skill\": \"attack\", \"record\": \"공격 성공률: 지난 경기 33.3% (8/24), 이전 55.6% (25/45)\", \"trend\": \"got_worse\", \"small_sample\": false}, {\"ref\": \"M4\", \"item\": \"공격 효율\", \"skill\": \"attack\", \"record\": \"공격 효율: 지난 경기 -4.2% (-1/24), 이전 40.0% (18/45)\", \"trend\": \"got_worse\", \"small_sample\": false}, {\"ref\": \"M5\", \"item\": \"서브 범실률\", \"skill\": \"serve\", \"record\": \"서브 범실률: 지난 경기 22.2% (4/18), 이전 14.7% (5/34)\", \"trend\": \"got_worse\", \"small_sample\": false}], \"unmeasured_items\": [], \"approved_goals\": [], \"last_training_result\": null, \"limits\": \"Records are counts entered by staff. They do not show causes, technique or tactics.\"}"
+      },
+      {
+        "tool_result": "get_team_guidance",
+        "id": "call_1e0s67o0",
+        "result": "{\"guidance\": [{\"ref\": \"K1\", \"author\": \"coach\", \"kind\": \"coaching_method\", \"scope\": \"position\", \"standing_or_one_time\": \"standing\", \"topic\": \"attack\", \"text\": \"OH 공격: 블로커 손을 보고 터치아웃과 연타를 섞는다. 강타만 고집하지 않는다.\"}, {\"ref\": \"K2\", \"author\": \"coach\", \"kind\": \"coaching_method\", \"scope\": \"position\", \"standing_or_one_time\": \"standing\", \"topic\": \"serve\", \"text\": \"OH 서브: 코스를 먼저 정하고 토스 높이를 일정하게 가져간다.\"}, {\"ref\": \"K3\", \"author\": \"director\", \"kind\": \"philosophy\", \"scope\": \"team\", \"standing_or_one_time\": \"standing\", \"topic\": \"serve\", \"text\": \"우리 팀은 공격적인 서브와 블로킹 압박으로 상대를 먼저 흔든다. 선수별 준비도 서브부터 본다.\"}, {\"ref\": \"K4\", \"author\": \"director\", \"kind\": \"team_principle\", \"scope\": \"team\", \"standing_or_one_time\": \"standing\", \"topic\": null, \"text\": \"경기 전 자료는 한 화면, 핵심 세 가지로 전달한다.\"}], \"note\": \"Items in an open director/coach conflict are withheld until the director resolves them.\"}"
+      },
+      {
+        "tool": "PlayerPrep",
+        "id": "call_49zgtx8e",
+        "args": {
+          "basis_refs": [
+            "K1",
+            "K3"
+          ],
+          "focus_ref": "M3",
+          "guidance_refs": [
+            "K1",
+            "K3"
+          ],
+          "reason": "공격 성공률이 감소했고, 팀의 공격적인 전략에 맞춰 공격을 우선적으로 개선해야 합니다. 블로커 손을 보고 터치아웃과 연타를 섞는 공격 방식을 강화해야 합니다."
+        }
+      },
+      {
+        "tool_result": "PlayerPrep",
+        "id": "call_49zgtx8e",
+        "result": "Returning structured response: focus_ref='M3' basis_refs=['K1', 'K3'] guidance_refs=['K1', 'K3'] reason='공격 성공률이 감소했고, 팀의 공격적인 전략에 맞춰 공격을 우선적으로 개선해야 합니다. 블로커 손을 보고 터치아웃과 연타를 섞는 공격 방식을 강화해야 합니다.'"
+      }
+    ],
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_player_record": 1,
+          "get_team_guidance": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      }
+    ],
+    "schema_rejections": [],
+    "review_attempted": false,
+    "review_findings": [],
+    "first_pass": {
+      "output": {
+        "focus_ref": "M3",
+        "basis_refs": [
+          "K1",
+          "K3"
+        ],
+        "guidance_refs": [
+          "K1",
+          "K3"
+        ],
+        "reason": "공격 성공률이 감소했고, 팀의 공격적인 전략에 맞춰 공격을 우선적으로 개선해야 합니다. 블로커 손을 보고 터치아웃과 연타를 섞는 공격 방식을 강화해야 합니다."
+      },
+      "errors": []
+    },
+    "raw_output": {
+      "focus_ref": "M3",
+      "basis_refs": [
+        "K1",
+        "K3"
+      ],
+      "guidance_refs": [
+        "K1",
+        "K3"
+      ],
+      "reason": "공격 성공률이 감소했고, 팀의 공격적인 전략에 맞춰 공격을 우선적으로 개선해야 합니다. 블로커 손을 보고 터치아웃과 연타를 섞는 공격 방식을 강화해야 합니다."
+    },
+    "validation_errors": [],
+    "selection": {
+      "focus_metric": "attack_kill_rate",
+      "focus_ref": "M3",
+      "knowledge_ids": [
+        "case-coach_oh_attack",
+        "case-PB"
+      ],
+      "basis": [
+        {
+          "ref": "K1",
+          "kind": "guidance",
+          "id": "case-coach_oh_attack"
+        },
+        {
+          "ref": "K3",
+          "kind": "guidance",
+          "id": "case-PB"
+        }
+      ],
+      "goal_ids": [],
+      "reason": "공격 성공률이 감소했고, 팀의 공격적인 전략에 맞춰 공격을 우선적으로 개선해야 합니다. 블로커 손을 보고 터치아웃과 연타를 섞는 공격 방식을 강화해야 합니다.",
+      "scope_hash": "ee3b5c368ea5c130"
+    },
+    "usage": {
+      "input_tokens": 2689,
+      "output_tokens": 159,
+      "total_tokens": 2848,
+      "largest_request_input_tokens": 1773
+    },
+    "quota_exhausted": false,
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "elapsed_seconds": 20.611
+  }
+}

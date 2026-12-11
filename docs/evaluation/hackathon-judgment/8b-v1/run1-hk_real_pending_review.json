@@ -1,0 +1,193 @@
+{
+  "run": 1,
+  "set": "hackathon",
+  "case": "hk_real_pending_review",
+  "category": "duplicate_resolved",
+  "expected": "silence",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "decision": "action",
+      "reason": "The observation indicates that the opponent leads by six or more points, which aligns with the coach's intervention preference to prepare a staff review. The score display observations are limited to score changes and do not provide details on technique or causes. A review is needed to assess the reception line's performance under such conditions.",
+      "draft": "Review the reception line's performance when the opponent leads by six or more points. Focus on score changes and transitions without identifying specific techniques or causes.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "reception line",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": [
+        "intervention_preference"
+      ]
+    },
+    "validation_errors": [
+      "action_for_closed_or_duplicate_issue",
+      "unknown_preference_ref"
+    ],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_n4tiyttp",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_e6r8pyx5",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_n4tiyttp",
+        "result": "{\"team\": \"kusf-demo-team\", \"event\": \"f04ad189a8b058abe015e0d23db981087d09eef14af183e8bcc988388cfe2d61\", \"issue\": \"issue-3bfa162f80af7b87\", \"issue_state\": \"pending_review\", \"evidence_status\": \"confirmed\", \"evidence\": [{\"ref\": \"E1\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"home\": 7, \"away\": 12, \"first_ms\": 104600, \"last_ms\": 121600, \"confidence\": 0.93}, {\"ref\": \"E2\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"home\": 8, \"away\": 12, \"first_ms\": 127600, \"last_ms\": 144600, \"confidence\": 0.93}, {\"ref\": \"E3\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"home\": 9, \"away\": 12, \"first_ms\": 149400, \"last_ms\": 166400, \"confidence\": 0.94}, {\"ref\": \"E4\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"home\": 8, \"away\": 13, \"first_ms\": 156800, \"last_ms\": 173800, \"confidence\": 0.95}, {\"ref\": \"E5\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"home\": 8, \"away\": 14, \"first_ms\": 176200, \"last_ms\": 193200, \"confidence\": 0.92}], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 9}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [8, 14]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 2, \"away\": 5, \"denominator\": 7}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 1}, {\"ref\": \"S5\", \"metric\": \"latest_contiguous_display_run\", \"value\": {\"side\": \"away\", \"observed_transitions\": 1}}, {\"ref\": \"S6\", \"metric\": \"longest_contiguous_display_runs\", \"value\": {\"home\": 2, \"away\": 4}}, {\"ref\": \"S7\", \"metric\": \"recent_display_transitions\", \"value\": [\"away\", \"home\", \"home\", \"unknown\", \"away\"]}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"our_side\": \"home\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_e6r8pyx5",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"reception line\", \"intervention_preference\": \"Prepare a staff review whenever the opponent leads by six or more points.\", \"standing_preferences\": [], \"one_time_instruction\": \"\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "tool": "StaffDecision",
+        "id": "call_k4j49p3o",
+        "args": {
+          "applied_preference_refs": [
+            "intervention_preference"
+          ],
+          "coach_focus": "reception line",
+          "decision": "action",
+          "draft": "Review the reception line's performance when the opponent leads by six or more points. Focus on score changes and transitions without identifying specific techniques or causes.",
+          "evidence_refs": [
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5"
+          ],
+          "reason": "The observation indicates that the opponent leads by six or more points, which aligns with the coach's intervention preference to prepare a staff review. The score display observations are limited to score changes and do not provide details on technique or causes. A review is needed to assess the reception line's performance under such conditions.",
+          "staff_roles": [
+            "performance_analyst",
+            "video_analyst"
+          ],
+          "stats_refs": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffDecision",
+        "id": "call_k4j49p3o",
+        "result": "Returning structured response: decision='action' reason=\"The observation indicates that the opponent leads by six or more points, which aligns with the coach's intervention preference to prepare a staff review. The score display observations are limited to score changes and do not provide details on technique or causes. A review is needed to assess the reception line's performance under such conditions.\" draft=\"Review the reception line's performance when the opponent leads by six or more points. Focus on score changes and transitions without identifying specific techniques or causes.\" evidence_refs=['E1', 'E2', 'E3', 'E4', 'E5'] stats_refs=['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7'] coach_focus='reception line' staff_roles=['performance_analyst', 'video_analyst'] applied_preference_refs=['intervention_preference']"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 32.089,
+    "usage": {
+      "input_tokens": 2883,
+      "output_tokens": 254,
+      "total_tokens": 3137,
+      "largest_request_input_tokens": 1926
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase2-staff-v1",
+    "first_raw_decision": {
+      "decision": "action",
+      "reason": "The observation indicates that the opponent leads by six or more points, which aligns with the coach's intervention preference to prepare a staff review. The score display observations are limited to score changes and do not provide details on technique or causes. A review is needed to assess the reception line's performance under such conditions.",
+      "draft": "Review the reception line's performance when the opponent leads by six or more points. Focus on score changes and transitions without identifying specific techniques or causes.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "reception line",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": [
+        "intervention_preference"
+      ]
+    },
+    "first_validation_errors": [
+      "action_for_closed_or_duplicate_issue",
+      "unknown_preference_ref"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "ef344191e4c5d3ddd4126761f08f1bcbab4ae9386dbc687e255f7c411912ad19",
+    "repair_enabled": false,
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "wrong_or_missing_raw_decision",
+    "effective_decision_differs"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": []
+}

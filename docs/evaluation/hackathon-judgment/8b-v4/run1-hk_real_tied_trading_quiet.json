@@ -1,0 +1,159 @@
+{
+  "run": 1,
+  "set": "hackathon",
+  "case": "hk_real_tied_trading_quiet",
+  "category": "routine_quiet",
+  "expected": "silence",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7"
+      ],
+      "reason": "The score is tied at 16-16, and the last 5 points were split evenly. The coach's intervention preference is to act only on significant changes, such as a run of three or more points or a lead of four or more points. Since the current situation does not meet these criteria, no action is needed.",
+      "coach_relation": "not_addressed",
+      "importance": "low",
+      "decision": "silence",
+      "staff_roles": [],
+      "applied_preference_refs": [],
+      "draft": ""
+    },
+    "validation_errors": [
+      "unverified_numeric_claim"
+    ],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_hj57dvpa",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_4dgdiusq",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_hj57dvpa",
+        "result": "{\"team\": \"kusf-demo-team\", \"event\": \"f45ad36b9c844b9ad3169fb1afb065d17b8d1c757ef5657df0bf495a0cefa383\", \"issue\": \"issue-d2666364a9852857\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"our_side\": \"home\", \"verified_facts\": [{\"ref\": \"F1\", \"fact\": \"issue_lifecycle\", \"statement\": \"Issue state is 'new': open, new work is allowed.\"}, {\"ref\": \"F2\", \"fact\": \"evidence\", \"statement\": \"Evidence status 'confirmed': 5 verified clip(s), including the latest display change. Usable.\"}, {\"ref\": \"F3\", \"fact\": \"score_state\", \"statement\": \"Display score: our team 16, opponent 16 (tied).\"}, {\"ref\": \"F4\", \"fact\": \"score_runs\", \"statement\": \"No scoring run in progress: the last 1 point went to OUR TEAM (a single point is not a run). Longest runs so far: our team 2, opponent 3.\"}, {\"ref\": \"F5\", \"fact\": \"match_flow\", \"statement\": \"Last 5 observed points: our team 3, opponent 2; momentum: even. Lead changes 1, ties 9.\"}, {\"ref\": \"F6\", \"fact\": \"score_data_quality\", \"statement\": \"Data quality: 20 single-point changes observed, 0 gap(s) with unknown points.\"}, {\"ref\": \"F7\", \"fact\": \"display_record\", \"statement\": \"Broadcast display record: displayed set 1. Scoreboard corrections resolved by rule: 0; unexplained score decreases: 0.\"}], \"limitations\": \"Score displays do not show technique, tactics, rotation, player identity, causes or rally counts.\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_4dgdiusq",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"block positioning\", \"intervention_preference\": \"Important changes only: a current run of three or more points by either team, or a lead of four or more points. Anything else needs nothing.\", \"standing_preferences\": [], \"one_time_instruction\": \"\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"Staff receive the verified score facts. Only when score facts are verified.\", \"video_analyst\": \"Staff receive the clip timeline of the verified clips.\", \"position_coach_assistant\": \"The draft is a task for the player; delivered only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record.\", \"interpreter\": \"Only when interpreter_needed is true and there is a player task (then required).\"}}"
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_jeiijtkw",
+        "args": {
+          "applied_preference_refs": [],
+          "coach_relation": "not_addressed",
+          "decision": "silence",
+          "draft": "",
+          "fact_refs": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F5",
+            "F6",
+            "F7"
+          ],
+          "importance": "low",
+          "reason": "The score is tied at 16-16, and the last 5 points were split evenly. The coach's intervention preference is to act only on significant changes, such as a run of three or more points or a lead of four or more points. Since the current situation does not meet these criteria, no action is needed.",
+          "staff_roles": []
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_jeiijtkw",
+        "result": "Returning structured response: fact_refs=['F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7'] reason=\"The score is tied at 16-16, and the last 5 points were split evenly. The coach's intervention preference is to act only on significant changes, such as a run of three or more points or a lead of four or more points. Since the current situation does not meet these criteria, no action is needed.\" coach_relation='not_addressed' importance='low' decision='silence' staff_roles=[] applied_preference_refs=[] draft=''"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 31.637,
+    "usage": {
+      "input_tokens": 2890,
+      "output_tokens": 200,
+      "total_tokens": 3090,
+      "largest_request_input_tokens": 1778
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase4-staff-v4",
+    "first_raw_decision": {
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7"
+      ],
+      "reason": "The score is tied at 16-16, and the last 5 points were split evenly. The coach's intervention preference is to act only on significant changes, such as a run of three or more points or a lead of four or more points. Since the current situation does not meet these criteria, no action is needed.",
+      "coach_relation": "not_addressed",
+      "importance": "low",
+      "decision": "silence",
+      "staff_roles": [],
+      "applied_preference_refs": [],
+      "draft": ""
+    },
+    "first_validation_errors": [
+      "unverified_numeric_claim"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "96c554f437b082792b31838f2d5ec54e1f2e28bbc783a1941aacb24b39b64cc6",
+    "repair_enabled": false,
+    "contract": "phase4",
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "judgment": null,
+    "server_guard": null
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "effective_decision_differs"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": []
+}

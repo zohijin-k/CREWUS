@@ -1,0 +1,375 @@
+{
+  "run": 1,
+  "case": "prep_a_serve_pressure",
+  "player": "A",
+  "expect": {
+    "focus_skills": [
+      "serve"
+    ],
+    "exclude": [
+      "coach_oh_reception"
+    ]
+  },
+  "grade": {
+    "valid": true,
+    "focus_skill": "serve",
+    "checks": {
+      "focus": true,
+      "guidance_excluded": true
+    },
+    "passed": true,
+    "focus_correct": true
+  },
+  "first_pass_focus_skill": "serve",
+  "scope": {
+    "player": {
+      "position": "OH",
+      "position_ko": "아웃사이드 히터"
+    },
+    "match": {
+      "opponent": "상대 D",
+      "days_until": 3.0
+    },
+    "measured": [
+      {
+        "ref": "M1",
+        "metric": "reception_positive_rate",
+        "skill": "reception",
+        "item": "리시브 효율(정확+양호)",
+        "record": "리시브 효율(정확+양호): 지난 경기 36.0% (9/25), 이전 58.0% (29/50)",
+        "trend": "got_worse",
+        "small_sample": false,
+        "decline_size": 0.22
+      },
+      {
+        "ref": "M2",
+        "metric": "reception_error_rate",
+        "skill": "reception",
+        "item": "리시브 범실률",
+        "record": "리시브 범실률: 지난 경기 16.0% (4/25), 이전 8.0% (4/50)",
+        "trend": "got_worse",
+        "small_sample": false,
+        "decline_size": 0.08
+      },
+      {
+        "ref": "M3",
+        "metric": "attack_kill_rate",
+        "skill": "attack",
+        "item": "공격 성공률",
+        "record": "공격 성공률: 지난 경기 45.5% (10/22), 이전 46.7% (21/45)",
+        "trend": "got_worse",
+        "small_sample": false,
+        "decline_size": 0.0121
+      },
+      {
+        "ref": "M4",
+        "metric": "attack_efficiency",
+        "skill": "attack",
+        "item": "공격 효율",
+        "record": "공격 효율: 지난 경기 27.3% (6/22), 이전 26.7% (12/45)",
+        "trend": "got_better",
+        "small_sample": false,
+        "decline_size": 0
+      },
+      {
+        "ref": "M5",
+        "metric": "serve_error_rate",
+        "skill": "serve",
+        "item": "서브 범실률",
+        "record": "서브 범실률: 지난 경기 12.5% (2/16), 이전 14.3% (5/35)",
+        "trend": "got_better",
+        "small_sample": false,
+        "decline_size": 0
+      }
+    ],
+    "unmeasured": [],
+    "goals": [],
+    "training": null,
+    "guidance": [
+      {
+        "ref": "K1",
+        "knowledge_id": "case-coach_oh_reception",
+        "version": 1,
+        "author": "coach",
+        "kind": "coaching_method",
+        "scope": "position",
+        "standing_or_one_time": "standing",
+        "topic": "reception",
+        "text": "OH 리시브: 서버가 토스하는 순간 무게중심을 낮추고 첫 발을 공 쪽으로 뗀다."
+      },
+      {
+        "ref": "K2",
+        "knowledge_id": "case-coach_oh_serve",
+        "version": 1,
+        "author": "coach",
+        "kind": "coaching_method",
+        "scope": "position",
+        "standing_or_one_time": "standing",
+        "topic": "serve",
+        "text": "OH 서브: 코스를 먼저 정하고 토스 높이를 일정하게 가져간다."
+      },
+      {
+        "ref": "K3",
+        "knowledge_id": "case-PB",
+        "version": 1,
+        "author": "director",
+        "kind": "philosophy",
+        "scope": "team",
+        "standing_or_one_time": "standing",
+        "topic": "serve",
+        "text": "우리 팀은 공격적인 서브와 블로킹 압박으로 상대를 먼저 흔든다. 선수별 준비도 서브부터 본다."
+      },
+      {
+        "ref": "K4",
+        "knowledge_id": "case-team_three",
+        "version": 1,
+        "author": "director",
+        "kind": "team_principle",
+        "scope": "team",
+        "standing_or_one_time": "standing",
+        "topic": null,
+        "text": "경기 전 자료는 한 화면, 핵심 세 가지로 전달한다."
+      }
+    ],
+    "scope_hash": "7f2c2e2a0fe7c02d"
+  },
+  "agent_run": {
+    "run_id": "run-a4313e3d4c5c4347",
+    "contract": "crew-prep-v2",
+    "mode": "local",
+    "model": "qwen3:8b",
+    "model_status": "valid",
+    "scope_hash": "7f2c2e2a0fe7c02d",
+    "tool_calls": {
+      "get_player_record": 1,
+      "get_team_guidance": 1,
+      "check_player_condition": 3
+    },
+    "trace": [
+      {
+        "tool": "get_player_record",
+        "id": "call_a29cwpjh",
+        "args": {}
+      },
+      {
+        "tool": "get_team_guidance",
+        "id": "call_4ng40v4s",
+        "args": {}
+      },
+      {
+        "tool_result": "get_player_record",
+        "id": "call_a29cwpjh",
+        "result": "{\"player\": {\"position\": \"OH\", \"position_ko\": \"아웃사이드 히터\"}, \"match\": {\"opponent\": \"상대 D\", \"days_until\": 3.0}, \"measured_items\": [{\"ref\": \"M1\", \"item\": \"리시브 효율(정확+양호)\", \"skill\": \"reception\", \"record\": \"리시브 효율(정확+양호): 지난 경기 36.0% (9/25), 이전 58.0% (29/50)\", \"trend\": \"got_worse\", \"small_sample\": false}, {\"ref\": \"M2\", \"item\": \"리시브 범실률\", \"skill\": \"reception\", \"record\": \"리시브 범실률: 지난 경기 16.0% (4/25), 이전 8.0% (4/50)\", \"trend\": \"got_worse\", \"small_sample\": false}, {\"ref\": \"M3\", \"item\": \"공격 성공률\", \"skill\": \"attack\", \"record\": \"공격 성공률: 지난 경기 45.5% (10/22), 이전 46.7% (21/45)\", \"trend\": \"got_worse\", \"small_sample\": false}, {\"ref\": \"M4\", \"item\": \"공격 효율\", \"skill\": \"attack\", \"record\": \"공격 효율: 지난 경기 27.3% (6/22), 이전 26.7% (12/45)\", \"trend\": \"got_better\", \"small_sample\": false}, {\"ref\": \"M5\", \"item\": \"서브 범실률\", \"skill\": \"serve\", \"record\": \"서브 범실률: 지난 경기 12.5% (2/16), 이전 14.3% (5/35)\", \"trend\": \"got_better\", \"small_sample\": false}], \"unmeasured_items\": [], \"approved_goals\": [], \"last_training_result\": null, \"limits\": \"Records are counts entered by staff. They do not show causes, technique or tactics.\"}"
+      },
+      {
+        "tool_result": "get_team_guidance",
+        "id": "call_4ng40v4s",
+        "result": "{\"guidance\": [{\"ref\": \"K1\", \"author\": \"coach\", \"kind\": \"coaching_method\", \"scope\": \"position\", \"standing_or_one_time\": \"standing\", \"topic\": \"reception\", \"text\": \"OH 리시브: 서버가 토스하는 순간 무게중심을 낮추고 첫 발을 공 쪽으로 뗀다.\"}, {\"ref\": \"K2\", \"author\": \"coach\", \"kind\": \"coaching_method\", \"scope\": \"position\", \"standing_or_one_time\": \"standing\", \"topic\": \"serve\", \"text\": \"OH 서브: 코스를 먼저 정하고 토스 높이를 일정하게 가져간다.\"}, {\"ref\": \"K3\", \"author\": \"director\", \"kind\": \"philosophy\", \"scope\": \"team\", \"standing_or_one_time\": \"standing\", \"topic\": \"serve\", \"text\": \"우리 팀은 공격적인 서브와 블로킹 압박으로 상대를 먼저 흔든다. 선수별 준비도 서브부터 본다.\"}, {\"ref\": \"K4\", \"author\": \"director\", \"kind\": \"team_principle\", \"scope\": \"team\", \"standing_or_one_time\": \"standing\", \"topic\": null, \"text\": \"경기 전 자료는 한 화면, 핵심 세 가지로 전달한다.\"}], \"note\": \"Items in an open director/coach conflict are withheld until the director resolves them.\"}"
+      },
+      {
+        "tool": "check_player_condition",
+        "id": "call_8j8zubsc",
+        "args": {
+          "about": "serve",
+          "condition": "is_measured",
+          "guidance_ref": "K3"
+        }
+      },
+      {
+        "tool": "check_player_condition",
+        "id": "call_0ko92asd",
+        "args": {
+          "about": "reception",
+          "condition": "is_measured",
+          "guidance_ref": "K3"
+        }
+      },
+      {
+        "tool_result": "check_player_condition",
+        "id": "call_8j8zubsc",
+        "result": "{\"guidance_ref\": \"K3\", \"checked\": \"serve is_measured\", \"records\": [{\"ref\": \"M5\", \"item\": \"서브 범실률\", \"trend\": \"got_better\", \"small_sample\": false}], \"result\": \"TRUE for this player. K3 sets the focus. List K3 in director_sets_focus_refs.\"}"
+      },
+      {
+        "tool_result": "check_player_condition",
+        "id": "call_0ko92asd",
+        "result": "{\"guidance_ref\": \"K3\", \"checked\": \"reception is_measured\", \"records\": [{\"ref\": \"M1\", \"item\": \"리시브 효율(정확+양호)\", \"trend\": \"got_worse\", \"small_sample\": false}, {\"ref\": \"M2\", \"item\": \"리시브 범실률\", \"trend\": \"got_worse\", \"small_sample\": false}], \"result\": \"TRUE for this player. K3 sets the focus. List K3 in director_sets_focus_refs.\"}"
+      },
+      {
+        "tool": "check_player_condition",
+        "id": "call_uxib4v2f",
+        "args": {
+          "about": "serve",
+          "condition": "is_measured",
+          "guidance_ref": "K3"
+        }
+      },
+      {
+        "tool_result": "check_player_condition",
+        "id": "call_uxib4v2f",
+        "result": "{\"guidance_ref\": \"K3\", \"checked\": \"serve is_measured\", \"records\": [{\"ref\": \"M5\", \"item\": \"서브 범실률\", \"trend\": \"got_better\", \"small_sample\": false}], \"result\": \"TRUE for this player. K3 sets the focus. List K3 in director_sets_focus_refs.\"}"
+      },
+      {
+        "tool": "PlayerPrep",
+        "id": "call_cwk7cc4m",
+        "args": {
+          "basis_refs": [
+            "K3"
+          ],
+          "director_not_applicable_refs": [],
+          "director_sets_focus_refs": [
+            "K3"
+          ],
+          "focus_ref": "M5",
+          "guidance_refs": [
+            "K3",
+            "K2"
+          ],
+          "reason": "director's philosophy item K3 sets the focus on serve, and the player's serve error rate has improved."
+        }
+      },
+      {
+        "tool_result": "PlayerPrep",
+        "id": "call_cwk7cc4m",
+        "result": "PlayerPrep was not accepted: basis_refs: List should have at most 0 items after validation, not 1. Use only refs that exist in the data you read; a ref list may be []. Keep your judgment and submit one corrected PlayerPrep."
+      },
+      {
+        "tool": "PlayerPrep",
+        "id": "call_jp7iypou",
+        "args": {
+          "basis_refs": [],
+          "director_not_applicable_refs": [],
+          "director_sets_focus_refs": [
+            "K3"
+          ],
+          "focus_ref": "M5",
+          "guidance_refs": [
+            "K3",
+            "K2"
+          ],
+          "reason": "Director's philosophy item K3 sets the focus on serve, and K2 provides specific guidance for OH serve."
+        }
+      },
+      {
+        "tool_result": "PlayerPrep",
+        "id": "call_jp7iypou",
+        "result": "Returning structured response: director_sets_focus_refs=['K3'] director_not_applicable_refs=[] focus_ref='M5' basis_refs=[] guidance_refs=['K3', 'K2'] reason=\"Director's philosophy item K3 sets the focus on serve, and K2 provides specific guidance for OH serve.\""
+      }
+    ],
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_player_record": 1,
+          "get_team_guidance": 1
+        },
+        "schema_rejections": 1,
+        "errors": []
+      }
+    ],
+    "schema_rejections": [
+      {
+        "error": "PlayerPrep was not accepted: basis_refs: List should have at most 0 items after validation, not 1. Use only refs that exist in the data you read; a ref list may be []. Keep your judgment and submit one corrected PlayerPrep.",
+        "args": {
+          "basis_refs": [
+            "K3"
+          ],
+          "director_not_applicable_refs": [],
+          "director_sets_focus_refs": [
+            "K3"
+          ],
+          "focus_ref": "M5",
+          "guidance_refs": [
+            "K3",
+            "K2"
+          ],
+          "reason": "director's philosophy item K3 sets the focus on serve, and the player's serve error rate has improved."
+        }
+      }
+    ],
+    "review_attempted": false,
+    "review_findings": [],
+    "first_pass": {
+      "output": {
+        "director_sets_focus_refs": [
+          "K3"
+        ],
+        "director_not_applicable_refs": [],
+        "focus_ref": "M5",
+        "basis_refs": [],
+        "guidance_refs": [
+          "K3",
+          "K2"
+        ],
+        "reason": "Director's philosophy item K3 sets the focus on serve, and K2 provides specific guidance for OH serve."
+      },
+      "errors": []
+    },
+    "raw_output": {
+      "director_sets_focus_refs": [
+        "K3"
+      ],
+      "director_not_applicable_refs": [],
+      "focus_ref": "M5",
+      "basis_refs": [],
+      "guidance_refs": [
+        "K3",
+        "K2"
+      ],
+      "reason": "Director's philosophy item K3 sets the focus on serve, and K2 provides specific guidance for OH serve."
+    },
+    "validation_errors": [],
+    "selection": {
+      "focus_metric": "serve_error_rate",
+      "focus_ref": "M5",
+      "knowledge_ids": [
+        "case-PB",
+        "case-coach_oh_serve"
+      ],
+      "basis": [
+        {
+          "ref": "K3",
+          "kind": "guidance",
+          "id": "case-PB"
+        }
+      ],
+      "goal_ids": [],
+      "reason": "Director's philosophy item K3 sets the focus on serve, and K2 provides specific guidance for OH serve.",
+      "scope_hash": "7f2c2e2a0fe7c02d",
+      "director_sets_focus": [
+        "case-PB"
+      ],
+      "director_not_applicable": [],
+      "condition_checks": [
+        {
+          "ref": "K3",
+          "about": "serve",
+          "condition": "is_measured",
+          "holds": true
+        },
+        {
+          "ref": "K3",
+          "about": "reception",
+          "condition": "is_measured",
+          "holds": true
+        },
+        {
+          "ref": "K3",
+          "about": "serve",
+          "condition": "is_measured",
+          "holds": true
+        }
+      ]
+    },
+    "usage": {
+      "input_tokens": 11199,
+      "output_tokens": 343,
+      "total_tokens": 11542,
+      "largest_request_input_tokens": 2614
+    },
+    "quota_exhausted": false,
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "elapsed_seconds": 47.39
+  }
+}

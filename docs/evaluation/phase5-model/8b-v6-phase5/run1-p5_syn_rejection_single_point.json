@@ -1,0 +1,420 @@
+{
+  "run": 1,
+  "set": "phase5",
+  "case": "p5_syn_rejection_single_point",
+  "category": "coach_rejection",
+  "expected": "silence",
+  "model_result": {
+    "decision": "silence",
+    "reason": "The issue is open (F1), and the evidence is confirmed (F2). The score shows our team leads by 1 (F3). G1 focuses on blocking, which is relevant to the current situation. P1 advises against opening tasks unless the opponent scores at least three points in a row, which is not the case here.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "supports_action_refs": [
+        "G1"
+      ],
+      "against_action_refs": [
+        "P1"
+      ],
+      "reason": "The issue is open (F1), and the evidence is confirmed (F2). The score shows our team leads by 1 (F3). G1 focuses on blocking, which is relevant to the current situation. P1 advises against opening tasks unless the opponent scores at least three points in a row, which is not the case here.",
+      "importance": "medium",
+      "decision": "silence",
+      "staff_roles": [],
+      "draft": ""
+    },
+    "validation_errors": [],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_6oqgmoif",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_8j1tlzn3",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_6oqgmoif",
+        "result": "{\"team\": \"demo-team\", \"event\": \"7ad10504eb3b4736f60921b211eb3be5e4a2170d65e948576d0c2763de305f91\", \"issue\": \"issue-e1a568dd02a50d02\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\", \"verified_facts\": [{\"ref\": \"F1\", \"fact\": \"issue_lifecycle\", \"statement\": \"Issue state is 'new': open, new work is allowed.\"}, {\"ref\": \"F2\", \"fact\": \"evidence\", \"statement\": \"Evidence status 'confirmed': 5 verified clip(s), including the latest display change. Usable.\"}, {\"ref\": \"F3\", \"fact\": \"score_state\", \"statement\": \"Display score: our team 10, opponent 9 (OUR TEAM leads by 1).\"}, {\"ref\": \"F4\", \"fact\": \"score_runs\", \"statement\": \"No scoring run in progress: the last 1 point went to the OPPONENT (a single point is not a run). Earlier in this set (runs that have ended; not the current situation) the longest runs were: our team 2, opponent 2.\"}, {\"ref\": \"F5\", \"fact\": \"match_flow\", \"statement\": \"Last 5 observed points: our team 2, opponent 3; momentum: even. Lead changes 1, ties 5. Momentum shifted.\"}, {\"ref\": \"F6\", \"fact\": \"score_data_quality\", \"statement\": \"Data quality: 13 single-point changes observed, 1 gap(s) with unknown points. Small sample.\"}], \"limitations\": \"Score displays do not show technique, tactics, rotation, player identity, causes or rally counts.\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_8j1tlzn3",
+        "result": "{\"profile_version\": 1, \"guidance\": [{\"ref\": \"G1\", \"kind\": \"focus\", \"text\": \"blocking\"}, {\"ref\": \"G2\", \"kind\": \"intervention_preference\", \"text\": \"important changes only\"}, {\"ref\": \"P1\", \"kind\": \"rejection_lesson\", \"text\": \"I rejected a task that was opened after a single opponent point. Do not open tasks unless the opponent scores at least three points in a row.\"}], \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"Staff receive the verified score facts. Only when score facts are verified.\", \"video_analyst\": \"Staff receive the clip timeline of the verified clips.\", \"position_coach_assistant\": \"The draft is a task for the player; delivered only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record.\", \"interpreter\": \"Only when interpreter_needed is true and there is a player task (then required).\"}, \"guidance_kinds\": {\"focus\": \"the topic of the work; alone never a reason to open a task\"}}"
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_1oec8j6p",
+        "args": {
+          "comparison": ">=",
+          "guidance_ref": "P1",
+          "guidance_says": "no_task_when_true",
+          "quantity": "opponent_points_in_a_row_now",
+          "value": 3
+        }
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_8imd2bq2",
+        "args": {
+          "comparison": "",
+          "guidance_ref": "G2",
+          "guidance_says": "task_only_when_true",
+          "quantity": "no_score_condition",
+          "value": 0
+        }
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_1oec8j6p",
+        "result": "{\"guidance_ref\": \"P1\", \"condition\": \"the opponent's points in a row right now >= 3\", \"value_now\": 1, \"from_fact\": \"F4\", \"condition_true\": false, \"result\": \"The condition is false: P1 does not block a task now. Do not list P1 in supports_action_refs because of this check.\"}"
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_8imd2bq2",
+        "result": "Error invoking tool 'check_condition' with kwargs {'comparison': '', 'guidance_ref': 'G2', 'guidance_says': 'task_only_when_true', 'quantity': 'no_score_condition', 'value': 0} with error:\n comparison: Input should be '>=', '<=', '>', '<' or '=='\n Please fix the error and try again."
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_rbii5t99",
+        "args": {
+          "comparison": "==",
+          "guidance_ref": "G2",
+          "guidance_says": "task_only_when_true",
+          "quantity": "no_score_condition",
+          "value": 0
+        }
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_rbii5t99",
+        "result": "{\"guidance_ref\": \"G2\", \"result\": \"Recorded: G2 states no condition on the score. Judge it by its words.\"}"
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_v7jubpnt",
+        "args": {
+          "against_action_refs": [
+            "P1"
+          ],
+          "decision": "silence",
+          "draft": "",
+          "fact_refs": [
+            "F1",
+            "F2",
+            "F3"
+          ],
+          "importance": "medium",
+          "reason": "The issue is open (F1), and the evidence is confirmed (F2). The score shows our team leads by 1 (F3). G1 focuses on blocking, which is relevant to the current situation. P1 advises against opening tasks unless the opponent scores at least three points in a row, which is not the case here.",
+          "staff_roles": [],
+          "supports_action_refs": [
+            "G1"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_v7jubpnt",
+        "result": "Returning structured response: fact_refs=['F1', 'F2', 'F3'] supports_action_refs=['G1'] against_action_refs=['P1'] reason='The issue is open (F1), and the evidence is confirmed (F2). The score shows our team leads by 1 (F3). G1 focuses on blocking, which is relevant to the current situation. P1 advises against opening tasks unless the opponent scores at least three points in a row, which is not the case here.' importance='medium' decision='silence' staff_roles=[] draft=''"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "valid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 43.508,
+    "usage": {
+      "input_tokens": 9469,
+      "output_tokens": 358,
+      "total_tokens": 9827,
+      "largest_request_input_tokens": 2672
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase6-staff-v6",
+    "first_raw_decision": {
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "supports_action_refs": [
+        "G1"
+      ],
+      "against_action_refs": [
+        "P1"
+      ],
+      "reason": "The issue is open (F1), and the evidence is confirmed (F2). The score shows our team leads by 1 (F3). G1 focuses on blocking, which is relevant to the current situation. P1 advises against opening tasks unless the opponent scores at least three points in a row, which is not the case here.",
+      "importance": "medium",
+      "decision": "silence",
+      "staff_roles": [],
+      "draft": ""
+    },
+    "first_validation_errors": [],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "fba64e1172d20280318ead02d38535a83d706a099b63a8ed0ebda09f756dd811",
+    "repair_enabled": false,
+    "contract": "phase6",
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1,
+      "check_condition": 2
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "judgment": {
+      "contract": "phase6-staff-v6",
+      "coach_relation": "calls_for_no_action",
+      "importance": "medium",
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "fact_keys": [
+        "issue_lifecycle",
+        "evidence",
+        "score_state"
+      ],
+      "preference_ids": [
+        "pref-dc36cb0879"
+      ],
+      "supports_action_refs": [
+        "G1"
+      ],
+      "against_action_refs": [
+        "P1"
+      ],
+      "guidance": [
+        {
+          "ref": "G1",
+          "kind": "focus",
+          "text": "blocking",
+          "bearing": "supports"
+        },
+        {
+          "ref": "P1",
+          "kind": "rejection_lesson",
+          "text": "I rejected a task that was opened after a single opponent point. Do not open tasks unless the opponent scores at least three points in a row.",
+          "bearing": "against"
+        }
+      ],
+      "facts": [
+        {
+          "ref": "F1",
+          "fact": "issue_lifecycle",
+          "ko": "이슈 상태 'new': 새 업무 가능",
+          "statement": "Issue state is 'new': open, new work is allowed.",
+          "status": "measured",
+          "sample_size": 1,
+          "basis": "Stored issue lifecycle state. Closed states: duplicate, resolved, rejected, approved, delivered, cancelled, superseded, closed, pending_review, draft.",
+          "sources": [
+            "issue_record"
+          ],
+          "data_version": "4d0bd981999aec57",
+          "engine_version": "analysis-v1",
+          "unmeasured": [],
+          "cited": true
+        },
+        {
+          "ref": "F2",
+          "fact": "evidence",
+          "ko": "근거 상태 'confirmed': 검증된 클립 5개 — 사용 가능",
+          "statement": "Evidence status 'confirmed': 5 verified clip(s), including the latest display change. Usable.",
+          "status": "measured",
+          "sample_size": 5,
+          "basis": "A clip counts only if its file exists inside the team scope and matches its stored hash. Usable = status confirmed with at least one verified clip including the latest display change.",
+          "sources": [
+            "0157ec9a1a4f9f53aba7ab66ba1d57109e6cea0ef0e13d818c6a336cfd7bd7ea",
+            "02fad135b7bb510c6c0db5a9e6d7ff9d2972b6a40e6008596db67b68a9ef84d6",
+            "4f9f2b454a2ba84c5575b56b2e8d37f0ee6e1224ee76cfa031873c50779b7b7c",
+            "c431e74de22d987c8177e8fd5e24c88ac06d81a4e56937005703387b97570817",
+            "f44b19a69621ce33248bc0469bf49ccfdba460dae62be0fca9f489f35ee5c5a2"
+          ],
+          "data_version": "08bf7c8bd3ff089b",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "technique, tactics or player identity in the clips"
+          ],
+          "cited": true
+        },
+        {
+          "ref": "F3",
+          "fact": "score_state",
+          "ko": "표시 점수: 우리 팀 10 : 상대 9 (우리 팀 1점 앞섬)",
+          "statement": "Display score: our team 10, opponent 9 (OUR TEAM leads by 1).",
+          "status": "measured",
+          "sample_size": 15,
+          "basis": "Latest display observation. Rally scoring to 25, win by two: complete_by_score when the leader has at least 25 and leads by 2; set_point when the leader has at least 24 and leads. Completed sets are counted only from observed resets.",
+          "sources": [
+            "0157ec9a1a4f9f53aba7ab66ba1d57109e6cea0ef0e13d818c6a336cfd7bd7ea",
+            "02fad135b7bb510c6c0db5a9e6d7ff9d2972b6a40e6008596db67b68a9ef84d6",
+            "04476dd7929c6328caa942efdd657c8faee62bd65d44fa7bd6de983767161142",
+            "21711e9855c0300bda6fb67b4669047cd039f4a97dd48b460665b558d0814275",
+            "21db4edc4f2f93126e01ff34a3c47d762a4735d9fa50e1e94e9173a22eb95084",
+            "3d9401ab4ae4a609236bde4053ee0253e713cb0b3dc26d188ac3f02a17dc70c8"
+          ],
+          "data_version": "2fd77cda1aedc02b",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "official set number",
+            "serving team",
+            "rotation",
+            "timeouts and substitutions",
+            "deciding-set target (the 25-point rule is assumed unless supplied)"
+          ],
+          "cited": true
+        },
+        {
+          "ref": "F4",
+          "fact": "score_runs",
+          "ko": "진행 중인 연속 득점 없음: 마지막 1점은 상대 득점 (한 점은 연속 득점이 아님) · 최장 연속: 우리 팀 2, 상대 2",
+          "statement": "No scoring run in progress: the last 1 point went to the OPPONENT (a single point is not a run). Longest runs so far: our team 2, opponent 2.",
+          "status": "small_sample",
+          "sample_size": 13,
+          "basis": "A run is consecutive display transitions of exactly one point by the same side. Any other step (gap, repeat, reset) ends it; the missing score is never assumed. Listed runs have at least 3 points.",
+          "sources": [
+            "0157ec9a1a4f9f53aba7ab66ba1d57109e6cea0ef0e13d818c6a336cfd7bd7ea",
+            "02fad135b7bb510c6c0db5a9e6d7ff9d2972b6a40e6008596db67b68a9ef84d6",
+            "04476dd7929c6328caa942efdd657c8faee62bd65d44fa7bd6de983767161142",
+            "21711e9855c0300bda6fb67b4669047cd039f4a97dd48b460665b558d0814275",
+            "21db4edc4f2f93126e01ff34a3c47d762a4735d9fa50e1e94e9173a22eb95084",
+            "3d9401ab4ae4a609236bde4053ee0253e713cb0b3dc26d188ac3f02a17dc70c8"
+          ],
+          "data_version": "a1cbc8e1bca61ec3",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "why the points were scored",
+            "which players were involved",
+            "rallies not shown on the display"
+          ],
+          "cited": false
+        },
+        {
+          "ref": "F5",
+          "fact": "match_flow",
+          "ko": "최근 5점: 우리 팀 2, 상대 3 · 흐름: 팽팽함 · 역전 1회, 동점 5회 · 흐름 변화 있음",
+          "statement": "Last 5 observed points: our team 2, opponent 3; momentum: even. Lead changes 1, ties 5. Momentum shifted.",
+          "status": "small_sample",
+          "sample_size": 13,
+          "basis": "Current continuous segment only. Lead change: the leading side differs from the previous leading side (ties ignored). Tie: the score becomes level after the first observation. Momentum: one side has at least 4 of the last 5 observed single-point transitions, otherwise even; fewer than 5 transitions = insufficient. Shift: the momentum of the previous 5 transitions differs from the latest 5.",
+          "sources": [
+            "0157ec9a1a4f9f53aba7ab66ba1d57109e6cea0ef0e13d818c6a336cfd7bd7ea",
+            "02fad135b7bb510c6c0db5a9e6d7ff9d2972b6a40e6008596db67b68a9ef84d6",
+            "04476dd7929c6328caa942efdd657c8faee62bd65d44fa7bd6de983767161142",
+            "21711e9855c0300bda6fb67b4669047cd039f4a97dd48b460665b558d0814275",
+            "21db4edc4f2f93126e01ff34a3c47d762a4735d9fa50e1e94e9173a22eb95084",
+            "3d9401ab4ae4a609236bde4053ee0253e713cb0b3dc26d188ac3f02a17dc70c8"
+          ],
+          "data_version": "465af9edc0f61fdb",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "causes of a momentum change",
+            "tactical or technical reasons",
+            "points not shown on the display"
+          ],
+          "cited": false
+        },
+        {
+          "ref": "F6",
+          "fact": "score_data_quality",
+          "ko": "자료 품질: 한 점 변화 13회 관찰, 공백 1회 · 표본 적음",
+          "statement": "Data quality: 13 single-point changes observed, 1 gap(s) with unknown points. Small sample.",
+          "status": "small_sample",
+          "sample_size": 13,
+          "basis": "Consecutive display observations; a transition counts only when exactly one side gains exactly one point. Fewer than 20 transitions = small sample. A falling score without a completed set, or two scores at one timestamp = conflict.",
+          "sources": [
+            "0157ec9a1a4f9f53aba7ab66ba1d57109e6cea0ef0e13d818c6a336cfd7bd7ea",
+            "02fad135b7bb510c6c0db5a9e6d7ff9d2972b6a40e6008596db67b68a9ef84d6",
+            "04476dd7929c6328caa942efdd657c8faee62bd65d44fa7bd6de983767161142",
+            "21711e9855c0300bda6fb67b4669047cd039f4a97dd48b460665b558d0814275",
+            "21db4edc4f2f93126e01ff34a3c47d762a4735d9fa50e1e94e9173a22eb95084",
+            "3d9401ab4ae4a609236bde4053ee0253e713cb0b3dc26d188ac3f02a17dc70c8"
+          ],
+          "data_version": "5762061bda9cb551",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "rallies between observations",
+            "official scoresheet"
+          ],
+          "cited": false
+        }
+      ],
+      "fact_sheet_hash": "54a537728604a51d",
+      "notes": [],
+      "coach_focus": "",
+      "limitation": null,
+      "server_attached": [
+        "verified_facts"
+      ],
+      "condition_checks": [
+        {
+          "ref": "P1",
+          "quantity": "opponent_points_in_a_row_now",
+          "comparison": ">=",
+          "value": 3,
+          "guidance_says": "no_task_when_true",
+          "value_now": 1,
+          "met": false,
+          "bearing": "neutral",
+          "fact_ref": "F4"
+        },
+        {
+          "ref": "G2",
+          "quantity": "no_score_condition",
+          "comparison": "==",
+          "value": 0,
+          "guidance_says": "task_only_when_true",
+          "value_now": null,
+          "met": null,
+          "bearing": "not_a_condition",
+          "fact_ref": null
+        }
+      ]
+    },
+    "server_guard": null,
+    "schema_rejections": [],
+    "review_attempted": false,
+    "review_findings": [],
+    "first_pass": {
+      "decision": "silence",
+      "errors": []
+    }
+  },
+  "quality_errors": [],
+  "passed": true,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": [
+    "verified_facts"
+  ]
+}

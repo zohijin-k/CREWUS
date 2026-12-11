@@ -1,0 +1,71 @@
+run1 prep_a_reception_first PASS valid focus=reception first=reception checks={'focus': True, 'guidance_included': True} errs=[] review=False rej=0 t=38.635s
+run1 prep_a_serve_pressure PASS valid focus=serve first=serve checks={'focus': True, 'guidance_excluded': True} errs=[] review=False rej=1 t=47.39s
+Deserializing unregistered type crewus.crew_agent.PlayerPrep from checkpoint. This will be blocked in a future version. Set LANGGRAPH_STRICT_MSGPACK=true to block now, or add to allowed_msgpack_modules to allow explicitly: [('crewus.crew_agent', 'PlayerPrep')]
+run1 prep_a_attack_first FAIL invalid focus=None first=reception checks={} errs=['focus_does_not_follow_director_item'] review=True rej=1 t=110.31s
+run1 prep_b_reception_condition_not_met FAIL valid focus=reception first=attack checks={'focus': False} errs=[] review=True rej=1 t=69.12s
+run1 prep_b_serve_pressure PASS valid focus=serve first=serve checks={'focus': True, 'guidance_excluded': True} errs=[] review=False rej=1 t=39.045s
+run1 prep_b_attack_first PASS valid focus=attack first=attack checks={'focus': True, 'guidance_included': True} errs=[] review=True rej=1 t=84.227s
+run1 prep_a_goal_no_philosophy FAIL invalid focus=None first=reception checks={} errs=['unverified_numeric_claim'] review=True rej=1 t=84.259s
+run1 prep_a_one_time_overrides FAIL invalid focus=None first=reception checks={} errs=['director_item_not_assessed'] review=True rej=1 t=87.842s
+run1 prep_b_unfinished_training PASS valid focus=serve first=serve checks={'focus': True, 'basis_kind': True} errs=[] review=False rej=1 t=64.026s
+run1 prep_c_nothing_got_worse PASS valid focus=reception first=reception checks={'focus': True} errs=[] review=False rej=1 t=43.987s
+{
+  "contract": "crew-prep-v2",
+  "prompt_sha": "f585a124f1abbd5e",
+  "case_file": "hackathon_prep_cases.json",
+  "case_file_sha": "2003f2e131af931e",
+  "model": "qwen3:8b",
+  "mode": "local",
+  "runs": 10,
+  "api_cost_usd": 0,
+  "valid_outputs": 7,
+  "focus_correct": {
+    "passed": 5,
+    "of": 9
+  },
+  "all_checks": {
+    "passed": 5,
+    "of": 9
+  },
+  "first_pass_focus_correct": {
+    "passed": 8,
+    "of": 9
+  },
+  "philosophy_pairs": {
+    "passed": 1,
+    "of": 2,
+    "rows": [
+      {
+        "run": 1,
+        "pair": "philosophy_changes_focus_player_a",
+        "focus_skills": [
+          "reception",
+          "serve",
+          null
+        ],
+        "passed": false
+      },
+      {
+        "run": 1,
+        "pair": "philosophy_changes_focus_player_b",
+        "focus_skills": [
+          "serve",
+          "attack"
+        ],
+        "passed": true
+      }
+    ]
+  },
+  "review_turns": 5,
+  "schema_rejections": 9,
+  "verifier_errors_final": [
+    "director_item_not_assessed",
+    "focus_does_not_follow_director_item",
+    "unverified_numeric_claim"
+  ],
+  "latency_seconds": {
+    "median": 69.12,
+    "max": 110.31
+  },
+  "total_tokens": 132847
+}

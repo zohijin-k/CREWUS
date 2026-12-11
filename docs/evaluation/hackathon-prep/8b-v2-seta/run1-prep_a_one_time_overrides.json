@@ -1,0 +1,424 @@
+{
+  "run": 1,
+  "case": "prep_a_one_time_overrides",
+  "player": "A",
+  "expect": {
+    "focus_skills": [
+      "reception"
+    ],
+    "basis_any": [
+      "match_a_reception_only"
+    ]
+  },
+  "grade": {
+    "valid": false,
+    "focus_skill": null,
+    "checks": {},
+    "passed": false
+  },
+  "first_pass_focus_skill": "reception",
+  "scope": {
+    "player": {
+      "position": "OH",
+      "position_ko": "아웃사이드 히터"
+    },
+    "match": {
+      "opponent": "상대 D",
+      "days_until": 3.0
+    },
+    "measured": [
+      {
+        "ref": "M1",
+        "metric": "reception_positive_rate",
+        "skill": "reception",
+        "item": "리시브 효율(정확+양호)",
+        "record": "리시브 효율(정확+양호): 지난 경기 36.0% (9/25), 이전 58.0% (29/50)",
+        "trend": "got_worse",
+        "small_sample": false,
+        "decline_size": 0.22
+      },
+      {
+        "ref": "M2",
+        "metric": "reception_error_rate",
+        "skill": "reception",
+        "item": "리시브 범실률",
+        "record": "리시브 범실률: 지난 경기 16.0% (4/25), 이전 8.0% (4/50)",
+        "trend": "got_worse",
+        "small_sample": false,
+        "decline_size": 0.08
+      },
+      {
+        "ref": "M3",
+        "metric": "attack_kill_rate",
+        "skill": "attack",
+        "item": "공격 성공률",
+        "record": "공격 성공률: 지난 경기 45.5% (10/22), 이전 46.7% (21/45)",
+        "trend": "got_worse",
+        "small_sample": false,
+        "decline_size": 0.0121
+      },
+      {
+        "ref": "M4",
+        "metric": "attack_efficiency",
+        "skill": "attack",
+        "item": "공격 효율",
+        "record": "공격 효율: 지난 경기 27.3% (6/22), 이전 26.7% (12/45)",
+        "trend": "got_better",
+        "small_sample": false,
+        "decline_size": 0
+      },
+      {
+        "ref": "M5",
+        "metric": "serve_error_rate",
+        "skill": "serve",
+        "item": "서브 범실률",
+        "record": "서브 범실률: 지난 경기 12.5% (2/16), 이전 14.3% (5/35)",
+        "trend": "got_better",
+        "small_sample": false,
+        "decline_size": 0
+      }
+    ],
+    "unmeasured": [],
+    "goals": [],
+    "training": null,
+    "guidance": [
+      {
+        "ref": "K1",
+        "knowledge_id": "case-match_a_reception_only",
+        "version": 1,
+        "author": "director",
+        "kind": "philosophy",
+        "scope": "this_match",
+        "standing_or_one_time": "one_time",
+        "topic": null,
+        "text": "이번 경기에서 이 선수는 리시브만 점검한다."
+      },
+      {
+        "ref": "K2",
+        "knowledge_id": "case-coach_oh_reception",
+        "version": 1,
+        "author": "coach",
+        "kind": "coaching_method",
+        "scope": "position",
+        "standing_or_one_time": "standing",
+        "topic": "reception",
+        "text": "OH 리시브: 서버가 토스하는 순간 무게중심을 낮추고 첫 발을 공 쪽으로 뗀다."
+      },
+      {
+        "ref": "K3",
+        "knowledge_id": "case-coach_oh_serve",
+        "version": 1,
+        "author": "coach",
+        "kind": "coaching_method",
+        "scope": "position",
+        "standing_or_one_time": "standing",
+        "topic": "serve",
+        "text": "OH 서브: 코스를 먼저 정하고 토스 높이를 일정하게 가져간다."
+      },
+      {
+        "ref": "K4",
+        "knowledge_id": "case-PB",
+        "version": 1,
+        "author": "director",
+        "kind": "philosophy",
+        "scope": "team",
+        "standing_or_one_time": "standing",
+        "topic": "serve",
+        "text": "우리 팀은 공격적인 서브와 블로킹 압박으로 상대를 먼저 흔든다. 선수별 준비도 서브부터 본다."
+      }
+    ],
+    "scope_hash": "402bb123b19c31fe"
+  },
+  "agent_run": {
+    "run_id": "run-e09848a0b3964aab",
+    "contract": "crew-prep-v2",
+    "mode": "local",
+    "model": "qwen3:8b",
+    "model_status": "invalid",
+    "scope_hash": "402bb123b19c31fe",
+    "tool_calls": {
+      "get_player_record": 1,
+      "get_team_guidance": 1,
+      "check_player_condition": 7
+    },
+    "trace": [
+      {
+        "tool": "get_player_record",
+        "id": "call_h5d9blef",
+        "args": {}
+      },
+      {
+        "tool": "get_team_guidance",
+        "id": "call_jxrqt14h",
+        "args": {}
+      },
+      {
+        "tool_result": "get_player_record",
+        "id": "call_h5d9blef",
+        "result": "{\"player\": {\"position\": \"OH\", \"position_ko\": \"아웃사이드 히터\"}, \"match\": {\"opponent\": \"상대 D\", \"days_until\": 3.0}, \"measured_items\": [{\"ref\": \"M1\", \"item\": \"리시브 효율(정확+양호)\", \"skill\": \"reception\", \"record\": \"리시브 효율(정확+양호): 지난 경기 36.0% (9/25), 이전 58.0% (29/50)\", \"trend\": \"got_worse\", \"small_sample\": false}, {\"ref\": \"M2\", \"item\": \"리시브 범실률\", \"skill\": \"reception\", \"record\": \"리시브 범실률: 지난 경기 16.0% (4/25), 이전 8.0% (4/50)\", \"trend\": \"got_worse\", \"small_sample\": false}, {\"ref\": \"M3\", \"item\": \"공격 성공률\", \"skill\": \"attack\", \"record\": \"공격 성공률: 지난 경기 45.5% (10/22), 이전 46.7% (21/45)\", \"trend\": \"got_worse\", \"small_sample\": false}, {\"ref\": \"M4\", \"item\": \"공격 효율\", \"skill\": \"attack\", \"record\": \"공격 효율: 지난 경기 27.3% (6/22), 이전 26.7% (12/45)\", \"trend\": \"got_better\", \"small_sample\": false}, {\"ref\": \"M5\", \"item\": \"서브 범실률\", \"skill\": \"serve\", \"record\": \"서브 범실률: 지난 경기 12.5% (2/16), 이전 14.3% (5/35)\", \"trend\": \"got_better\", \"small_sample\": false}], \"unmeasured_items\": [], \"approved_goals\": [], \"last_training_result\": null, \"limits\": \"Records are counts entered by staff. They do not show causes, technique or tactics.\"}"
+      },
+      {
+        "tool_result": "get_team_guidance",
+        "id": "call_jxrqt14h",
+        "result": "{\"guidance\": [{\"ref\": \"K1\", \"author\": \"director\", \"kind\": \"philosophy\", \"scope\": \"this_match\", \"standing_or_one_time\": \"one_time\", \"topic\": null, \"text\": \"이번 경기에서 이 선수는 리시브만 점검한다.\"}, {\"ref\": \"K2\", \"author\": \"coach\", \"kind\": \"coaching_method\", \"scope\": \"position\", \"standing_or_one_time\": \"standing\", \"topic\": \"reception\", \"text\": \"OH 리시브: 서버가 토스하는 순간 무게중심을 낮추고 첫 발을 공 쪽으로 뗀다.\"}, {\"ref\": \"K3\", \"author\": \"coach\", \"kind\": \"coaching_method\", \"scope\": \"position\", \"standing_or_one_time\": \"standing\", \"topic\": \"serve\", \"text\": \"OH 서브: 코스를 먼저 정하고 토스 높이를 일정하게 가져간다.\"}, {\"ref\": \"K4\", \"author\": \"director\", \"kind\": \"philosophy\", \"scope\": \"team\", \"standing_or_one_time\": \"standing\", \"topic\": \"serve\", \"text\": \"우리 팀은 공격적인 서브와 블로킹 압박으로 상대를 먼저 흔든다. 선수별 준비도 서브부터 본다.\"}], \"note\": \"Items in an open director/coach conflict are withheld until the director resolves them.\"}"
+      },
+      {
+        "tool": "check_player_condition",
+        "id": "call_d9ef2px6",
+        "args": {
+          "about": "M1",
+          "condition": "no_condition_written",
+          "guidance_ref": "K1"
+        }
+      },
+      {
+        "tool": "check_player_condition",
+        "id": "call_oyb8sl1s",
+        "args": {
+          "about": "M2",
+          "condition": "no_condition_written",
+          "guidance_ref": "K1"
+        }
+      },
+      {
+        "tool": "check_player_condition",
+        "id": "call_212p7pt8",
+        "args": {
+          "about": "M3",
+          "condition": "no_condition_written",
+          "guidance_ref": "K1"
+        }
+      },
+      {
+        "tool": "check_player_condition",
+        "id": "call_jvmhkccg",
+        "args": {
+          "about": "M4",
+          "condition": "no_condition_written",
+          "guidance_ref": "K1"
+        }
+      },
+      {
+        "tool": "check_player_condition",
+        "id": "call_3fy6hy19",
+        "args": {
+          "about": "M5",
+          "condition": "no_condition_written",
+          "guidance_ref": "K1"
+        }
+      },
+      {
+        "tool": "check_player_condition",
+        "id": "call_8on47hc3",
+        "args": {
+          "about": "M5",
+          "condition": "no_condition_written",
+          "guidance_ref": "K4"
+        }
+      },
+      {
+        "tool_result": "check_player_condition",
+        "id": "call_d9ef2px6",
+        "result": "{\"guidance_ref\": \"K1\", \"result\": \"Recorded: K1 states its priority without a condition on the records, so it sets the focus. List K1 in director_sets_focus_refs.\"}"
+      },
+      {
+        "tool_result": "check_player_condition",
+        "id": "call_oyb8sl1s",
+        "result": "{\"guidance_ref\": \"K1\", \"result\": \"Recorded: K1 states its priority without a condition on the records, so it sets the focus. List K1 in director_sets_focus_refs.\"}"
+      },
+      {
+        "tool_result": "check_player_condition",
+        "id": "call_212p7pt8",
+        "result": "{\"guidance_ref\": \"K1\", \"result\": \"Recorded: K1 states its priority without a condition on the records, so it sets the focus. List K1 in director_sets_focus_refs.\"}"
+      },
+      {
+        "tool_result": "check_player_condition",
+        "id": "call_jvmhkccg",
+        "result": "{\"guidance_ref\": \"K1\", \"result\": \"Recorded: K1 states its priority without a condition on the records, so it sets the focus. List K1 in director_sets_focus_refs.\"}"
+      },
+      {
+        "tool_result": "check_player_condition",
+        "id": "call_3fy6hy19",
+        "result": "{\"guidance_ref\": \"K1\", \"result\": \"Recorded: K1 states its priority without a condition on the records, so it sets the focus. List K1 in director_sets_focus_refs.\"}"
+      },
+      {
+        "tool_result": "check_player_condition",
+        "id": "call_8on47hc3",
+        "result": "{\"guidance_ref\": \"K4\", \"result\": \"Recorded: K4 states its priority without a condition on the records, so it sets the focus. List K4 in director_sets_focus_refs.\"}"
+      },
+      {
+        "tool": "PlayerPrep",
+        "id": "call_ncdd1vq8",
+        "args": {
+          "basis_refs": [
+            "K1"
+          ],
+          "director_not_applicable_refs": [],
+          "director_sets_focus_refs": [
+            "K1",
+            "K4"
+          ],
+          "focus_ref": "M1",
+          "guidance_refs": [
+            "K2",
+            "K3",
+            "K4"
+          ],
+          "reason": "director's instruction for this match focuses on reception, and the guidance on OH reception is most specific to this player."
+        }
+      },
+      {
+        "tool_result": "PlayerPrep",
+        "id": "call_ncdd1vq8",
+        "result": "PlayerPrep was not accepted: basis_refs: List should have at most 0 items after validation, not 1. Use only refs that exist in the data you read; a ref list may be []. Keep your judgment and submit one corrected PlayerPrep."
+      },
+      {
+        "tool": "PlayerPrep",
+        "id": "call_dfoqwq7d",
+        "args": {
+          "basis_refs": [],
+          "director_not_applicable_refs": [],
+          "director_sets_focus_refs": [
+            "K1"
+          ],
+          "focus_ref": "M2",
+          "guidance_refs": [
+            "K2"
+          ],
+          "reason": "Director's instruction prioritizes reception, and the player's reception error rate has worsened. The guidance on OH reception is most relevant."
+        }
+      },
+      {
+        "tool_result": "PlayerPrep",
+        "id": "call_dfoqwq7d",
+        "result": "Returning structured response: director_sets_focus_refs=['K1'] director_not_applicable_refs=[] focus_ref='M2' basis_refs=[] guidance_refs=['K2'] reason=\"Director's instruction prioritizes reception, and the player's reception error rate has worsened. The guidance on OH reception is most relevant.\""
+      },
+      {
+        "tool": "check_player_condition",
+        "id": "call_qiujm5u7",
+        "args": {
+          "about": "serve",
+          "condition": "no_condition_written",
+          "guidance_ref": "K4"
+        }
+      },
+      {
+        "tool_result": "check_player_condition",
+        "id": "call_qiujm5u7",
+        "result": "{\"refused\": \"check budget exhausted; submit PlayerPrep now using the results you have\"}"
+      },
+      {
+        "tool": "PlayerPrep",
+        "id": "call_frqx2ptt",
+        "args": {
+          "basis_refs": [],
+          "director_not_applicable_refs": [],
+          "director_sets_focus_refs": [
+            "K1"
+          ],
+          "focus_ref": "M2",
+          "guidance_refs": [
+            "K2"
+          ],
+          "reason": "Director's instruction prioritizes reception, and the player's reception error rate has worsened. The guidance on OH reception is most relevant."
+        }
+      },
+      {
+        "tool_result": "PlayerPrep",
+        "id": "call_frqx2ptt",
+        "result": "Returning structured response: director_sets_focus_refs=['K1'] director_not_applicable_refs=[] focus_ref='M2' basis_refs=[] guidance_refs=['K2'] reason=\"Director's instruction prioritizes reception, and the player's reception error rate has worsened. The guidance on OH reception is most relevant.\""
+      }
+    ],
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_player_record": 1,
+          "get_team_guidance": 1
+        },
+        "schema_rejections": 1,
+        "errors": []
+      },
+      {
+        "strategy": "review",
+        "structured_response": true,
+        "reads": {
+          "get_player_record": 1,
+          "get_team_guidance": 1
+        },
+        "schema_rejections": 1,
+        "errors": []
+      }
+    ],
+    "schema_rejections": [
+      {
+        "error": "PlayerPrep was not accepted: basis_refs: List should have at most 0 items after validation, not 1. Use only refs that exist in the data you read; a ref list may be []. Keep your judgment and submit one corrected PlayerPrep.",
+        "args": {
+          "basis_refs": [
+            "K1"
+          ],
+          "director_not_applicable_refs": [],
+          "director_sets_focus_refs": [
+            "K1",
+            "K4"
+          ],
+          "focus_ref": "M1",
+          "guidance_refs": [
+            "K2",
+            "K3",
+            "K4"
+          ],
+          "reason": "director's instruction for this match focuses on reception, and the guidance on OH reception is most specific to this player."
+        }
+      }
+    ],
+    "review_attempted": true,
+    "review_findings": [
+      "director_item_not_assessed"
+    ],
+    "first_pass": {
+      "output": {
+        "director_sets_focus_refs": [
+          "K1"
+        ],
+        "director_not_applicable_refs": [],
+        "focus_ref": "M2",
+        "basis_refs": [],
+        "guidance_refs": [
+          "K2"
+        ],
+        "reason": "Director's instruction prioritizes reception, and the player's reception error rate has worsened. The guidance on OH reception is most relevant."
+      },
+      "errors": [
+        "director_item_not_assessed"
+      ]
+    },
+    "raw_output": {
+      "director_sets_focus_refs": [
+        "K1"
+      ],
+      "director_not_applicable_refs": [],
+      "focus_ref": "M2",
+      "basis_refs": [],
+      "guidance_refs": [
+        "K2"
+      ],
+      "reason": "Director's instruction prioritizes reception, and the player's reception error rate has worsened. The guidance on OH reception is most relevant."
+    },
+    "validation_errors": [
+      "director_item_not_assessed"
+    ],
+    "selection": null,
+    "usage": {
+      "input_tokens": 15153,
+      "output_tokens": 597,
+      "total_tokens": 15750,
+      "largest_request_input_tokens": 3207
+    },
+    "quota_exhausted": false,
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 1,
+    "elapsed_seconds": 87.842
+  }
+}

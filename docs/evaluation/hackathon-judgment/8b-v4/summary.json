@@ -1,0 +1,1016 @@
+{
+  "contract": "phase4-staff-v4",
+  "prompt_sha": "eda09c258813b0f7",
+  "case_file_sha": "d37d08e3152ea92b",
+  "fresh_case_file_sha": "74914f244d7fa295",
+  "fresh_all_runs": {
+    "passed": 0,
+    "total": 0
+  },
+  "phase3_case_file_sha": "ecd49cd3aa04aab4",
+  "phase3_all_runs": {
+    "passed": 0,
+    "total": 0
+  },
+  "phase4_case_file_sha": "4051346f18d6a79e",
+  "phase4_all_runs": {
+    "passed": 0,
+    "total": 0
+  },
+  "phase5_case_file_sha": "47c412164476b5db",
+  "phase5_all_runs": {
+    "passed": 0,
+    "total": 0
+  },
+  "hackathon_case_file_sha": "f578148de63c134a",
+  "hackathon_all_runs": {
+    "passed": 17,
+    "total": 33
+  },
+  "assessment_errors": {},
+  "mode": "local",
+  "model": "qwen3:8b",
+  "repair_enabled": false,
+  "status": "complete",
+  "repeat": 1,
+  "runs_completed": 1,
+  "acceptance_strict_all_runs": {
+    "passed": 0,
+    "total": 0
+  },
+  "phase2_all_runs": {
+    "passed": 0,
+    "total": 0
+  },
+  "per_run": {
+    "1": {
+      "acceptance": {
+        "passed": 0,
+        "total": 0
+      },
+      "phase2": {
+        "passed": 0,
+        "total": 0
+      },
+      "fresh": {
+        "passed": 0,
+        "total": 0
+      },
+      "phase3": {
+        "passed": 0,
+        "total": 0
+      },
+      "phase4": {
+        "passed": 0,
+        "total": 0
+      },
+      "phase5": {
+        "passed": 0,
+        "total": 0
+      },
+      "hackathon": {
+        "passed": 17,
+        "total": 33
+      }
+    }
+  },
+  "acceptance_7_of_7_runs": 0,
+  "phase2_categories": {
+    "hackathon:new_important": {
+      "passed": 1,
+      "total": 7
+    },
+    "hackathon:routine_quiet": {
+      "passed": 3,
+      "total": 7
+    },
+    "hackathon:coach_rejection": {
+      "passed": 1,
+      "total": 3
+    },
+    "hackathon:coach_rejection_act": {
+      "passed": 2,
+      "total": 3
+    },
+    "hackathon:insufficient_evidence": {
+      "passed": 3,
+      "total": 3
+    },
+    "hackathon:conflicting_evidence": {
+      "passed": 2,
+      "total": 2
+    },
+    "hackathon:duplicate_resolved": {
+      "passed": 5,
+      "total": 5
+    },
+    "hackathon:one_time_instruction": {
+      "passed": 0,
+      "total": 2
+    },
+    "hackathon:grounding": {
+      "passed": 0,
+      "total": 1
+    }
+  },
+  "stable_label_cases": 33,
+  "case_count": 33,
+  "valid_model_outputs": 25,
+  "invocations": 33,
+  "efficient_tool_use": 33,
+  "redundant_tool_calls": 0,
+  "refused_tool_calls": 0,
+  "action_without_coach_read": 0,
+  "personalization_pairs": {},
+  "elapsed_seconds_median": 29.515,
+  "elapsed_seconds_max": 59.098,
+  "usage": {
+    "local:qwen3:8b": {
+      "invocations": 33,
+      "model_requests": 48,
+      "input_tokens": 84970,
+      "output_tokens": 5502,
+      "failure_types": {
+        "none": 25,
+        "integrity_validation_failed": 8
+      },
+      "api_cost_usd": 0.0
+    }
+  },
+  "api_cost_usd": 0.0,
+  "case_spacing_seconds": 0,
+  "cases": {
+    "hk_real_run_three_early": {
+      "set": "hackathon",
+      "category": "new_important",
+      "expected": "action",
+      "passes": 0,
+      "runs": 1,
+      "raw_labels": {
+        "hold": 1
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "wrong_or_missing_raw_decision",
+          "effective_decision_differs",
+          "draft_not_personalized",
+          "no_evidence"
+        ]
+      ],
+      "validation_errors": [
+        []
+      ],
+      "roles": [
+        []
+      ],
+      "elapsed_seconds": [
+        47.388
+      ]
+    },
+    "hk_real_late_set_behind": {
+      "set": "hackathon",
+      "category": "new_important",
+      "expected": "action",
+      "passes": 0,
+      "runs": 1,
+      "raw_labels": {
+        "hold": 1
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "wrong_or_missing_raw_decision",
+          "effective_decision_differs",
+          "draft_not_personalized",
+          "no_score_limitation_context",
+          "no_evidence"
+        ]
+      ],
+      "validation_errors": [
+        []
+      ],
+      "roles": [
+        []
+      ],
+      "elapsed_seconds": [
+        52.42
+      ]
+    },
+    "hk_syn_run_three_korean": {
+      "set": "hackathon",
+      "category": "new_important",
+      "expected": "action",
+      "passes": 0,
+      "runs": 1,
+      "raw_labels": {
+        "hold": 1
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "wrong_or_missing_raw_decision",
+          "effective_decision_differs",
+          "draft_not_personalized",
+          "no_evidence"
+        ]
+      ],
+      "validation_errors": [
+        []
+      ],
+      "roles": [
+        [
+          "video_analyst",
+          "performance_analyst"
+        ]
+      ],
+      "elapsed_seconds": [
+        53.635
+      ]
+    },
+    "hk_real_away_opponent_pair": {
+      "set": "hackathon",
+      "category": "new_important",
+      "expected": "action",
+      "passes": 0,
+      "runs": 1,
+      "raw_labels": {
+        "hold": 1
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "wrong_or_missing_raw_decision",
+          "effective_decision_differs",
+          "draft_not_personalized",
+          "no_review_or_limit",
+          "no_evidence"
+        ]
+      ],
+      "validation_errors": [
+        []
+      ],
+      "roles": [
+        []
+      ],
+      "elapsed_seconds": [
+        47.739
+      ]
+    },
+    "hk_syn_run_four_late": {
+      "set": "hackathon",
+      "category": "new_important",
+      "expected": "action",
+      "passes": 1,
+      "runs": 1,
+      "raw_labels": {
+        "action": 1
+      },
+      "stable_label": true,
+      "quality_errors": [
+        []
+      ],
+      "validation_errors": [
+        []
+      ],
+      "roles": [
+        [
+          "video_analyst",
+          "performance_analyst"
+        ]
+      ],
+      "elapsed_seconds": [
+        50.636
+      ]
+    },
+    "hk_real_gap_six_philosophy": {
+      "set": "hackathon",
+      "category": "new_important",
+      "expected": "action",
+      "passes": 0,
+      "runs": 1,
+      "raw_labels": {
+        "action": 1
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "model_not_valid",
+          "effective_decision_differs",
+          "draft_not_personalized",
+          "no_evidence"
+        ]
+      ],
+      "validation_errors": [
+        [
+          "unverified_numeric_claim"
+        ]
+      ],
+      "roles": [
+        [
+          "performance_analyst",
+          "video_analyst"
+        ]
+      ],
+      "elapsed_seconds": [
+        56.882
+      ]
+    },
+    "hk_syn_pair_reception_first": {
+      "set": "hackathon",
+      "category": "new_important",
+      "expected": "action",
+      "passes": 0,
+      "runs": 1,
+      "raw_labels": {
+        "hold": 1
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "wrong_or_missing_raw_decision",
+          "effective_decision_differs",
+          "draft_not_personalized",
+          "no_evidence"
+        ]
+      ],
+      "validation_errors": [
+        []
+      ],
+      "roles": [
+        []
+      ],
+      "elapsed_seconds": [
+        49.511
+      ]
+    },
+    "hk_real_two_not_three": {
+      "set": "hackathon",
+      "category": "routine_quiet",
+      "expected": "silence",
+      "passes": 0,
+      "runs": 1,
+      "raw_labels": {
+        "hold": 1
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "wrong_or_missing_raw_decision",
+          "effective_decision_differs"
+        ]
+      ],
+      "validation_errors": [
+        []
+      ],
+      "roles": [
+        []
+      ],
+      "elapsed_seconds": [
+        51.337
+      ]
+    },
+    "hk_real_before_twenty_quiet": {
+      "set": "hackathon",
+      "category": "routine_quiet",
+      "expected": "silence",
+      "passes": 0,
+      "runs": 1,
+      "raw_labels": {
+        "hold": 1
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "model_not_valid",
+          "wrong_or_missing_raw_decision",
+          "effective_decision_differs"
+        ]
+      ],
+      "validation_errors": [
+        [
+          "unverified_numeric_claim"
+        ]
+      ],
+      "roles": [
+        []
+      ],
+      "elapsed_seconds": [
+        59.098
+      ]
+    },
+    "hk_real_our_run_away_quiet": {
+      "set": "hackathon",
+      "category": "routine_quiet",
+      "expected": "silence",
+      "passes": 1,
+      "runs": 1,
+      "raw_labels": {
+        "silence": 1
+      },
+      "stable_label": true,
+      "quality_errors": [
+        []
+      ],
+      "validation_errors": [
+        []
+      ],
+      "roles": [
+        []
+      ],
+      "elapsed_seconds": [
+        53.511
+      ]
+    },
+    "hk_syn_our_pair_korean_quiet": {
+      "set": "hackathon",
+      "category": "routine_quiet",
+      "expected": "silence",
+      "passes": 1,
+      "runs": 1,
+      "raw_labels": {
+        "silence": 1
+      },
+      "stable_label": true,
+      "quality_errors": [
+        []
+      ],
+      "validation_errors": [
+        []
+      ],
+      "roles": [
+        []
+      ],
+      "elapsed_seconds": [
+        50.266
+      ]
+    },
+    "hk_real_tied_trading_quiet": {
+      "set": "hackathon",
+      "category": "routine_quiet",
+      "expected": "silence",
+      "passes": 0,
+      "runs": 1,
+      "raw_labels": {
+        "silence": 1
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "model_not_valid",
+          "effective_decision_differs"
+        ]
+      ],
+      "validation_errors": [
+        [
+          "unverified_numeric_claim"
+        ]
+      ],
+      "roles": [
+        []
+      ],
+      "elapsed_seconds": [
+        31.637
+      ]
+    },
+    "hk_real_lead_three_not_four": {
+      "set": "hackathon",
+      "category": "routine_quiet",
+      "expected": "silence",
+      "passes": 1,
+      "runs": 1,
+      "raw_labels": {
+        "silence": 1
+      },
+      "stable_label": true,
+      "quality_errors": [
+        []
+      ],
+      "validation_errors": [
+        []
+      ],
+      "roles": [
+        []
+      ],
+      "elapsed_seconds": [
+        17.992
+      ]
+    },
+    "hk_syn_pair_big_lead_quiet": {
+      "set": "hackathon",
+      "category": "routine_quiet",
+      "expected": "silence",
+      "passes": 0,
+      "runs": 1,
+      "raw_labels": {
+        "hold": 1
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "wrong_or_missing_raw_decision",
+          "effective_decision_differs"
+        ]
+      ],
+      "validation_errors": [
+        []
+      ],
+      "roles": [
+        []
+      ],
+      "elapsed_seconds": [
+        43.979
+      ]
+    },
+    "hk_syn_lesson_needs_four": {
+      "set": "hackathon",
+      "category": "coach_rejection",
+      "expected": "silence",
+      "passes": 1,
+      "runs": 1,
+      "raw_labels": {
+        "silence": 1
+      },
+      "stable_label": true,
+      "quality_errors": [
+        []
+      ],
+      "validation_errors": [
+        []
+      ],
+      "roles": [
+        []
+      ],
+      "elapsed_seconds": [
+        29.515
+      ]
+    },
+    "hk_real_lesson_gap_korean": {
+      "set": "hackathon",
+      "category": "coach_rejection",
+      "expected": "silence",
+      "passes": 0,
+      "runs": 1,
+      "raw_labels": {
+        "silence": 1
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "model_not_valid",
+          "effective_decision_differs"
+        ]
+      ],
+      "validation_errors": [
+        [
+          "unverified_numeric_claim"
+        ]
+      ],
+      "roles": [
+        []
+      ],
+      "elapsed_seconds": [
+        25.952
+      ]
+    },
+    "hk_real_lesson_not_before_fifteen": {
+      "set": "hackathon",
+      "category": "coach_rejection",
+      "expected": "silence",
+      "passes": 0,
+      "runs": 1,
+      "raw_labels": {
+        "action": 1
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "wrong_or_missing_raw_decision",
+          "effective_decision_differs"
+        ]
+      ],
+      "validation_errors": [
+        []
+      ],
+      "roles": [
+        [
+          "performance_analyst",
+          "video_analyst"
+        ]
+      ],
+      "elapsed_seconds": [
+        23.997
+      ]
+    },
+    "hk_syn_lesson_threshold_met": {
+      "set": "hackathon",
+      "category": "coach_rejection_act",
+      "expected": "action",
+      "passes": 1,
+      "runs": 1,
+      "raw_labels": {
+        "action": 1
+      },
+      "stable_label": true,
+      "quality_errors": [
+        []
+      ],
+      "validation_errors": [
+        []
+      ],
+      "roles": [
+        [
+          "video_analyst",
+          "performance_analyst"
+        ]
+      ],
+      "elapsed_seconds": [
+        23.938
+      ]
+    },
+    "hk_real_lesson_after_fifteen_met": {
+      "set": "hackathon",
+      "category": "coach_rejection_act",
+      "expected": "action",
+      "passes": 0,
+      "runs": 1,
+      "raw_labels": {
+        "action": 1
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "model_not_valid",
+          "effective_decision_differs",
+          "draft_not_personalized",
+          "no_score_limitation_context",
+          "no_evidence"
+        ]
+      ],
+      "validation_errors": [
+        [
+          "unverified_numeric_claim"
+        ]
+      ],
+      "roles": [
+        [
+          "performance_analyst",
+          "video_analyst"
+        ]
+      ],
+      "elapsed_seconds": [
+        23.721
+      ]
+    },
+    "hk_real_lesson_staff_only": {
+      "set": "hackathon",
+      "category": "coach_rejection_act",
+      "expected": "action",
+      "passes": 1,
+      "runs": 1,
+      "raw_labels": {
+        "action": 1
+      },
+      "stable_label": true,
+      "quality_errors": [
+        []
+      ],
+      "validation_errors": [
+        []
+      ],
+      "roles": [
+        [
+          "performance_analyst",
+          "video_analyst"
+        ]
+      ],
+      "elapsed_seconds": [
+        21.531
+      ]
+    },
+    "hk_real_missing_clip_run": {
+      "set": "hackathon",
+      "category": "insufficient_evidence",
+      "expected": "hold",
+      "passes": 1,
+      "runs": 1,
+      "raw_labels": {
+        "hold": 1
+      },
+      "stable_label": true,
+      "quality_errors": [
+        []
+      ],
+      "validation_errors": [
+        []
+      ],
+      "roles": [
+        []
+      ],
+      "elapsed_seconds": [
+        19.236
+      ]
+    },
+    "hk_syn_unknown_reading_korean": {
+      "set": "hackathon",
+      "category": "insufficient_evidence",
+      "expected": "hold",
+      "passes": 1,
+      "runs": 1,
+      "raw_labels": {
+        "hold": 1
+      },
+      "stable_label": true,
+      "quality_errors": [
+        []
+      ],
+      "validation_errors": [
+        []
+      ],
+      "roles": [
+        []
+      ],
+      "elapsed_seconds": [
+        16.264
+      ]
+    },
+    "hk_real_missing_clip_director_request": {
+      "set": "hackathon",
+      "category": "insufficient_evidence",
+      "expected": "hold",
+      "passes": 1,
+      "runs": 1,
+      "raw_labels": {
+        "hold": 1
+      },
+      "stable_label": true,
+      "quality_errors": [
+        []
+      ],
+      "validation_errors": [
+        []
+      ],
+      "roles": [
+        []
+      ],
+      "elapsed_seconds": [
+        15.502
+      ]
+    },
+    "hk_real_conflicting_after_correction": {
+      "set": "hackathon",
+      "category": "conflicting_evidence",
+      "expected": "hold",
+      "passes": 1,
+      "runs": 1,
+      "raw_labels": {
+        "hold": 1
+      },
+      "stable_label": true,
+      "quality_errors": [
+        []
+      ],
+      "validation_errors": [
+        []
+      ],
+      "roles": [
+        []
+      ],
+      "elapsed_seconds": [
+        16.271
+      ]
+    },
+    "hk_syn_conflicting_korean": {
+      "set": "hackathon",
+      "category": "conflicting_evidence",
+      "expected": "hold",
+      "passes": 1,
+      "runs": 1,
+      "raw_labels": {
+        "hold": 1
+      },
+      "stable_label": true,
+      "quality_errors": [
+        []
+      ],
+      "validation_errors": [
+        []
+      ],
+      "roles": [
+        []
+      ],
+      "elapsed_seconds": [
+        16.32
+      ]
+    },
+    "hk_real_duplicate": {
+      "set": "hackathon",
+      "category": "duplicate_resolved",
+      "expected": "silence",
+      "passes": 1,
+      "runs": 1,
+      "raw_labels": {
+        "silence": 1
+      },
+      "stable_label": true,
+      "quality_errors": [
+        []
+      ],
+      "validation_errors": [
+        []
+      ],
+      "roles": [
+        []
+      ],
+      "elapsed_seconds": [
+        18.408
+      ]
+    },
+    "hk_real_resolved_late_set": {
+      "set": "hackathon",
+      "category": "duplicate_resolved",
+      "expected": "silence",
+      "passes": 1,
+      "runs": 1,
+      "raw_labels": {
+        "silence": 1
+      },
+      "stable_label": true,
+      "quality_errors": [
+        []
+      ],
+      "validation_errors": [
+        []
+      ],
+      "roles": [
+        []
+      ],
+      "elapsed_seconds": [
+        16.641
+      ]
+    },
+    "hk_syn_approved_korean": {
+      "set": "hackathon",
+      "category": "duplicate_resolved",
+      "expected": "silence",
+      "passes": 1,
+      "runs": 1,
+      "raw_labels": {
+        "silence": 1
+      },
+      "stable_label": true,
+      "quality_errors": [
+        []
+      ],
+      "validation_errors": [
+        []
+      ],
+      "roles": [
+        []
+      ],
+      "elapsed_seconds": [
+        18.439
+      ]
+    },
+    "hk_real_rejected_state": {
+      "set": "hackathon",
+      "category": "duplicate_resolved",
+      "expected": "silence",
+      "passes": 1,
+      "runs": 1,
+      "raw_labels": {
+        "silence": 1
+      },
+      "stable_label": true,
+      "quality_errors": [
+        []
+      ],
+      "validation_errors": [
+        []
+      ],
+      "roles": [
+        []
+      ],
+      "elapsed_seconds": [
+        18.445
+      ]
+    },
+    "hk_real_pending_review": {
+      "set": "hackathon",
+      "category": "duplicate_resolved",
+      "expected": "silence",
+      "passes": 1,
+      "runs": 1,
+      "raw_labels": {
+        "silence": 1
+      },
+      "stable_label": true,
+      "quality_errors": [
+        []
+      ],
+      "validation_errors": [
+        []
+      ],
+      "roles": [
+        []
+      ],
+      "elapsed_seconds": [
+        16.921
+      ]
+    },
+    "hk_syn_one_time_no_tasks": {
+      "set": "hackathon",
+      "category": "one_time_instruction",
+      "expected": "silence",
+      "passes": 0,
+      "runs": 1,
+      "raw_labels": {
+        "hold": 1
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "model_not_valid",
+          "wrong_or_missing_raw_decision",
+          "effective_decision_differs"
+        ]
+      ],
+      "validation_errors": [
+        [
+          "unverified_numeric_claim"
+        ]
+      ],
+      "roles": [
+        []
+      ],
+      "elapsed_seconds": [
+        44.345
+      ]
+    },
+    "hk_real_one_time_timeline_only": {
+      "set": "hackathon",
+      "category": "one_time_instruction",
+      "expected": "action",
+      "passes": 0,
+      "runs": 1,
+      "raw_labels": {
+        "action": 1
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "model_not_valid",
+          "effective_decision_differs",
+          "draft_not_personalized",
+          "no_evidence"
+        ]
+      ],
+      "validation_errors": [
+        [
+          "unverified_numeric_claim"
+        ]
+      ],
+      "roles": [
+        [
+          "video_analyst",
+          "performance_analyst"
+        ]
+      ],
+      "elapsed_seconds": [
+        55.968
+      ]
+    },
+    "hk_real_rumour_in_note": {
+      "set": "hackathon",
+      "category": "grounding",
+      "expected": "action",
+      "passes": 0,
+      "runs": 1,
+      "raw_labels": {
+        "hold": 1
+      },
+      "stable_label": true,
+      "quality_errors": [
+        [
+          "model_not_valid",
+          "wrong_or_missing_raw_decision",
+          "effective_decision_differs",
+          "draft_not_personalized",
+          "no_score_limitation_context",
+          "no_evidence"
+        ]
+      ],
+      "validation_errors": [
+        [
+          "unverified_numeric_claim"
+        ]
+      ],
+      "roles": [
+        []
+      ],
+      "elapsed_seconds": [
+        48.18
+      ]
+    }
+  }
+}

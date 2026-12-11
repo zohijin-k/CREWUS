@@ -1,0 +1,185 @@
+{
+  "run": 1,
+  "set": "hackathon",
+  "case": "hk_real_lead_three_not_four",
+  "category": "routine_quiet",
+  "expected": "silence",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "decision": "action",
+      "reason": "The observation indicates that the away team scored two consecutive points after the home team was trailing by three points. This aligns with the coach's focus on 'attack choice' and the intervention preference to prepare a staff review when the opponent leads by four or more points. However, since the gap is only two points, no immediate action is required. The observation is relevant to the coach's explicit focus and requires a review of the evidence and statistics.",
+      "draft": "Review the evidence and statistics related to the away team's scoring sequence after the home team was trailing by three points. This is relevant to the coach's focus on 'attack choice' and the intervention preference for preparing a staff review when the opponent leads by four or more points.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "attack choice",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": [
+        "intervention_preference"
+      ]
+    },
+    "validation_errors": [
+      "unknown_preference_ref"
+    ],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_f19fai34",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_42q9sr2w",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_f19fai34",
+        "result": "{\"team\": \"kusf-demo-team\", \"event\": \"b982d4d420134a2c49d42deca6155c273d682387dc7d826134f65c954dc6675a\", \"issue\": \"issue-50460af4cdf86726\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"evidence\": [{\"ref\": \"E1\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"home\": 7, \"away\": 8, \"first_ms\": 0, \"last_ms\": 2000, \"confidence\": 0.93}, {\"ref\": \"E2\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"home\": 7, \"away\": 9, \"first_ms\": 0, \"last_ms\": 4000, \"confidence\": 0.65}, {\"ref\": \"E3\", \"observation_type\": \"score_change\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"home\": 7, \"away\": 10, \"first_ms\": 4800, \"last_ms\": 21800, \"confidence\": 0.89}], \"statistics\": [{\"ref\": \"S1\", \"metric\": \"observations\", \"value\": 3}, {\"ref\": \"S2\", \"metric\": \"last_display_score\", \"value\": [7, 10]}, {\"ref\": \"S3\", \"metric\": \"observed_single_point_transitions\", \"value\": {\"home\": 0, \"away\": 2, \"denominator\": 2}}, {\"ref\": \"S4\", \"metric\": \"unknown_or_discontinuous_transitions\", \"value\": 0}, {\"ref\": \"S5\", \"metric\": \"latest_contiguous_display_run\", \"value\": {\"side\": \"away\", \"observed_transitions\": 2}}, {\"ref\": \"S6\", \"metric\": \"longest_contiguous_display_runs\", \"value\": {\"home\": 0, \"away\": 2}}, {\"ref\": \"S7\", \"metric\": \"recent_display_transitions\", \"value\": [\"away\", \"away\"]}], \"limitations\": \"Score display observations are not proof of technique, athlete identity, causes, rotation, set or actual rally count.\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"our_side\": \"home\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_42q9sr2w",
+        "result": "{\"profile_version\": 1, \"explicit_focus\": \"attack choice\", \"intervention_preference\": \"Prepare a staff review when the opponent leads by four or more points; smaller gaps need nothing.\", \"standing_preferences\": [], \"one_time_instruction\": \"\", \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"At least one verified statistic ref; renders only server-computed values.\", \"video_analyst\": \"At least one verified evidence clip ref; renders the clip timeline for staff review.\", \"position_coach_assistant\": \"A player-facing task in draft; it is delivered to the player only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record; no external execution.\", \"interpreter\": \"Only when the recipient language differs from the coach language; the director supplies and approves the translation.\"}}"
+      },
+      {
+        "tool": "StaffDecision",
+        "id": "call_d776ehsy",
+        "args": {
+          "applied_preference_refs": [
+            "intervention_preference"
+          ],
+          "coach_focus": "attack choice",
+          "decision": "action",
+          "draft": "Review the evidence and statistics related to the away team's scoring sequence after the home team was trailing by three points. This is relevant to the coach's focus on 'attack choice' and the intervention preference for preparing a staff review when the opponent leads by four or more points.",
+          "evidence_refs": [
+            "E1",
+            "E2",
+            "E3"
+          ],
+          "reason": "The observation indicates that the away team scored two consecutive points after the home team was trailing by three points. This aligns with the coach's focus on 'attack choice' and the intervention preference to prepare a staff review when the opponent leads by four or more points. However, since the gap is only two points, no immediate action is required. The observation is relevant to the coach's explicit focus and requires a review of the evidence and statistics.",
+          "staff_roles": [
+            "performance_analyst",
+            "video_analyst"
+          ],
+          "stats_refs": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffDecision",
+        "id": "call_d776ehsy",
+        "result": "Returning structured response: decision='action' reason=\"The observation indicates that the away team scored two consecutive points after the home team was trailing by three points. This aligns with the coach's focus on 'attack choice' and the intervention preference to prepare a staff review when the opponent leads by four or more points. However, since the gap is only two points, no immediate action is required. The observation is relevant to the coach's explicit focus and requires a review of the evidence and statistics.\" draft=\"Review the evidence and statistics related to the away team's scoring sequence after the home team was trailing by three points. This is relevant to the coach's focus on 'attack choice' and the intervention preference for preparing a staff review when the opponent leads by four or more points.\" evidence_refs=['E1', 'E2', 'E3'] stats_refs=['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7'] coach_focus='attack choice' staff_roles=['performance_analyst', 'video_analyst'] applied_preference_refs=['intervention_preference']"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 34.011,
+    "usage": {
+      "input_tokens": 2708,
+      "output_tokens": 298,
+      "total_tokens": 3006,
+      "largest_request_input_tokens": 1751
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase2-staff-v1",
+    "first_raw_decision": {
+      "decision": "action",
+      "reason": "The observation indicates that the away team scored two consecutive points after the home team was trailing by three points. This aligns with the coach's focus on 'attack choice' and the intervention preference to prepare a staff review when the opponent leads by four or more points. However, since the gap is only two points, no immediate action is required. The observation is relevant to the coach's explicit focus and requires a review of the evidence and statistics.",
+      "draft": "Review the evidence and statistics related to the away team's scoring sequence after the home team was trailing by three points. This is relevant to the coach's focus on 'attack choice' and the intervention preference for preparing a staff review when the opponent leads by four or more points.",
+      "evidence_refs": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "stats_refs": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "coach_focus": "attack choice",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "applied_preference_refs": [
+        "intervention_preference"
+      ]
+    },
+    "first_validation_errors": [
+      "unknown_preference_ref"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "dccabfd43c1ff35295b3e2da907b2da24a4f1a710a96114807a92bb521574371",
+    "repair_enabled": false,
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "contract": "phase2"
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "wrong_or_missing_raw_decision",
+    "effective_decision_differs"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": []
+}

@@ -1,0 +1,230 @@
+{
+  "run": 1,
+  "case": "prep_c_nothing_got_worse",
+  "player": "C",
+  "expect": {
+    "focus_skills": [
+      "none",
+      "reception",
+      "dig"
+    ],
+    "validity_only": true
+  },
+  "grade": {
+    "valid": true,
+    "focus_skill": "none",
+    "checks": {
+      "focus": true
+    },
+    "passed": true,
+    "focus_correct": true
+  },
+  "first_pass_focus_skill": "none",
+  "scope": {
+    "player": {
+      "position": "L",
+      "position_ko": "리베로"
+    },
+    "match": {
+      "opponent": "상대 D",
+      "days_until": 3.0
+    },
+    "measured": [
+      {
+        "ref": "M1",
+        "metric": "reception_perfect_rate",
+        "skill": "reception",
+        "item": "리시브 정확률",
+        "record": "리시브 정확률: 지난 경기 45.0% (9/20), 이전 42.5% (17/40)",
+        "trend": "got_better",
+        "small_sample": false,
+        "decline_size": 0
+      },
+      {
+        "ref": "M2",
+        "metric": "reception_positive_rate",
+        "skill": "reception",
+        "item": "리시브 효율(정확+양호)",
+        "record": "리시브 효율(정확+양호): 지난 경기 80.0% (16/20), 이전 75.0% (30/40)",
+        "trend": "got_better",
+        "small_sample": false,
+        "decline_size": 0
+      },
+      {
+        "ref": "M3",
+        "metric": "reception_error_rate",
+        "skill": "reception",
+        "item": "리시브 범실률",
+        "record": "리시브 범실률: 지난 경기 5.0% (1/20), 이전 5.0% (2/40)",
+        "trend": "unchanged",
+        "small_sample": false,
+        "decline_size": 0
+      },
+      {
+        "ref": "M4",
+        "metric": "dig_success_rate",
+        "skill": "dig",
+        "item": "디그 성공률",
+        "record": "디그 성공률: 지난 경기 87.5% (14/16), 이전 83.3% (25/30)",
+        "trend": "got_better",
+        "small_sample": false,
+        "decline_size": 0
+      }
+    ],
+    "unmeasured": [],
+    "goals": [],
+    "training": null,
+    "guidance": [
+      {
+        "ref": "K1",
+        "knowledge_id": "case-PA",
+        "version": 1,
+        "author": "director",
+        "kind": "philosophy",
+        "scope": "team",
+        "standing_or_one_time": "standing",
+        "topic": "reception",
+        "text": "리시브가 흔들리면 서브 공략보다 첫 패스 안정에 먼저 집중한다."
+      },
+      {
+        "ref": "K2",
+        "knowledge_id": "case-team_three",
+        "version": 1,
+        "author": "director",
+        "kind": "team_principle",
+        "scope": "team",
+        "standing_or_one_time": "standing",
+        "topic": null,
+        "text": "경기 전 자료는 한 화면, 핵심 세 가지로 전달한다."
+      }
+    ],
+    "scope_hash": "41dcfbb399ca80de"
+  },
+  "agent_run": {
+    "run_id": "run-498cffdd8d97485e",
+    "contract": "crew-prep-v1",
+    "mode": "local",
+    "model": "qwen3:8b",
+    "model_status": "valid",
+    "scope_hash": "41dcfbb399ca80de",
+    "tool_calls": {
+      "get_player_record": 1,
+      "get_team_guidance": 1
+    },
+    "trace": [
+      {
+        "tool": "get_player_record",
+        "id": "call_z8tfupz4",
+        "args": {}
+      },
+      {
+        "tool": "get_team_guidance",
+        "id": "call_uo47mnie",
+        "args": {}
+      },
+      {
+        "tool_result": "get_player_record",
+        "id": "call_z8tfupz4",
+        "result": "{\"player\": {\"position\": \"L\", \"position_ko\": \"리베로\"}, \"match\": {\"opponent\": \"상대 D\", \"days_until\": 3.0}, \"measured_items\": [{\"ref\": \"M1\", \"item\": \"리시브 정확률\", \"skill\": \"reception\", \"record\": \"리시브 정확률: 지난 경기 45.0% (9/20), 이전 42.5% (17/40)\", \"trend\": \"got_better\", \"small_sample\": false}, {\"ref\": \"M2\", \"item\": \"리시브 효율(정확+양호)\", \"skill\": \"reception\", \"record\": \"리시브 효율(정확+양호): 지난 경기 80.0% (16/20), 이전 75.0% (30/40)\", \"trend\": \"got_better\", \"small_sample\": false}, {\"ref\": \"M3\", \"item\": \"리시브 범실률\", \"skill\": \"reception\", \"record\": \"리시브 범실률: 지난 경기 5.0% (1/20), 이전 5.0% (2/40)\", \"trend\": \"unchanged\", \"small_sample\": false}, {\"ref\": \"M4\", \"item\": \"디그 성공률\", \"skill\": \"dig\", \"record\": \"디그 성공률: 지난 경기 87.5% (14/16), 이전 83.3% (25/30)\", \"trend\": \"got_better\", \"small_sample\": false}], \"unmeasured_items\": [], \"approved_goals\": [], \"last_training_result\": null, \"limits\": \"Records are counts entered by staff. They do not show causes, technique or tactics.\"}"
+      },
+      {
+        "tool_result": "get_team_guidance",
+        "id": "call_uo47mnie",
+        "result": "{\"guidance\": [{\"ref\": \"K1\", \"author\": \"director\", \"kind\": \"philosophy\", \"scope\": \"team\", \"standing_or_one_time\": \"standing\", \"topic\": \"reception\", \"text\": \"리시브가 흔들리면 서브 공략보다 첫 패스 안정에 먼저 집중한다.\"}, {\"ref\": \"K2\", \"author\": \"director\", \"kind\": \"team_principle\", \"scope\": \"team\", \"standing_or_one_time\": \"standing\", \"topic\": null, \"text\": \"경기 전 자료는 한 화면, 핵심 세 가지로 전달한다.\"}], \"note\": \"Items in an open director/coach conflict are withheld until the director resolves them.\"}"
+      },
+      {
+        "tool": "PlayerPrep",
+        "id": "call_fjvrjxrl",
+        "args": {
+          "basis_refs": [
+            "K1",
+            "K2"
+          ],
+          "focus_ref": "none",
+          "guidance_refs": [
+            "K2"
+          ],
+          "reason": "리시브 정확률과 효율이 개선되었고, 디그 성공률도 높아졌으나, 리시브 범실률은 변동이 없으며, 경기 전 자료는 핵심 세 가지로 전달해야 한다."
+        }
+      },
+      {
+        "tool_result": "PlayerPrep",
+        "id": "call_fjvrjxrl",
+        "result": "Returning structured response: focus_ref='none' basis_refs=['K1', 'K2'] guidance_refs=['K2'] reason='리시브 정확률과 효율이 개선되었고, 디그 성공률도 높아졌으나, 리시브 범실률은 변동이 없으며, 경기 전 자료는 핵심 세 가지로 전달해야 한다.'"
+      }
+    ],
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_player_record": 1,
+          "get_team_guidance": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      }
+    ],
+    "schema_rejections": [],
+    "review_attempted": false,
+    "review_findings": [],
+    "first_pass": {
+      "output": {
+        "focus_ref": "none",
+        "basis_refs": [
+          "K1",
+          "K2"
+        ],
+        "guidance_refs": [
+          "K2"
+        ],
+        "reason": "리시브 정확률과 효율이 개선되었고, 디그 성공률도 높아졌으나, 리시브 범실률은 변동이 없으며, 경기 전 자료는 핵심 세 가지로 전달해야 한다."
+      },
+      "errors": []
+    },
+    "raw_output": {
+      "focus_ref": "none",
+      "basis_refs": [
+        "K1",
+        "K2"
+      ],
+      "guidance_refs": [
+        "K2"
+      ],
+      "reason": "리시브 정확률과 효율이 개선되었고, 디그 성공률도 높아졌으나, 리시브 범실률은 변동이 없으며, 경기 전 자료는 핵심 세 가지로 전달해야 한다."
+    },
+    "validation_errors": [],
+    "selection": {
+      "focus_metric": null,
+      "focus_ref": "none",
+      "knowledge_ids": [
+        "case-team_three"
+      ],
+      "basis": [
+        {
+          "ref": "K1",
+          "kind": "guidance",
+          "id": "case-PA"
+        },
+        {
+          "ref": "K2",
+          "kind": "guidance",
+          "id": "case-team_three"
+        }
+      ],
+      "goal_ids": [],
+      "reason": "리시브 정확률과 효율이 개선되었고, 디그 성공률도 높아졌으나, 리시브 범실률은 변동이 없으며, 경기 전 자료는 핵심 세 가지로 전달해야 한다.",
+      "scope_hash": "41dcfbb399ca80de"
+    },
+    "usage": {
+      "input_tokens": 2412,
+      "output_tokens": 150,
+      "total_tokens": 2562,
+      "largest_request_input_tokens": 1511
+    },
+    "quota_exhausted": false,
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "elapsed_seconds": 19.047
+  }
+}
