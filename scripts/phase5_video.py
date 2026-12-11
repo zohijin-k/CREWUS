@@ -61,6 +61,7 @@ def main(argv=None):
     r.add_argument('--pack', type=Path, required=True); r.add_argument('--clip', choices=('set1', 'set2'), required=True)
     r.add_argument('--out', type=Path, required=True); r.add_argument('--realtime', action='store_true', help='Pace decoding at 1x and record wall-clock lag.')
     r.add_argument('--no-clips', action='store_true'); r.add_argument('--sample-ms', type=int, default=broadcast.SAMPLE_MS)
+    r.add_argument('--team-id', default='kusf-demo-team', help='Team that owns the record (the demo team for the integrated scenario).')
     r.add_argument('--consent', action='store_true', help='Operator confirms the right to process this footage (license in the calibration file).')
     e = sub.add_parser('evaluate')
     e.add_argument('--pipeline', type=Path, required=True); e.add_argument('--annotation', type=Path, required=True); e.add_argument('--out', type=Path, required=True)
@@ -77,7 +78,7 @@ def main(argv=None):
         if not check['files'][args.clip]['matches']:
             p.error('clip is missing or does not match the recorded SHA-256')
         report = broadcast.run(args.pack / cal['sources'][args.clip]['file'], args.out, broadcast.BoardLayout.from_calibration(cal), cal['roster'],
-                               home_team=cal['home_team'], team_id='kusf-demo-team', match_id=cal['match_id'], rights=cal['rights'],
+                               home_team=cal['home_team'], team_id=args.team_id, match_id=cal['match_id'], rights=cal['rights'],
                                sample_ms=args.sample_ms, realtime=args.realtime, clips=not args.no_clips)
         print(json.dumps({k: report['metrics'][k] for k in ('frames', 'sampled_frames', 'sampled_unknown_frames', 'unknown_reason_counts', 'elapsed_seconds',
                                                                'realtime_factor', 'recognition_ms_p50', 'recognition_ms_p95', 'identity_text_reads',
