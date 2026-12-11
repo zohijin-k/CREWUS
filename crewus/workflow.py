@@ -664,10 +664,11 @@ class Workflow:
             from .decision import _focus   # the same derivation the verifier uses: a profile that states its focus under another field is not shown as empty
             from .judgment5 import PHASE5_V5, coach_relation as relation_v5, scope_v5
             from .judgment6 import PHASE6_V6, derived_bearings, evaluate as evaluate_condition, needs_check
+            from .judgment7 import PHASE7_V7, threshold_ok
             j=result['judgment']; sheet=fact_sheet(context)
-            if not isinstance(j,dict) or j.get('contract') not in (PHASE4_V4,PHASE5_V5,PHASE6_V6) or j.get('fact_sheet_hash')!=sheet_hash(sheet):
+            if not isinstance(j,dict) or j.get('contract') not in (PHASE4_V4,PHASE5_V5,PHASE6_V6,PHASE7_V7) or j.get('fact_sheet_hash')!=sheet_hash(sheet):
                 raise ValueError('verified facts do not match independent analysis')
-            v5=j['contract'] in (PHASE5_V5,PHASE6_V6)
+            v5=j['contract'] in (PHASE5_V5,PHASE6_V6,PHASE7_V7)
             fact_refs=j.get('fact_refs')
             # v5 lets a hold cite the withheld-facts row; an action still needs a fact that can back it.
             if not isinstance(fact_refs,list) or len(fact_refs)!=len(set(fact_refs)) or not set(fact_refs)<={f['ref'] for f in sheet if v5 or f['cite']}:
@@ -698,7 +699,7 @@ class Workflow:
                       'server_attached':['coach_focus','evidence_refs','limitation','verified_facts'] if choice=='action' else ['verified_facts']}
             if v5:
                 judgment.update(supports_action_refs=list(supports),against_action_refs=list(against),guidance=guidance_rows)
-            if j['contract']==PHASE6_V6:
+            if j['contract'] in (PHASE6_V6,PHASE7_V7):
                 # The stored condition checks are recomputed from the verified facts: a check the engine would answer
                 # differently, or a judgment that does not follow its own checks, is not stored.
                 checks=j.get('condition_checks')
@@ -710,12 +711,19 @@ class Workflow:
                         raise ValueError('condition check is not about written coach guidance')
                     if c.get('bearing')=='not_a_condition':
                         clean.append({'ref':c['ref'],'bearing':'not_a_condition'}); continue
+                    if c.get('bearing')=='closed':   # v7: on a handled issue the tool evaluates nothing; such a row is only possible there
+                        from .judgment import issue_open as _open
+                        if j['contract']!=PHASE7_V7 or _open(context):
+                            raise ValueError('invalid condition checks')
+                        clean.append({'ref':c['ref'],'bearing':'closed'}); continue
                     try:
                         again=evaluate_condition(sheet,c.get('quantity'),c.get('comparison'),int(c.get('value')),c.get('guidance_says'))
                     except (KeyError,TypeError,ValueError):
                         raise ValueError('invalid condition checks') from None
                     if again['bearing']!=c.get('bearing') or again.get('value_now')!=c.get('value_now'):
                         raise ValueError('condition check does not match independent analysis')
+                    if j['contract']==PHASE7_V7 and not threshold_ok(guidance[c['ref']]['text'],int(c['value'])):
+                        raise ValueError('condition check uses a number the guidance does not state')
                     clean.append({'ref':c['ref'],'quantity':c['quantity'],'comparison':c['comparison'],'value':int(c['value']),'guidance_says':c['guidance_says'],
                                   'value_now':again.get('value_now'),'met':again.get('met'),'bearing':again['bearing'],'fact_ref':again.get('fact_ref')})
                 for ref,bearing in derived_bearings(clean).items():

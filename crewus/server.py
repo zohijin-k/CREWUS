@@ -88,7 +88,7 @@ class Application:
                         "validation_errors": ["lifecycle_state_does_not_permit_model_execution"]}
             kwargs = {"prompt_version": self.prompt_version} if self.prompt_version else {}
             if self.repair: kwargs["repair"] = True
-            if (self.prompt_version or "").startswith(("phase4-", "phase5-", "phase6-")):
+            if (self.prompt_version or "").startswith(("phase4-", "phase5-", "phase6-", "phase7-")):
                 kwargs["use_pregate"] = True  # server guards first: no model is asked about facts the server already knows
             result = decide(ctx, mode=self.mode, model=self.model, **kwargs)
             result["context_hash"] = ctx["context_hash"]
@@ -452,7 +452,7 @@ def build_parser():
     # The operating default is the Phase 2 baseline, stated here explicitly. Until Phase 4 the flag had no default, so an
     # unset flag silently fell through to the library default (the Phase 1 single-review contract) while the reports said v1.
     p.add_argument("--prompt-version", default=PHASE2_VERSION,
-                   choices=["phase1-review-v1", "phase1-review-v2", "phase1-review-v3", "phase2-staff-v1", "phase2-staff-v2", "phase3-staff-v3", "phase4-staff-v4", "phase5-staff-v5", "phase6-staff-v6"],
+                   choices=["phase1-review-v1", "phase1-review-v2", "phase1-review-v3", "phase2-staff-v1", "phase2-staff-v2", "phase3-staff-v3", "phase4-staff-v4", "phase5-staff-v5", "phase6-staff-v6", "phase7-staff-v7"],
                    help="Default: the Phase 2 baseline contract phase2-staff-v1. phase4-staff-v4 is opt-in: server-verified facts + model judgment.")
     p.add_argument("--repair", action="store_true", help="Experimental one bounded local repair, only on invalid structured output.")
     p.add_argument("--demo", action="store_true", help="Explicitly enable local synthetic demo accounts.")

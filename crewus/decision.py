@@ -302,6 +302,10 @@ def decide(context: dict, *, mode: str='local', model: str | None=None, model_in
 
     `model_instance` is explicit dependency injection for wiring tests only. It is never counted as actual model quality.
     """
+    if prompt_version.startswith('phase7-'):
+        # v7: v6 with the check_condition answers corrected (handled issues, thresholds the item states, the reading restated) (crewus.judgment7).
+        from .judgment7 import decide_judgment as decide_v7
+        return decide_v7(context, mode=mode, model=model, model_instance=model_instance, prompt_version=prompt_version, use_pregate=use_pregate)
     if prompt_version.startswith('phase6-'):
         # v6: v5 plus the check_condition tool (the engine evaluates the director's written score conditions) and a
         # verifier that holds the Agent to its own check results (crewus.judgment6).

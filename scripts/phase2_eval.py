@@ -17,12 +17,13 @@ from crewus.staff_agent import PHASE2_VERSION, PROMPTS as STAFF_PROMPTS
 from crewus.judgment import PHASE4_V4, PROMPT_P4, effective_text
 from crewus.judgment5 import PHASE5_V5, PROMPT_P5
 from crewus.judgment6 import PHASE6_V6, PROMPT_P6
+from crewus.judgment7 import PHASE7_V7, PROMPT_P7
 from crewus.usage import contains_secret
 from crewus.server import load_env
 from scripts.phase1_eval import CASES as ACCEPTANCE, PIPELINE as P1_PIPELINE, context_for as p1_context, quality as p1_quality
 
 ROOT = Path(__file__).resolve().parents[1]
-PROMPTS = {**STAFF_PROMPTS, PHASE4_V4: PROMPT_P4, PHASE5_V5: PROMPT_P5, PHASE6_V6: PROMPT_P6}
+PROMPTS = {**STAFF_PROMPTS, PHASE4_V4: PROMPT_P4, PHASE5_V5: PROMPT_P5, PHASE6_V6: PROMPT_P6, PHASE7_V7: PROMPT_P7}
 CASE_FILE = ROOT / 'evals/phase2_cases.json'
 FRESH_FILE = ROOT / 'evals/phase2_fresh_cases.json'
 PHASE3_FILE = ROOT / 'evals/phase3_fresh_cases.json'
@@ -115,7 +116,7 @@ def quality_view(result: dict) -> dict:
     score-display limitation and the verified facts, so the text a director reads is the model draft plus those
     attachments; the quality functions read that text. Which checks the server supplied is recorded per record."""
     raw = result.get('raw_decision')
-    if result.get('prompt_version') not in (PHASE4_V4, PHASE5_V5, PHASE6_V6) or not isinstance(raw, dict) or not result.get('judgment'):
+    if result.get('prompt_version') not in (PHASE4_V4, PHASE5_V5, PHASE6_V6, PHASE7_V7) or not isinstance(raw, dict) or not result.get('judgment'):
         return result
     return {**result, 'raw_decision': {**raw, 'draft': effective_text(result) if raw.get('decision') == 'action' else raw.get('draft', '')}}
 
