@@ -31,6 +31,7 @@ PHASE4_FILE = ROOT / 'evals/phase4_fresh_cases.json'
 PHASE5_FILE = ROOT / 'evals/phase5_fresh_cases.json'
 HACKATHON_FILE = ROOT / 'evals/hackathon_judgment_cases.json'
 HACKATHON_C_FILE = ROOT / 'evals/hackathon_judgment_cases_c.json'
+HACKATHON_D_FILE = ROOT / 'evals/hackathon_judgment_cases_d.json'
 SCORE_WORDS = ('score', 'display', '점수', '스코어')
 REVIEW_WORDS = ('observe', 'review', 'footage', 'video', 'cannot', 'not show', '추가', '영상', '확인', '관찰', '한계', '검토')
 HEDGE = re.compile(r'(?i)\b(?:unverified|verify|verified|check|checked|confirm|whether|claim|reported|says|not been|cannot|unconfirmed)\b|확인|검증|주장|미확인')
@@ -133,7 +134,7 @@ def main():
     p.add_argument('--mode', choices=('local', 'gemini', 'groq', 'cloud'), default='local')
     p.add_argument('--model')
     p.add_argument('--out', required=True)
-    p.add_argument('--set', choices=('acceptance', 'phase2', 'fresh', 'phase3', 'phase4', 'phase5', 'hackathon', 'hackathon_c', 'all', 'all+fresh', 'everything', 'everything4'), default='all')
+    p.add_argument('--set', choices=('acceptance', 'phase2', 'fresh', 'phase3', 'phase4', 'phase5', 'hackathon', 'hackathon_c', 'hackathon_d', 'all', 'all+fresh', 'everything', 'everything4'), default='all')
     p.add_argument('--prompt-version', choices=tuple(PROMPTS), default=PHASE2_VERSION)
     p.add_argument('--case', action='append', help='Explicit subset probe; not a gate result.')
     p.add_argument('--repeat', type=int, default=1, help='Independent repeated runs for stability.')
@@ -163,6 +164,8 @@ def main():
     phase2.update({c['id']: dict(c, _sources=hackathon_spec['sources'], _set='hackathon') for c in hackathon_spec['cases']})
     hackathon_c_spec = load_cases(HACKATHON_C_FILE)
     phase2.update({c['id']: dict(c, _sources=hackathon_c_spec['sources'], _set='hackathon_c') for c in hackathon_c_spec['cases']})
+    hackathon_d_spec = load_cases(HACKATHON_D_FILE)
+    phase2.update({c['id']: dict(c, _sources=hackathon_d_spec['sources'], _set='hackathon_d') for c in hackathon_d_spec['cases']})
     selected = []
     if args.set in ('acceptance', 'all', 'all+fresh', 'everything', 'everything4'):
         selected += [('acceptance', n) for n in ACCEPTANCE]
@@ -180,6 +183,8 @@ def main():
         selected += [('hackathon', n) for n, c in phase2.items() if c['_set'] == 'hackathon']
     if args.set == 'hackathon_c':
         selected += [('hackathon_c', n) for n, c in phase2.items() if c['_set'] == 'hackathon_c']
+    if args.set == 'hackathon_d':
+        selected += [('hackathon_d', n) for n, c in phase2.items() if c['_set'] == 'hackathon_d']
     if args.case:
         selected = [(('acceptance' if n in ACCEPTANCE else phase2[n]['_set']), n) for n in args.case]
     p1_pipe = json.loads(P1_PIPELINE.read_text())
@@ -245,11 +250,12 @@ def summarize(records, args, spacing, stop):
                      'phase4': rate([r for r in records if r['run'] == run and r['set'] == 'phase4']),
                      'phase5': rate([r for r in records if r['run'] == run and r['set'] == 'phase5']),
                      'hackathon': rate([r for r in records if r['run'] == run and r['set'] == 'hackathon']),
-                     'hackathon_c': rate([r for r in records if r['run'] == run and r['set'] == 'hackathon_c'])} for run in runs}
+                     'hackathon_c': rate([r for r in records if r['run'] == run and r['set'] == 'hackathon_c']),
+                     'hackathon_d': rate([r for r in records if r['run'] == run and r['set'] == 'hackathon_d'])} for run in runs}
     times = [r['model_result']['elapsed_seconds'] for r in records] or [0]
     categories = {}
     for r in records:
-        if r['set'] in ('phase2', 'fresh', 'phase3', 'phase4', 'phase5', 'hackathon', 'hackathon_c'):
+        if r['set'] in ('phase2', 'fresh', 'phase3', 'phase4', 'phase5', 'hackathon', 'hackathon_c', 'hackathon_d'):
             c = categories.setdefault(r['set'] + ':' + r['category'], {'passed': 0, 'total': 0}); c['total'] += 1; c['passed'] += r['passed']
     pairs = {}
     for a, b in (('p2_coach_runs_only_routine', 'p2_coach_every_change_routine'), ('p2_coach_serve_pressure', 'p2_coach_reception_first'),
@@ -269,6 +275,7 @@ def summarize(records, args, spacing, stop):
             'phase5_case_file_sha': digest(PHASE5_FILE.read_text(encoding='utf-8'))[:16], 'phase5_all_runs': rate([r for r in records if r['set'] == 'phase5']),
             'hackathon_case_file_sha': digest(HACKATHON_FILE.read_text(encoding='utf-8'))[:16], 'hackathon_all_runs': rate([r for r in records if r['set'] == 'hackathon']),
             'hackathon_c_case_file_sha': digest(HACKATHON_C_FILE.read_text(encoding='utf-8'))[:16], 'hackathon_c_all_runs': rate([r for r in records if r['set'] == 'hackathon_c']),
+            'hackathon_d_case_file_sha': digest(HACKATHON_D_FILE.read_text(encoding='utf-8'))[:16], 'hackathon_d_all_runs': rate([r for r in records if r['set'] == 'hackathon_d']),
             'assessment_errors': dict(Counter(e for r in records for e in r['model_result'].get('validation_errors', []) if e.startswith(('assessment', 'action_contradicts', 'preference_check')))),
             'mode': args.mode, 'model': records[0]['model_result']['model'] if records else args.model, 'repair_enabled': args.repair,
             'status': stop or ('subset_complete' if args.case else 'complete'), 'repeat': args.repeat, 'runs_completed': len(runs),

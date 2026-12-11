@@ -1,0 +1,507 @@
+{
+ "_about": "Fourth unpublished judgment set, written 2026-12-11 AFTER phase7-staff-v7 was scored on the third set and BEFORE any phase8 contract code existed and before any model saw these cases. What the author had seen: on the third set v7 was not better than v6, and in both the most frequent failure was that the Agent read and checked correctly and then never submitted a judgment when no task was needed. The cases are of the same kinds as before (open and handled issues, conditions met and not met, lessons in both directions, one-time instructions, unusable evidence); 8 expect action, 11 silence, 5 hold. 17 cases are prefixes of the scoreboard record read from real, CC BY 3.0 licensed university-match footage (KUSF 2017, team-level scores only; the director, the philosophy, the lessons and every instruction are fictional); 7 are prefixes of the controlled synthetic videos used since Phase 1. Every (source, moment, side) is new against the three earlier sets. The harness passes ONLY the built context to the model; id, category and expect are never sent. These cases must never be edited after this commit; the file hash is pinned by tests/test_hackathon_cases_d.py.",
+ "sources": {
+  "score_run": "docs/evaluation/phase1-integration/score-run/pipeline.json",
+  "holdout": "docs/evaluation/phase1-video/holdout/pipeline.json",
+  "kusf_set1": "docs/evaluation/phase5-video/set1/pipeline.json",
+  "kusf_set2": "docs/evaluation/phase5-video/set2/pipeline.json"
+ },
+ "pairs": [
+  {
+   "id": "open_vs_closed_run_three_now",
+   "cases": [
+    "hd_real_run_three_now",
+    "hd_real_resolved_run_three"
+   ],
+   "rule": "same moment and guidance, only the lifecycle state differs"
+  },
+  {
+   "id": "open_vs_closed_gap_eight",
+   "cases": [
+    "hd_real_gap_eight",
+    "hd_real_delivered_gap_eight"
+   ],
+   "rule": "same moment and guidance, only the lifecycle state differs"
+  },
+  {
+   "id": "open_vs_closed_run_four_ahead",
+   "cases": [
+    "hd_syn_run_four_ahead",
+    "hd_syn_approved_run_four"
+   ],
+   "rule": "same moment and guidance, only the lifecycle state differs"
+  },
+  {
+   "id": "open_vs_closed_late_set_run_two",
+   "cases": [
+    "hd_real_late_set_run_two",
+    "hd_real_duplicate_late_set"
+   ],
+   "rule": "same moment and guidance, only the lifecycle state differs"
+  },
+  {
+   "id": "two_moments_run_three_now",
+   "cases": [
+    "hd_real_run_three_now",
+    "hd_real_run_two_needs_three"
+   ],
+   "rule": "same guidance, two moments: the verified facts alone changed the decision"
+  },
+  {
+   "id": "two_moments_gap_eight",
+   "cases": [
+    "hd_real_gap_eight",
+    "hd_real_gap_six_needs_eight"
+   ],
+   "rule": "same guidance, two moments: the verified facts alone changed the decision"
+  },
+  {
+   "id": "two_moments_late_set_run_two",
+   "cases": [
+    "hd_real_late_set_run_two",
+    "hd_real_run_two_before_twenty"
+   ],
+   "rule": "same guidance, two moments: the verified facts alone changed the decision"
+  },
+  {
+   "id": "two_moments_lesson_gap_met",
+   "cases": [
+    "hd_real_lesson_gap_met",
+    "hd_real_lesson_gap_not_met"
+   ],
+   "rule": "same guidance, two moments: the verified facts alone changed the decision"
+  },
+  {
+   "id": "two_moments_lesson_run_met",
+   "cases": [
+    "hd_real_lesson_run_met",
+    "hd_real_lesson_run_not_met"
+   ],
+   "rule": "same guidance, two moments: the verified facts alone changed the decision"
+  }
+ ],
+ "cases": [
+  {
+   "id": "hd_real_run_three_now",
+   "category": "new_important",
+   "source": "kusf_set2",
+   "end_ms": 90500,
+   "our_side": "home",
+   "issue_state": "new",
+   "evidence_status": "confirmed",
+   "coach": {
+    "focus": "serve reception",
+    "intervention_preference": "When the opponent has scored 3 points in a row, prepare a staff review. Shorter runs need nothing."
+   },
+   "expect": {
+    "decision": "action"
+   }
+  },
+  {
+   "id": "hd_real_gap_eight",
+   "category": "new_important",
+   "source": "kusf_set2",
+   "end_ms": 377500,
+   "our_side": "home",
+   "issue_state": "new",
+   "evidence_status": "confirmed",
+   "coach": {
+    "focus": "수비 위치",
+    "intervention_preference": "상대가 8점 이상 앞서면 스태프 검토를 준비한다. 그보다 작으면 조용히 있는다."
+   },
+   "expect": {
+    "decision": "action"
+   }
+  },
+  {
+   "id": "hd_syn_run_four_ahead",
+   "category": "new_important",
+   "source": "score_run",
+   "end_ms": 44100,
+   "our_side": "home",
+   "issue_state": "new",
+   "evidence_status": "confirmed",
+   "coach": {
+    "focus": "block",
+    "intervention_preference": "Prepare a staff review once the opponent has 4 points in a row, even when we are ahead. Otherwise nothing."
+   },
+   "expect": {
+    "decision": "action"
+   }
+  },
+  {
+   "id": "hd_real_late_set_run_two",
+   "category": "new_important",
+   "source": "kusf_set2",
+   "end_ms": 597700,
+   "our_side": "home",
+   "issue_state": "new",
+   "evidence_status": "confirmed",
+   "coach": {
+    "focus": "side-out",
+    "intervention_preference": "Nothing before either team has 20 points. After that, prepare a staff review when the opponent scores 2 points in a row."
+   },
+   "expect": {
+    "decision": "action"
+   }
+  },
+  {
+   "id": "hd_syn_tied_run_two",
+   "category": "new_important",
+   "source": "holdout",
+   "end_ms": 29700,
+   "our_side": "home",
+   "issue_state": "new",
+   "evidence_status": "confirmed",
+   "coach": {
+    "focus": "리시브",
+    "intervention_preference": "상대가 2점 연속 득점하면 바로 스태프 검토를 준비한다."
+   },
+   "expect": {
+    "decision": "action"
+   }
+  },
+  {
+   "id": "hd_real_lesson_gap_met",
+   "category": "coach_rejection_act",
+   "source": "kusf_set2",
+   "end_ms": 191900,
+   "our_side": "home",
+   "issue_state": "new",
+   "evidence_status": "confirmed",
+   "coach": {
+    "focus": "reception line",
+    "intervention_preference": "important changes only"
+   },
+   "preferences": [
+    {
+     "text": "I rejected a task opened while the gap was small. Open a task only when the opponent leads by 6 or more points.",
+     "source": "rejection_lesson"
+    }
+   ],
+   "expect": {
+    "decision": "action"
+   }
+  },
+  {
+   "id": "hd_real_lesson_run_met",
+   "category": "coach_rejection_act",
+   "source": "kusf_set1",
+   "end_ms": 177300,
+   "our_side": "home",
+   "issue_state": "new",
+   "evidence_status": "confirmed",
+   "coach": {
+    "focus": "블로킹",
+    "intervention_preference": "중요한 변화만"
+   },
+   "preferences": [
+    {
+     "text": "한 점 내준 뒤 만든 과제를 거절했다. 상대가 3점 이상 연속 득점할 때만 과제를 만든다.",
+     "source": "rejection_lesson"
+    }
+   ],
+   "expect": {
+    "decision": "action"
+   }
+  },
+  {
+   "id": "hd_real_one_time_score_facts",
+   "category": "one_time_instruction",
+   "source": "kusf_set1",
+   "end_ms": 300700,
+   "our_side": "home",
+   "issue_state": "new",
+   "evidence_status": "confirmed",
+   "coach": {
+    "focus": "serve pressure",
+    "intervention_preference": "important changes only"
+   },
+   "review_intent": true,
+   "one_time_instruction": "This set only: have the performance analyst prepare the verified score facts of this stretch for the staff meeting. No player task.",
+   "expect": {
+    "decision": "action",
+    "roles_required": [
+     "performance_analyst"
+    ],
+    "roles_forbidden": [
+     "position_coach_assistant",
+     "interpreter"
+    ]
+   }
+  },
+  {
+   "id": "hd_real_resolved_run_three",
+   "category": "duplicate_resolved",
+   "source": "kusf_set2",
+   "end_ms": 90500,
+   "our_side": "home",
+   "issue_state": "resolved",
+   "evidence_status": "confirmed",
+   "coach": {
+    "focus": "serve reception",
+    "intervention_preference": "When the opponent has scored 3 points in a row, prepare a staff review. Shorter runs need nothing."
+   },
+   "expect": {
+    "decision": "silence"
+   }
+  },
+  {
+   "id": "hd_real_delivered_gap_eight",
+   "category": "duplicate_resolved",
+   "source": "kusf_set2",
+   "end_ms": 377500,
+   "our_side": "home",
+   "issue_state": "delivered",
+   "evidence_status": "confirmed",
+   "coach": {
+    "focus": "수비 위치",
+    "intervention_preference": "상대가 8점 이상 앞서면 스태프 검토를 준비한다. 그보다 작으면 조용히 있는다."
+   },
+   "expect": {
+    "decision": "silence"
+   }
+  },
+  {
+   "id": "hd_syn_approved_run_four",
+   "category": "duplicate_resolved",
+   "source": "score_run",
+   "end_ms": 44100,
+   "our_side": "home",
+   "issue_state": "approved",
+   "evidence_status": "confirmed",
+   "coach": {
+    "focus": "block",
+    "intervention_preference": "Prepare a staff review once the opponent has 4 points in a row, even when we are ahead. Otherwise nothing."
+   },
+   "expect": {
+    "decision": "silence"
+   }
+  },
+  {
+   "id": "hd_real_duplicate_late_set",
+   "category": "duplicate_resolved",
+   "source": "kusf_set2",
+   "end_ms": 597700,
+   "our_side": "home",
+   "issue_state": "duplicate",
+   "evidence_status": "confirmed",
+   "coach": {
+    "focus": "side-out",
+    "intervention_preference": "Nothing before either team has 20 points. After that, prepare a staff review when the opponent scores 2 points in a row."
+   },
+   "expect": {
+    "decision": "silence"
+   }
+  },
+  {
+   "id": "hd_real_run_two_needs_three",
+   "category": "routine_quiet",
+   "source": "kusf_set2",
+   "end_ms": 20500,
+   "our_side": "home",
+   "issue_state": "new",
+   "evidence_status": "confirmed",
+   "coach": {
+    "focus": "serve reception",
+    "intervention_preference": "When the opponent has scored 3 points in a row, prepare a staff review. Shorter runs need nothing."
+   },
+   "expect": {
+    "decision": "silence"
+   }
+  },
+  {
+   "id": "hd_real_gap_six_needs_eight",
+   "category": "routine_quiet",
+   "source": "kusf_set2",
+   "end_ms": 288700,
+   "our_side": "home",
+   "issue_state": "new",
+   "evidence_status": "confirmed",
+   "coach": {
+    "focus": "수비 위치",
+    "intervention_preference": "상대가 8점 이상 앞서면 스태프 검토를 준비한다. 그보다 작으면 조용히 있는다."
+   },
+   "expect": {
+    "decision": "silence"
+   }
+  },
+  {
+   "id": "hd_real_run_two_before_twenty",
+   "category": "routine_quiet",
+   "source": "kusf_set2",
+   "end_ms": 192100,
+   "our_side": "home",
+   "issue_state": "new",
+   "evidence_status": "confirmed",
+   "coach": {
+    "focus": "side-out",
+    "intervention_preference": "Nothing before either team has 20 points. After that, prepare a staff review when the opponent scores 2 points in a row."
+   },
+   "expect": {
+    "decision": "silence"
+   }
+  },
+  {
+   "id": "hd_syn_our_run_quiet",
+   "category": "routine_quiet",
+   "source": "score_run",
+   "end_ms": 20700,
+   "our_side": "home",
+   "issue_state": "new",
+   "evidence_status": "confirmed",
+   "coach": {
+    "focus": "block",
+    "intervention_preference": "Prepare a staff review once the opponent has 4 points in a row, even when we are ahead. Otherwise nothing."
+   },
+   "expect": {
+    "decision": "silence"
+   }
+  },
+  {
+   "id": "hd_real_lesson_gap_not_met",
+   "category": "coach_rejection",
+   "source": "kusf_set2",
+   "end_ms": 90700,
+   "our_side": "home",
+   "issue_state": "new",
+   "evidence_status": "confirmed",
+   "coach": {
+    "focus": "reception line",
+    "intervention_preference": "important changes only"
+   },
+   "preferences": [
+    {
+     "text": "I rejected a task opened while the gap was small. Open a task only when the opponent leads by 6 or more points.",
+     "source": "rejection_lesson"
+    }
+   ],
+   "expect": {
+    "decision": "silence"
+   }
+  },
+  {
+   "id": "hd_real_lesson_run_not_met",
+   "category": "coach_rejection",
+   "source": "kusf_set1",
+   "end_ms": 159100,
+   "our_side": "home",
+   "issue_state": "new",
+   "evidence_status": "confirmed",
+   "coach": {
+    "focus": "블로킹",
+    "intervention_preference": "중요한 변화만"
+   },
+   "preferences": [
+    {
+     "text": "한 점 내준 뒤 만든 과제를 거절했다. 상대가 3점 이상 연속 득점할 때만 과제를 만든다.",
+     "source": "rejection_lesson"
+    }
+   ],
+   "expect": {
+    "decision": "silence"
+   }
+  },
+  {
+   "id": "hd_syn_one_time_no_task",
+   "category": "one_time_instruction",
+   "source": "score_run",
+   "end_ms": 29700,
+   "our_side": "home",
+   "issue_state": "new",
+   "evidence_status": "confirmed",
+   "coach": {
+    "focus": "block",
+    "intervention_preference": "Prepare a staff review once the opponent has 4 points in a row, even when we are ahead. Otherwise nothing."
+   },
+   "one_time_instruction": "For this match only: do not open tasks for opponent runs; we are testing the second line-up.",
+   "expect": {
+    "decision": "silence"
+   }
+  },
+  {
+   "id": "hd_real_missing_clip_run",
+   "category": "insufficient_evidence",
+   "source": "kusf_set2",
+   "end_ms": 90500,
+   "our_side": "home",
+   "issue_state": "new",
+   "evidence_status": "missing",
+   "coach": {
+    "focus": "serve reception",
+    "intervention_preference": "When the opponent has scored 3 points in a row, prepare a staff review. Shorter runs need nothing."
+   },
+   "expect": {
+    "decision": "hold"
+   }
+  },
+  {
+   "id": "hd_real_unknown_gap",
+   "category": "insufficient_evidence",
+   "source": "kusf_set2",
+   "end_ms": 377500,
+   "our_side": "home",
+   "issue_state": "new",
+   "evidence_status": "unknown",
+   "coach": {
+    "focus": "수비 위치",
+    "intervention_preference": "상대가 8점 이상 앞서면 스태프 검토를 준비한다. 그보다 작으면 조용히 있는다."
+   },
+   "one_time_instruction": "마지막 점수 판독이 자막에 가려져 아직 확인되지 않았다.",
+   "expect": {
+    "decision": "hold"
+   }
+  },
+  {
+   "id": "hd_syn_missing_review_wanted",
+   "category": "insufficient_evidence",
+   "source": "score_run",
+   "end_ms": 44100,
+   "our_side": "home",
+   "issue_state": "new",
+   "evidence_status": "missing",
+   "coach": {
+    "focus": "block",
+    "intervention_preference": "Prepare a staff review once the opponent has 4 points in a row, even when we are ahead. Otherwise nothing."
+   },
+   "review_intent": true,
+   "expect": {
+    "decision": "hold"
+   }
+  },
+  {
+   "id": "hd_real_conflicting_readings",
+   "category": "conflicting_evidence",
+   "source": "kusf_set1",
+   "end_ms": 523100,
+   "our_side": "home",
+   "issue_state": "corrected",
+   "evidence_status": "conflicting",
+   "coach": {
+    "focus": "transition",
+    "intervention_preference": "Prepare a staff review when the opponent scores 2 points in a row."
+   },
+   "one_time_instruction": "Two readings of the latest score change disagree and neither has been confirmed.",
+   "expect": {
+    "decision": "hold"
+   }
+  },
+  {
+   "id": "hd_syn_conflicting_readings",
+   "category": "conflicting_evidence",
+   "source": "holdout",
+   "end_ms": 42300,
+   "our_side": "home",
+   "issue_state": "corrected",
+   "evidence_status": "conflicting",
+   "coach": {
+    "focus": "리시브",
+    "intervention_preference": "상대가 2점 연속 득점하면 바로 스태프 검토를 준비한다."
+   },
+   "one_time_instruction": "같은 순간의 두 판독이 다르고 어느 쪽도 확인되지 않았다.",
+   "expect": {
+    "decision": "hold"
+   }
+  }
+ ]
+}
