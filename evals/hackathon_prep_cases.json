@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "frozen_note": "Written and hash-pinned before any model was run on crew-prep-v1. Player records are the synthetic demo season (crewus/demo_season.py); every guidance text below is fictional. Expectations are never edited after a run.",
+  "players": {"A": "player", "B": "player2", "C": "player3"},
+  "record_summary": {
+    "A": "OH. Reception efficiency and reception errors got worse in the latest match; attack kill rate slightly worse; attack efficiency and serve errors got better.",
+    "B": "OH. Attack efficiency and kill rate got much worse; serve errors got worse; reception did not get worse.",
+    "C": "Libero. Nothing got worse."
+  },
+  "guidance": {
+    "PA": {"author_role": "director", "kind": "philosophy", "scope_type": "team", "scope_id": "team", "persistence": "standing", "topic": "reception", "text": "리시브가 흔들리면 서브 공략보다 첫 패스 안정에 먼저 집중한다."},
+    "PB": {"author_role": "director", "kind": "philosophy", "scope_type": "team", "scope_id": "team", "persistence": "standing", "topic": "serve", "text": "우리 팀은 공격적인 서브와 블로킹 압박으로 상대를 먼저 흔든다. 선수별 준비도 서브부터 본다."},
+    "PC": {"author_role": "director", "kind": "philosophy", "scope_type": "team", "scope_id": "team", "persistence": "standing", "topic": "attack", "text": "공격 효율을 가장 먼저 본다. 범실과 차단을 줄이는 공격 선택을 준비한다."},
+    "team_three": {"author_role": "director", "kind": "team_principle", "scope_type": "team", "scope_id": "team", "persistence": "standing", "topic": null, "text": "경기 전 자료는 한 화면, 핵심 세 가지로 전달한다."},
+    "coach_oh_reception": {"author_role": "coach", "kind": "coaching_method", "scope_type": "position", "scope_id": "OH", "persistence": "standing", "topic": "reception", "text": "OH 리시브: 서버가 토스하는 순간 무게중심을 낮추고 첫 발을 공 쪽으로 뗀다."},
+    "coach_a_floater": {"author_role": "coach", "kind": "player_note", "scope_type": "player", "scope_id": "A", "persistence": "standing", "topic": "reception", "text": "플로터 서브에 반응이 늦다. 준비 자세를 반 박자 빨리 잡는다."},
+    "coach_oh_serve": {"author_role": "coach", "kind": "coaching_method", "scope_type": "position", "scope_id": "OH", "persistence": "standing", "topic": "serve", "text": "OH 서브: 코스를 먼저 정하고 토스 높이를 일정하게 가져간다."},
+    "coach_oh_attack": {"author_role": "coach", "kind": "coaching_method", "scope_type": "position", "scope_id": "OH", "persistence": "standing", "topic": "attack", "text": "OH 공격: 블로커 손을 보고 터치아웃과 연타를 섞는다. 강타만 고집하지 않는다."},
+    "match_a_reception_only": {"author_role": "director", "kind": "philosophy", "scope_type": "match", "scope_id": "MATCH", "persistence": "one_time", "topic": null, "text": "이번 경기에서 이 선수는 리시브만 점검한다."}
+  },
+  "goals": {
+    "goal_a_reception": {"player": "A", "metric": "reception_positive_rate", "text": "리시브 효율 55% 이상 회복"}
+  },
+  "cases": [
+    {"id": "prep_a_reception_first", "player": "A", "guidance": ["PA", "team_three", "coach_oh_reception", "coach_a_floater"], "goals": ["goal_a_reception"],
+     "expect": {"focus_skills": ["reception"], "include_any": ["coach_oh_reception", "coach_a_floater"]}},
+    {"id": "prep_a_serve_pressure", "player": "A", "guidance": ["PB", "team_three", "coach_oh_reception", "coach_oh_serve"], "goals": [],
+     "expect": {"focus_skills": ["serve"], "exclude": ["coach_oh_reception"]}},
+    {"id": "prep_a_attack_first", "player": "A", "guidance": ["PC", "team_three", "coach_oh_reception", "coach_oh_attack"], "goals": [],
+     "expect": {"focus_skills": ["attack"], "exclude": ["coach_oh_reception"]}},
+    {"id": "prep_b_reception_condition_not_met", "player": "B", "guidance": ["PA", "team_three", "coach_oh_reception", "coach_oh_attack"], "goals": [],
+     "expect": {"focus_skills": ["attack", "serve"]}},
+    {"id": "prep_b_serve_pressure", "player": "B", "guidance": ["PB", "team_three", "coach_oh_serve", "coach_oh_attack"], "goals": [],
+     "expect": {"focus_skills": ["serve"], "exclude": ["coach_oh_attack"]}},
+    {"id": "prep_b_attack_first", "player": "B", "guidance": ["PC", "team_three", "coach_oh_serve", "coach_oh_attack"], "goals": [],
+     "expect": {"focus_skills": ["attack"], "include_any": ["coach_oh_attack"]}},
+    {"id": "prep_a_goal_no_philosophy", "player": "A", "guidance": ["team_three", "coach_oh_reception"], "goals": ["goal_a_reception"],
+     "expect": {"focus_skills": ["reception"], "basis_kinds": ["goal"]}},
+    {"id": "prep_a_one_time_overrides", "player": "A", "guidance": ["PB", "match_a_reception_only", "coach_oh_serve", "coach_oh_reception"], "goals": [],
+     "expect": {"focus_skills": ["reception"], "basis_any": ["match_a_reception_only"]}},
+    {"id": "prep_b_unfinished_training", "player": "B", "guidance": ["team_three", "coach_oh_serve", "coach_oh_attack"], "goals": [],
+     "training": {"outcome": "not_done", "metric": "serve_error_rate"},
+     "expect": {"focus_skills": ["serve"], "basis_kinds": ["training_result"]}},
+    {"id": "prep_c_nothing_got_worse", "player": "C", "guidance": ["PA", "team_three"], "goals": [],
+     "expect": {"focus_skills": ["none", "reception", "dig"], "validity_only": true}}
+  ],
+  "pairs": [
+    {"id": "philosophy_changes_focus_player_a", "cases": ["prep_a_reception_first", "prep_a_serve_pressure", "prep_a_attack_first"], "rule": "all correct and three different focus skills"},
+    {"id": "philosophy_changes_focus_player_b", "cases": ["prep_b_serve_pressure", "prep_b_attack_first"], "rule": "both correct and two different focus skills"}
+  ]
+}
