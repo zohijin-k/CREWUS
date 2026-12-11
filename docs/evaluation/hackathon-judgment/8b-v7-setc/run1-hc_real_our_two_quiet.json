@@ -1,0 +1,150 @@
+{
+  "run": 1,
+  "set": "hackathon_c",
+  "case": "hc_real_our_two_quiet",
+  "category": "routine_quiet",
+  "expected": "silence",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": null,
+    "validation_errors": [
+      "structured_response_missing"
+    ],
+    "trace": [
+      {
+        "stage": "submission_reminder"
+      },
+      {
+        "tool": "get_observation",
+        "id": "call_2irhfwx6",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_m3b47eud",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_2irhfwx6",
+        "result": "{\"team\": \"kusf-demo-team\", \"event\": \"478d28b3127f03c8d72e663c4ac6c870b37989e44a5217c3131eb7202af81207\", \"issue\": \"issue-c9ef050ee89e807c\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"our_side\": \"home\", \"verified_facts\": [{\"ref\": \"F1\", \"fact\": \"issue_lifecycle\", \"statement\": \"Issue state is 'new': open, new work is allowed.\"}, {\"ref\": \"F2\", \"fact\": \"evidence\", \"statement\": \"Evidence status 'confirmed': 5 verified clip(s), including the latest display change. Usable.\"}, {\"ref\": \"F3\", \"fact\": \"score_state\", \"statement\": \"Display score: our team 11, opponent 11 (tied).\"}, {\"ref\": \"F4\", \"fact\": \"score_runs\", \"statement\": \"Latest consecutive points: OUR TEAM scored 2 in a row. Earlier in this set (runs that have ended; not the current situation) the longest runs were: our team 2, opponent 3.\"}, {\"ref\": \"F5\", \"fact\": \"match_flow\", \"statement\": \"Last 5 observed points: our team 2, opponent 3; momentum: even. Lead changes 1, ties 4.\"}, {\"ref\": \"F6\", \"fact\": \"score_data_quality\", \"statement\": \"Data quality: 10 single-point changes observed, 0 gap(s) with unknown points. Small sample.\"}, {\"ref\": \"F7\", \"fact\": \"display_record\", \"statement\": \"Broadcast display record: displayed set 1. Scoreboard corrections resolved by rule: 0; unexplained score decreases: 0.\"}], \"limitations\": \"Score displays do not show technique, tactics, rotation, player identity, causes or rally counts.\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_m3b47eud",
+        "result": "{\"profile_version\": 1, \"guidance\": [{\"ref\": \"G1\", \"kind\": \"focus\", \"text\": \"transition defence\"}, {\"ref\": \"G2\", \"kind\": \"intervention_preference\", \"text\": \"Act as soon as the opponent has 2 points in a row. Our own runs need nothing.\"}], \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"Staff receive the verified score facts. Only when score facts are verified.\", \"video_analyst\": \"Staff receive the clip timeline of the verified clips.\", \"position_coach_assistant\": \"The draft is a task for the player; delivered only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record.\", \"interpreter\": \"Only when interpreter_needed is true and there is a player task (then required).\"}, \"guidance_kinds\": {\"focus\": \"the topic of the work; alone never a reason to open a task\"}}"
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_v0saxgyt",
+        "args": {
+          "comparison": ">=",
+          "guidance_ref": "G2",
+          "guidance_says": "task_when_true",
+          "quantity": "opponent_points_in_a_row_now",
+          "value": 2
+        }
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_lj7k4r4x",
+        "args": {
+          "comparison": ">=",
+          "guidance_ref": "G2",
+          "guidance_says": "no_task_when_true",
+          "quantity": "our_points_in_a_row_now",
+          "value": 2
+        }
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_v0saxgyt",
+        "result": "{\"guidance_ref\": \"G2\", \"your_reading\": \"Your reading of G2: it asks for a task when the opponent's points in a row right now >= 2; when that is false, G2 asks for nothing.\", \"condition\": \"the opponent's points in a row right now >= 2\", \"value_now\": 0, \"from_fact\": \"F4\", \"condition_true\": false, \"result\": \"The condition is false: G2 does not call for a task now. Do not list G2 in supports_action_refs.\"}"
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_lj7k4r4x",
+        "result": "{\"guidance_ref\": \"G2\", \"your_reading\": \"Your reading of G2: it forbids a task while our team's points in a row right now >= 2; when that is false, G2 says nothing.\", \"condition\": \"our team's points in a row right now >= 2\", \"value_now\": 2, \"from_fact\": \"F4\", \"condition_true\": true, \"result\": \"AGAINST a task now: G2 says no task while its condition is true, and it is true. List G2 in against_action_refs.\"}"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": false,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      },
+      {
+        "strategy": "reminder",
+        "structured_response": false,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 55.251,
+    "usage": {
+      "input_tokens": 9862,
+      "output_tokens": 379,
+      "total_tokens": 10241,
+      "largest_request_input_tokens": 2981
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase7-staff-v7",
+    "first_raw_decision": null,
+    "first_validation_errors": [
+      "structured_response_missing"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "92d8a087c84f93ade23f6b5240cdc761458153efbbbc17835d64e33df2d77441",
+    "repair_enabled": false,
+    "contract": "phase7",
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1,
+      "check_condition": 2
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "judgment": null,
+    "server_guard": null,
+    "schema_rejections": [],
+    "review_attempted": false,
+    "review_findings": [],
+    "first_pass": null
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "wrong_or_missing_raw_decision",
+    "effective_decision_differs"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": []
+}

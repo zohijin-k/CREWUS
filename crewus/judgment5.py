@@ -374,12 +374,41 @@ def run_contract(spec: dict, context: dict, *, mode: str = 'local', model: str |
                                           'schema_rejections': len(out['schema_rejections']), 'errors': errors})
             return state, result, errors
 
+        closing_states = []
+
+        def final_submission(note: str = ''):
+            """Opt-in per contract (spec['final_submission']). The Agent read the data but never called StaffJudgment, even
+            after one reminder. One last request, in a new conversation without tools: what it read and what its own checks
+            returned are restated, and the reply must be the StaffJudgment structure (provider-side structured output).
+            No decision is suggested, and the reply is verified exactly like a tool submission."""
+            from langchain.agents.structured_output import ProviderStrategy
+            text = spec['final_submission']({'observation': observation, 'coach': coach, 'session': session, 'note': note}) + suffix
+            found, final_state = [], {}
+            try:
+                closing = create_deep_agent(model=llm, tools=[], system_prompt=spec['prompt'], response_format=ProviderStrategy(schema), checkpointer=InMemorySaver())
+                final_state = closing.invoke({'messages': [{'role': 'user', 'content': text}]},
+                                             config={'configurable': {'thread_id': f"{context['event_id']}-final-{len(closing_states)}"}, 'recursion_limit': 8})
+            except Exception as exc:
+                if mode in p1.REMOTE_MODES and p1._is_quota_error(exc):
+                    out['quota_exhausted'] = True
+                    found = ['remote_quota_exhausted']
+                else:
+                    found = ['final_submission_failed:' + type(exc).__name__]
+            closing_states.append(final_state)
+            answer = final_state.get('structured_response') if not found else None
+            out['model_attempts'].append({'strategy': 'final_submission', 'structured_response': answer is not None, 'reads': dict(reads),
+                                          'schema_rejections': len(out['schema_rejections']), 'errors': found})
+            return answer, found
+
         invoked = True
         state, result, errors = turn('Read the verified facts and the coach context, then submit StaffJudgment.', 'tool')
         if result is None and not errors and reads['get_observation']:
             # The model answered in plain text. Same conversation, one reminder; nothing is re-sent and no decision is suggested.
             out['trace'].append({'stage': 'submission_reminder'})
             state, result, errors = turn('You have not submitted StaffJudgment. Submit it now with the StaffJudgment tool, using the data you already read.', 'reminder')
+        if result is None and not errors and reads['get_observation'] and spec.get('final_submission'):
+            out['trace'].append({'stage': 'final_submission'})
+            result, errors = final_submission()
         raw, check = None, None
         if result is not None:
             raw = result.model_dump() if isinstance(result, BaseModel) else dict(result)
@@ -395,6 +424,9 @@ def run_contract(spec: dict, context: dict, *, mode: str = 'local', model: str |
                 if reviewed is None and not errors and spec.get('reminder_after_review'):
                     out['trace'].append({'stage': 'submission_reminder_after_review'})
                     state, reviewed, errors = turn('You have not submitted a corrected StaffJudgment. Submit it now with the StaffJudgment tool.', 'reminder')
+                if reviewed is None and not errors and spec.get('final_submission'):
+                    out['trace'].append({'stage': 'final_submission_after_review'})
+                    reviewed, errors = final_submission(spec['review_message'](check['errors'], check))
                 if reviewed is None:
                     errors = errors + ['review_without_resubmission']
                 else:
@@ -408,6 +440,8 @@ def run_contract(spec: dict, context: dict, *, mode: str = 'local', model: str |
                 out['trace'].append({'tool_result': msg.name, 'id': msg.tool_call_id, 'result': msg.content})
         usage = {}
         _usage(state, usage)
+        for closing_state in closing_states:
+            _usage(closing_state, usage)
         out['usage'] = usage
         if raw is None:
             out['validation_errors'] = errors + ['structured_response_missing']

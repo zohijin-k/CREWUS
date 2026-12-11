@@ -1,0 +1,272 @@
+{
+  "run": 1,
+  "set": "hackathon_c",
+  "case": "hc_real_away_opponent_two",
+  "category": "new_important",
+  "expected": "action",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "supports_action_refs": [
+        "G2"
+      ],
+      "against_action_refs": [],
+      "reason": "The opponent has 2 points in a row (F4), and G2 says to act as soon as the opponent has 2 points in a row. The evidence is confirmed (F2), and the score is tied (F3).",
+      "importance": "high",
+      "decision": "action",
+      "staff_roles": [
+        "video_analyst",
+        "performance_analyst"
+      ],
+      "draft": "Review the latest clip showing the opponent's 2-point run and prepare a transition defence strategy based on the score situation."
+    },
+    "validation_errors": [
+      "unsupported_score_only_technique_claim"
+    ],
+    "trace": [
+      {
+        "stage": "integrity_review",
+        "findings": [
+          "unsupported_score_only_technique_claim"
+        ]
+      },
+      {
+        "tool": "get_observation",
+        "id": "call_fn34fcyr",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_mtyrejyn",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_fn34fcyr",
+        "result": "{\"team\": \"kusf-demo-team\", \"event\": \"478d28b3127f03c8d72e663c4ac6c870b37989e44a5217c3131eb7202af81207\", \"issue\": \"issue-b53f21923cd5b2ca\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"our_side\": \"away\", \"verified_facts\": [{\"ref\": \"F1\", \"fact\": \"issue_lifecycle\", \"statement\": \"Issue state is 'new': open, new work is allowed.\"}, {\"ref\": \"F2\", \"fact\": \"evidence\", \"statement\": \"Evidence status 'confirmed': 5 verified clip(s), including the latest display change. Usable.\"}, {\"ref\": \"F3\", \"fact\": \"score_state\", \"statement\": \"Display score: our team 11, opponent 11 (tied).\"}, {\"ref\": \"F4\", \"fact\": \"score_runs\", \"statement\": \"Latest consecutive points: the OPPONENT scored 2 in a row. Earlier in this set (runs that have ended; not the current situation) the longest runs were: our team 3, opponent 2.\"}, {\"ref\": \"F5\", \"fact\": \"match_flow\", \"statement\": \"Last 5 observed points: our team 3, opponent 2; momentum: even. Lead changes 1, ties 4.\"}, {\"ref\": \"F6\", \"fact\": \"score_data_quality\", \"statement\": \"Data quality: 10 single-point changes observed, 0 gap(s) with unknown points. Small sample.\"}, {\"ref\": \"F7\", \"fact\": \"display_record\", \"statement\": \"Broadcast display record: displayed set 1. Scoreboard corrections resolved by rule: 0; unexplained score decreases: 0.\"}], \"limitations\": \"Score displays do not show technique, tactics, rotation, player identity, causes or rally counts.\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_mtyrejyn",
+        "result": "{\"profile_version\": 1, \"guidance\": [{\"ref\": \"G1\", \"kind\": \"focus\", \"text\": \"transition defence\"}, {\"ref\": \"G2\", \"kind\": \"intervention_preference\", \"text\": \"Act as soon as the opponent has 2 points in a row. Our own runs need nothing.\"}], \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"Staff receive the verified score facts. Only when score facts are verified.\", \"video_analyst\": \"Staff receive the clip timeline of the verified clips.\", \"position_coach_assistant\": \"The draft is a task for the player; delivered only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record.\", \"interpreter\": \"Only when interpreter_needed is true and there is a player task (then required).\"}, \"guidance_kinds\": {\"focus\": \"the topic of the work; alone never a reason to open a task\"}}"
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_tcjtkvbc",
+        "args": {
+          "comparison": ">=",
+          "guidance_ref": "G2",
+          "guidance_says": "task_when_true",
+          "quantity": "opponent_points_in_a_row_now",
+          "value": 2
+        }
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_346nk9o2",
+        "args": {
+          "comparison": "",
+          "guidance_ref": "G2",
+          "guidance_says": "task_only_when_true",
+          "quantity": "no_score_condition",
+          "value": 0
+        }
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_tcjtkvbc",
+        "result": "{\"guidance_ref\": \"G2\", \"condition\": \"the opponent's points in a row right now >= 2\", \"value_now\": 2, \"from_fact\": \"F4\", \"condition_true\": true, \"result\": \"SUPPORTS a task now: the condition is true and G2 asks for a task then. List G2 in supports_action_refs.\"}"
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_346nk9o2",
+        "result": "Error invoking tool 'check_condition' with kwargs {'comparison': '', 'guidance_ref': 'G2', 'guidance_says': 'task_only_when_true', 'quantity': 'no_score_condition', 'value': 0} with error:\n comparison: Input should be '>=', '<=', '>', '<' or '=='\n Please fix the error and try again."
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_zxw94q8e",
+        "args": {
+          "comparison": ">=",
+          "guidance_ref": "G2",
+          "guidance_says": "task_only_when_true",
+          "quantity": "opponent_points_in_a_row_now",
+          "value": 2
+        }
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_zxw94q8e",
+        "result": "{\"guidance_ref\": \"G2\", \"condition\": \"the opponent's points in a row right now >= 2\", \"value_now\": 2, \"from_fact\": \"F4\", \"condition_true\": true, \"result\": \"The condition is true, so G2 does not block a task. G2 may be listed in supports_action_refs; it must not be listed in against_action_refs.\"}"
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_1kot4lgp",
+        "args": {
+          "against_action_refs": [],
+          "decision": "action",
+          "draft": "Review the latest clip showing the opponent's 2-point run and prepare a transition defence strategy.",
+          "fact_refs": [
+            "F1",
+            "F2",
+            "F3",
+            "F4"
+          ],
+          "importance": "high",
+          "reason": "The opponent has 2 points in a row (F4), and G2 says to act as soon as the opponent has 2 points in a row. The evidence is confirmed (F2), and the score is tied (F3).",
+          "staff_roles": [
+            "video_analyst",
+            "performance_analyst"
+          ],
+          "supports_action_refs": [
+            "G2"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_1kot4lgp",
+        "result": "Returning structured response: fact_refs=['F1', 'F2', 'F3', 'F4'] supports_action_refs=['G2'] against_action_refs=[] reason='The opponent has 2 points in a row (F4), and G2 says to act as soon as the opponent has 2 points in a row. The evidence is confirmed (F2), and the score is tied (F3).' importance='high' decision='action' staff_roles=['video_analyst', 'performance_analyst'] draft=\"Review the latest clip showing the opponent's 2-point run and prepare a transition defence strategy.\""
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_59ly6eel",
+        "args": {
+          "against_action_refs": [],
+          "decision": "action",
+          "draft": "Review the latest clip showing the opponent's 2-point run and prepare a transition defence strategy based on the score situation.",
+          "fact_refs": [
+            "F1",
+            "F2",
+            "F3",
+            "F4"
+          ],
+          "importance": "high",
+          "reason": "The opponent has 2 points in a row (F4), and G2 says to act as soon as the opponent has 2 points in a row. The evidence is confirmed (F2), and the score is tied (F3).",
+          "staff_roles": [
+            "video_analyst",
+            "performance_analyst"
+          ],
+          "supports_action_refs": [
+            "G2"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_59ly6eel",
+        "result": "Returning structured response: fact_refs=['F1', 'F2', 'F3', 'F4'] supports_action_refs=['G2'] against_action_refs=[] reason='The opponent has 2 points in a row (F4), and G2 says to act as soon as the opponent has 2 points in a row. The evidence is confirmed (F2), and the score is tied (F3).' importance='high' decision='action' staff_roles=['video_analyst', 'performance_analyst'] draft=\"Review the latest clip showing the opponent's 2-point run and prepare a transition defence strategy based on the score situation.\""
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      },
+      {
+        "strategy": "review",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 114.358,
+    "usage": {
+      "input_tokens": 12775,
+      "output_tokens": 520,
+      "total_tokens": 13295,
+      "largest_request_input_tokens": 3264
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase6-staff-v6",
+    "first_raw_decision": {
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "supports_action_refs": [
+        "G2"
+      ],
+      "against_action_refs": [],
+      "reason": "The opponent has 2 points in a row (F4), and G2 says to act as soon as the opponent has 2 points in a row. The evidence is confirmed (F2), and the score is tied (F3).",
+      "importance": "high",
+      "decision": "action",
+      "staff_roles": [
+        "video_analyst",
+        "performance_analyst"
+      ],
+      "draft": "Review the latest clip showing the opponent's 2-point run and prepare a transition defence strategy."
+    },
+    "first_validation_errors": [
+      "unsupported_score_only_technique_claim"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "3f013cfe218b79ef32eb7acd00bf9d7fde1797c630fb93e8b6f7beac2999cb09",
+    "repair_enabled": false,
+    "contract": "phase6",
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1,
+      "check_condition": 2
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "judgment": null,
+    "server_guard": null,
+    "schema_rejections": [],
+    "review_attempted": true,
+    "review_findings": [
+      "unsupported_score_only_technique_claim"
+    ],
+    "first_pass": {
+      "decision": "action",
+      "errors": [
+        "unsupported_score_only_technique_claim"
+      ]
+    }
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "effective_decision_differs",
+    "no_evidence"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": []
+}
