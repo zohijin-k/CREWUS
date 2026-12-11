@@ -662,14 +662,28 @@ class Workflow:
         if result.get('judgment') is not None:
             from .judgment import PHASE4_V4, LIMITATION_KO, fact_sheet, public_facts, sheet_hash
             from .decision import _focus   # the same derivation the verifier uses: a profile that states its focus under another field is not shown as empty
+            from .judgment5 import PHASE5_V5, coach_relation as relation_v5, scope_v5
             j=result['judgment']; sheet=fact_sheet(context)
-            if not isinstance(j,dict) or j.get('contract')!=PHASE4_V4 or j.get('fact_sheet_hash')!=sheet_hash(sheet):
+            if not isinstance(j,dict) or j.get('contract') not in (PHASE4_V4,PHASE5_V5) or j.get('fact_sheet_hash')!=sheet_hash(sheet):
                 raise ValueError('verified facts do not match independent analysis')
+            v5=j['contract']==PHASE5_V5
             fact_refs=j.get('fact_refs')
-            if not isinstance(fact_refs,list) or len(fact_refs)!=len(set(fact_refs)) or not set(fact_refs)<={f['ref'] for f in sheet if f['cite']}:
+            # v5 lets a hold cite the withheld-facts row; an action still needs a fact that can back it.
+            if not isinstance(fact_refs,list) or len(fact_refs)!=len(set(fact_refs)) or not set(fact_refs)<={f['ref'] for f in sheet if v5 or f['cite']}:
                 raise ValueError('fact reference is not a server-verified fact')
-            if choice=='action' and not fact_refs:
+            if choice=='action' and not set(fact_refs)&{f['ref'] for f in sheet if f['cite']}:
                 raise ValueError('action lacks a verified fact reference')
+            guidance_rows=[]
+            if v5:
+                guidance={g['ref']:g for g in scope_v5(context)[4]}
+                supports,against=j.get('supports_action_refs'),j.get('against_action_refs')
+                if not all(isinstance(v,list) and len(v)==len(set(v)) and set(v)<=set(guidance) for v in (supports,against)) or set(supports)&set(against):
+                    raise ValueError('guidance reference is not written coach guidance')
+                if choice=='action' and not supports:
+                    raise ValueError('action lacks supporting coach guidance')
+                if j.get('coach_relation')!=relation_v5(supports,against):
+                    raise ValueError('invalid judgment fields')
+                guidance_rows=[{**guidance[r],'bearing':'supports' if r in supports else 'against'} for r in guidance if r in set(supports)|set(against)]
             if j.get('coach_relation') not in ('calls_for_action','calls_for_no_action','not_addressed') or j.get('importance') not in ('high','medium','low'):
                 raise ValueError('invalid judgment fields')
             if choice=='action' and j['coach_relation']=='calls_for_no_action':
@@ -677,10 +691,12 @@ class Workflow:
             lesson_ids=j.get('preference_ids',[])
             if not isinstance(lesson_ids,list) or len(lesson_ids)!=len(set(lesson_ids)) or not set(lesson_ids)<={p['preference_id'] for p in context.get('coach_preferences',[])}:
                 raise ValueError('preference reference is not a stored coach preference')
-            judgment={'contract':PHASE4_V4,'coach_relation':j['coach_relation'],'importance':j['importance'],'fact_refs':fact_refs,
+            judgment={'contract':j['contract'],'coach_relation':j['coach_relation'],'importance':j['importance'],'fact_refs':fact_refs,
                       'preference_ids':lesson_ids,'facts':public_facts(sheet,set(fact_refs)),'fact_sheet_hash':sheet_hash(sheet),
                       'coach_focus':_focus(context['coach_profile']) if choice=='action' else '','limitation':LIMITATION_KO if choice=='action' else None,
                       'server_attached':['coach_focus','evidence_refs','limitation','verified_facts'] if choice=='action' else ['verified_facts']}
+            if v5:
+                judgment.update(supports_action_refs=list(supports),against_action_refs=list(against),guidance=guidance_rows)
         model=_text(result.get('model'),'model identifier',limit=200)
         trace=Workflow._decision_trace(result)
         if result['model_status']=='valid':

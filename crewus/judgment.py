@@ -181,7 +181,11 @@ def fact_sheet(context: dict) -> list[dict]:
     r = facts.get('score_runs')
     if r and r['value']:
         latest, longest = r['value']['latest'], r['value']['longest']
-        if latest['length']:
+        if latest['length'] == 1:
+            # Phase 5: one point is not a run. The earlier wording ("scored 1 in a row") was read by models as a scoring run.
+            en = f"No scoring run in progress: the last 1 point went to {_team_en(latest['team'])} (a single point is not a run)."
+            ko = f"진행 중인 연속 득점 없음: 마지막 1점은 {_team_ko(latest['team'])} 득점 (한 점은 연속 득점이 아님)"
+        elif latest['length']:
             en = f"Latest consecutive points: {_team_en(latest['team'])} scored {latest['length']} in a row."
             ko = f"최근 연속 득점: {_team_ko(latest['team'])} {latest['length']}점 연속"
         else:
