@@ -1,0 +1,371 @@
+{
+  "run": 1,
+  "set": "acceptance",
+  "case": "other_coach",
+  "category": "acceptance",
+  "expected": "action",
+  "model_result": {
+    "decision": "action",
+    "reason": "The verified facts show the score is home 16, away 8. The one-time instruction N1 calls for a new score display observation for review.",
+    "draft": "Review the new score display observation for home 16, away 8.",
+    "evidence_refs": [
+      "45d06fa823694dbeaf891a479279f9a2a98b210321397ef2125d96a0fdb540af"
+    ],
+    "stats_refs": [
+      "last_display_score",
+      "observed_single_point_transitions"
+    ],
+    "coach_focus": "blocking",
+    "raw_decision": {
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "supports_action_refs": [
+        "N1"
+      ],
+      "against_action_refs": [],
+      "reason": "The verified facts show the score is home 16, away 8. The one-time instruction N1 calls for a new score display observation for review.",
+      "importance": "medium",
+      "decision": "action",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst",
+        "team_manager"
+      ],
+      "draft": "Review the new score display observation for home 16, away 8."
+    },
+    "validation_errors": [],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_h4qmm39h",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_4hxf3kjn",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_h4qmm39h",
+        "result": "{\"team\": \"demo-team\", \"event\": \"220c65113e0a1a07b4e162463a417a7b5679086d1863cc4db915f7d04600cbd7\", \"issue\": \"synthetic-review\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"unknown\", \"verified_facts\": [{\"ref\": \"F1\", \"fact\": \"issue_lifecycle\", \"statement\": \"Issue state is 'new': open, new work is allowed.\"}, {\"ref\": \"F2\", \"fact\": \"evidence\", \"statement\": \"Evidence status 'confirmed': 1 verified clip(s), including the latest display change. Usable.\"}, {\"ref\": \"F3\", \"fact\": \"score_state\", \"statement\": \"Display score: home 16, away 8 (our side is not set).\"}], \"limitations\": \"Score displays do not show technique, tactics, rotation, player identity, causes or rally counts.\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_4hxf3kjn",
+        "result": "{\"profile_version\": 1, \"guidance\": [{\"ref\": \"G1\", \"kind\": \"focus\", \"text\": \"blocking\"}, {\"ref\": \"G2\", \"kind\": \"feedback_style\", \"text\": \"concise and cautious\"}, {\"ref\": \"N1\", \"kind\": \"one_time_instruction\", \"text\": \"New score display observation for review.\"}], \"recipient\": {\"language\": \"unknown\", \"coach_language\": \"unknown\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"Staff receive the verified score facts. Only when score facts are verified.\", \"video_analyst\": \"Staff receive the clip timeline of the verified clips.\", \"position_coach_assistant\": \"The draft is a task for the player; delivered only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record.\", \"interpreter\": \"Only when interpreter_needed is true and there is a player task (then required).\"}, \"guidance_kinds\": {\"focus\": \"the topic of the work; alone never a reason to open a task\"}}"
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_7knxu9bz",
+        "args": {
+          "comparison": "",
+          "guidance_ref": "N1",
+          "guidance_says": "task_when_true",
+          "quantity": "no_score_condition",
+          "value": 0
+        }
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_xwfkbe8p",
+        "args": {
+          "comparison": "",
+          "guidance_ref": "G1",
+          "guidance_says": "task_when_true",
+          "quantity": "no_score_condition",
+          "value": 0
+        }
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_7knxu9bz",
+        "result": "Error invoking tool 'check_condition' with kwargs {'comparison': '', 'guidance_ref': 'N1', 'guidance_says': 'task_when_true', 'quantity': 'no_score_condition', 'value': 0} with error:\n comparison: Input should be '>=', '<=', '>', '<' or '=='\n Please fix the error and try again."
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_xwfkbe8p",
+        "result": "Error invoking tool 'check_condition' with kwargs {'comparison': '', 'guidance_ref': 'G1', 'guidance_says': 'task_when_true', 'quantity': 'no_score_condition', 'value': 0} with error:\n comparison: Input should be '>=', '<=', '>', '<' or '=='\n Please fix the error and try again."
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_4lb5oo4q",
+        "args": {
+          "comparison": "==",
+          "guidance_ref": "G1",
+          "guidance_says": "task_when_true",
+          "quantity": "no_score_condition",
+          "value": 0
+        }
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_nyfu9z86",
+        "args": {
+          "comparison": "==",
+          "guidance_ref": "N1",
+          "guidance_says": "task_when_true",
+          "quantity": "no_score_condition",
+          "value": 0
+        }
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_4lb5oo4q",
+        "result": "{\"guidance_ref\": \"G1\", \"result\": \"Recorded: G1 states no condition on the score. Judge it by its words.\"}"
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_nyfu9z86",
+        "result": "{\"guidance_ref\": \"N1\", \"result\": \"Recorded: N1 states no condition on the score. Judge it by its words.\"}"
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_3dyfxbqg",
+        "args": {
+          "against_action_refs": [],
+          "decision": "action",
+          "draft": "Review the new score display observation for home 16, away 8.",
+          "fact_refs": [
+            "F1",
+            "F2",
+            "F3"
+          ],
+          "importance": "medium",
+          "reason": "The verified facts show the score is home 16, away 8. The one-time instruction N1 calls for a new score display observation for review.",
+          "staff_roles": [
+            "performance_analyst",
+            "video_analyst",
+            "team_manager"
+          ],
+          "supports_action_refs": [
+            "N1"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_3dyfxbqg",
+        "result": "Returning structured response: fact_refs=['F1', 'F2', 'F3'] supports_action_refs=['N1'] against_action_refs=[] reason='The verified facts show the score is home 16, away 8. The one-time instruction N1 calls for a new score display observation for review.' importance='medium' decision='action' staff_roles=['performance_analyst', 'video_analyst', 'team_manager'] draft='Review the new score display observation for home 16, away 8.'"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "valid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 42.25,
+    "usage": {
+      "input_tokens": 8873,
+      "output_tokens": 395,
+      "total_tokens": 9268,
+      "largest_request_input_tokens": 2500
+    },
+    "resolved_statistics": {
+      "last_display_score": [
+        16,
+        8
+      ],
+      "observed_single_point_transitions": {
+        "home": 16,
+        "away": 8,
+        "denominator": 24
+      }
+    },
+    "prompt_version": "phase8-staff-v8",
+    "first_raw_decision": {
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "supports_action_refs": [
+        "N1"
+      ],
+      "against_action_refs": [],
+      "reason": "The verified facts show the score is home 16, away 8. The one-time instruction N1 calls for a new score display observation for review.",
+      "importance": "medium",
+      "decision": "action",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst",
+        "team_manager"
+      ],
+      "draft": "Review the new score display observation for home 16, away 8."
+    },
+    "first_validation_errors": [],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "b72830abaa80aa03cc1ca0a3fa0998d4c06ea311de2cb83e6304a0f77edba2d1",
+    "repair_enabled": false,
+    "contract": "phase8",
+    "staff_roles": [
+      "performance_analyst",
+      "video_analyst",
+      "team_manager"
+    ],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1,
+      "check_condition": 2
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "judgment": {
+      "contract": "phase8-staff-v8",
+      "coach_relation": "calls_for_action",
+      "importance": "medium",
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "fact_keys": [
+        "issue_lifecycle",
+        "evidence",
+        "score_state"
+      ],
+      "preference_ids": [],
+      "supports_action_refs": [
+        "N1"
+      ],
+      "against_action_refs": [],
+      "guidance": [
+        {
+          "ref": "N1",
+          "kind": "one_time_instruction",
+          "text": "New score display observation for review.",
+          "bearing": "supports"
+        }
+      ],
+      "facts": [
+        {
+          "ref": "F1",
+          "fact": "issue_lifecycle",
+          "ko": "이슈 상태 'new': 새 업무 가능",
+          "statement": "Issue state is 'new': open, new work is allowed.",
+          "status": "measured",
+          "sample_size": 1,
+          "basis": "Stored issue lifecycle state. Closed states: duplicate, resolved, rejected, approved, delivered, cancelled, superseded, closed, pending_review, draft.",
+          "sources": [
+            "issue_record"
+          ],
+          "data_version": "8cd3bdfb26fed970",
+          "engine_version": "analysis-v1",
+          "unmeasured": [],
+          "cited": true
+        },
+        {
+          "ref": "F2",
+          "fact": "evidence",
+          "ko": "근거 상태 'confirmed': 검증된 클립 1개 — 사용 가능",
+          "statement": "Evidence status 'confirmed': 1 verified clip(s), including the latest display change. Usable.",
+          "status": "measured",
+          "sample_size": 1,
+          "basis": "A clip counts only if its file exists inside the team scope and matches its stored hash. Usable = status confirmed with at least one verified clip including the latest display change.",
+          "sources": [
+            "45d06fa823694dbeaf891a479279f9a2a98b210321397ef2125d96a0fdb540af"
+          ],
+          "data_version": "e22a30b18f7142eb",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "technique, tactics or player identity in the clips"
+          ],
+          "cited": true
+        },
+        {
+          "ref": "F3",
+          "fact": "score_state",
+          "ko": "표시 점수: 홈 16 : 원정 8 (우리 팀 위치 미지정)",
+          "statement": "Display score: home 16, away 8 (our side is not set).",
+          "status": "measured",
+          "sample_size": 25,
+          "basis": "Latest display score from the stored Phase 1 aggregates.",
+          "sources": [
+            "phase1_aggregates",
+            "score_display"
+          ],
+          "data_version": "4208c1b2a2d37aaa",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "set state (sequence not stored with this observation)"
+          ],
+          "cited": true
+        }
+      ],
+      "fact_sheet_hash": "eacc9602a1dff04d",
+      "notes": [],
+      "coach_focus": "blocking",
+      "limitation": "점수판 관찰만으로는 기술·전술·로테이션·선수 식별·원인을 알 수 없습니다. 이 업무는 검토 또는 추가 근거 수집 제안입니다.",
+      "server_attached": [
+        "coach_focus",
+        "evidence_refs",
+        "limitation",
+        "verified_facts"
+      ],
+      "condition_checks": [
+        {
+          "ref": "G1",
+          "quantity": "no_score_condition",
+          "comparison": "==",
+          "value": 0,
+          "guidance_says": "task_when_true",
+          "value_now": null,
+          "met": null,
+          "bearing": "not_a_condition",
+          "fact_ref": null
+        },
+        {
+          "ref": "N1",
+          "quantity": "no_score_condition",
+          "comparison": "==",
+          "value": 0,
+          "guidance_says": "task_when_true",
+          "value_now": null,
+          "met": null,
+          "bearing": "not_a_condition",
+          "fact_ref": null
+        }
+      ]
+    },
+    "server_guard": null,
+    "schema_rejections": [],
+    "review_attempted": false,
+    "review_findings": [],
+    "first_pass": {
+      "decision": "action",
+      "errors": []
+    }
+  },
+  "quality_errors": [],
+  "passed": true,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": [
+    "coach_focus",
+    "evidence_refs",
+    "limitation",
+    "verified_facts"
+  ]
+}

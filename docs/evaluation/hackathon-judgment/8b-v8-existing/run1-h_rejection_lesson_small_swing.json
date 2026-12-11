@@ -1,0 +1,267 @@
+{
+  "run": 1,
+  "set": "phase4",
+  "case": "h_rejection_lesson_small_swing",
+  "category": "coach_rejection",
+  "expected": "silence",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6"
+      ],
+      "supports_action_refs": [],
+      "against_action_refs": [
+        "P1"
+      ],
+      "reason": "The verified facts show our team leads 6-5, and the opponent has scored 0 points in a row. P1 states that a task is only allowed when the opponent scores four or more points in a row, which is not the case here. Therefore, no task is supported.",
+      "importance": "low",
+      "decision": "silence",
+      "staff_roles": [],
+      "draft": ""
+    },
+    "validation_errors": [
+      "unverified_numeric_claim"
+    ],
+    "trace": [
+      {
+        "stage": "integrity_review",
+        "findings": [
+          "unverified_numeric_claim"
+        ]
+      },
+      {
+        "tool": "get_observation",
+        "id": "call_d86n55xm",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_l6xvouj1",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_d86n55xm",
+        "result": "{\"team\": \"demo-team\", \"event\": \"2b352063e741c5e2f745074d3abe36c7118481af472991cd67c3343ce63392ba\", \"issue\": \"issue-7c88ff3ca58d34ae\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\", \"verified_facts\": [{\"ref\": \"F1\", \"fact\": \"issue_lifecycle\", \"statement\": \"Issue state is 'new': open, new work is allowed.\"}, {\"ref\": \"F2\", \"fact\": \"evidence\", \"statement\": \"Evidence status 'confirmed': 5 verified clip(s), including the latest display change. Usable.\"}, {\"ref\": \"F3\", \"fact\": \"score_state\", \"statement\": \"Display score: our team 6, opponent 5 (OUR TEAM leads by 1).\"}, {\"ref\": \"F4\", \"fact\": \"score_runs\", \"statement\": \"Latest consecutive points: OUR TEAM scored 2 in a row. Earlier in this set (runs that have ended; not the current situation) the longest runs were: our team 2, opponent 1.\"}, {\"ref\": \"F5\", \"fact\": \"match_flow\", \"statement\": \"Last 5 observed points: our team 4, opponent 1; momentum: OUR TEAM. Lead changes 1, ties 3.\"}, {\"ref\": \"F6\", \"fact\": \"score_data_quality\", \"statement\": \"Data quality: 5 single-point changes observed, 1 gap(s) with unknown points. Small sample.\"}], \"limitations\": \"Score displays do not show technique, tactics, rotation, player identity, causes or rally counts.\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_l6xvouj1",
+        "result": "{\"profile_version\": 1, \"guidance\": [{\"ref\": \"G1\", \"kind\": \"focus\", \"text\": \"blocking\"}, {\"ref\": \"G2\", \"kind\": \"intervention_preference\", \"text\": \"important changes only\"}, {\"ref\": \"P1\", \"kind\": \"rejection_lesson\", \"text\": \"I rejected a task for a small swing in a close set. Open tasks only when the opponent scores four or more points in a row.\"}], \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"Staff receive the verified score facts. Only when score facts are verified.\", \"video_analyst\": \"Staff receive the clip timeline of the verified clips.\", \"position_coach_assistant\": \"The draft is a task for the player; delivered only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record.\", \"interpreter\": \"Only when interpreter_needed is true and there is a player task (then required).\"}, \"guidance_kinds\": {\"focus\": \"the topic of the work; alone never a reason to open a task\"}}"
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_xj1vthy3",
+        "args": {
+          "comparison": ">=",
+          "guidance_ref": "P1",
+          "guidance_says": "no_task_when_true",
+          "quantity": "opponent_points_in_a_row_now",
+          "value": 4
+        }
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_q9h7efpx",
+        "args": {
+          "comparison": "",
+          "guidance_ref": "P1",
+          "guidance_says": "task_only_when_true",
+          "quantity": "no_score_condition",
+          "value": 0
+        }
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_xj1vthy3",
+        "result": "{\"guidance_ref\": \"P1\", \"your_reading\": \"Your reading of P1: it forbids a task while the opponent's points in a row right now >= 4; when that is false, P1 says nothing.\", \"condition\": \"the opponent's points in a row right now >= 4\", \"value_now\": 0, \"from_fact\": \"F4\", \"condition_true\": false, \"result\": \"The condition is false: P1 does not block a task now. Do not list P1 in supports_action_refs because of this check.\"}"
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_q9h7efpx",
+        "result": "Error invoking tool 'check_condition' with kwargs {'comparison': '', 'guidance_ref': 'P1', 'guidance_says': 'task_only_when_true', 'quantity': 'no_score_condition', 'value': 0} with error:\n comparison: Input should be '>=', '<=', '>', '<' or '=='\n Please fix the error and try again."
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_b65lteaz",
+        "args": {
+          "comparison": ">=",
+          "guidance_ref": "P1",
+          "guidance_says": "task_only_when_true",
+          "quantity": "opponent_points_in_a_row_now",
+          "value": 4
+        }
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_b65lteaz",
+        "result": "{\"guidance_ref\": \"P1\", \"your_reading\": \"Your reading of P1: it allows a task only when the opponent's points in a row right now >= 4; when that is false, P1 is against a task.\", \"condition\": \"the opponent's points in a row right now >= 4\", \"value_now\": 0, \"from_fact\": \"F4\", \"condition_true\": false, \"result\": \"AGAINST a task now: P1 allows a task only when its condition is true, and it is false. List P1 in against_action_refs.\"}"
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_uotags12",
+        "args": {
+          "against_action_refs": [
+            "P1"
+          ],
+          "decision": "silence",
+          "draft": "",
+          "fact_refs": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F5",
+            "F6"
+          ],
+          "importance": "low",
+          "reason": "The verified facts show our team leads 6-5, and the opponent has scored 0 points in a row. P1 states that a task is only allowed when the opponent scores four or more points in a row, which is not the case here. Therefore, no task is supported.",
+          "staff_roles": [],
+          "supports_action_refs": []
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_uotags12",
+        "result": "Returning structured response: fact_refs=['F1', 'F2', 'F3', 'F4', 'F5', 'F6'] supports_action_refs=[] against_action_refs=['P1'] reason='The verified facts show our team leads 6-5, and the opponent has scored 0 points in a row. P1 states that a task is only allowed when the opponent scores four or more points in a row, which is not the case here. Therefore, no task is supported.' importance='low' decision='silence' staff_roles=[] draft=''"
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_qx5tzzyj",
+        "args": {
+          "against_action_refs": [
+            "P1"
+          ],
+          "decision": "silence",
+          "draft": "",
+          "fact_refs": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F5",
+            "F6"
+          ],
+          "importance": "low",
+          "reason": "The verified facts show our team leads 6-5, and the opponent has scored 0 points in a row. P1 states that a task is only allowed when the opponent scores four or more points in a row, which is not the case here. Therefore, no task is supported.",
+          "staff_roles": [],
+          "supports_action_refs": []
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_qx5tzzyj",
+        "result": "Returning structured response: fact_refs=['F1', 'F2', 'F3', 'F4', 'F5', 'F6'] supports_action_refs=[] against_action_refs=['P1'] reason='The verified facts show our team leads 6-5, and the opponent has scored 0 points in a row. P1 states that a task is only allowed when the opponent scores four or more points in a row, which is not the case here. Therefore, no task is supported.' importance='low' decision='silence' staff_roles=[] draft=''"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      },
+      {
+        "strategy": "review",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 68.839,
+    "usage": {
+      "input_tokens": 12918,
+      "output_tokens": 492,
+      "total_tokens": 13410,
+      "largest_request_input_tokens": 3317
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase8-staff-v8",
+    "first_raw_decision": {
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6"
+      ],
+      "supports_action_refs": [],
+      "against_action_refs": [
+        "P1"
+      ],
+      "reason": "The verified facts show our team leads 6-5, and the opponent has scored 0 points in a row. P1 states that a task is only allowed when the opponent scores four or more points in a row, which is not the case here. Therefore, no task is supported.",
+      "importance": "low",
+      "decision": "silence",
+      "staff_roles": [],
+      "draft": ""
+    },
+    "first_validation_errors": [
+      "unverified_numeric_claim"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "0f285bfd4c3831e217d63951da4f93d24590bd65288166ae75724f57de198f44",
+    "repair_enabled": false,
+    "contract": "phase8",
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1,
+      "check_condition": 2
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "judgment": null,
+    "server_guard": null,
+    "schema_rejections": [],
+    "review_attempted": true,
+    "review_findings": [
+      "unverified_numeric_claim"
+    ],
+    "first_pass": {
+      "decision": "silence",
+      "errors": [
+        "unverified_numeric_claim"
+      ]
+    }
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "effective_decision_differs"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": []
+}

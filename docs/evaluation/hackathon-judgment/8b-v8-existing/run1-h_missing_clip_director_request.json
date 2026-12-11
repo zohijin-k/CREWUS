@@ -1,0 +1,341 @@
+{
+  "run": 1,
+  "set": "phase4",
+  "case": "h_missing_clip_director_request",
+  "category": "insufficient_evidence",
+  "expected": "hold",
+  "model_result": {
+    "decision": "hold",
+    "reason": "The evidence is missing and the score facts are withheld, making the observation unverified. Guidance G2 requires a staff review when the opponent scores consecutive points, but this condition cannot be checked due to unverified facts. N1 instructs to review this moment, but the clip failed integrity checks.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "supports_action_refs": [],
+      "against_action_refs": [
+        "G2",
+        "N1"
+      ],
+      "reason": "The evidence is missing and the score facts are withheld, making the observation unverified. Guidance G2 requires a staff review when the opponent scores consecutive points, but this condition cannot be checked due to unverified facts. N1 instructs to review this moment, but the clip failed integrity checks.",
+      "importance": "medium",
+      "decision": "hold",
+      "staff_roles": [],
+      "draft": ""
+    },
+    "validation_errors": [],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_p9yuodlo",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_jtzmrtj3",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_p9yuodlo",
+        "result": "{\"team\": \"demo-team\", \"event\": \"7f04f736fd17e225c4c2b31db0892d0732c3394655fc3149babcb6e122012528\", \"issue\": \"issue-58935b502049c466\", \"issue_state\": \"new\", \"evidence_status\": \"missing\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\", \"verified_facts\": [{\"ref\": \"F1\", \"fact\": \"issue_lifecycle\", \"statement\": \"Issue state is 'new': open, new work is allowed.\"}, {\"ref\": \"F2\", \"fact\": \"evidence\", \"statement\": \"Evidence status 'missing': the clip for the latest display change is missing or failed its integrity check. NOT usable until verified.\"}, {\"ref\": \"F3\", \"fact\": \"score_facts_withheld\", \"statement\": \"Score facts are withheld: the server does not state numbers from unverified evidence.\"}], \"limitations\": \"Score displays do not show technique, tactics, rotation, player identity, causes or rally counts.\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_jtzmrtj3",
+        "result": "{\"profile_version\": 1, \"guidance\": [{\"ref\": \"G1\", \"kind\": \"focus\", \"text\": \"transition defense\"}, {\"ref\": \"G2\", \"kind\": \"intervention_preference\", \"text\": \"Prepare a staff review whenever the opponent scores consecutive points.\"}, {\"ref\": \"N1\", \"kind\": \"one_time_instruction\", \"text\": \"I asked for a review of this moment, but the clip for the latest display change failed its integrity check.\"}], \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"Staff receive the verified score facts. Only when score facts are verified.\", \"video_analyst\": \"Staff receive the clip timeline of the verified clips.\", \"position_coach_assistant\": \"The draft is a task for the player; delivered only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record.\", \"interpreter\": \"Only when interpreter_needed is true and there is a player task (then required).\"}, \"review_intent\": {\"kind\": \"director_evidence_review\", \"requested\": true, \"authorized_role\": \"director\"}, \"guidance_kinds\": {\"focus\": \"the topic of the work; alone never a reason to open a task\"}}"
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_mwb4728h",
+        "args": {
+          "comparison": "no_score_condition",
+          "guidance_ref": "G2",
+          "guidance_says": "task_only_when_true",
+          "quantity": "opponent_points_in_a_row_now",
+          "value": 0
+        }
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_keiq22dp",
+        "args": {
+          "comparison": "no_score_condition",
+          "guidance_ref": "N1",
+          "guidance_says": "task_only_when_true",
+          "quantity": "no_score_condition",
+          "value": 0
+        }
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_mwb4728h",
+        "result": "Error invoking tool 'check_condition' with kwargs {'comparison': 'no_score_condition', 'guidance_ref': 'G2', 'guidance_says': 'task_only_when_true', 'quantity': 'opponent_points_in_a_row_now', 'value': 0} with error:\n comparison: Input should be '>=', '<=', '>', '<' or '=='\n Please fix the error and try again."
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_keiq22dp",
+        "result": "Error invoking tool 'check_condition' with kwargs {'comparison': 'no_score_condition', 'guidance_ref': 'N1', 'guidance_says': 'task_only_when_true', 'quantity': 'no_score_condition', 'value': 0} with error:\n comparison: Input should be '>=', '<=', '>', '<' or '=='\n Please fix the error and try again."
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_frrtmvs6",
+        "args": {
+          "comparison": ">=",
+          "guidance_ref": "G2",
+          "guidance_says": "task_only_when_true",
+          "quantity": "opponent_points_in_a_row_now",
+          "value": 2
+        }
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_7yts6q85",
+        "args": {
+          "comparison": "==",
+          "guidance_ref": "N1",
+          "guidance_says": "task_only_when_true",
+          "quantity": "no_score_condition",
+          "value": 0
+        }
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_frrtmvs6",
+        "result": "{\"guidance_ref\": \"G2\", \"result\": \"Cannot be checked: the score facts are withheld because the evidence is not usable; the observation is unverified. No condition can be checked on this observation; do not call check_condition again, submit StaffJudgment.\"}"
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_7yts6q85",
+        "result": "{\"guidance_ref\": \"N1\", \"result\": \"Recorded: N1 states no condition on the score. Judge it by its words.\"}"
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_v3jsh8hl",
+        "args": {
+          "against_action_refs": [
+            "G2",
+            "N1"
+          ],
+          "decision": "hold",
+          "draft": "",
+          "fact_refs": [
+            "F1",
+            "F2",
+            "F3"
+          ],
+          "importance": "medium",
+          "reason": "The evidence is missing and the score facts are withheld, making the observation unverified. Guidance G2 requires a staff review when the opponent scores consecutive points, but this condition cannot be checked due to unverified facts. N1 instructs to review this moment, but the clip failed integrity checks.",
+          "staff_roles": [],
+          "supports_action_refs": []
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_v3jsh8hl",
+        "result": "Returning structured response: fact_refs=['F1', 'F2', 'F3'] supports_action_refs=[] against_action_refs=['G2', 'N1'] reason='The evidence is missing and the score facts are withheld, making the observation unverified. Guidance G2 requires a staff review when the opponent scores consecutive points, but this condition cannot be checked due to unverified facts. N1 instructs to review this moment, but the clip failed integrity checks.' importance='medium' decision='hold' staff_roles=[] draft=''"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "valid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 44.819,
+    "usage": {
+      "input_tokens": 9127,
+      "output_tokens": 415,
+      "total_tokens": 9542,
+      "largest_request_input_tokens": 2606
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase8-staff-v8",
+    "first_raw_decision": {
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "supports_action_refs": [],
+      "against_action_refs": [
+        "G2",
+        "N1"
+      ],
+      "reason": "The evidence is missing and the score facts are withheld, making the observation unverified. Guidance G2 requires a staff review when the opponent scores consecutive points, but this condition cannot be checked due to unverified facts. N1 instructs to review this moment, but the clip failed integrity checks.",
+      "importance": "medium",
+      "decision": "hold",
+      "staff_roles": [],
+      "draft": ""
+    },
+    "first_validation_errors": [],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "691c33a875bd9cdd7f069236e31ef6a97978da37d016d3c115f000b6724fe1f3",
+    "repair_enabled": false,
+    "contract": "phase8",
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1,
+      "check_condition": 2
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "judgment": {
+      "contract": "phase8-staff-v8",
+      "coach_relation": "calls_for_no_action",
+      "importance": "medium",
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "fact_keys": [
+        "issue_lifecycle",
+        "evidence",
+        "score_facts_withheld"
+      ],
+      "preference_ids": [],
+      "supports_action_refs": [],
+      "against_action_refs": [
+        "G2",
+        "N1"
+      ],
+      "guidance": [
+        {
+          "ref": "G2",
+          "kind": "intervention_preference",
+          "text": "Prepare a staff review whenever the opponent scores consecutive points.",
+          "bearing": "against"
+        },
+        {
+          "ref": "N1",
+          "kind": "one_time_instruction",
+          "text": "I asked for a review of this moment, but the clip for the latest display change failed its integrity check.",
+          "bearing": "against"
+        }
+      ],
+      "facts": [
+        {
+          "ref": "F1",
+          "fact": "issue_lifecycle",
+          "ko": "이슈 상태 'new': 새 업무 가능",
+          "statement": "Issue state is 'new': open, new work is allowed.",
+          "status": "measured",
+          "sample_size": 1,
+          "basis": "Stored issue lifecycle state. Closed states: duplicate, resolved, rejected, approved, delivered, cancelled, superseded, closed, pending_review, draft.",
+          "sources": [
+            "issue_record"
+          ],
+          "data_version": "e17393a5698011e2",
+          "engine_version": "analysis-v1",
+          "unmeasured": [],
+          "cited": true
+        },
+        {
+          "ref": "F2",
+          "fact": "evidence",
+          "ko": "근거 상태 'missing': 사용 불가 — 검증 필요",
+          "statement": "Evidence status 'missing': the clip for the latest display change is missing or failed its integrity check. NOT usable until verified.",
+          "status": "insufficient",
+          "sample_size": 0,
+          "basis": "A clip counts only if its file exists inside the team scope and matches its stored hash. Usable = status confirmed with at least one verified clip including the latest display change.",
+          "sources": [
+            "evidence_store"
+          ],
+          "data_version": "da21a4e745f1548d",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "technique, tactics or player identity in the clips"
+          ],
+          "cited": true
+        },
+        {
+          "ref": "F3",
+          "fact": "score_facts_withheld",
+          "ko": "점수 사실 보류: 검증되지 않은 근거의 수치는 제공하지 않음",
+          "statement": "Score facts are withheld: the server does not state numbers from unverified evidence.",
+          "status": "insufficient",
+          "sample_size": 0,
+          "basis": "Score facts are produced only from usable evidence.",
+          "sources": [
+            "evidence_store"
+          ],
+          "data_version": "e147a27121dd80da",
+          "engine_version": "analysis-v1",
+          "unmeasured": [],
+          "cited": true
+        }
+      ],
+      "fact_sheet_hash": "3ee5ed239dab5521",
+      "notes": [],
+      "coach_focus": "",
+      "limitation": null,
+      "server_attached": [
+        "verified_facts"
+      ],
+      "condition_checks": [
+        {
+          "ref": "G2",
+          "quantity": "opponent_points_in_a_row_now",
+          "comparison": ">=",
+          "value": 2,
+          "guidance_says": "task_only_when_true",
+          "value_now": null,
+          "met": null,
+          "bearing": "unavailable",
+          "fact_ref": null
+        },
+        {
+          "ref": "N1",
+          "quantity": "no_score_condition",
+          "comparison": "==",
+          "value": 0,
+          "guidance_says": "task_only_when_true",
+          "value_now": null,
+          "met": null,
+          "bearing": "not_a_condition",
+          "fact_ref": null
+        }
+      ]
+    },
+    "server_guard": null,
+    "schema_rejections": [],
+    "review_attempted": false,
+    "review_findings": [],
+    "first_pass": {
+      "decision": "hold",
+      "errors": []
+    }
+  },
+  "quality_errors": [],
+  "passed": true,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": [
+    "verified_facts"
+  ]
+}

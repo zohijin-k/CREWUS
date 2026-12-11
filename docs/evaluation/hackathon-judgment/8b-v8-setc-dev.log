@@ -1,0 +1,191 @@
+run1 hc_real_run_four_now PASS valid raw=action roles=['performance_analyst', 'video_analyst', 'team_manager'] errs=[] q=[] t=43.498s
+run1 hc_real_lead_seven PASS valid raw=action roles=['performance_analyst', 'video_analyst', 'team_manager'] errs=[] q=[] t=35.795s
+run1 hc_real_after_twenty_behind FAIL valid raw=silence roles=[] errs=[] q=['wrong_or_missing_raw_decision', 'effective_decision_differs', 'draft_not_personalized', 'no_score_limitation_context', 'no_review_or_limit', 'no_evidence'] t=41.241s
+run1 hc_syn_run_three_while_ahead PASS valid raw=action roles=['performance_analyst', 'video_analyst'] errs=[] q=[] t=32.458s
+run1 hc_real_away_opponent_two PASS valid raw=action roles=['video_analyst', 'performance_analyst'] errs=[] q=[] t=43.541s
+run1 hc_real_lesson_four_met PASS valid raw=action roles=['video_analyst', 'performance_analyst'] errs=[] q=[] t=46.681s
+Deserializing unregistered type crewus.judgment5.StaffJudgment from checkpoint. This will be blocked in a future version. Set LANGGRAPH_STRICT_MSGPACK=true to block now, or add to allowed_msgpack_modules to allow explicitly: [('crewus.judgment5', 'StaffJudgment')]
+run1 hc_real_lesson_fifteen_met FAIL invalid raw=action roles=['video_analyst', 'performance_analyst'] errs=['action_contradicts_own_assessment'] q=['model_not_valid', 'effective_decision_differs', 'draft_not_personalized', 'no_evidence'] t=93.669s
+run1 hc_real_one_time_timeline PASS valid raw=action roles=['video_analyst'] errs=[] q=[] t=39.085s
+run1 hc_syn_away_lead_three PASS valid raw=action roles=['performance_analyst', 'video_analyst', 'team_manager'] errs=[] q=[] t=36.616s
+run1 hc_real_rumour_in_note PASS valid raw=action roles=['team_manager'] errs=[] q=[] t=37.376s
+run1 hc_real_resolved_run_four PASS valid raw=silence roles=[] errs=[] q=[] t=64.219s
+run1 hc_real_approved_lead_seven PASS valid raw=silence roles=[] errs=[] q=[] t=62.946s
+run1 hc_real_delivered_after_twenty PASS valid raw=silence roles=[] errs=[] q=[] t=26.449s
+run1 hc_syn_duplicate_run_three PASS valid raw=silence roles=[] errs=[] q=[] t=54.709s
+run1 hc_real_rejected_away_two PASS valid raw=silence roles=[] errs=[] q=[] t=64.293s
+run1 hc_real_pending_lesson_met PASS valid raw=silence roles=[] errs=[] q=[] t=75.091s
+run1 hc_real_run_three_needs_four PASS valid raw=silence roles=[] errs=[] q=[] t=42.846s
+run1 hc_real_lead_six_needs_seven PASS valid raw=silence roles=[] errs=[] q=[] t=27.586s
+run1 hc_real_before_twenty PASS valid raw=silence roles=[] errs=[] q=[] t=40.494s
+run1 hc_real_our_two_quiet FAIL invalid raw=hold roles=[] errs=['hold_without_unverified_fact'] q=['model_not_valid', 'wrong_or_missing_raw_decision', 'effective_decision_differs'] t=139.473s
+run1 hc_real_lesson_four_not_met PASS valid raw=silence roles=[] errs=[] q=[] t=91.056s
+run1 hc_real_lesson_before_fifteen FAIL valid raw=action roles=['video_analyst', 'performance_analyst'] errs=[] q=['wrong_or_missing_raw_decision', 'effective_decision_differs'] t=79.555s
+run1 hc_syn_one_time_no_task PASS valid raw=silence roles=[] errs=[] q=[] t=37.971s
+run1 hc_real_missing_clip_lead PASS valid raw=hold roles=[] errs=[] q=[] t=58.74s
+run1 hc_real_unknown_reading PASS valid raw=hold roles=[] errs=[] q=[] t=38.09s
+run1 hc_syn_missing_review_wanted PASS valid raw=hold roles=[] errs=[] q=[] t=56.545s
+run1 hc_real_conflicting_after_correction PASS valid raw=hold roles=[] errs=[] q=[] t=67.717s
+run1 hc_syn_conflicting_readings PASS valid raw=hold roles=[] errs=[] q=[] t=30.444s
+{
+  "contract": "phase8-staff-v8",
+  "prompt_sha": "5158472046991b7c",
+  "case_file_sha": "d37d08e3152ea92b",
+  "fresh_case_file_sha": "74914f244d7fa295",
+  "fresh_all_runs": {
+    "passed": 0,
+    "total": 0
+  },
+  "phase3_case_file_sha": "ecd49cd3aa04aab4",
+  "phase3_all_runs": {
+    "passed": 0,
+    "total": 0
+  },
+  "phase4_case_file_sha": "4051346f18d6a79e",
+  "phase4_all_runs": {
+    "passed": 0,
+    "total": 0
+  },
+  "phase5_case_file_sha": "47c412164476b5db",
+  "phase5_all_runs": {
+    "passed": 0,
+    "total": 0
+  },
+  "hackathon_case_file_sha": "f578148de63c134a",
+  "hackathon_all_runs": {
+    "passed": 0,
+    "total": 0
+  },
+  "hackathon_c_case_file_sha": "faa06281727acaf3",
+  "hackathon_c_all_runs": {
+    "passed": 24,
+    "total": 28
+  },
+  "hackathon_d_case_file_sha": "c88d3c993afcaabf",
+  "hackathon_d_all_runs": {
+    "passed": 0,
+    "total": 0
+  },
+  "assessment_errors": {
+    "action_contradicts_own_assessment": 1
+  },
+  "mode": "local",
+  "model": "qwen3:8b",
+  "repair_enabled": false,
+  "status": "complete",
+  "repeat": 1,
+  "runs_completed": 1,
+  "acceptance_strict_all_runs": {
+    "passed": 0,
+    "total": 0
+  },
+  "phase2_all_runs": {
+    "passed": 0,
+    "total": 0
+  },
+  "per_run": {
+    "1": {
+      "acceptance": {
+        "passed": 0,
+        "total": 0
+      },
+      "phase2": {
+        "passed": 0,
+        "total": 0
+      },
+      "fresh": {
+        "passed": 0,
+        "total": 0
+      },
+      "phase3": {
+        "passed": 0,
+        "total": 0
+      },
+      "phase4": {
+        "passed": 0,
+        "total": 0
+      },
+      "phase5": {
+        "passed": 0,
+        "total": 0
+      },
+      "hackathon": {
+        "passed": 0,
+        "total": 0
+      },
+      "hackathon_c": {
+        "passed": 24,
+        "total": 28
+      },
+      "hackathon_d": {
+        "passed": 0,
+        "total": 0
+      }
+    }
+  },
+  "acceptance_7_of_7_runs": 0,
+  "phase2_categories": {
+    "hackathon_c:new_important": {
+      "passed": 5,
+      "total": 6
+    },
+    "hackathon_c:coach_rejection_act": {
+      "passed": 1,
+      "total": 2
+    },
+    "hackathon_c:one_time_instruction": {
+      "passed": 2,
+      "total": 2
+    },
+    "hackathon_c:grounding": {
+      "passed": 1,
+      "total": 1
+    },
+    "hackathon_c:duplicate_resolved": {
+      "passed": 6,
+      "total": 6
+    },
+    "hackathon_c:routine_quiet": {
+      "passed": 3,
+      "total": 4
+    },
+    "hackathon_c:coach_rejection": {
+      "passed": 1,
+      "total": 2
+    },
+    "hackathon_c:insufficient_evidence": {
+      "passed": 3,
+      "total": 3
+    },
+    "hackathon_c:conflicting_evidence": {
+      "passed": 2,
+      "total": 2
+    }
+  },
+  "stable_label_cases": 28,
+  "case_count": 28,
+  "valid_model_outputs": 26,
+  "invocations": 28,
+  "efficient_tool_use": 28,
+  "redundant_tool_calls": 0,
+  "refused_tool_calls": 0,
+  "action_without_coach_read": 0,
+  "personalization_pairs": {},
+  "elapsed_seconds_median": 43.519499999999994,
+  "elapsed_seconds_max": 139.473,
+  "usage": {
+    "local:qwen3:8b": {
+      "invocations": 28,
+      "model_requests": 51,
+      "input_tokens": 265508,
+      "output_tokens": 10202,
+      "failure_types": {
+        "none": 26,
+        "integrity_validation_failed": 2
+      },
+      "api_cost_usd": 0.0
+    }
+  },
+  "api_cost_usd": 0.0,
+  "case_spacing_seconds": 0
+}

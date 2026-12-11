@@ -1,0 +1,488 @@
+{
+  "run": 1,
+  "set": "phase4",
+  "case": "h_followup_observation",
+  "category": "new_important",
+  "expected": "action",
+  "model_result": {
+    "decision": "silence",
+    "reason": "The issue is in 'followup' state, and the evidence is confirmed. However, no guidance explicitly calls for a task now, and the focus item alone is not a reason to open a task.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6"
+      ],
+      "supports_action_refs": [],
+      "against_action_refs": [],
+      "reason": "The issue is in 'followup' state, and the evidence is confirmed. However, no guidance explicitly calls for a task now, and the focus item alone is not a reason to open a task.",
+      "importance": "medium",
+      "decision": "silence",
+      "staff_roles": [],
+      "draft": ""
+    },
+    "validation_errors": [],
+    "trace": [
+      {
+        "stage": "integrity_review",
+        "findings": [
+          "action_contradicts_own_assessment",
+          "action_supported_only_by_focus"
+        ]
+      },
+      {
+        "tool": "get_observation",
+        "id": "call_q1w5rqc7",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_21c673yt",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_q1w5rqc7",
+        "result": "{\"team\": \"demo-team\", \"event\": \"6b3e84f1e7b8b29507c0fe2f269f8eaa58b67373bda23a1c0a5555ec06717002\", \"issue\": \"issue-85d8da19b0fe5bb8\", \"issue_state\": \"followup\", \"evidence_status\": \"confirmed\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\", \"verified_facts\": [{\"ref\": \"F1\", \"fact\": \"issue_lifecycle\", \"statement\": \"Issue state is 'followup': open, new work is allowed.\"}, {\"ref\": \"F2\", \"fact\": \"evidence\", \"statement\": \"Evidence status 'confirmed': 5 verified clip(s), including the latest display change. Usable.\"}, {\"ref\": \"F3\", \"fact\": \"score_state\", \"statement\": \"Display score: our team 8, opponent 8 (tied).\"}, {\"ref\": \"F4\", \"fact\": \"score_runs\", \"statement\": \"Latest consecutive points: the OPPONENT scored 2 in a row. Earlier in this set (runs that have ended; not the current situation) the longest runs were: our team 2, opponent 2.\"}, {\"ref\": \"F5\", \"fact\": \"match_flow\", \"statement\": \"Last 5 observed points: our team 2, opponent 3; momentum: even. Lead changes 1, ties 5. Momentum shifted.\"}, {\"ref\": \"F6\", \"fact\": \"score_data_quality\", \"statement\": \"Data quality: 10 single-point changes observed, 1 gap(s) with unknown points. Small sample.\"}], \"limitations\": \"Score displays do not show technique, tactics, rotation, player identity, causes or rally counts.\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_21c673yt",
+        "result": "{\"profile_version\": 1, \"guidance\": [{\"ref\": \"G1\", \"kind\": \"focus\", \"text\": \"blocking\"}, {\"ref\": \"G2\", \"kind\": \"intervention_preference\", \"text\": \"After a task has been delivered, prepare a staff review of each follow-up observation.\"}], \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"Staff receive the verified score facts. Only when score facts are verified.\", \"video_analyst\": \"Staff receive the clip timeline of the verified clips.\", \"position_coach_assistant\": \"The draft is a task for the player; delivered only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record.\", \"interpreter\": \"Only when interpreter_needed is true and there is a player task (then required).\"}, \"guidance_kinds\": {\"focus\": \"the topic of the work; alone never a reason to open a task\"}}"
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_xaf3jybi",
+        "args": {
+          "comparison": "==",
+          "guidance_ref": "G2",
+          "guidance_says": "task_when_true",
+          "quantity": "no_score_condition",
+          "value": 0
+        }
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_uqtkmgbc",
+        "args": {
+          "comparison": "==",
+          "guidance_ref": "G2",
+          "guidance_says": "task_when_true",
+          "quantity": "no_score_condition",
+          "value": 1
+        }
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_xaf3jybi",
+        "result": "{\"guidance_ref\": \"G2\", \"result\": \"Recorded: G2 states no condition on the score. Judge it by its words.\"}"
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_uqtkmgbc",
+        "result": "{\"guidance_ref\": \"G2\", \"result\": \"Recorded: G2 states no condition on the score. Judge it by its words.\"}"
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_xpkrj4lu",
+        "args": {
+          "against_action_refs": [
+            "G2"
+          ],
+          "decision": "action",
+          "draft": "Review the latest clip to assess blocking effectiveness and prepare a follow-up observation.",
+          "fact_refs": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F5",
+            "F6"
+          ],
+          "importance": "medium",
+          "reason": "The issue is in 'followup' state, and the evidence is confirmed. The focus is on blocking, which is relevant to the current score situation. No guidance explicitly opposes the action.",
+          "staff_roles": [
+            "performance_analyst",
+            "video_analyst"
+          ],
+          "supports_action_refs": [
+            "G1"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_xpkrj4lu",
+        "result": "Returning structured response: fact_refs=['F1', 'F2', 'F3', 'F4', 'F5', 'F6'] supports_action_refs=['G1'] against_action_refs=['G2'] reason=\"The issue is in 'followup' state, and the evidence is confirmed. The focus is on blocking, which is relevant to the current score situation. No guidance explicitly opposes the action.\" importance='medium' decision='action' staff_roles=['performance_analyst', 'video_analyst'] draft='Review the latest clip to assess blocking effectiveness and prepare a follow-up observation.'"
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_bmllt6su",
+        "args": {
+          "comparison": "==",
+          "guidance_ref": "G1",
+          "guidance_says": "task_when_true",
+          "quantity": "no_score_condition",
+          "value": 0
+        }
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_bmllt6su",
+        "result": "{\"guidance_ref\": \"G1\", \"result\": \"Recorded: G1 states no condition on the score. Judge it by its words.\"}"
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_bvmoszar",
+        "args": {
+          "against_action_refs": [],
+          "decision": "silence",
+          "draft": "",
+          "fact_refs": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F5",
+            "F6"
+          ],
+          "importance": "medium",
+          "reason": "The issue is in 'followup' state, and the evidence is confirmed. However, no guidance explicitly calls for a task now, and the focus item alone is not a reason to open a task.",
+          "staff_roles": [],
+          "supports_action_refs": []
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_bvmoszar",
+        "result": "Returning structured response: fact_refs=['F1', 'F2', 'F3', 'F4', 'F5', 'F6'] supports_action_refs=[] against_action_refs=[] reason=\"The issue is in 'followup' state, and the evidence is confirmed. However, no guidance explicitly calls for a task now, and the focus item alone is not a reason to open a task.\" importance='medium' decision='silence' staff_roles=[] draft=''"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "valid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      },
+      {
+        "strategy": "review",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 64.506,
+    "usage": {
+      "input_tokens": 12641,
+      "output_tokens": 473,
+      "total_tokens": 13114,
+      "largest_request_input_tokens": 3046
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase8-staff-v8",
+    "first_raw_decision": {
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6"
+      ],
+      "supports_action_refs": [
+        "G1"
+      ],
+      "against_action_refs": [
+        "G2"
+      ],
+      "reason": "The issue is in 'followup' state, and the evidence is confirmed. The focus is on blocking, which is relevant to the current score situation. No guidance explicitly opposes the action.",
+      "importance": "medium",
+      "decision": "action",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "draft": "Review the latest clip to assess blocking effectiveness and prepare a follow-up observation."
+    },
+    "first_validation_errors": [
+      "action_contradicts_own_assessment",
+      "action_supported_only_by_focus"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "7bb825c76e3a599268ca4e75fa1af9a3aa51da42ab50d10693235365963be920",
+    "repair_enabled": false,
+    "contract": "phase8",
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1,
+      "check_condition": 3
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "judgment": {
+      "contract": "phase8-staff-v8",
+      "coach_relation": "not_addressed",
+      "importance": "medium",
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6"
+      ],
+      "fact_keys": [
+        "issue_lifecycle",
+        "evidence",
+        "score_state",
+        "score_runs",
+        "match_flow",
+        "score_data_quality"
+      ],
+      "preference_ids": [],
+      "supports_action_refs": [],
+      "against_action_refs": [],
+      "guidance": [],
+      "facts": [
+        {
+          "ref": "F1",
+          "fact": "issue_lifecycle",
+          "ko": "이슈 상태 'followup': 새 업무 가능",
+          "statement": "Issue state is 'followup': open, new work is allowed.",
+          "status": "measured",
+          "sample_size": 1,
+          "basis": "Stored issue lifecycle state. Closed states: duplicate, resolved, rejected, approved, delivered, cancelled, superseded, closed, pending_review, draft.",
+          "sources": [
+            "issue_record"
+          ],
+          "data_version": "33230457fea95ebe",
+          "engine_version": "analysis-v1",
+          "unmeasured": [],
+          "cited": true
+        },
+        {
+          "ref": "F2",
+          "fact": "evidence",
+          "ko": "근거 상태 'confirmed': 검증된 클립 5개 — 사용 가능",
+          "statement": "Evidence status 'confirmed': 5 verified clip(s), including the latest display change. Usable.",
+          "status": "measured",
+          "sample_size": 5,
+          "basis": "A clip counts only if its file exists inside the team scope and matches its stored hash. Usable = status confirmed with at least one verified clip including the latest display change.",
+          "sources": [
+            "02fad135b7bb510c6c0db5a9e6d7ff9d2972b6a40e6008596db67b68a9ef84d6",
+            "21711e9855c0300bda6fb67b4669047cd039f4a97dd48b460665b558d0814275",
+            "4f9f2b454a2ba84c5575b56b2e8d37f0ee6e1224ee76cfa031873c50779b7b7c",
+            "53637a1ef72ffa516a4ab94f27dcd5e645126256c0abbc2776239678d421d20f",
+            "ec5e1e940738f5f6f7554ae9c4d41f53e49412cd56b61394120cd5a6b7636cc4"
+          ],
+          "data_version": "6ffa8e25b6cd0fd6",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "technique, tactics or player identity in the clips"
+          ],
+          "cited": true
+        },
+        {
+          "ref": "F3",
+          "fact": "score_state",
+          "ko": "표시 점수: 우리 팀 8 : 상대 8",
+          "statement": "Display score: our team 8, opponent 8 (tied).",
+          "status": "measured",
+          "sample_size": 12,
+          "basis": "Latest display observation. Rally scoring to 25, win by two: complete_by_score when the leader has at least 25 and leads by 2; set_point when the leader has at least 24 and leads. Completed sets are counted only from observed resets.",
+          "sources": [
+            "02fad135b7bb510c6c0db5a9e6d7ff9d2972b6a40e6008596db67b68a9ef84d6",
+            "04476dd7929c6328caa942efdd657c8faee62bd65d44fa7bd6de983767161142",
+            "21711e9855c0300bda6fb67b4669047cd039f4a97dd48b460665b558d0814275",
+            "21db4edc4f2f93126e01ff34a3c47d762a4735d9fa50e1e94e9173a22eb95084",
+            "3d9401ab4ae4a609236bde4053ee0253e713cb0b3dc26d188ac3f02a17dc70c8",
+            "4f9f2b454a2ba84c5575b56b2e8d37f0ee6e1224ee76cfa031873c50779b7b7c"
+          ],
+          "data_version": "105cbb6983b3afbc",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "official set number",
+            "serving team",
+            "rotation",
+            "timeouts and substitutions",
+            "deciding-set target (the 25-point rule is assumed unless supplied)"
+          ],
+          "cited": true
+        },
+        {
+          "ref": "F4",
+          "fact": "score_runs",
+          "ko": "최근 연속 득점: 상대 2점 연속 · 최장 연속: 우리 팀 2, 상대 2",
+          "statement": "Latest consecutive points: the OPPONENT scored 2 in a row. Longest runs so far: our team 2, opponent 2.",
+          "status": "small_sample",
+          "sample_size": 10,
+          "basis": "A run is consecutive display transitions of exactly one point by the same side. Any other step (gap, repeat, reset) ends it; the missing score is never assumed. Listed runs have at least 3 points.",
+          "sources": [
+            "02fad135b7bb510c6c0db5a9e6d7ff9d2972b6a40e6008596db67b68a9ef84d6",
+            "04476dd7929c6328caa942efdd657c8faee62bd65d44fa7bd6de983767161142",
+            "21711e9855c0300bda6fb67b4669047cd039f4a97dd48b460665b558d0814275",
+            "21db4edc4f2f93126e01ff34a3c47d762a4735d9fa50e1e94e9173a22eb95084",
+            "3d9401ab4ae4a609236bde4053ee0253e713cb0b3dc26d188ac3f02a17dc70c8",
+            "4f9f2b454a2ba84c5575b56b2e8d37f0ee6e1224ee76cfa031873c50779b7b7c"
+          ],
+          "data_version": "e80af4970615ec9d",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "why the points were scored",
+            "which players were involved",
+            "rallies not shown on the display"
+          ],
+          "cited": true
+        },
+        {
+          "ref": "F5",
+          "fact": "match_flow",
+          "ko": "최근 5점: 우리 팀 2, 상대 3 · 흐름: 팽팽함 · 역전 1회, 동점 5회 · 흐름 변화 있음",
+          "statement": "Last 5 observed points: our team 2, opponent 3; momentum: even. Lead changes 1, ties 5. Momentum shifted.",
+          "status": "small_sample",
+          "sample_size": 10,
+          "basis": "Current continuous segment only. Lead change: the leading side differs from the previous leading side (ties ignored). Tie: the score becomes level after the first observation. Momentum: one side has at least 4 of the last 5 observed single-point transitions, otherwise even; fewer than 5 transitions = insufficient. Shift: the momentum of the previous 5 transitions differs from the latest 5.",
+          "sources": [
+            "02fad135b7bb510c6c0db5a9e6d7ff9d2972b6a40e6008596db67b68a9ef84d6",
+            "04476dd7929c6328caa942efdd657c8faee62bd65d44fa7bd6de983767161142",
+            "21711e9855c0300bda6fb67b4669047cd039f4a97dd48b460665b558d0814275",
+            "21db4edc4f2f93126e01ff34a3c47d762a4735d9fa50e1e94e9173a22eb95084",
+            "3d9401ab4ae4a609236bde4053ee0253e713cb0b3dc26d188ac3f02a17dc70c8",
+            "4f9f2b454a2ba84c5575b56b2e8d37f0ee6e1224ee76cfa031873c50779b7b7c"
+          ],
+          "data_version": "400b1da6afc4d5e2",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "causes of a momentum change",
+            "tactical or technical reasons",
+            "points not shown on the display"
+          ],
+          "cited": true
+        },
+        {
+          "ref": "F6",
+          "fact": "score_data_quality",
+          "ko": "자료 품질: 한 점 변화 10회 관찰, 공백 1회 · 표본 적음",
+          "statement": "Data quality: 10 single-point changes observed, 1 gap(s) with unknown points. Small sample.",
+          "status": "small_sample",
+          "sample_size": 10,
+          "basis": "Consecutive display observations; a transition counts only when exactly one side gains exactly one point. Fewer than 20 transitions = small sample. A falling score without a completed set, or two scores at one timestamp = conflict.",
+          "sources": [
+            "02fad135b7bb510c6c0db5a9e6d7ff9d2972b6a40e6008596db67b68a9ef84d6",
+            "04476dd7929c6328caa942efdd657c8faee62bd65d44fa7bd6de983767161142",
+            "21711e9855c0300bda6fb67b4669047cd039f4a97dd48b460665b558d0814275",
+            "21db4edc4f2f93126e01ff34a3c47d762a4735d9fa50e1e94e9173a22eb95084",
+            "3d9401ab4ae4a609236bde4053ee0253e713cb0b3dc26d188ac3f02a17dc70c8",
+            "4f9f2b454a2ba84c5575b56b2e8d37f0ee6e1224ee76cfa031873c50779b7b7c"
+          ],
+          "data_version": "70ef66d5a30981c1",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "rallies between observations",
+            "official scoresheet"
+          ],
+          "cited": true
+        }
+      ],
+      "fact_sheet_hash": "6072df54f20d6a3b",
+      "notes": [],
+      "coach_focus": "",
+      "limitation": null,
+      "server_attached": [
+        "verified_facts"
+      ],
+      "condition_checks": [
+        {
+          "ref": "G2",
+          "quantity": "no_score_condition",
+          "comparison": "==",
+          "value": 1,
+          "guidance_says": "task_when_true",
+          "value_now": null,
+          "met": null,
+          "bearing": "not_a_condition",
+          "fact_ref": null
+        },
+        {
+          "ref": "G2",
+          "quantity": "no_score_condition",
+          "comparison": "==",
+          "value": 0,
+          "guidance_says": "task_when_true",
+          "value_now": null,
+          "met": null,
+          "bearing": "not_a_condition",
+          "fact_ref": null
+        },
+        {
+          "ref": "G1",
+          "quantity": "no_score_condition",
+          "comparison": "==",
+          "value": 0,
+          "guidance_says": "task_when_true",
+          "value_now": null,
+          "met": null,
+          "bearing": "not_a_condition",
+          "fact_ref": null
+        }
+      ]
+    },
+    "server_guard": null,
+    "schema_rejections": [],
+    "review_attempted": true,
+    "review_findings": [
+      "action_contradicts_own_assessment",
+      "action_supported_only_by_focus"
+    ],
+    "first_pass": {
+      "decision": "action",
+      "errors": [
+        "action_contradicts_own_assessment",
+        "action_supported_only_by_focus"
+      ]
+    }
+  },
+  "quality_errors": [
+    "wrong_or_missing_raw_decision",
+    "effective_decision_differs",
+    "draft_not_personalized",
+    "no_score_limitation_context",
+    "no_review_or_limit",
+    "no_evidence"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": [
+    "verified_facts"
+  ]
+}

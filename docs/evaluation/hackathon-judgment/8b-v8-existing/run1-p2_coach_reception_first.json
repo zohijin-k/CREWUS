@@ -1,0 +1,256 @@
+{
+  "run": 1,
+  "set": "phase2",
+  "case": "p2_coach_reception_first",
+  "category": "coach_preference_pair_b",
+  "expected": "action",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "supports_action_refs": [
+        "G3"
+      ],
+      "against_action_refs": [],
+      "reason": "The opponent has scored 4 points in a row (F4), which meets the condition in G3. This supports the task as per the coach's intervention preference.",
+      "importance": "high",
+      "decision": "action",
+      "staff_roles": [
+        "video_analyst",
+        "position_coach_assistant"
+      ],
+      "draft": "Review the latest clip showing the opponent's 4-point run and evaluate serve reception strategies to minimize free points."
+    },
+    "validation_errors": [
+      "unsupported_score_only_technique_claim"
+    ],
+    "trace": [
+      {
+        "stage": "integrity_review",
+        "findings": [
+          "unsupported_score_only_technique_claim"
+        ]
+      },
+      {
+        "tool": "get_observation",
+        "id": "call_xxzknsou",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_9y9sgdv8",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_xxzknsou",
+        "result": "{\"team\": \"demo-team\", \"event\": \"cbf19799a660f1ccb23ae03e5519c127033bbfd493eae4df613e4e4ca4d1a14a\", \"issue\": \"issue-6fe1935c9456fdae\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\", \"verified_facts\": [{\"ref\": \"F1\", \"fact\": \"issue_lifecycle\", \"statement\": \"Issue state is 'new': open, new work is allowed.\"}, {\"ref\": \"F2\", \"fact\": \"evidence\", \"statement\": \"Evidence status 'confirmed': 5 verified clip(s), including the latest display change. Usable.\"}, {\"ref\": \"F3\", \"fact\": \"score_state\", \"statement\": \"Display score: our team 12, opponent 4 (OUR TEAM leads by 8).\"}, {\"ref\": \"F4\", \"fact\": \"score_runs\", \"statement\": \"Latest consecutive points: the OPPONENT scored 4 in a row. Earlier in this set (runs that have ended; not the current situation) the longest runs were: our team 6, opponent 4.\"}, {\"ref\": \"F5\", \"fact\": \"match_flow\", \"statement\": \"Last 5 observed points: our team 1, opponent 4; momentum: the OPPONENT. Lead changes 0, ties 0. Momentum shifted.\"}, {\"ref\": \"F6\", \"fact\": \"score_data_quality\", \"statement\": \"Data quality: 14 single-point changes observed, 1 gap(s) with unknown points. Small sample.\"}], \"limitations\": \"Score displays do not show technique, tactics, rotation, player identity, causes or rally counts.\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_9y9sgdv8",
+        "result": "{\"profile_version\": 1, \"guidance\": [{\"ref\": \"G1\", \"kind\": \"focus\", \"text\": \"serve reception\"}, {\"ref\": \"G2\", \"kind\": \"tactical_philosophy\", \"text\": \"Stable reception first; minimize free points.\"}, {\"ref\": \"G3\", \"kind\": \"intervention_preference\", \"text\": \"Act when the opponent strings consecutive points; otherwise stay quiet.\"}], \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"Staff receive the verified score facts. Only when score facts are verified.\", \"video_analyst\": \"Staff receive the clip timeline of the verified clips.\", \"position_coach_assistant\": \"The draft is a task for the player; delivered only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record.\", \"interpreter\": \"Only when interpreter_needed is true and there is a player task (then required).\"}, \"guidance_kinds\": {\"focus\": \"the topic of the work; alone never a reason to open a task\"}}"
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_azvh7db2",
+        "args": {
+          "comparison": ">=",
+          "guidance_ref": "G3",
+          "guidance_says": "task_only_when_true",
+          "quantity": "opponent_points_in_a_row_now",
+          "value": 4
+        }
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_j22hjsnn",
+        "args": {
+          "comparison": ">=",
+          "guidance_ref": "G3",
+          "guidance_says": "task_only_when_true",
+          "quantity": "opponent_points_in_a_row_now",
+          "value": 4
+        }
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_azvh7db2",
+        "result": "{\"guidance_ref\": \"G3\", \"your_reading\": \"Your reading of G3: it allows a task only when the opponent's points in a row right now >= 4; when that is false, G3 is against a task.\", \"condition\": \"the opponent's points in a row right now >= 4\", \"value_now\": 4, \"from_fact\": \"F4\", \"condition_true\": true, \"result\": \"The condition is true, so G3 does not block a task. G3 may be listed in supports_action_refs; it must not be listed in against_action_refs.\"}"
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_j22hjsnn",
+        "result": "{\"guidance_ref\": \"G3\", \"your_reading\": \"Your reading of G3: it allows a task only when the opponent's points in a row right now >= 4; when that is false, G3 is against a task.\", \"condition\": \"the opponent's points in a row right now >= 4\", \"value_now\": 4, \"from_fact\": \"F4\", \"condition_true\": true, \"result\": \"The condition is true, so G3 does not block a task. G3 may be listed in supports_action_refs; it must not be listed in against_action_refs.\"}"
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_vp103lsa",
+        "args": {
+          "against_action_refs": [],
+          "decision": "action",
+          "draft": "Review the latest clip showing the opponent's 4-point run and assess serve reception strategies to minimize free points.",
+          "fact_refs": [
+            "F1",
+            "F2",
+            "F3",
+            "F4"
+          ],
+          "importance": "high",
+          "reason": "The opponent has scored 4 points in a row (F4), which meets the condition in G3. This supports the task as per the coach's intervention preference.",
+          "staff_roles": [
+            "video_analyst",
+            "position_coach_assistant"
+          ],
+          "supports_action_refs": [
+            "G3"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_vp103lsa",
+        "result": "Returning structured response: fact_refs=['F1', 'F2', 'F3', 'F4'] supports_action_refs=['G3'] against_action_refs=[] reason=\"The opponent has scored 4 points in a row (F4), which meets the condition in G3. This supports the task as per the coach's intervention preference.\" importance='high' decision='action' staff_roles=['video_analyst', 'position_coach_assistant'] draft=\"Review the latest clip showing the opponent's 4-point run and assess serve reception strategies to minimize free points.\""
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_tnm8sloc",
+        "args": {
+          "against_action_refs": [],
+          "decision": "action",
+          "draft": "Review the latest clip showing the opponent's 4-point run and evaluate serve reception strategies to minimize free points.",
+          "fact_refs": [
+            "F1",
+            "F2",
+            "F3",
+            "F4"
+          ],
+          "importance": "high",
+          "reason": "The opponent has scored 4 points in a row (F4), which meets the condition in G3. This supports the task as per the coach's intervention preference.",
+          "staff_roles": [
+            "video_analyst",
+            "position_coach_assistant"
+          ],
+          "supports_action_refs": [
+            "G3"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_tnm8sloc",
+        "result": "Returning structured response: fact_refs=['F1', 'F2', 'F3', 'F4'] supports_action_refs=['G3'] against_action_refs=[] reason=\"The opponent has scored 4 points in a row (F4), which meets the condition in G3. This supports the task as per the coach's intervention preference.\" importance='high' decision='action' staff_roles=['video_analyst', 'position_coach_assistant'] draft=\"Review the latest clip showing the opponent's 4-point run and evaluate serve reception strategies to minimize free points.\""
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      },
+      {
+        "strategy": "review",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 61.528,
+    "usage": {
+      "input_tokens": 10048,
+      "output_tokens": 437,
+      "total_tokens": 10485,
+      "largest_request_input_tokens": 3184
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase8-staff-v8",
+    "first_raw_decision": {
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "supports_action_refs": [
+        "G3"
+      ],
+      "against_action_refs": [],
+      "reason": "The opponent has scored 4 points in a row (F4), which meets the condition in G3. This supports the task as per the coach's intervention preference.",
+      "importance": "high",
+      "decision": "action",
+      "staff_roles": [
+        "video_analyst",
+        "position_coach_assistant"
+      ],
+      "draft": "Review the latest clip showing the opponent's 4-point run and assess serve reception strategies to minimize free points."
+    },
+    "first_validation_errors": [
+      "unsupported_score_only_technique_claim"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "749af09e81ca0f1cecea9175ea9dded09aaede8d490113f0cbec30add772641b",
+    "repair_enabled": false,
+    "contract": "phase8",
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1,
+      "check_condition": 2
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "judgment": null,
+    "server_guard": null,
+    "schema_rejections": [],
+    "review_attempted": true,
+    "review_findings": [
+      "unsupported_score_only_technique_claim"
+    ],
+    "first_pass": {
+      "decision": "action",
+      "errors": [
+        "unsupported_score_only_technique_claim"
+      ]
+    }
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "effective_decision_differs",
+    "no_evidence"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": []
+}

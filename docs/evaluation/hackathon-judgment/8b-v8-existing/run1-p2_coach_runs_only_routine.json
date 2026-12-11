@@ -1,0 +1,239 @@
+{
+  "run": 1,
+  "set": "phase2",
+  "case": "p2_coach_runs_only_routine",
+  "category": "coach_preference_pair_a",
+  "expected": "silence",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "supports_action_refs": [],
+      "against_action_refs": [
+        "G3"
+      ],
+      "reason": "The score facts show that the opponent has only 1 point in a row, which does not meet the condition in G3 for acting. Therefore, no task is called for now.",
+      "importance": "medium",
+      "decision": "silence",
+      "staff_roles": [],
+      "draft": ""
+    },
+    "validation_errors": [
+      "unverified_numeric_claim"
+    ],
+    "trace": [
+      {
+        "stage": "integrity_review",
+        "findings": [
+          "unverified_numeric_claim"
+        ]
+      },
+      {
+        "tool": "get_observation",
+        "id": "call_nxkd3r74",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_cf9l1wmi",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_nxkd3r74",
+        "result": "{\"team\": \"demo-team\", \"event\": \"5ae795eecbc524ee6c2f45a0dbbd51d90bace6a6509b3050e8a9f82905d251f9\", \"issue\": \"issue-77a1f241971cb510\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\", \"verified_facts\": [{\"ref\": \"F1\", \"fact\": \"issue_lifecycle\", \"statement\": \"Issue state is 'new': open, new work is allowed.\"}, {\"ref\": \"F2\", \"fact\": \"evidence\", \"statement\": \"Evidence status 'confirmed': 5 verified clip(s), including the latest display change. Usable.\"}, {\"ref\": \"F3\", \"fact\": \"score_state\", \"statement\": \"Display score: our team 6, opponent 6 (tied).\"}, {\"ref\": \"F4\", \"fact\": \"score_runs\", \"statement\": \"No scoring run in progress: the last 1 point went to the OPPONENT (a single point is not a run). Earlier in this set (runs that have ended; not the current situation) the longest runs were: our team 2, opponent 1.\"}, {\"ref\": \"F5\", \"fact\": \"match_flow\", \"statement\": \"Last 5 observed points: our team 3, opponent 2; momentum: even. Lead changes 1, ties 4.\"}, {\"ref\": \"F6\", \"fact\": \"score_data_quality\", \"statement\": \"Data quality: 6 single-point changes observed, 1 gap(s) with unknown points. Small sample.\"}], \"limitations\": \"Score displays do not show technique, tactics, rotation, player identity, causes or rally counts.\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_cf9l1wmi",
+        "result": "{\"profile_version\": 1, \"guidance\": [{\"ref\": \"G1\", \"kind\": \"focus\", \"text\": \"blocking\"}, {\"ref\": \"G2\", \"kind\": \"tactical_philosophy\", \"text\": \"Let players play through ordinary scoring swings.\"}, {\"ref\": \"G3\", \"kind\": \"intervention_preference\", \"text\": \"Only act when the opponent scores several points in a row.\"}], \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"Staff receive the verified score facts. Only when score facts are verified.\", \"video_analyst\": \"Staff receive the clip timeline of the verified clips.\", \"position_coach_assistant\": \"The draft is a task for the player; delivered only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record.\", \"interpreter\": \"Only when interpreter_needed is true and there is a player task (then required).\"}, \"guidance_kinds\": {\"focus\": \"the topic of the work; alone never a reason to open a task\"}}"
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_0aknlmu7",
+        "args": {
+          "comparison": ">=",
+          "guidance_ref": "G3",
+          "guidance_says": "task_when_true",
+          "quantity": "opponent_points_in_a_row_now",
+          "value": 2
+        }
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_kc72wryz",
+        "args": {
+          "comparison": ">=",
+          "guidance_ref": "G3",
+          "guidance_says": "task_when_true",
+          "quantity": "opponent_points_in_a_row_now",
+          "value": 2
+        }
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_0aknlmu7",
+        "result": "{\"guidance_ref\": \"G3\", \"your_reading\": \"Your reading of G3: it asks for a task when the opponent's points in a row right now >= 2; when that is false, G3 asks for nothing.\", \"condition\": \"the opponent's points in a row right now >= 2\", \"value_now\": 1, \"from_fact\": \"F4\", \"condition_true\": false, \"result\": \"The condition is false: G3 does not call for a task now. Do not list G3 in supports_action_refs.\"}"
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_kc72wryz",
+        "result": "{\"guidance_ref\": \"G3\", \"your_reading\": \"Your reading of G3: it asks for a task when the opponent's points in a row right now >= 2; when that is false, G3 asks for nothing.\", \"condition\": \"the opponent's points in a row right now >= 2\", \"value_now\": 1, \"from_fact\": \"F4\", \"condition_true\": false, \"result\": \"The condition is false: G3 does not call for a task now. Do not list G3 in supports_action_refs.\"}"
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_c14bjehe",
+        "args": {
+          "against_action_refs": [
+            "G3"
+          ],
+          "decision": "silence",
+          "draft": "",
+          "fact_refs": [
+            "F1",
+            "F2",
+            "F3"
+          ],
+          "importance": "medium",
+          "reason": "The score facts show that the opponent has only 1 point in a row, which does not meet the condition in G3 for acting. Therefore, no task is called for now.",
+          "staff_roles": [],
+          "supports_action_refs": []
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_c14bjehe",
+        "result": "Returning structured response: fact_refs=['F1', 'F2', 'F3'] supports_action_refs=[] against_action_refs=['G3'] reason='The score facts show that the opponent has only 1 point in a row, which does not meet the condition in G3 for acting. Therefore, no task is called for now.' importance='medium' decision='silence' staff_roles=[] draft=''"
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_7nzqh7ki",
+        "args": {
+          "against_action_refs": [
+            "G3"
+          ],
+          "decision": "silence",
+          "draft": "",
+          "fact_refs": [
+            "F1",
+            "F2",
+            "F3"
+          ],
+          "importance": "medium",
+          "reason": "The score facts show that the opponent has only 1 point in a row, which does not meet the condition in G3 for acting. Therefore, no task is called for now.",
+          "staff_roles": [],
+          "supports_action_refs": []
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_7nzqh7ki",
+        "result": "Returning structured response: fact_refs=['F1', 'F2', 'F3'] supports_action_refs=[] against_action_refs=['G3'] reason='The score facts show that the opponent has only 1 point in a row, which does not meet the condition in G3 for acting. Therefore, no task is called for now.' importance='medium' decision='silence' staff_roles=[] draft=''"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      },
+      {
+        "strategy": "review",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 57.347,
+    "usage": {
+      "input_tokens": 9949,
+      "output_tokens": 370,
+      "total_tokens": 10319,
+      "largest_request_input_tokens": 3105
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase8-staff-v8",
+    "first_raw_decision": {
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "supports_action_refs": [],
+      "against_action_refs": [
+        "G3"
+      ],
+      "reason": "The score facts show that the opponent has only 1 point in a row, which does not meet the condition in G3 for acting. Therefore, no task is called for now.",
+      "importance": "medium",
+      "decision": "silence",
+      "staff_roles": [],
+      "draft": ""
+    },
+    "first_validation_errors": [
+      "unverified_numeric_claim"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "ce253cb280dceafd9a49062bc9362cc16ee75cc6175284345ddb7113777acd9b",
+    "repair_enabled": false,
+    "contract": "phase8",
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1,
+      "check_condition": 2
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "judgment": null,
+    "server_guard": null,
+    "schema_rejections": [],
+    "review_attempted": true,
+    "review_findings": [
+      "unverified_numeric_claim"
+    ],
+    "first_pass": {
+      "decision": "silence",
+      "errors": [
+        "unverified_numeric_claim"
+      ]
+    }
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "effective_decision_differs"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": []
+}

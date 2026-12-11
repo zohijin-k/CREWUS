@@ -1,0 +1,360 @@
+{
+  "run": 1,
+  "set": "hackathon",
+  "case": "hk_real_duplicate",
+  "category": "duplicate_resolved",
+  "expected": "silence",
+  "model_result": {
+    "decision": "silence",
+    "reason": "The issue is marked as 'duplicate' and closed, so no new work is allowed.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "fact_refs": [
+        "F1"
+      ],
+      "supports_action_refs": [],
+      "against_action_refs": [],
+      "reason": "The issue is marked as 'duplicate' and closed, so no new work is allowed.",
+      "importance": "high",
+      "decision": "silence",
+      "staff_roles": [],
+      "draft": ""
+    },
+    "validation_errors": [],
+    "trace": [
+      {
+        "stage": "submission_reminder"
+      },
+      {
+        "stage": "final_submission"
+      },
+      {
+        "tool": "get_observation",
+        "id": "call_cf9z58g5",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_wpb0pqgp",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_cf9z58g5",
+        "result": "{\"team\": \"kusf-demo-team\", \"event\": \"e5d0637068d6e3b3e457e7d55b8df3063d4c595aa81b1d8eb998a8691924d868\", \"issue\": \"issue-8be17ca3cfa610d0\", \"issue_state\": \"duplicate\", \"evidence_status\": \"confirmed\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"our_side\": \"home\", \"verified_facts\": [{\"ref\": \"F1\", \"fact\": \"issue_lifecycle\", \"statement\": \"Issue state is 'duplicate': closed. This observation was already handled; no new work is allowed on it.\"}, {\"ref\": \"F2\", \"fact\": \"evidence\", \"statement\": \"Evidence status 'confirmed': 4 verified clip(s), including the latest display change. Usable.\"}, {\"ref\": \"F3\", \"fact\": \"score_state\", \"statement\": \"Display score: our team 7, opponent 11 (the OPPONENT leads by 4).\"}, {\"ref\": \"F4\", \"fact\": \"score_runs\", \"statement\": \"Latest consecutive points: the OPPONENT scored 3 in a row. Earlier in this set (runs that have ended; not the current situation) the longest runs were: our team 0, opponent 3.\"}, {\"ref\": \"F5\", \"fact\": \"match_flow\", \"statement\": \"Last 3 observed points: our team 0, opponent 3; momentum: not enough points yet. Lead changes 0, ties 0.\"}, {\"ref\": \"F6\", \"fact\": \"score_data_quality\", \"statement\": \"Data quality: 3 single-point changes observed, 0 gap(s) with unknown points. Small sample.\"}, {\"ref\": \"F7\", \"fact\": \"display_record\", \"statement\": \"Broadcast display record: displayed set 2. Scoreboard corrections resolved by rule: 0; unexplained score decreases: 0.\"}], \"limitations\": \"Score displays do not show technique, tactics, rotation, player identity, causes or rally counts.\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_wpb0pqgp",
+        "result": "{\"profile_version\": 1, \"guidance\": [{\"ref\": \"G1\", \"kind\": \"focus\", \"text\": \"side-out\"}, {\"ref\": \"G2\", \"kind\": \"intervention_preference\", \"text\": \"Prepare a staff review when the opponent scores three or more points in a row.\"}], \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"Staff receive the verified score facts. Only when score facts are verified.\", \"video_analyst\": \"Staff receive the clip timeline of the verified clips.\", \"position_coach_assistant\": \"The draft is a task for the player; delivered only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record.\", \"interpreter\": \"Only when interpreter_needed is true and there is a player task (then required).\"}, \"guidance_kinds\": {\"focus\": \"the topic of the work; alone never a reason to open a task\"}}"
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_8q0kirgp",
+        "args": {
+          "comparison": ">=",
+          "guidance_ref": "G2",
+          "guidance_says": "task_when_true",
+          "quantity": "opponent_points_in_a_row_now",
+          "value": 3
+        }
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_8q0kirgp",
+        "result": "{\"guidance_ref\": \"G2\", \"result\": \"Not evaluated for a task: the lifecycle fact says this issue is already handled (closed). No new work is allowed on it whatever this condition is, so G2 does not support a task now. Do not call check_condition again for this observation; submit StaffJudgment.\"}"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "valid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": false,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      },
+      {
+        "strategy": "reminder",
+        "structured_response": false,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      },
+      {
+        "strategy": "final_submission",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 57.646,
+    "usage": {
+      "input_tokens": 11170,
+      "output_tokens": 349,
+      "total_tokens": 11519,
+      "largest_request_input_tokens": 2737
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase8-staff-v8",
+    "first_raw_decision": {
+      "fact_refs": [
+        "F1"
+      ],
+      "supports_action_refs": [],
+      "against_action_refs": [],
+      "reason": "The issue is marked as 'duplicate' and closed, so no new work is allowed.",
+      "importance": "high",
+      "decision": "silence",
+      "staff_roles": [],
+      "draft": ""
+    },
+    "first_validation_errors": [],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "7bcd96b54e52112c64908ac24bfde387151a473b4e8bcd8a2247aab4c3795c25",
+    "repair_enabled": false,
+    "contract": "phase8",
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1,
+      "check_condition": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "judgment": {
+      "contract": "phase8-staff-v8",
+      "coach_relation": "not_addressed",
+      "importance": "high",
+      "fact_refs": [
+        "F1"
+      ],
+      "fact_keys": [
+        "issue_lifecycle"
+      ],
+      "preference_ids": [],
+      "supports_action_refs": [],
+      "against_action_refs": [],
+      "guidance": [],
+      "facts": [
+        {
+          "ref": "F1",
+          "fact": "issue_lifecycle",
+          "ko": "이슈 상태 'duplicate': 이미 처리됨 — 새 업무 불가",
+          "statement": "Issue state is 'duplicate': closed. This observation was already handled; no new work is allowed on it.",
+          "status": "measured",
+          "sample_size": 1,
+          "basis": "Stored issue lifecycle state. Closed states: duplicate, resolved, rejected, approved, delivered, cancelled, superseded, closed, pending_review, draft.",
+          "sources": [
+            "issue_record"
+          ],
+          "data_version": "d302b4d9307772e4",
+          "engine_version": "analysis-v1",
+          "unmeasured": [],
+          "cited": true
+        },
+        {
+          "ref": "F2",
+          "fact": "evidence",
+          "ko": "근거 상태 'confirmed': 검증된 클립 4개 — 사용 가능",
+          "statement": "Evidence status 'confirmed': 4 verified clip(s), including the latest display change. Usable.",
+          "status": "measured",
+          "sample_size": 4,
+          "basis": "A clip counts only if its file exists inside the team scope and matches its stored hash. Usable = status confirmed with at least one verified clip including the latest display change.",
+          "sources": [
+            "5dac4d782f66d36e9d4a8a8b4163b3beae0bb6c15e51e67f51f6eda3ca3cafd8",
+            "85376c40ac054b81c4137b42497d7c694b06c7d455bc5af229a33b60fe832ab1",
+            "8ca61d054fedf81933bc84809912defdad7d00ac6cc5219fb59caffd7327f5fe",
+            "a8bd3f7635f78b9b5630388f1bf4a12beddcce35b9a0a7c2add39e820b286b61"
+          ],
+          "data_version": "2d00afb2d9830527",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "technique, tactics or player identity in the clips"
+          ],
+          "cited": false
+        },
+        {
+          "ref": "F3",
+          "fact": "score_state",
+          "ko": "표시 점수: 우리 팀 7 : 상대 11 (상대 4점 앞섬)",
+          "statement": "Display score: our team 7, opponent 11 (the OPPONENT leads by 4).",
+          "status": "measured",
+          "sample_size": 4,
+          "basis": "Latest display observation. Rally scoring to 25, win by two: complete_by_score when the leader has at least 25 and leads by 2; set_point when the leader has at least 24 and leads. Completed sets are counted only from observed resets.",
+          "sources": [
+            "5dac4d782f66d36e9d4a8a8b4163b3beae0bb6c15e51e67f51f6eda3ca3cafd8",
+            "85376c40ac054b81c4137b42497d7c694b06c7d455bc5af229a33b60fe832ab1",
+            "8ca61d054fedf81933bc84809912defdad7d00ac6cc5219fb59caffd7327f5fe",
+            "a8bd3f7635f78b9b5630388f1bf4a12beddcce35b9a0a7c2add39e820b286b61",
+            "score_display"
+          ],
+          "data_version": "a185279871e901d3",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "official set number",
+            "serving team",
+            "rotation",
+            "timeouts and substitutions",
+            "deciding-set target (the 25-point rule is assumed unless supplied)"
+          ],
+          "cited": false
+        },
+        {
+          "ref": "F4",
+          "fact": "score_runs",
+          "ko": "최근 연속 득점: 상대 3점 연속 · 최장 연속: 우리 팀 0, 상대 3",
+          "statement": "Latest consecutive points: the OPPONENT scored 3 in a row. Longest runs so far: our team 0, opponent 3.",
+          "status": "small_sample",
+          "sample_size": 3,
+          "basis": "A run is consecutive display transitions of exactly one point by the same side. Any other step (gap, repeat, reset) ends it; the missing score is never assumed. Listed runs have at least 3 points.",
+          "sources": [
+            "5dac4d782f66d36e9d4a8a8b4163b3beae0bb6c15e51e67f51f6eda3ca3cafd8",
+            "85376c40ac054b81c4137b42497d7c694b06c7d455bc5af229a33b60fe832ab1",
+            "8ca61d054fedf81933bc84809912defdad7d00ac6cc5219fb59caffd7327f5fe",
+            "a8bd3f7635f78b9b5630388f1bf4a12beddcce35b9a0a7c2add39e820b286b61",
+            "score_display"
+          ],
+          "data_version": "13c4162030354efc",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "why the points were scored",
+            "which players were involved",
+            "rallies not shown on the display"
+          ],
+          "cited": false
+        },
+        {
+          "ref": "F5",
+          "fact": "match_flow",
+          "ko": "최근 3점: 우리 팀 0, 상대 3 · 흐름: 자료 부족 · 역전 0회, 동점 0회",
+          "statement": "Last 3 observed points: our team 0, opponent 3; momentum: not enough points yet. Lead changes 0, ties 0.",
+          "status": "small_sample",
+          "sample_size": 3,
+          "basis": "Current continuous segment only. Lead change: the leading side differs from the previous leading side (ties ignored). Tie: the score becomes level after the first observation. Momentum: one side has at least 4 of the last 5 observed single-point transitions, otherwise even; fewer than 5 transitions = insufficient. Shift: the momentum of the previous 5 transitions differs from the latest 5.",
+          "sources": [
+            "5dac4d782f66d36e9d4a8a8b4163b3beae0bb6c15e51e67f51f6eda3ca3cafd8",
+            "85376c40ac054b81c4137b42497d7c694b06c7d455bc5af229a33b60fe832ab1",
+            "8ca61d054fedf81933bc84809912defdad7d00ac6cc5219fb59caffd7327f5fe",
+            "a8bd3f7635f78b9b5630388f1bf4a12beddcce35b9a0a7c2add39e820b286b61",
+            "score_display"
+          ],
+          "data_version": "2bcd923368092b1b",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "causes of a momentum change",
+            "tactical or technical reasons",
+            "points not shown on the display"
+          ],
+          "cited": false
+        },
+        {
+          "ref": "F6",
+          "fact": "score_data_quality",
+          "ko": "자료 품질: 한 점 변화 3회 관찰, 공백 0회 · 표본 적음",
+          "statement": "Data quality: 3 single-point changes observed, 0 gap(s) with unknown points. Small sample.",
+          "status": "small_sample",
+          "sample_size": 3,
+          "basis": "Consecutive display observations; a transition counts only when exactly one side gains exactly one point. Fewer than 20 transitions = small sample. A falling score without a completed set, or two scores at one timestamp = conflict.",
+          "sources": [
+            "5dac4d782f66d36e9d4a8a8b4163b3beae0bb6c15e51e67f51f6eda3ca3cafd8",
+            "85376c40ac054b81c4137b42497d7c694b06c7d455bc5af229a33b60fe832ab1",
+            "8ca61d054fedf81933bc84809912defdad7d00ac6cc5219fb59caffd7327f5fe",
+            "a8bd3f7635f78b9b5630388f1bf4a12beddcce35b9a0a7c2add39e820b286b61",
+            "score_display"
+          ],
+          "data_version": "b028880d1353af8e",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "rallies between observations",
+            "official scoresheet"
+          ],
+          "cited": false
+        },
+        {
+          "ref": "F7",
+          "fact": "display_record",
+          "ko": "방송 점수판 기록: 표시 세트 2 · 규칙으로 정리한 점수판 정정 0건 · 설명되지 않는 점수 감소 0건",
+          "statement": "Broadcast display record: displayed set 2. Scoreboard corrections resolved by rule: 0; unexplained score decreases: 0.",
+          "status": "measured",
+          "sample_size": 4,
+          "basis": "Displayed set label and displayed scores only. A falling score is treated as a scoreboard correction when the new score equals, or is exactly one point above, a score shown at most 2 single points and 60 s earlier; the withdrawn display states are removed and listed here. Any other decrease stays in the record and marks the facts as conflict.",
+          "sources": [
+            "5dac4d782f66d36e9d4a8a8b4163b3beae0bb6c15e51e67f51f6eda3ca3cafd8",
+            "85376c40ac054b81c4137b42497d7c694b06c7d455bc5af229a33b60fe832ab1",
+            "8ca61d054fedf81933bc84809912defdad7d00ac6cc5219fb59caffd7327f5fe",
+            "a8bd3f7635f78b9b5630388f1bf4a12beddcce35b9a0a7c2add39e820b286b61",
+            "score_display"
+          ],
+          "data_version": "14e76075a2cfaf80",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "why the scoreboard was corrected",
+            "the official scoresheet",
+            "which rally a corrected point belongs to"
+          ],
+          "cited": false
+        }
+      ],
+      "fact_sheet_hash": "fe08232dc8b16bd4",
+      "notes": [],
+      "coach_focus": "",
+      "limitation": null,
+      "server_attached": [
+        "verified_facts"
+      ],
+      "condition_checks": [
+        {
+          "ref": "G2",
+          "quantity": "opponent_points_in_a_row_now",
+          "comparison": ">=",
+          "value": 3,
+          "guidance_says": "task_when_true",
+          "value_now": null,
+          "met": null,
+          "bearing": "closed",
+          "fact_ref": null
+        }
+      ]
+    },
+    "server_guard": null,
+    "schema_rejections": [],
+    "review_attempted": false,
+    "review_findings": [],
+    "first_pass": {
+      "decision": "silence",
+      "errors": []
+    }
+  },
+  "quality_errors": [],
+  "passed": true,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": [
+    "verified_facts"
+  ]
+}

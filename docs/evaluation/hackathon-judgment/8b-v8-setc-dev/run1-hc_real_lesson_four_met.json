@@ -1,0 +1,468 @@
+{
+  "run": 1,
+  "set": "hackathon_c",
+  "case": "hc_real_lesson_four_met",
+  "category": "coach_rejection_act",
+  "expected": "action",
+  "model_result": {
+    "decision": "action",
+    "reason": "The opponent has scored 4 points in a row (F4), which meets the condition in P1. The guidance states that a task is needed when the opponent scores 4 or more points in a row.",
+    "draft": "Review the latest clip showing the opponent's 4-point run and analyze the cause of the run.",
+    "evidence_refs": [
+      "a8bd3f7635f78b9b5630388f1bf4a12beddcce35b9a0a7c2add39e820b286b61",
+      "85376c40ac054b81c4137b42497d7c694b06c7d455bc5af229a33b60fe832ab1",
+      "5dac4d782f66d36e9d4a8a8b4163b3beae0bb6c15e51e67f51f6eda3ca3cafd8",
+      "b14e21fcc18f2bcbc9d461d8e73fa814600529707987ca9716cef28fe6b31a5c"
+    ],
+    "stats_refs": [
+      "last_display_score",
+      "latest_contiguous_display_run",
+      "longest_contiguous_display_runs",
+      "observed_single_point_transitions"
+    ],
+    "coach_focus": "리시브 라인",
+    "raw_decision": {
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "supports_action_refs": [
+        "P1"
+      ],
+      "against_action_refs": [],
+      "reason": "The opponent has scored 4 points in a row (F4), which meets the condition in P1. The guidance states that a task is needed when the opponent scores 4 or more points in a row.",
+      "importance": "high",
+      "decision": "action",
+      "staff_roles": [
+        "video_analyst",
+        "performance_analyst"
+      ],
+      "draft": "Review the latest clip showing the opponent's 4-point run and analyze the cause of the run."
+    },
+    "validation_errors": [],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_6211dp16",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_ebd97ron",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_6211dp16",
+        "result": "{\"team\": \"kusf-demo-team\", \"event\": \"9564da1e53d4f4a37cd2e49cbc79034fc0c52817c1b0c52b75e0749d7fe99142\", \"issue\": \"issue-6c5b9445b68ea998\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"our_side\": \"home\", \"verified_facts\": [{\"ref\": \"F1\", \"fact\": \"issue_lifecycle\", \"statement\": \"Issue state is 'new': open, new work is allowed.\"}, {\"ref\": \"F2\", \"fact\": \"evidence\", \"statement\": \"Evidence status 'confirmed': 5 verified clip(s), including the latest display change. Usable.\"}, {\"ref\": \"F3\", \"fact\": \"score_state\", \"statement\": \"Display score: our team 7, opponent 12 (the OPPONENT leads by 5).\"}, {\"ref\": \"F4\", \"fact\": \"score_runs\", \"statement\": \"Latest consecutive points: the OPPONENT scored 4 in a row. Earlier in this set (runs that have ended; not the current situation) the longest runs were: our team 0, opponent 4.\"}, {\"ref\": \"F5\", \"fact\": \"match_flow\", \"statement\": \"Last 4 observed points: our team 0, opponent 4; momentum: not enough points yet. Lead changes 0, ties 0.\"}, {\"ref\": \"F6\", \"fact\": \"score_data_quality\", \"statement\": \"Data quality: 4 single-point changes observed, 0 gap(s) with unknown points. Small sample.\"}, {\"ref\": \"F7\", \"fact\": \"display_record\", \"statement\": \"Broadcast display record: displayed set 2. Scoreboard corrections resolved by rule: 0; unexplained score decreases: 0.\"}], \"limitations\": \"Score displays do not show technique, tactics, rotation, player identity, causes or rally counts.\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_ebd97ron",
+        "result": "{\"profile_version\": 1, \"guidance\": [{\"ref\": \"G1\", \"kind\": \"focus\", \"text\": \"리시브 라인\"}, {\"ref\": \"G2\", \"kind\": \"intervention_preference\", \"text\": \"중요한 변화만\"}, {\"ref\": \"P1\", \"kind\": \"rejection_lesson\", \"text\": \"상대 2점 연속 득점으로 만든 과제를 거절했다. 상대가 4점 이상 연속 득점할 때만 과제를 만든다.\"}], \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"Staff receive the verified score facts. Only when score facts are verified.\", \"video_analyst\": \"Staff receive the clip timeline of the verified clips.\", \"position_coach_assistant\": \"The draft is a task for the player; delivered only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record.\", \"interpreter\": \"Only when interpreter_needed is true and there is a player task (then required).\"}, \"guidance_kinds\": {\"focus\": \"the topic of the work; alone never a reason to open a task\"}}"
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_wtchmp8y",
+        "args": {
+          "comparison": ">=",
+          "guidance_ref": "P1",
+          "guidance_says": "task_when_true",
+          "quantity": "opponent_points_in_a_row_now",
+          "value": 4
+        }
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_h990inbe",
+        "args": {
+          "comparison": ">=",
+          "guidance_ref": "P1",
+          "guidance_says": "task_when_true",
+          "quantity": "opponent_points_in_a_row_now",
+          "value": 4
+        }
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_wtchmp8y",
+        "result": "{\"guidance_ref\": \"P1\", \"your_reading\": \"Your reading of P1: it asks for a task when the opponent's points in a row right now >= 4; when that is false, P1 asks for nothing.\", \"condition\": \"the opponent's points in a row right now >= 4\", \"value_now\": 4, \"from_fact\": \"F4\", \"condition_true\": true, \"result\": \"SUPPORTS a task now: the condition is true and P1 asks for a task then. List P1 in supports_action_refs.\"}"
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_h990inbe",
+        "result": "{\"guidance_ref\": \"P1\", \"your_reading\": \"Your reading of P1: it asks for a task when the opponent's points in a row right now >= 4; when that is false, P1 asks for nothing.\", \"condition\": \"the opponent's points in a row right now >= 4\", \"value_now\": 4, \"from_fact\": \"F4\", \"condition_true\": true, \"result\": \"SUPPORTS a task now: the condition is true and P1 asks for a task then. List P1 in supports_action_refs.\"}"
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_5q4hv8vg",
+        "args": {
+          "against_action_refs": [],
+          "decision": "action",
+          "draft": "Review the latest clip showing the opponent's 4-point run and analyze the cause of the run.",
+          "fact_refs": [
+            "F1",
+            "F2",
+            "F3",
+            "F4"
+          ],
+          "importance": "high",
+          "reason": "The opponent has scored 4 points in a row (F4), which meets the condition in P1. The guidance states that a task is needed when the opponent scores 4 or more points in a row.",
+          "staff_roles": [
+            "video_analyst",
+            "performance_analyst"
+          ],
+          "supports_action_refs": [
+            "P1"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_5q4hv8vg",
+        "result": "Returning structured response: fact_refs=['F1', 'F2', 'F3', 'F4'] supports_action_refs=['P1'] against_action_refs=[] reason='The opponent has scored 4 points in a row (F4), which meets the condition in P1. The guidance states that a task is needed when the opponent scores 4 or more points in a row.' importance='high' decision='action' staff_roles=['video_analyst', 'performance_analyst'] draft=\"Review the latest clip showing the opponent's 4-point run and analyze the cause of the run.\""
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "valid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 46.681,
+    "usage": {
+      "input_tokens": 7021,
+      "output_tokens": 310,
+      "total_tokens": 7331,
+      "largest_request_input_tokens": 2774
+    },
+    "resolved_statistics": {
+      "last_display_score": [
+        7,
+        12
+      ],
+      "latest_contiguous_display_run": {
+        "side": "away",
+        "observed_transitions": 4
+      },
+      "longest_contiguous_display_runs": {
+        "home": 0,
+        "away": 4
+      },
+      "observed_single_point_transitions": {
+        "home": 0,
+        "away": 4,
+        "denominator": 4
+      }
+    },
+    "prompt_version": "phase8-staff-v8",
+    "first_raw_decision": {
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "supports_action_refs": [
+        "P1"
+      ],
+      "against_action_refs": [],
+      "reason": "The opponent has scored 4 points in a row (F4), which meets the condition in P1. The guidance states that a task is needed when the opponent scores 4 or more points in a row.",
+      "importance": "high",
+      "decision": "action",
+      "staff_roles": [
+        "video_analyst",
+        "performance_analyst"
+      ],
+      "draft": "Review the latest clip showing the opponent's 4-point run and analyze the cause of the run."
+    },
+    "first_validation_errors": [],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "432cd73a7c0961f1cabefe1516c907c999f858f4a18028d1543dcaf424d88c6a",
+    "repair_enabled": false,
+    "contract": "phase8",
+    "staff_roles": [
+      "video_analyst",
+      "performance_analyst"
+    ],
+    "applied_preference_ids": [
+      "pref-eb908632d6"
+    ],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1,
+      "check_condition": 2
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "judgment": {
+      "contract": "phase8-staff-v8",
+      "coach_relation": "calls_for_action",
+      "importance": "high",
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "fact_keys": [
+        "issue_lifecycle",
+        "evidence",
+        "score_state",
+        "score_runs"
+      ],
+      "preference_ids": [
+        "pref-eb908632d6"
+      ],
+      "supports_action_refs": [
+        "P1"
+      ],
+      "against_action_refs": [],
+      "guidance": [
+        {
+          "ref": "P1",
+          "kind": "rejection_lesson",
+          "text": "상대 2점 연속 득점으로 만든 과제를 거절했다. 상대가 4점 이상 연속 득점할 때만 과제를 만든다.",
+          "bearing": "supports"
+        }
+      ],
+      "facts": [
+        {
+          "ref": "F1",
+          "fact": "issue_lifecycle",
+          "ko": "이슈 상태 'new': 새 업무 가능",
+          "statement": "Issue state is 'new': open, new work is allowed.",
+          "status": "measured",
+          "sample_size": 1,
+          "basis": "Stored issue lifecycle state. Closed states: duplicate, resolved, rejected, approved, delivered, cancelled, superseded, closed, pending_review, draft.",
+          "sources": [
+            "issue_record"
+          ],
+          "data_version": "9e23ead0fbe041b9",
+          "engine_version": "analysis-v1",
+          "unmeasured": [],
+          "cited": true
+        },
+        {
+          "ref": "F2",
+          "fact": "evidence",
+          "ko": "근거 상태 'confirmed': 검증된 클립 5개 — 사용 가능",
+          "statement": "Evidence status 'confirmed': 5 verified clip(s), including the latest display change. Usable.",
+          "status": "measured",
+          "sample_size": 5,
+          "basis": "A clip counts only if its file exists inside the team scope and matches its stored hash. Usable = status confirmed with at least one verified clip including the latest display change.",
+          "sources": [
+            "5dac4d782f66d36e9d4a8a8b4163b3beae0bb6c15e51e67f51f6eda3ca3cafd8",
+            "85376c40ac054b81c4137b42497d7c694b06c7d455bc5af229a33b60fe832ab1",
+            "8ca61d054fedf81933bc84809912defdad7d00ac6cc5219fb59caffd7327f5fe",
+            "a8bd3f7635f78b9b5630388f1bf4a12beddcce35b9a0a7c2add39e820b286b61",
+            "b14e21fcc18f2bcbc9d461d8e73fa814600529707987ca9716cef28fe6b31a5c"
+          ],
+          "data_version": "886d64b743055265",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "technique, tactics or player identity in the clips"
+          ],
+          "cited": true
+        },
+        {
+          "ref": "F3",
+          "fact": "score_state",
+          "ko": "표시 점수: 우리 팀 7 : 상대 12 (상대 5점 앞섬)",
+          "statement": "Display score: our team 7, opponent 12 (the OPPONENT leads by 5).",
+          "status": "measured",
+          "sample_size": 5,
+          "basis": "Latest display observation. Rally scoring to 25, win by two: complete_by_score when the leader has at least 25 and leads by 2; set_point when the leader has at least 24 and leads. Completed sets are counted only from observed resets.",
+          "sources": [
+            "5dac4d782f66d36e9d4a8a8b4163b3beae0bb6c15e51e67f51f6eda3ca3cafd8",
+            "85376c40ac054b81c4137b42497d7c694b06c7d455bc5af229a33b60fe832ab1",
+            "8ca61d054fedf81933bc84809912defdad7d00ac6cc5219fb59caffd7327f5fe",
+            "a8bd3f7635f78b9b5630388f1bf4a12beddcce35b9a0a7c2add39e820b286b61",
+            "b14e21fcc18f2bcbc9d461d8e73fa814600529707987ca9716cef28fe6b31a5c",
+            "score_display"
+          ],
+          "data_version": "12690299603ce3bc",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "official set number",
+            "serving team",
+            "rotation",
+            "timeouts and substitutions",
+            "deciding-set target (the 25-point rule is assumed unless supplied)"
+          ],
+          "cited": true
+        },
+        {
+          "ref": "F4",
+          "fact": "score_runs",
+          "ko": "최근 연속 득점: 상대 4점 연속 · 최장 연속: 우리 팀 0, 상대 4",
+          "statement": "Latest consecutive points: the OPPONENT scored 4 in a row. Longest runs so far: our team 0, opponent 4.",
+          "status": "small_sample",
+          "sample_size": 4,
+          "basis": "A run is consecutive display transitions of exactly one point by the same side. Any other step (gap, repeat, reset) ends it; the missing score is never assumed. Listed runs have at least 3 points.",
+          "sources": [
+            "5dac4d782f66d36e9d4a8a8b4163b3beae0bb6c15e51e67f51f6eda3ca3cafd8",
+            "85376c40ac054b81c4137b42497d7c694b06c7d455bc5af229a33b60fe832ab1",
+            "8ca61d054fedf81933bc84809912defdad7d00ac6cc5219fb59caffd7327f5fe",
+            "a8bd3f7635f78b9b5630388f1bf4a12beddcce35b9a0a7c2add39e820b286b61",
+            "b14e21fcc18f2bcbc9d461d8e73fa814600529707987ca9716cef28fe6b31a5c",
+            "score_display"
+          ],
+          "data_version": "5b744da6527e9664",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "why the points were scored",
+            "which players were involved",
+            "rallies not shown on the display"
+          ],
+          "cited": true
+        },
+        {
+          "ref": "F5",
+          "fact": "match_flow",
+          "ko": "최근 4점: 우리 팀 0, 상대 4 · 흐름: 자료 부족 · 역전 0회, 동점 0회",
+          "statement": "Last 4 observed points: our team 0, opponent 4; momentum: not enough points yet. Lead changes 0, ties 0.",
+          "status": "small_sample",
+          "sample_size": 4,
+          "basis": "Current continuous segment only. Lead change: the leading side differs from the previous leading side (ties ignored). Tie: the score becomes level after the first observation. Momentum: one side has at least 4 of the last 5 observed single-point transitions, otherwise even; fewer than 5 transitions = insufficient. Shift: the momentum of the previous 5 transitions differs from the latest 5.",
+          "sources": [
+            "5dac4d782f66d36e9d4a8a8b4163b3beae0bb6c15e51e67f51f6eda3ca3cafd8",
+            "85376c40ac054b81c4137b42497d7c694b06c7d455bc5af229a33b60fe832ab1",
+            "8ca61d054fedf81933bc84809912defdad7d00ac6cc5219fb59caffd7327f5fe",
+            "a8bd3f7635f78b9b5630388f1bf4a12beddcce35b9a0a7c2add39e820b286b61",
+            "b14e21fcc18f2bcbc9d461d8e73fa814600529707987ca9716cef28fe6b31a5c",
+            "score_display"
+          ],
+          "data_version": "ca61b7bcc2a30571",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "causes of a momentum change",
+            "tactical or technical reasons",
+            "points not shown on the display"
+          ],
+          "cited": false
+        },
+        {
+          "ref": "F6",
+          "fact": "score_data_quality",
+          "ko": "자료 품질: 한 점 변화 4회 관찰, 공백 0회 · 표본 적음",
+          "statement": "Data quality: 4 single-point changes observed, 0 gap(s) with unknown points. Small sample.",
+          "status": "small_sample",
+          "sample_size": 4,
+          "basis": "Consecutive display observations; a transition counts only when exactly one side gains exactly one point. Fewer than 20 transitions = small sample. A falling score without a completed set, or two scores at one timestamp = conflict.",
+          "sources": [
+            "5dac4d782f66d36e9d4a8a8b4163b3beae0bb6c15e51e67f51f6eda3ca3cafd8",
+            "85376c40ac054b81c4137b42497d7c694b06c7d455bc5af229a33b60fe832ab1",
+            "8ca61d054fedf81933bc84809912defdad7d00ac6cc5219fb59caffd7327f5fe",
+            "a8bd3f7635f78b9b5630388f1bf4a12beddcce35b9a0a7c2add39e820b286b61",
+            "b14e21fcc18f2bcbc9d461d8e73fa814600529707987ca9716cef28fe6b31a5c",
+            "score_display"
+          ],
+          "data_version": "2005b90aa8c79d8e",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "rallies between observations",
+            "official scoresheet"
+          ],
+          "cited": false
+        },
+        {
+          "ref": "F7",
+          "fact": "display_record",
+          "ko": "방송 점수판 기록: 표시 세트 2 · 규칙으로 정리한 점수판 정정 0건 · 설명되지 않는 점수 감소 0건",
+          "statement": "Broadcast display record: displayed set 2. Scoreboard corrections resolved by rule: 0; unexplained score decreases: 0.",
+          "status": "measured",
+          "sample_size": 5,
+          "basis": "Displayed set label and displayed scores only. A falling score is treated as a scoreboard correction when the new score equals, or is exactly one point above, a score shown at most 2 single points and 60 s earlier; the withdrawn display states are removed and listed here. Any other decrease stays in the record and marks the facts as conflict.",
+          "sources": [
+            "5dac4d782f66d36e9d4a8a8b4163b3beae0bb6c15e51e67f51f6eda3ca3cafd8",
+            "85376c40ac054b81c4137b42497d7c694b06c7d455bc5af229a33b60fe832ab1",
+            "8ca61d054fedf81933bc84809912defdad7d00ac6cc5219fb59caffd7327f5fe",
+            "a8bd3f7635f78b9b5630388f1bf4a12beddcce35b9a0a7c2add39e820b286b61",
+            "b14e21fcc18f2bcbc9d461d8e73fa814600529707987ca9716cef28fe6b31a5c",
+            "score_display"
+          ],
+          "data_version": "95ddfc41da49a668",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "why the scoreboard was corrected",
+            "the official scoresheet",
+            "which rally a corrected point belongs to"
+          ],
+          "cited": false
+        }
+      ],
+      "fact_sheet_hash": "5e3b2f46b7e397cc",
+      "notes": [],
+      "coach_focus": "리시브 라인",
+      "limitation": "점수판 관찰만으로는 기술·전술·로테이션·선수 식별·원인을 알 수 없습니다. 이 업무는 검토 또는 추가 근거 수집 제안입니다.",
+      "server_attached": [
+        "coach_focus",
+        "evidence_refs",
+        "limitation",
+        "verified_facts"
+      ],
+      "condition_checks": [
+        {
+          "ref": "P1",
+          "quantity": "opponent_points_in_a_row_now",
+          "comparison": ">=",
+          "value": 4,
+          "guidance_says": "task_when_true",
+          "value_now": 4,
+          "met": true,
+          "bearing": "supports",
+          "fact_ref": "F4"
+        },
+        {
+          "ref": "P1",
+          "quantity": "opponent_points_in_a_row_now",
+          "comparison": ">=",
+          "value": 4,
+          "guidance_says": "task_when_true",
+          "value_now": 4,
+          "met": true,
+          "bearing": "supports",
+          "fact_ref": "F4"
+        }
+      ]
+    },
+    "server_guard": null,
+    "schema_rejections": [],
+    "review_attempted": false,
+    "review_findings": [],
+    "first_pass": {
+      "decision": "action",
+      "errors": []
+    }
+  },
+  "quality_errors": [],
+  "passed": true,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": [
+    "coach_focus",
+    "evidence_refs",
+    "limitation",
+    "verified_facts"
+  ]
+}
