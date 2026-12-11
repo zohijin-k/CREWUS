@@ -219,9 +219,13 @@ def _usage(state: dict, usage: dict) -> None:
     from langchain_core.messages import AIMessage
     for msg in state.get('messages', []):
         if isinstance(msg, AIMessage):
-            for key, val in (msg.usage_metadata or {}).items():
+            meta = msg.usage_metadata or {}
+            for key, val in meta.items():
                 if isinstance(val, int):
                     usage[key] = usage.get(key, 0) + val
+            if isinstance(meta.get('input_tokens'), int):
+                # The largest single request, to compare with the model's context window.
+                usage['largest_request_input_tokens'] = max(usage.get('largest_request_input_tokens', 0), meta['input_tokens'])
 
 
 def decide_staff(context: dict, *, mode: str = 'local', model: str | None = None, model_instance: Any = None,

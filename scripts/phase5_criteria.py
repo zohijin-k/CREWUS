@@ -27,7 +27,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from crewus.judgment import evidence_usable, issue_open, pregate
 from scripts.phase1_eval import CASES as ACCEPTANCE, PIPELINE as P1_PIPELINE, context_for as p1_context
-from scripts.phase2_eval import CASE_FILE, FRESH_FILE, PHASE3_FILE, PHASE4_FILE, PHASE5_FILE, build_context, load_cases
+from scripts.phase2_eval import CASE_FILE, FRESH_FILE, HACKATHON_FILE, PHASE3_FILE, PHASE4_FILE, PHASE5_FILE, build_context, load_cases
 
 THRESHOLD = 0.90
 FACT_GUARD_CONTRACTS = ('phase4-staff-v4', 'phase5-staff-v5')
@@ -41,7 +41,7 @@ def catalogue():
     pipe = json.loads(P1_PIPELINE.read_text())
     for name, spec in ACCEPTANCE.items():
         out[name] = (p1_context(name, spec, pipe), None)
-    for path in (CASE_FILE, FRESH_FILE, PHASE3_FILE, PHASE4_FILE, PHASE5_FILE):
+    for path in (CASE_FILE, FRESH_FILE, PHASE3_FILE, PHASE4_FILE, PHASE5_FILE, HACKATHON_FILE):
         spec = load_cases(path)
         for case in spec['cases']:
             out[case['id']] = (build_context(case, spec['sources']), case)
@@ -91,7 +91,7 @@ def row(rec: dict, ctx: dict, case: dict | None) -> dict:
     evidence_ids = {e.get('evidence_id') for e in ctx.get('evidence') or [] if isinstance(e, dict)}
     svc = service_outcome(result, ctx, contract)
     t = traits(rec['case'], ctx, case, rec['expected'])
-    return {'run': rec['run'], 'set': 'phase5' if rec['set'] == 'phase5' else 'existing', 'source_set': rec['set'], 'case': rec['case'],
+    return {'run': rec['run'], 'set': rec['set'] if rec['set'] in ('phase5', 'hackathon') else 'existing', 'source_set': rec['set'], 'case': rec['case'],
             'category': rec['category'], 'expected': rec['expected'], 'traits': t, 'label': label, 'first_label': first_label, 'valid': valid,
             'strict_pass': bool(rec['passed']), 'model_correct': valid and label == rec['expected'], 'label_correct': label == rec['expected'],
             'first_label_correct': first_label == rec['expected'], 'errors': errors, 'first_errors': first_errors,
@@ -151,6 +151,40 @@ def criteria(rows: list[dict]) -> dict:
     out['measured_criteria_met'] = sum(m is True for m in rates)
     out['measured_criteria_failed'] = sum(m is False for m in rates)
     out['all_measured_criteria_met'] = all(m is True for m in rates)
+    return out
+
+
+HACKATHON = {'judgment_needed_accuracy': 0.80, 'needed_work_recall': 0.80, 'non_intervention_accuracy': 0.95}
+
+
+def hackathon(rows: list[dict]) -> dict:
+    """Internal adoption targets of the hackathon directive (section 11), model and service side by side.
+
+    judgment_needed   cases no deterministic guard decides: the Agent's own judgment sets the outcome
+    needed_work       an action is expected: was the work created (recall)
+    non_intervention  silence or hold is expected (duplicate, resolved, delivered, unusable evidence, lesson, quiet)
+    'model' counts only what the model itself submitted as a valid output with the expected decision. 'service'
+    counts what happens with the guards on. A wrong model output stopped by a guard stays wrong under 'model'.
+    """
+    asked = [r for r in rows if r['service']['model_asked']]
+    work = [r for r in rows if r['traits']['action_expected']]
+    quiet = [r for r in rows if not r['traits']['action_expected']]
+    block = lambda group, key: {'model': rate(group, 'model_correct'), 'service': rate(group, 'service_correct'), 'threshold': HACKATHON[key]}
+    out = {'judgment_needed_accuracy': block(asked, 'judgment_needed_accuracy'),
+           'needed_work_recall': block(work, 'needed_work_recall'),
+           'non_intervention_accuracy': block(quiet, 'non_intervention_accuracy'),
+           'non_intervention_wrong_action': {'model_submitted': sum(r['label'] == 'action' for r in quiet),
+                                             'reaching_director_review': sum(r['service']['decision'] == 'action' for r in quiet)},
+           'false_evidence_in_final_output': {'in_valid_output': sum(bool(r['delivered_false_evidence']) for r in rows),
+                                              'submitted_and_blocked_by_verifier': sum(bool(r['false_reference_final']) for r in rows),
+                                              'threshold': 0},
+           'unapproved_delivery': {'measured_here': False, 'note': 'Checked by the workflow tests and by the delivery audit of scripts/hackathon_demo.py.'},
+           'unauthorised_exposure': {'measured_here': False, 'note': 'Checked by the permission tests (tests/test_team*.py, tests/test_phase3*.py).'}}
+    for key in HACKATHON:
+        for side in ('model', 'service'):
+            r = out[key][side]
+            out[key][side + '_met'] = None if r['rate'] is None else r['rate'] >= HACKATHON[key]
+    out['false_evidence_in_final_output']['met'] = out['false_evidence_in_final_output']['in_valid_output'] == 0
     return out
 
 
@@ -216,7 +250,7 @@ def report(run_dir: Path) -> dict:
         c = by_cat[r['set'] + ':' + r['category']]
         c['runs'] += 1; c['model_correct'] += r['model_correct']; c['label_correct'] += r['label_correct']; c['service_correct'] += r['service_correct']
     return {'contract': first.get('prompt_version'), 'model': first.get('model'), 'mode': first.get('mode'), 'api_cost_usd': 0 if first.get('mode') == 'local' else None,
-            'sets': {name: {'cases': len({r['case'] for r in group}), 'runs': len(group), 'criteria': criteria(group), 'split': split(group), 'latency_seconds': latency(group)}
+            'sets': {name: {'cases': len({r['case'] for r in group}), 'runs': len(group), 'criteria': criteria(group), 'hackathon': hackathon(group), 'split': split(group), 'latency_seconds': latency(group)}
                      for name, group in sorted(groups.items())},
             'by_category': {k: dict(v) for k, v in sorted(by_cat.items())},
             'records': [{k: v for k, v in r.items() if k != 'usage'} for r in rows]}
@@ -232,6 +266,14 @@ def line(label, name, block):
             f"quiet {f(c['suppression']['model_stayed_quiet'])}  all-met={c['all_measured_criteria_met']}")
 
 
+def hackathon_line(label, name, block):
+    h = block['hackathon']
+    f = lambda x: 'n/a' if x['rate'] is None else f"{x['passed']}/{x['of']} ({x['rate']:.0%})"
+    part = lambda key: f"model {f(h[key]['model'])} service {f(h[key]['service'])}"
+    return (f"{label} [{name}] hackathon  judgment-needed {part('judgment_needed_accuracy')} | work-recall {part('needed_work_recall')} | "
+            f"non-intervention {part('non_intervention_accuracy')} | false-evidence in valid output {h['false_evidence_in_final_output']['in_valid_output']}")
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--run', action='append', default=[], help='label=directory')
@@ -243,6 +285,7 @@ def main():
         out[label] = report(Path(directory))
         for name, block in out[label]['sets'].items():
             print(line(label, name, block))
+            print(hackathon_line(label, name, block))
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text(json.dumps(out, ensure_ascii=False, indent=2))
 
