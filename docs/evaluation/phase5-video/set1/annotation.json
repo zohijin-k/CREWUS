@@ -1,0 +1,469 @@
+{
+ "video": "KUSF_set1_15m00s-25m00s.mp4",
+ "method": "visual reading of raw frames only; no OCR or automated recognition",
+ "left_team": "경남과기대",
+ "right_team": "인하대",
+ "set_label": "1세트",
+ "initial": {
+  "t_s": 0,
+  "left": 6,
+  "right": 6
+ },
+ "transitions": [
+  {
+   "n": 1,
+   "last_old_tile_s": 21,
+   "first_new_tile_s": 22,
+   "animation_start_frame": null,
+   "display_change_frame": 652,
+   "left_before": 6,
+   "right_before": 6,
+   "left_after": 7,
+   "right_after": 6,
+   "kind": "single_point",
+   "rally_end_window_s": [
+    16.2,
+    16.6
+   ],
+   "rally_end_confidence": "high",
+   "note": "Left team attack; ball landed in the right side court and rolled away."
+  },
+  {
+   "n": 2,
+   "last_old_tile_s": 45,
+   "first_new_tile_s": 46,
+   "animation_start_frame": null,
+   "display_change_frame": 1352,
+   "left_before": 7,
+   "right_before": 6,
+   "left_after": 7,
+   "right_after": 7,
+   "kind": "single_point",
+   "rally_end_window_s": [
+    35.6,
+    36.0
+   ],
+   "rally_end_confidence": "medium",
+   "note": "Right team back-row attack crossed the net about 35.6; ball came down by the far sideline on the left side about 35.8 and bounced away."
+  },
+  {
+   "n": 3,
+   "last_old_tile_s": 64,
+   "first_new_tile_s": 65,
+   "animation_start_frame": null,
+   "display_change_frame": 1945,
+   "left_before": 7,
+   "right_before": 7,
+   "left_after": 8,
+   "right_after": 7,
+   "kind": "single_point",
+   "rally_end_window_s": [
+    57.1,
+    57.4
+   ],
+   "rally_end_confidence": "high",
+   "note": "Left team attack; ball dropped to the floor on the right side close to the net (off the block) about 57.3; left team starts celebrating at 57.4."
+  },
+  {
+   "n": 4,
+   "last_old_tile_s": 79,
+   "first_new_tile_s": 80,
+   "animation_start_frame": null,
+   "display_change_frame": 2378,
+   "left_before": 8,
+   "right_before": 7,
+   "left_after": 8,
+   "right_after": 8,
+   "kind": "single_point",
+   "rally_end_window_s": [
+    74.3,
+    74.9
+   ],
+   "rally_end_confidence": "medium",
+   "note": "Left team's serve did not clear the net; camera pan blurs the ball 74.4-74.7, by 74.9 a left front-row player at the net is holding the ball; right team relaxed by 76.0. Exact moment the ball went dead not seen."
+  },
+  {
+   "n": 5,
+   "last_old_tile_s": 97,
+   "first_new_tile_s": 98,
+   "animation_start_frame": null,
+   "display_change_frame": 2913,
+   "left_before": 8,
+   "right_before": 8,
+   "left_after": 9,
+   "right_after": 8,
+   "kind": "single_point",
+   "rally_end_window_s": [
+    90.7,
+    91.1
+   ],
+   "rally_end_confidence": "medium",
+   "note": "Right team's serve flew long/wide and went out beyond the left court (far-left); left players turn and stand at 91.0-91.1. Ball too small to see at 90.5-90.9."
+  },
+  {
+   "n": 6,
+   "last_old_tile_s": 127,
+   "first_new_tile_s": 128,
+   "animation_start_frame": null,
+   "display_change_frame": 3831,
+   "left_before": 9,
+   "right_before": 8,
+   "left_after": 9,
+   "right_after": 9,
+   "kind": "single_point",
+   "rally_end_window_s": [
+    123.0,
+    123.4
+   ],
+   "rally_end_confidence": "medium",
+   "note": "Right team attack (hit about 122.8-122.9) landed in the left court and bounced away to the left; left players not chasing by 123.6."
+  },
+  {
+   "n": 7,
+   "last_old_tile_s": 158,
+   "first_new_tile_s": 159,
+   "animation_start_frame": null,
+   "display_change_frame": 4751,
+   "left_before": 9,
+   "right_before": 9,
+   "left_after": 9,
+   "right_after": 10,
+   "kind": "single_point",
+   "rally_end_window_s": [
+    151.1,
+    151.8
+   ],
+   "rally_end_confidence": "medium",
+   "note": "End-court camera. Left team attack blocked by the right team about 151.0-151.1; ball dropped on the left team's side near the net; blockers raise arms at 152.0. Floor contact not seen (players in the way)."
+  },
+  {
+   "n": 8,
+   "last_old_tile_s": 176,
+   "first_new_tile_s": 177,
+   "animation_start_frame": null,
+   "display_change_frame": 5297,
+   "left_before": 9,
+   "right_before": 10,
+   "left_after": 9,
+   "right_after": 11,
+   "kind": "single_point",
+   "rally_end_window_s": [
+    171.1,
+    171.6
+   ],
+   "rally_end_confidence": "medium",
+   "note": "Left team attack at the net about 171.0-171.1 blocked; ball dropped on the left side near the net; a left player dove and stayed on the floor from 171.3; right team turns to celebrate about 171.8-172.0. Ball itself hard to see."
+  },
+  {
+   "n": 9,
+   "last_old_tile_s": 204,
+   "first_new_tile_s": 205,
+   "animation_start_frame": null,
+   "display_change_frame": 6136,
+   "left_before": 9,
+   "right_before": 11,
+   "left_after": 10,
+   "right_after": 11,
+   "kind": "single_point",
+   "rally_end_window_s": [
+    198.1,
+    198.4
+   ],
+   "rally_end_confidence": "high",
+   "note": "Left team attack (197.6) flew to the right back court; right-team defender fell backward failing to control it; ball on the right court floor by 198.4."
+  },
+  {
+   "n": 10,
+   "last_old_tile_s": 235,
+   "first_new_tile_s": 236,
+   "animation_start_frame": null,
+   "display_change_frame": 7076,
+   "left_before": 10,
+   "right_before": 11,
+   "left_after": 11,
+   "right_after": 11,
+   "kind": "single_point",
+   "rally_end_window_s": [
+    229.4,
+    229.6
+   ],
+   "rally_end_confidence": "high",
+   "note": "End-court camera. Ball deflected off the right team's block (about 228.5) and flew out sideways, landing out of bounds on the right team's side about 229.5."
+  },
+  {
+   "n": 11,
+   "last_old_tile_s": 255,
+   "first_new_tile_s": 256,
+   "animation_start_frame": null,
+   "display_change_frame": 7662,
+   "left_before": 11,
+   "right_before": 11,
+   "left_after": 11,
+   "right_after": 12,
+   "kind": "single_point",
+   "rally_end_window_s": [
+    250.5,
+    251.0
+   ],
+   "rally_end_confidence": "medium",
+   "note": "Right team attack about 249.5, ball popped up above the net (249.7-250.3), second contact at the net about 250.4-250.5, then the ball went to the left side and was down on the left court by about 251.0; right team gathers from 251.0."
+  },
+  {
+   "n": 12,
+   "last_old_tile_s": 285,
+   "first_new_tile_s": 286,
+   "animation_start_frame": null,
+   "display_change_frame": 8570,
+   "left_before": 11,
+   "right_before": 12,
+   "left_after": 12,
+   "right_after": 12,
+   "kind": "single_point",
+   "rally_end_window_s": [
+    274.4,
+    274.8
+   ],
+   "rally_end_confidence": "medium",
+   "note": "Right team attack about 274.0-274.1 flew past the block to the far-left (blurred 274.3-274.4) and went out; left players upright by 274.8, referee's arm out from about 275.2, left players raise arms from 275.6."
+  },
+  {
+   "n": 13,
+   "last_old_tile_s": 299,
+   "first_new_tile_s": 300,
+   "animation_start_frame": null,
+   "display_change_frame": 8998,
+   "left_before": 12,
+   "right_before": 12,
+   "left_after": 12,
+   "right_after": 13,
+   "kind": "single_point",
+   "rally_end_window_s": [
+    295.2,
+    295.5
+   ],
+   "rally_end_confidence": "high",
+   "note": "Left team's serve flew long; ball seen beyond the right end line from 295.3 and bouncing away 295.4-295.7; line judge's flag up by 296.0. display_change_frame confirmed on an extended sheet (change is in the last frame before 300.0 s)."
+  },
+  {
+   "n": 14,
+   "last_old_tile_s": 319,
+   "first_new_tile_s": 320,
+   "animation_start_frame": null,
+   "display_change_frame": 9571,
+   "left_before": 12,
+   "right_before": 13,
+   "left_after": 13,
+   "right_after": 13,
+   "kind": "single_point",
+   "rally_end_window_s": [
+    314.0,
+    314.3
+   ],
+   "rally_end_confidence": "medium",
+   "note": "Left team attack crossed the net at 314.0; at 314.2 the ball is low in the right court beside a crouching right-team back-row player and from 314.3 it is rising away beyond the right court. I read this as hitting the floor in the right court at about 314.2 (no dig motion, nobody chases); if it was instead a touch off that player the ball went dead later, about 314.7. Scoreboard change frame coincides with a scene cut."
+  },
+  {
+   "n": 15,
+   "last_old_tile_s": 336,
+   "first_new_tile_s": 337,
+   "animation_start_frame": null,
+   "display_change_frame": 10094,
+   "left_before": 13,
+   "right_before": 13,
+   "left_after": 13,
+   "right_after": 14,
+   "kind": "single_point",
+   "rally_end_window_s": [
+    332.0,
+    332.3
+   ],
+   "rally_end_confidence": "high",
+   "note": "Left team's serve flew long over the right team's receivers (332.0) and came down beyond the right end line 332.1-332.2; line judge's flag up from 332.6."
+  },
+  {
+   "n": 16,
+   "last_old_tile_s": 359,
+   "first_new_tile_s": 360,
+   "animation_start_frame": null,
+   "display_change_frame": 10799,
+   "left_before": 13,
+   "right_before": 14,
+   "left_after": 14,
+   "right_after": 14,
+   "kind": "single_point",
+   "rally_end_window_s": [
+    353.6,
+    354.2
+   ],
+   "rally_end_confidence": "medium",
+   "note": "Left team attack about 353.4-353.5; ball flew to the right back court past/off a right-team back-row player (353.7) and on beyond the end line (353.9-354.3); a right-team player dove at 353.9-354.1 and stayed down. Floor contact itself not seen."
+  },
+  {
+   "n": 17,
+   "last_old_tile_s": 377,
+   "first_new_tile_s": 378,
+   "animation_start_frame": null,
+   "display_change_frame": 11326,
+   "left_before": 14,
+   "right_before": 14,
+   "left_after": 14,
+   "right_after": 15,
+   "kind": "single_point",
+   "rally_end_window_s": [
+    373.2,
+    373.6
+   ],
+   "rally_end_confidence": "high",
+   "note": "Right team attack at the net about 373.0; ball in flight over the left court at 373.2, low at the far-left back of the left court at 373.4, then bouncing out beyond the court 373.5-373.6."
+  },
+  {
+   "n": 18,
+   "last_old_tile_s": 396,
+   "first_new_tile_s": 397,
+   "animation_start_frame": null,
+   "display_change_frame": 11910,
+   "left_before": 14,
+   "right_before": 15,
+   "left_after": 15,
+   "right_after": 15,
+   "kind": "single_point",
+   "rally_end_window_s": [
+    391.6,
+    392.3
+   ],
+   "rally_end_confidence": "medium",
+   "note": "Right team's serve hit the top of the net about 391.7 and dropped on the right team's own side; ball lying on the right court floor from about 392.5; players upright by 392.2. Exact floor contact not seen."
+  },
+  {
+   "n": 19,
+   "last_old_tile_s": 417,
+   "first_new_tile_s": 418,
+   "animation_start_frame": null,
+   "display_change_frame": 12534,
+   "left_before": 15,
+   "right_before": 15,
+   "left_after": 15,
+   "right_after": 16,
+   "kind": "single_point",
+   "rally_end_window_s": [
+    410.0,
+    410.5
+   ],
+   "rally_end_confidence": "medium",
+   "note": "Right team attack at about 409.9-410.0 into the left court; a left back-row player went down; ball not visible 410.1-410.3 and then seen flying high (410.4-411.9) - read as the bounce of a ball that had already hit the left court floor, because the right team is already celebrating by 411.5 and the left team is not playing it. Ball finally drops by the near net post at 411.9."
+  },
+  {
+   "n": 20,
+   "last_old_tile_s": 436,
+   "first_new_tile_s": 437,
+   "animation_start_frame": null,
+   "display_change_frame": 13091,
+   "left_before": 15,
+   "right_before": 16,
+   "left_after": 16,
+   "right_after": 16,
+   "kind": "single_point",
+   "rally_end_window_s": [
+    431.7,
+    432.2
+   ],
+   "rally_end_confidence": "medium",
+   "note": "Left team attack about 431.4-431.5 past the block to the right back court; a right-team back-row player dove at 431.8-432.0 and lay on the floor; ball bouncing away beyond the right court at 432.1."
+  },
+  {
+   "n": 21,
+   "last_old_tile_s": 457,
+   "first_new_tile_s": 458,
+   "animation_start_frame": null,
+   "display_change_frame": 13739,
+   "left_before": 16,
+   "right_before": 16,
+   "left_after": 16,
+   "right_after": 17,
+   "kind": "single_point",
+   "rally_end_window_s": [
+    453.9,
+    454.4
+   ],
+   "rally_end_confidence": "medium",
+   "note": "Right team attack at the net about 453.4-453.5, ball still up at the net 453.8-453.9, then low on the left court near the net at 454.3 and rolling slowly toward the left back (454.4-454.9); a left player picks it up about 455.1."
+  },
+  {
+   "n": 22,
+   "last_old_tile_s": 481,
+   "first_new_tile_s": 482,
+   "animation_start_frame": null,
+   "display_change_frame": 14449,
+   "left_before": 16,
+   "right_before": 17,
+   "left_after": 17,
+   "right_after": 17,
+   "kind": "single_point",
+   "rally_end_window_s": [
+    475.4,
+    475.6
+   ],
+   "rally_end_confidence": "high",
+   "note": "Left team attack 474.4 deflected high on the right side (474.6-475.2); ball came down near the near sideline of the right court, a right-team player bent to reach it at 475.4-475.5, ball at floor level 475.5 and bouncing out past the sideline at 475.6."
+  },
+  {
+   "n": 23,
+   "last_old_tile_s": 501,
+   "first_new_tile_s": 502,
+   "animation_start_frame": null,
+   "display_change_frame": 15037,
+   "left_before": 17,
+   "right_before": 17,
+   "left_after": 17,
+   "right_after": 18,
+   "kind": "single_point",
+   "rally_end_window_s": [
+    494.7,
+    495.2
+   ],
+   "rally_end_confidence": "high",
+   "note": "Left team's serve hit the net about 494.8 and dropped on the left team's own side; ball on the left court floor at 495.2 and rolling away 495.3-495.5."
+  },
+  {
+   "n": 24,
+   "last_old_tile_s": 522,
+   "first_new_tile_s": 523,
+   "animation_start_frame": null,
+   "display_change_frame": 15668,
+   "left_before": 17,
+   "right_before": 18,
+   "left_after": 17,
+   "right_after": 19,
+   "kind": "single_point",
+   "rally_end_window_s": [
+    517.2,
+    517.5
+   ],
+   "rally_end_confidence": "high",
+   "note": "Long rally ending in a scramble at the net: ball low on the left side of the net at 517.0-517.2 and on the floor right beside the net on the left side at 517.4-517.5 (zoomed raw crop); a left player went down trying to save it; right team relaxed from 517.6 and arms up by 518.0."
+  }
+ ],
+ "scoreboard_absent": [],
+ "layout_changes": [],
+ "final": {
+  "t_s": 599,
+  "left": 17,
+  "right": 19
+ },
+ "notes": [
+  "Scoreboard layout, top-left of frame: league strip '2017대학배구리그' above; row [left team][left score][serve arrow][right score][right team]; set label '1세트' below. Present and readable in every one of the 600 coarse (1 s) tiles; no replay or full-screen graphic hid it, no layout change, no side swap, set label never changed.",
+  "24 score changes, every one a single point for one side; no decrease, no correction, no jump, no double change. The chain checks out: each 'before' equals the previous 'after', from 6-6 at 0 s to 17-19 at 599 s. The clip ends mid-set.",
+  "animation_start_frame is null for all transitions: the score digit swaps in a single frame with no fade or slide. The only animated element is the small serve arrow between the scores, which flips direction on the same frame as the digit and grows to full size over the next few frames (arrow points right when the left team has the serve, left when the right team has it).",
+  "display_change_frame is the first frame showing the new digit, numbered as printed by the per-frame sheet tool (0-based, t = frame/30). Transition 18 falls exactly on 397.00 s (frame 11910).",
+  "The per-frame sheet tool with a 1.0 s span stops one frame short of the next second, so transitions 13, 16, 18 and 21 (change in the last frame(s) of the second, or exactly on the boundary) were read from extra sheets spanning X.8 to X+1.4 s.",
+  "Transition 14: the display change is on the same frame as a camera scene cut (frame 9571), and the arrow is already full-size on that frame, so the change may have been composited during the cut; treat the frame as exact to the cut only.",
+  "Rally-end windows were read from full-frame grids at 0.5 s and then 0.1 s steps (rally.py). For rallies 4, 14, 19 and 24 the ball could not be followed at that tile size, so I cut larger raw tiles/crops of the same frames with a small variant of rally.py (work/rally_zoom.py: crop + resize + time stamp only, no recognition) and looked at those.",
+  "Rally 19 uncertainty: my first reading from the 0.1 s grid put the end at about 411.8-412.0 (ball dropping by the net post). The zoomed tiles show the right team already celebrating at 411.5 while that ball is still in the air, so I moved the window to 410.0-410.5 (attack landing on the left court, ball then bouncing high). The landing itself is not visible; confidence medium.",
+  "Rally 14 uncertainty: cannot tell floor contact from a touch off a right-team player at 314.2; window given for the floor reading, alternative end about 314.7.",
+  "Rallies 4, 5, 7, 8, 16, 18, 20, 21: the ball is tiny or hidden at the decisive moment (camera pan blur, players in the way, end-court camera angle), so the window is bounded by the last tile with the ball clearly in play and the first tile where players have clearly stopped; confidence medium.",
+  "Rally 4 window narrowed from 74.3-75.3 to 74.3-74.9 after the larger tiles showed the ball already held by a left player at the net at 74.9.",
+  "Gap between the middle of the rally-end window and the scoreboard change ranges from about 3.8 s (transition 21) to about 11.1 s (transition 12) and 9.3 s (transition 2); typically 4-7 s. The graphic is always updated well after the ball is dead. The two long gaps are what I saw, not a labelling slip: in both the play clearly stops at the stated window and the graphic simply changes late.",
+  "No individual players are identified anywhere in these labels; descriptions are team-level only.",
+  "Other files in the scratchpad that were not mine (e.g. s2_* grids) were not opened; nothing under /Users/zohijin/Desktop/agent was read."
+ ]
+}

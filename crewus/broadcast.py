@@ -558,11 +558,24 @@ def evaluate(report: dict, labels: list[dict], *, window_ms: int = 3000) -> dict
                         'display_lag_after_rally_ms': None if not rally else hit['display_change_ms'] - rally[1],
                         'clip_contains_rally_end': None if not rally or not clip or not clip.get('frames') else clip['first_ms'] <= rally[0] and rally[1] <= clip['last_ms']})
     tp, fp, fn = len(matches), len(false_positives), len(remaining)
+    # Descriptive only (does not change tp/fp/fn): an unmatched label and an unmatched detection with the same
+    # score are the same display change seen outside the window, i.e. a late or early detection, not a wrong score.
+    outside, spare = [], list(false_positives)
+    for label in remaining:
+        twin = next((e for e in spare if (e['home'], e['away']) == (label['home'], label['away'])), None)
+        if twin:
+            spare.remove(twin)
+            outside.append({'n': label.get('n'), 'home': label['home'], 'away': label['away'], 'display_change_ms': label['display_change_ms'],
+                            'first_seen_ms': twin['first_seen_ms'], 'timing_error_ms': twin['first_seen_ms'] - label['display_change_ms']})
+    order_detected = [(e['home'], e['away']) for e in detections]
+    order_labelled = [(l['home'], l['away']) for l in labels]
     timing = [abs(m['timing_error_ms']) for m in matches]
     with_rally = [m for m in matches if m['clip_contains_rally_end'] is not None]
     return {'labels': len(labels), 'detections': len(detections), 'tp': tp, 'fp': fp, 'fn': fn,
             'precision': tp / (tp + fp) if tp + fp else None, 'recall': tp / (tp + fn) if tp + fn else None,
             'kind_agreement': sum(m['kind_matches'] for m in matches), 'window_ms': window_ms,
+            'right_score_outside_window': outside, 'wrong_score_detections': len(spare), 'labels_never_detected': fn - len(outside),
+            'state_sequence_identical': order_detected == order_labelled,
             'timing_abs_error_ms_p50': _percentile(timing, 50), 'timing_abs_error_ms_p95': _percentile(timing, 95), 'timing_abs_error_ms_max': max(timing, default=None),
             'confirm_delay_ms_p50': _percentile([m['confirm_delay_ms'] for m in matches], 50),
             'confirm_delay_ms_p95': _percentile([m['confirm_delay_ms'] for m in matches], 95),

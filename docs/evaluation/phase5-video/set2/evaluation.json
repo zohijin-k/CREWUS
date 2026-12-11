@@ -1,0 +1,520 @@
+{
+  "labels": 21,
+  "detections": 21,
+  "tp": 20,
+  "fp": 1,
+  "fn": 1,
+  "precision": 0.9523809523809523,
+  "recall": 0.9523809523809523,
+  "kind_agreement": 20,
+  "window_ms": 3000,
+  "right_score_outside_window": [
+    {
+      "n": 10,
+      "home": 9,
+      "away": 15,
+      "display_change_ms": 284100,
+      "first_seen_ms": 288000,
+      "timing_error_ms": 3900
+    }
+  ],
+  "wrong_score_detections": 0,
+  "labels_never_detected": 0,
+  "state_sequence_identical": true,
+  "timing_abs_error_ms_p50": 83.5,
+  "timing_abs_error_ms_p95": 167.0,
+  "timing_abs_error_ms_max": 167,
+  "confirm_delay_ms_p50": 500.0,
+  "confirm_delay_ms_p95": 642.000000000001,
+  "display_lag_after_rally_ms_p50": 4966.5,
+  "display_lag_after_rally_ms_max": 10133,
+  "clips_checked_against_rally_end": 18,
+  "clips_containing_rally_end": 18,
+  "matched": [
+    {
+      "label": {
+        "n": 1,
+        "display_change_ms": 2000,
+        "home": 7,
+        "away": 9,
+        "kind": "single_point",
+        "rally_end_window_ms": null,
+        "rally_end_confidence": "low"
+      },
+      "event_id": "be0b5a7e133aafcad5ce1ab58a112a9024f01250dca9e90b95ac236c1d88f2b7",
+      "kind_detected": "single_point",
+      "kind_matches": true,
+      "timing_error_ms": 0,
+      "confirm_delay_ms": 400,
+      "display_lag_after_rally_ms": null,
+      "clip_contains_rally_end": null
+    },
+    {
+      "label": {
+        "n": 2,
+        "display_change_ms": 19667,
+        "home": 7,
+        "away": 10,
+        "kind": "single_point",
+        "rally_end_window_ms": [
+          14200,
+          14900
+        ],
+        "rally_end_confidence": "medium"
+      },
+      "event_id": "b982d4d420134a2c49d42deca6155c273d682387dc7d826134f65c954dc6675a",
+      "kind_detected": "single_point",
+      "kind_matches": true,
+      "timing_error_ms": 133,
+      "confirm_delay_ms": 533,
+      "display_lag_after_rally_ms": 4767,
+      "clip_contains_rally_end": true
+    },
+    {
+      "label": {
+        "n": 3,
+        "display_change_ms": 89633,
+        "home": 7,
+        "away": 11,
+        "kind": "single_point",
+        "rally_end_window_ms": [
+          85000,
+          85400
+        ],
+        "rally_end_confidence": "medium"
+      },
+      "event_id": "e5d0637068d6e3b3e457e7d55b8df3063d4c595aa81b1d8eb998a8691924d868",
+      "kind_detected": "single_point",
+      "kind_matches": true,
+      "timing_error_ms": 167,
+      "confirm_delay_ms": 567,
+      "display_lag_after_rally_ms": 4233,
+      "clip_contains_rally_end": true
+    },
+    {
+      "label": {
+        "n": 4,
+        "display_change_ms": 119433,
+        "home": 7,
+        "away": 12,
+        "kind": "single_point",
+        "rally_end_window_ms": [
+          114500,
+          115000
+        ],
+        "rally_end_confidence": "high"
+      },
+      "event_id": "9564da1e53d4f4a37cd2e49cbc79034fc0c52817c1b0c52b75e0749d7fe99142",
+      "kind_detected": "single_point",
+      "kind_matches": true,
+      "timing_error_ms": 167,
+      "confirm_delay_ms": 567,
+      "display_lag_after_rally_ms": 4433,
+      "clip_contains_rally_end": true
+    },
+    {
+      "label": {
+        "n": 5,
+        "display_change_ms": 142433,
+        "home": 8,
+        "away": 12,
+        "kind": "single_point",
+        "rally_end_window_ms": [
+          137000,
+          137500
+        ],
+        "rally_end_confidence": "high"
+      },
+      "event_id": "c55354adf79a7176964f2d87e9d3490b55a25c45c4b2f9b2a1ff891c4eb4f8f9",
+      "kind_detected": "single_point",
+      "kind_matches": true,
+      "timing_error_ms": 167,
+      "confirm_delay_ms": 567,
+      "display_lag_after_rally_ms": 4933,
+      "clip_contains_rally_end": true
+    },
+    {
+      "label": {
+        "n": 6,
+        "display_change_ms": 164367,
+        "home": 9,
+        "away": 12,
+        "kind": "single_point",
+        "rally_end_window_ms": [
+          157000,
+          157500
+        ],
+        "rally_end_confidence": "medium"
+      },
+      "event_id": "1551f0a8811e7985ac4b3bea568d804a35abf21fb6fcf46f919050503aca073e",
+      "kind_detected": "single_point",
+      "kind_matches": true,
+      "timing_error_ms": 33,
+      "confirm_delay_ms": 433,
+      "display_lag_after_rally_ms": 6867,
+      "clip_contains_rally_end": true
+    },
+    {
+      "label": {
+        "n": 7,
+        "display_change_ms": 171733,
+        "home": 8,
+        "away": 13,
+        "kind": "correction",
+        "rally_end_window_ms": null,
+        "rally_end_confidence": "high"
+      },
+      "event_id": "0feff30fbbfccee577debe22eedad11ccd4e7885f722527dec867daa1332f020",
+      "kind_detected": "correction",
+      "kind_matches": true,
+      "timing_error_ms": 67,
+      "confirm_delay_ms": 2067,
+      "display_lag_after_rally_ms": null,
+      "clip_contains_rally_end": null
+    },
+    {
+      "label": {
+        "n": 8,
+        "display_change_ms": 191133,
+        "home": 8,
+        "away": 14,
+        "kind": "single_point",
+        "rally_end_window_ms": [
+          180800,
+          181000
+        ],
+        "rally_end_confidence": "medium"
+      },
+      "event_id": "f04ad189a8b058abe015e0d23db981087d09eef14af183e8bcc988388cfe2d61",
+      "kind_detected": "single_point",
+      "kind_matches": true,
+      "timing_error_ms": 67,
+      "confirm_delay_ms": 467,
+      "display_lag_after_rally_ms": 10133,
+      "clip_contains_rally_end": true
+    },
+    {
+      "label": {
+        "n": 9,
+        "display_change_ms": 208500,
+        "home": 8,
+        "away": 15,
+        "kind": "single_point",
+        "rally_end_window_ms": [
+          203730,
+          204000
+        ],
+        "rally_end_confidence": "medium"
+      },
+      "event_id": "92b5d2346cb21c90e9be231e225655230ce68cb032abe3f1d66f0e2abe7bc881",
+      "kind_detected": "single_point",
+      "kind_matches": true,
+      "timing_error_ms": 100,
+      "confirm_delay_ms": 500,
+      "display_lag_after_rally_ms": 4500,
+      "clip_contains_rally_end": true
+    },
+    {
+      "label": {
+        "n": 11,
+        "display_change_ms": 309567,
+        "home": 9,
+        "away": 16,
+        "kind": "single_point",
+        "rally_end_window_ms": [
+          304000,
+          304500
+        ],
+        "rally_end_confidence": "low"
+      },
+      "event_id": "e513de96ca268f47c74f25a0fe8bb05a333c7a8fe3d6c2907301f1e9feb490c6",
+      "kind_detected": "single_point",
+      "kind_matches": true,
+      "timing_error_ms": 33,
+      "confirm_delay_ms": 433,
+      "display_lag_after_rally_ms": 5067,
+      "clip_contains_rally_end": true
+    },
+    {
+      "label": {
+        "n": 12,
+        "display_change_ms": 331733,
+        "home": 10,
+        "away": 16,
+        "kind": "single_point",
+        "rally_end_window_ms": [
+          325730,
+          326270
+        ],
+        "rally_end_confidence": "high"
+      },
+      "event_id": "f0abbf0160c55fc5b42ff1417f3725ba010c6a0b929ead9ae1564419b3d9ec53",
+      "kind_detected": "single_point",
+      "kind_matches": true,
+      "timing_error_ms": 67,
+      "confirm_delay_ms": 467,
+      "display_lag_after_rally_ms": 5463,
+      "clip_contains_rally_end": true
+    },
+    {
+      "label": {
+        "n": 13,
+        "display_change_ms": 355067,
+        "home": 10,
+        "away": 17,
+        "kind": "single_point",
+        "rally_end_window_ms": [
+          349200,
+          349700
+        ],
+        "rally_end_confidence": "medium"
+      },
+      "event_id": "d96a73bb2e856f2795e13dcbb86fdda8fbe5a394aa2811b0dc0b86cf12f5d7de",
+      "kind_detected": "single_point",
+      "kind_matches": true,
+      "timing_error_ms": 133,
+      "confirm_delay_ms": 533,
+      "display_lag_after_rally_ms": 5367,
+      "clip_contains_rally_end": true
+    },
+    {
+      "label": {
+        "n": 14,
+        "display_change_ms": 376633,
+        "home": 10,
+        "away": 18,
+        "kind": "single_point",
+        "rally_end_window_ms": [
+          369400,
+          369800
+        ],
+        "rally_end_confidence": "medium"
+      },
+      "event_id": "0d05b8957f4de2e26af8f81c90ad3adef1ab7aa68a907afe5dc85991902ca5e1",
+      "kind_detected": "single_point",
+      "kind_matches": true,
+      "timing_error_ms": 167,
+      "confirm_delay_ms": 567,
+      "display_lag_after_rally_ms": 6833,
+      "clip_contains_rally_end": true
+    },
+    {
+      "label": {
+        "n": 15,
+        "display_change_ms": 409600,
+        "home": 11,
+        "away": 18,
+        "kind": "single_point",
+        "rally_end_window_ms": [
+          403000,
+          403500
+        ],
+        "rally_end_confidence": "medium"
+      },
+      "event_id": "6422a60bd094baa76e3687c94fa027601cca927009ade85ab95eb6b2eb3b0f98",
+      "kind_detected": "single_point",
+      "kind_matches": true,
+      "timing_error_ms": 0,
+      "confirm_delay_ms": 400,
+      "display_lag_after_rally_ms": 6100,
+      "clip_contains_rally_end": true
+    },
+    {
+      "label": {
+        "n": 16,
+        "display_change_ms": 427933,
+        "home": 11,
+        "away": 19,
+        "kind": "single_point",
+        "rally_end_window_ms": [
+          422500,
+          423270
+        ],
+        "rally_end_confidence": "medium"
+      },
+      "event_id": "f223ff6744d0c50fc9d5f8ccabbe468b8d90c6da749667b7533219f68288bf10",
+      "kind_detected": "single_point",
+      "kind_matches": true,
+      "timing_error_ms": 67,
+      "confirm_delay_ms": 467,
+      "display_lag_after_rally_ms": 4663,
+      "clip_contains_rally_end": true
+    },
+    {
+      "label": {
+        "n": 17,
+        "display_change_ms": 454600,
+        "home": 12,
+        "away": 19,
+        "kind": "single_point",
+        "rally_end_window_ms": [
+          449270,
+          449730
+        ],
+        "rally_end_confidence": "high"
+      },
+      "event_id": "6d0f3d470d39d5bde5de66f2423a5568c3dee6d2dbd82bff17e6f85ad0ebdfdf",
+      "kind_detected": "single_point",
+      "kind_matches": true,
+      "timing_error_ms": 0,
+      "confirm_delay_ms": 400,
+      "display_lag_after_rally_ms": 4870,
+      "clip_contains_rally_end": true
+    },
+    {
+      "label": {
+        "n": 18,
+        "display_change_ms": 504233,
+        "home": 12,
+        "away": 20,
+        "kind": "single_point",
+        "rally_end_window_ms": [
+          499000,
+          499500
+        ],
+        "rally_end_confidence": "medium"
+      },
+      "event_id": "1a45797ad71cd64ec471ed5566388ea3e514a73da7b36ed129ca518a19d257fe",
+      "kind_detected": "single_point",
+      "kind_matches": true,
+      "timing_error_ms": 167,
+      "confirm_delay_ms": 567,
+      "display_lag_after_rally_ms": 4733,
+      "clip_contains_rally_end": true
+    },
+    {
+      "label": {
+        "n": 19,
+        "display_change_ms": 543733,
+        "home": 13,
+        "away": 20,
+        "kind": "single_point",
+        "rally_end_window_ms": [
+          537000,
+          537500
+        ],
+        "rally_end_confidence": "low"
+      },
+      "event_id": "ba6f73e6de098a990544e185fcff3dccc9cfe567d1a5daba040dc2d2e27aad36",
+      "kind_detected": "single_point",
+      "kind_matches": true,
+      "timing_error_ms": 67,
+      "confirm_delay_ms": 467,
+      "display_lag_after_rally_ms": 6233,
+      "clip_contains_rally_end": true
+    },
+    {
+      "label": {
+        "n": 20,
+        "display_change_ms": 564500,
+        "home": 13,
+        "away": 21,
+        "kind": "single_point",
+        "rally_end_window_ms": [
+          559000,
+          559500
+        ],
+        "rally_end_confidence": "high"
+      },
+      "event_id": "890b7376ca5b135694871bcf37d31db9f8da079d366fab7e4c6c7d64f311f46e",
+      "kind_detected": "single_point",
+      "kind_matches": true,
+      "timing_error_ms": 100,
+      "confirm_delay_ms": 500,
+      "display_lag_after_rally_ms": 5000,
+      "clip_contains_rally_end": true
+    },
+    {
+      "label": {
+        "n": 21,
+        "display_change_ms": 596900,
+        "home": 13,
+        "away": 22,
+        "kind": "single_point",
+        "rally_end_window_ms": [
+          592500,
+          593000
+        ],
+        "rally_end_confidence": "medium"
+      },
+      "event_id": "a3f26258cc793ae61efb7273ea8c781089deeb74157eafa34f43f99431579d74",
+      "kind_detected": "single_point",
+      "kind_matches": true,
+      "timing_error_ms": 100,
+      "confirm_delay_ms": 500,
+      "display_lag_after_rally_ms": 3900,
+      "clip_contains_rally_end": true
+    }
+  ],
+  "unmatched_labels": [
+    {
+      "n": 10,
+      "display_change_ms": 284100,
+      "home": 9,
+      "away": 15,
+      "kind": "single_point",
+      "rally_end_window_ms": [
+        279500,
+        279800
+      ],
+      "rally_end_confidence": "medium"
+    }
+  ],
+  "false_positive_events": [
+    {
+      "team_id": "kusf-demo-team",
+      "match_id": "kusf-2017-0909-gntech-inha",
+      "source_id": "9ee808f20e62a4558d150bda0388086dd941fa489dbd7ea350c68acb6853585f",
+      "source_kind": "replay",
+      "content_kind": "consented",
+      "timestamp_ms": 288000,
+      "home": 9,
+      "away": 15,
+      "confidence": 0.61,
+      "evidence_id": "84f22fcb5a524c79b978a14e5d54d549917a9c96d279b2e21376e13a8d6c10c5",
+      "observation_type": "score_change",
+      "event_id": "a418065b394f645beb4911dad4d21d6fc4fcd9704850b2f0148ec96b8150637b",
+      "kind": "single_point",
+      "set_number": 2,
+      "left_team": "inha",
+      "right_team": "gntech",
+      "left": 15,
+      "right": 9,
+      "home_team": "gntech",
+      "away_team": "inha",
+      "first_seen_ms": 288000,
+      "confirmed_ms": 288800,
+      "samples": 3,
+      "wall_lag_ms": null
+    }
+  ],
+  "note": "Timing is media time against the annotated display change. The rally end is a separate annotation and is never used as the detection target.",
+  "baseline": {
+    "annotated": {
+      "t_s": 0,
+      "left": 8,
+      "right": 7
+    },
+    "detected": {
+      "left": 8,
+      "right": 7,
+      "first_seen_ms": 0
+    },
+    "matches": true
+  },
+  "identity": {
+    "annotated": {
+      "left": "inha",
+      "right": "gntech",
+      "set_label": "2세트"
+    },
+    "detected": [
+      [
+        "inha",
+        "gntech",
+        2
+      ]
+    ],
+    "all_events_match": true
+  }
+}

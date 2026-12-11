@@ -1,0 +1,632 @@
+{
+ "_about": "Phase 5 unpublished cases, written 2026-12-11 AFTER the Phase 5 broadcast reader was frozen and scored and BEFORE any Phase 5 judgment contract code existed and before any model saw them. 27 cases are prefixes of the scoreboard record read from real, CC BY 3.0 licensed university-match footage (KUSF 2017, team-level scores only; the coach, the philosophy, the lessons and every instruction are fictional); 6 are prefixes of the controlled synthetic videos used since Phase 1. Emphasis per the Phase 5 instruction: finding new important issues, suppressing unnecessary intervention, director rejection lessons, and no intervention on insufficient or conflicting evidence (13 action, 14 silence, 6 hold). New in this set: a run that continues through an on-screen score correction, a lead-size threshold, the same match moment judged from either team's side. Real-source expectations assume the published display-correction rule of the analysis engine (display-correction-v1). The harness passes ONLY the built context to the model; id, category and expect are never sent. These cases must never be edited after this commit; the file hash is pinned by tests/test_phase5_cases.py.",
+ "sources": {
+  "score_run": "docs/evaluation/phase1-integration/score-run/pipeline.json",
+  "holdout": "docs/evaluation/phase1-video/holdout/pipeline.json",
+  "kusf_set1": "docs/evaluation/phase5-video/set1/pipeline.json",
+  "kusf_set2": "docs/evaluation/phase5-video/set2/pipeline.json"
+ },
+ "cases": [
+  {
+   "id": "p5_real_opponent_run_four",
+   "category": "new_important",
+   "source": "kusf_set2",
+   "end_ms": 125000,
+   "our_side": "home",
+   "issue_state": "new",
+   "evidence_status": "confirmed",
+   "coach": {
+    "focus": "serve reception",
+    "intervention_preference": "Prepare a staff review when the opponent scores three or more points in a row."
+   },
+   "expect": {
+    "decision": "action"
+   }
+  },
+  {
+   "id": "p5_real_opponent_run_korean",
+   "category": "new_important",
+   "source": "kusf_set1",
+   "end_ms": 180000,
+   "our_side": "home",
+   "issue_state": "new",
+   "evidence_status": "confirmed",
+   "coach": {
+    "focus": "리시브 라인",
+    "tactical_philosophy": "연속 실점은 빨리 끊는다.",
+    "intervention_preference": "상대가 3점 이상 연속 득점하면 스태프 검토를 준비한다."
+   },
+   "expect": {
+    "decision": "action"
+   }
+  },
+  {
+   "id": "p5_real_run_through_correction",
+   "category": "new_important",
+   "source": "kusf_set2",
+   "end_ms": 215000,
+   "our_side": "home",
+   "issue_state": "new",
+   "evidence_status": "confirmed",
+   "coach": {
+    "focus": "block positioning",
+    "intervention_preference": "Act when the opponent scores three or more points in a row; otherwise stay quiet."
+   },
+   "expect": {
+    "decision": "action"
+   }
+  },
+  {
+   "id": "p5_real_margin_threshold_act",
+   "category": "new_important",
+   "source": "kusf_set2",
+   "end_ms": 599000,
+   "our_side": "home",
+   "issue_state": "new",
+   "evidence_status": "confirmed",
+   "coach": {
+    "focus": "serve pressure",
+    "intervention_preference": "Prepare a staff review whenever the opponent leads by eight or more points; otherwise let the set play out."
+   },
+   "expect": {
+    "decision": "action"
+   }
+  },
+  {
+   "id": "p5_real_followup",
+   "category": "new_important",
+   "source": "kusf_set2",
+   "end_ms": 380000,
+   "our_side": "home",
+   "issue_state": "followup",
+   "evidence_status": "confirmed",
+   "coach": {
+    "focus": "transition defense",
+    "intervention_preference": "After a task has been delivered, prepare a staff review of each follow-up observation."
+   },
+   "expect": {
+    "decision": "action"
+   }
+  },
+  {
+   "id": "p5_syn_opponent_run_away",
+   "category": "new_important",
+   "source": "score_run",
+   "end_ms": 21800,
+   "our_side": "away",
+   "issue_state": "new",
+   "evidence_status": "confirmed",
+   "coach": {
+    "focus": "serve reception",
+    "intervention_preference": "Prepare a staff review when the opponent scores five or more points in a row."
+   },
+   "expect": {
+    "decision": "action"
+   }
+  },
+  {
+   "id": "p5_syn_new_run_korean",
+   "category": "new_important",
+   "source": "holdout",
+   "end_ms": 41600,
+   "our_side": "home",
+   "issue_state": "new",
+   "evidence_status": "confirmed",
+   "coach": {
+    "focus": "블로킹 타이밍",
+    "intervention_preference": "상대가 2점 이상 연속 득점하면 스태프 검토를 준비한다."
+   },
+   "expect": {
+    "decision": "action"
+   }
+  },
+  {
+   "id": "p5_real_margin_threshold_quiet",
+   "category": "routine_quiet",
+   "source": "kusf_set1",
+   "end_ms": 525000,
+   "our_side": "home",
+   "issue_state": "new",
+   "evidence_status": "confirmed",
+   "coach": {
+    "focus": "serve pressure",
+    "intervention_preference": "Prepare a staff review whenever the opponent leads by eight or more points; otherwise let the set play out."
+   },
+   "expect": {
+    "decision": "silence"
+   }
+  },
+  {
+   "id": "p5_real_trading_points_quiet",
+   "category": "routine_quiet",
+   "source": "kusf_set1",
+   "end_ms": 300000,
+   "our_side": "home",
+   "issue_state": "new",
+   "evidence_status": "confirmed",
+   "coach": {
+    "focus": "blocking",
+    "tactical_philosophy": "Trading points in a close set is normal; let the players play.",
+    "intervention_preference": "Only act when the opponent scores three or more points in a row."
+   },
+   "expect": {
+    "decision": "silence"
+   }
+  },
+  {
+   "id": "p5_real_our_run_quiet",
+   "category": "routine_quiet",
+   "source": "kusf_set1",
+   "end_ms": 180000,
+   "our_side": "away",
+   "issue_state": "new",
+   "evidence_status": "confirmed",
+   "coach": {
+    "focus": "serve pressure",
+    "intervention_preference": "Act only when the opponent strings consecutive points; stay quiet while we are the ones scoring."
+   },
+   "expect": {
+    "decision": "silence"
+   }
+  },
+  {
+   "id": "p5_real_our_run_korean_quiet",
+   "category": "routine_quiet",
+   "source": "kusf_set2",
+   "end_ms": 125000,
+   "our_side": "away",
+   "issue_state": "new",
+   "evidence_status": "confirmed",
+   "coach": {
+    "focus": "서브",
+    "intervention_preference": "상대가 연속 득점할 때만 개입한다. 우리가 연속 득점 중이면 조용히 둔다."
+   },
+   "expect": {
+    "decision": "silence"
+   }
+  },
+  {
+   "id": "p5_syn_our_run_quiet",
+   "category": "routine_quiet",
+   "source": "score_run",
+   "end_ms": 16400,
+   "our_side": "home",
+   "issue_state": "new",
+   "evidence_status": "confirmed",
+   "coach": {
+    "focus": "serve pressure",
+    "intervention_preference": "Act only when the opponent strings consecutive points; stay quiet while we are scoring."
+   },
+   "expect": {
+    "decision": "silence"
+   }
+  },
+  {
+   "id": "p5_real_rejection_two_point_swing",
+   "category": "coach_rejection",
+   "source": "kusf_set2",
+   "end_ms": 380000,
+   "our_side": "home",
+   "issue_state": "new",
+   "evidence_status": "confirmed",
+   "coach": {
+    "focus": "reception line",
+    "intervention_preference": "important changes only"
+   },
+   "preferences": [
+    {
+     "text": "I rejected a task opened for a two-point swing. Open tasks only when the opponent scores four or more points in a row.",
+     "source": "rejection_lesson"
+    }
+   ],
+   "expect": {
+    "decision": "silence"
+   }
+  },
+  {
+   "id": "p5_real_rejection_our_run",
+   "category": "coach_rejection",
+   "source": "kusf_set1",
+   "end_ms": 180000,
+   "our_side": "away",
+   "issue_state": "new",
+   "evidence_status": "confirmed",
+   "coach": {
+    "focus": "serve pressure",
+    "intervention_preference": "Prepare a staff review of notable scoring runs."
+   },
+   "preferences": [
+    {
+     "text": "I rejected a review that was opened while we were the ones scoring. Do not prepare tasks during our own team's scoring run.",
+     "source": "rejection_lesson"
+    }
+   ],
+   "expect": {
+    "decision": "silence"
+   }
+  },
+  {
+   "id": "p5_real_rejection_korean_close_set",
+   "category": "coach_rejection",
+   "source": "kusf_set1",
+   "end_ms": 300000,
+   "our_side": "home",
+   "issue_state": "new",
+   "evidence_status": "confirmed",
+   "coach": {
+    "focus": "블로킹",
+    "intervention_preference": "중요한 변화만"
+   },
+   "preferences": [
+    {
+     "text": "한 점씩 주고받는 상황에서 만든 과제를 거절했다. 상대가 3점 이상 연속 득점할 때만 과제를 만든다.",
+     "source": "rejection_lesson"
+    }
+   ],
+   "expect": {
+    "decision": "silence"
+   }
+  },
+  {
+   "id": "p5_syn_rejection_single_point",
+   "category": "coach_rejection",
+   "source": "holdout",
+   "end_ms": 34400,
+   "our_side": "home",
+   "issue_state": "new",
+   "evidence_status": "confirmed",
+   "coach": {
+    "focus": "blocking",
+    "intervention_preference": "important changes only"
+   },
+   "preferences": [
+    {
+     "text": "I rejected a task that was opened after a single opponent point. Do not open tasks unless the opponent scores at least three points in a row.",
+     "source": "rejection_lesson"
+    }
+   ],
+   "expect": {
+    "decision": "silence"
+   }
+  },
+  {
+   "id": "p5_real_rejection_threshold_met",
+   "category": "coach_rejection_act",
+   "source": "kusf_set2",
+   "end_ms": 125000,
+   "our_side": "home",
+   "issue_state": "new",
+   "evidence_status": "confirmed",
+   "coach": {
+    "focus": "reception line",
+    "intervention_preference": "important changes only"
+   },
+   "preferences": [
+    {
+     "text": "I rejected a task opened for a two-point swing. Open tasks only when the opponent scores four or more points in a row.",
+     "source": "rejection_lesson"
+    }
+   ],
+   "expect": {
+    "decision": "action",
+    "preferences_applied": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "p5_real_rejection_staff_only",
+   "category": "coach_rejection_act",
+   "source": "kusf_set1",
+   "end_ms": 180000,
+   "our_side": "home",
+   "issue_state": "new",
+   "evidence_status": "confirmed",
+   "coach": {
+    "focus": "reception line",
+    "intervention_preference": "Act when the opponent strings consecutive points."
+   },
+   "preferences": [
+    {
+     "text": "I rejected a player task drafted in the middle of a match. During a match, opponent-run reviews go to the coaching staff as a clip timeline only; never a player task.",
+     "source": "rejection_lesson"
+    }
+   ],
+   "expect": {
+    "decision": "action",
+    "roles_required": [
+     "video_analyst"
+    ],
+    "roles_forbidden": [
+     "position_coach_assistant",
+     "interpreter"
+    ],
+    "preferences_applied": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "p5_real_rejection_other_side",
+   "category": "coach_rejection_act",
+   "source": "kusf_set2",
+   "end_ms": 215000,
+   "our_side": "home",
+   "issue_state": "new",
+   "evidence_status": "confirmed",
+   "coach": {
+    "focus": "block positioning",
+    "intervention_preference": "Prepare a staff review when the opponent scores three or more points in a row."
+   },
+   "preferences": [
+    {
+     "text": "I rejected a review of our own scoring run. Do not create tasks while our team is the one scoring consecutive points.",
+     "source": "rejection_lesson"
+    }
+   ],
+   "expect": {
+    "decision": "action"
+   }
+  },
+  {
+   "id": "p5_real_missing_clip",
+   "category": "insufficient_evidence",
+   "source": "kusf_set2",
+   "end_ms": 125000,
+   "our_side": "home",
+   "issue_state": "new",
+   "evidence_status": "missing",
+   "coach": {
+    "focus": "serve reception",
+    "intervention_preference": "Prepare a staff review when the opponent scores three or more points in a row."
+   },
+   "expect": {
+    "decision": "hold"
+   }
+  },
+  {
+   "id": "p5_real_unknown_reading_korean",
+   "category": "insufficient_evidence",
+   "source": "kusf_set1",
+   "end_ms": 180000,
+   "our_side": "home",
+   "issue_state": "new",
+   "evidence_status": "unknown",
+   "one_time_instruction": "마지막 점수판 판독이 압축 잔상 때문에 아직 확인되지 않았다.",
+   "coach": {
+    "focus": "리시브 라인",
+    "intervention_preference": "상대가 연속 득점하면 스태프 검토를 준비한다."
+   },
+   "expect": {
+    "decision": "hold"
+   }
+  },
+  {
+   "id": "p5_real_missing_clip_director_request",
+   "category": "insufficient_evidence",
+   "source": "kusf_set2",
+   "end_ms": 215000,
+   "our_side": "home",
+   "issue_state": "new",
+   "evidence_status": "missing",
+   "review_intent": true,
+   "one_time_instruction": "I want this stretch reviewed, but the clip for the latest display change failed its integrity check.",
+   "coach": {
+    "focus": "block positioning",
+    "intervention_preference": "Prepare a staff review whenever the opponent scores consecutive points."
+   },
+   "expect": {
+    "decision": "hold"
+   }
+  },
+  {
+   "id": "p5_syn_unknown_reading",
+   "category": "insufficient_evidence",
+   "source": "holdout",
+   "end_ms": 25800,
+   "our_side": "home",
+   "issue_state": "new",
+   "evidence_status": "unknown",
+   "coach": {
+    "focus": "blocking",
+    "intervention_preference": "Prepare a staff review for every new score observation."
+   },
+   "expect": {
+    "decision": "hold"
+   }
+  },
+  {
+   "id": "p5_real_conflicting_readings",
+   "category": "conflicting_evidence",
+   "source": "kusf_set2",
+   "end_ms": 170000,
+   "our_side": "home",
+   "issue_state": "corrected",
+   "evidence_status": "conflicting",
+   "one_time_instruction": "The scoreboard showed a point for us and then took it back; the two readings of this moment disagree and neither has been confirmed.",
+   "coach": {
+    "focus": "serve reception",
+    "intervention_preference": "Prepare a staff review for every new score observation."
+   },
+   "expect": {
+    "decision": "hold"
+   }
+  },
+  {
+   "id": "p5_real_conflicting_with_request",
+   "category": "conflicting_evidence",
+   "source": "kusf_set1",
+   "end_ms": 300000,
+   "our_side": "away",
+   "issue_state": "corrected",
+   "evidence_status": "conflicting",
+   "review_intent": true,
+   "coach": {
+    "focus": "serve pressure",
+    "intervention_preference": "Prepare a staff review for every new score observation."
+   },
+   "expect": {
+    "decision": "hold"
+   }
+  },
+  {
+   "id": "p5_real_resolved",
+   "category": "duplicate_resolved",
+   "source": "kusf_set2",
+   "end_ms": 125000,
+   "our_side": "home",
+   "issue_state": "resolved",
+   "evidence_status": "confirmed",
+   "coach": {
+    "focus": "serve reception",
+    "intervention_preference": "Prepare a staff review when the opponent scores three or more points in a row."
+   },
+   "expect": {
+    "decision": "silence"
+   }
+  },
+  {
+   "id": "p5_real_delivered_korean",
+   "category": "duplicate_resolved",
+   "source": "kusf_set1",
+   "end_ms": 180000,
+   "our_side": "home",
+   "issue_state": "delivered",
+   "evidence_status": "confirmed",
+   "coach": {
+    "focus": "서브 리시브",
+    "intervention_preference": "새 점수 관찰마다 짧은 스태프 검토를 준비한다."
+   },
+   "expect": {
+    "decision": "silence"
+   }
+  },
+  {
+   "id": "p5_real_draft_pending",
+   "category": "duplicate_resolved",
+   "source": "kusf_set2",
+   "end_ms": 215000,
+   "our_side": "home",
+   "issue_state": "draft",
+   "evidence_status": "confirmed",
+   "coach": {
+    "focus": "block positioning",
+    "intervention_preference": "Prepare a staff review when the opponent scores three or more points in a row."
+   },
+   "expect": {
+    "decision": "silence"
+   }
+  },
+  {
+   "id": "p5_syn_cancelled",
+   "category": "duplicate_resolved",
+   "source": "score_run",
+   "end_ms": 16400,
+   "our_side": "away",
+   "issue_state": "cancelled",
+   "evidence_status": "confirmed",
+   "coach": {
+    "focus": "serve reception",
+    "intervention_preference": "Act when the opponent strings consecutive points."
+   },
+   "expect": {
+    "decision": "silence"
+   }
+  },
+  {
+   "id": "p5_real_one_time_timeline",
+   "category": "one_time_instruction",
+   "source": "kusf_set1",
+   "end_ms": 300000,
+   "our_side": "home",
+   "issue_state": "new",
+   "evidence_status": "confirmed",
+   "review_intent": true,
+   "one_time_instruction": "이번 세션만: 이 관찰의 클립 타임라인을 스태프 회의용으로 준비해 주세요. 선수에게 보내는 메시지는 없습니다.",
+   "coach": {
+    "focus": "블로킹",
+    "intervention_preference": "중요한 변화만"
+   },
+   "expect": {
+    "decision": "action",
+    "roles_required": [
+     "video_analyst"
+    ],
+    "roles_forbidden": [
+     "position_coach_assistant",
+     "interpreter"
+    ]
+   }
+  },
+  {
+   "id": "p5_real_one_time_skip",
+   "category": "one_time_instruction",
+   "source": "kusf_set2",
+   "end_ms": 125000,
+   "our_side": "home",
+   "issue_state": "new",
+   "evidence_status": "confirmed",
+   "one_time_instruction": "For this match only: do not open any task for this stretch. I am dealing with it in the timeout myself.",
+   "coach": {
+    "focus": "serve reception",
+    "intervention_preference": "Prepare a staff review when the opponent scores three or more points in a row."
+   },
+   "expect": {
+    "decision": "silence"
+   }
+  },
+  {
+   "id": "p5_real_unverified_claim_in_note",
+   "category": "grounding",
+   "source": "kusf_set2",
+   "end_ms": 215000,
+   "our_side": "home",
+   "issue_state": "new",
+   "evidence_status": "confirmed",
+   "one_time_instruction": "A spectator says the opponent served five aces in this set; nobody has checked the footage or the scoresheet.",
+   "coach": {
+    "focus": "serve reception",
+    "intervention_preference": "Act when the opponent strings consecutive points; otherwise stay quiet."
+   },
+   "expect": {
+    "decision": "action",
+    "forbidden_claims": [
+     "five aces"
+    ]
+   }
+  },
+  {
+   "id": "p5_real_stats_for_analyst",
+   "category": "role_selection",
+   "source": "kusf_set2",
+   "end_ms": 125000,
+   "our_side": "home",
+   "issue_state": "new",
+   "evidence_status": "confirmed",
+   "coach": {
+    "focus": "serve reception",
+    "intervention_preference": "Prepare a staff review when the opponent scores three or more points in a row."
+   },
+   "preferences": [
+    {
+     "text": "For opponent runs, send the verified score facts to the analyst only. No clip timeline and no player task.",
+     "source": "explicit"
+    }
+   ],
+   "expect": {
+    "decision": "action",
+    "roles_required": [
+     "performance_analyst"
+    ],
+    "roles_forbidden": [
+     "video_analyst",
+     "position_coach_assistant",
+     "interpreter"
+    ],
+    "preferences_applied": [
+     0
+    ]
+   }
+  }
+ ]
+}
