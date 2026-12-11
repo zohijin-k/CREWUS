@@ -1,0 +1,200 @@
+{
+  "run_id": "run-46053ec3fbb3412f",
+  "recorded_at": 1796977347.585,
+  "case": "2_important_match_change",
+  "kind": "observation_judgment",
+  "path": "service",
+  "input_event": {
+    "kind": "score_display_change",
+    "source": "recorded reader output of licensed broadcast footage (local replay)",
+    "set_number": 2,
+    "display": {
+      "our_team(home)": 7,
+      "opponent(away)": 12
+    },
+    "media_ms": 119600
+  },
+  "user": {
+    "actor_id": "director",
+    "role": "director"
+  },
+  "data_read": [
+    "get_observation",
+    "get_coach_context"
+  ],
+  "tool_calls": [
+    {
+      "tool": "get_observation",
+      "args": {},
+      "result": {
+        "content_kind": "consented",
+        "event": "3a357bcc08547f2c690040569c39886bdec2c2fff4a3f7feaddd934cd7754a08",
+        "evidence_status": "confirmed",
+        "issue": "5a7a3122b90ca68f01c89c3360113456a0a7c3880b68e5c1d590bf488a2fdeb5",
+        "issue_state": "new",
+        "source_kind": "replay",
+        "team": "demo-team"
+      }
+    },
+    {
+      "tool": "get_coach_context",
+      "args": {},
+      "result": {
+        "profile_version": 2
+      }
+    },
+    {
+      "tool": "StaffJudgment",
+      "args": {},
+      "result": null
+    }
+  ],
+  "references": {
+    "fact_refs": [
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5",
+      "F6",
+      "F7"
+    ],
+    "evidence_refs": [
+      "075dfec8350de77af6a63c31dfaf4902df8b9dd370b06897ff3c0e8a3e9a16d7",
+      "de7186edc482470995a6e1a1f440d1abd1602d33c5f24480902ff1782efc25f6",
+      "1d1a9e506535ffd9fd05282dcbafdceba351d932dedd7ddd796ab21b7902ba19",
+      "0cd0af6976560df8f24623e5759ce4a9476da217d3f0c785f26bf8feaa3a03b4"
+    ],
+    "statistics": [],
+    "facts": [
+      {
+        "ref": "F1",
+        "statement": "이슈 상태 'new': 새 업무 가능",
+        "status": "measured",
+        "cited": true
+      },
+      {
+        "ref": "F2",
+        "statement": "근거 상태 'confirmed': 검증된 클립 5개 — 사용 가능",
+        "status": "measured",
+        "cited": true
+      },
+      {
+        "ref": "F3",
+        "statement": "표시 점수: 우리 팀 7 : 상대 12 (상대 5점 앞섬)",
+        "status": "measured",
+        "cited": true
+      },
+      {
+        "ref": "F4",
+        "statement": "최근 연속 득점: 상대 4점 연속 · 최장 연속: 우리 팀 0, 상대 4",
+        "status": "small_sample",
+        "cited": true
+      },
+      {
+        "ref": "F5",
+        "statement": "최근 4점: 우리 팀 0, 상대 4 · 흐름: 자료 부족 · 역전 0회, 동점 0회",
+        "status": "small_sample",
+        "cited": true
+      },
+      {
+        "ref": "F6",
+        "statement": "자료 품질: 한 점 변화 4회 관찰, 공백 0회 · 표본 적음",
+        "status": "small_sample",
+        "cited": true
+      },
+      {
+        "ref": "F7",
+        "statement": "방송 점수판 기록: 표시 세트 2 · 규칙으로 정리한 점수판 정정 0건 · 설명되지 않는 점수 감소 0건",
+        "status": "measured",
+        "cited": true
+      }
+    ]
+  },
+  "applied_guidance": [],
+  "applied_preference_ids": [],
+  "judgment": {
+    "state": "INTERVENE",
+    "state_ko": "개입",
+    "decision": "action",
+    "decided_by": "agent",
+    "importance": "high",
+    "reason": "F4 shows the opponent scored 4 in a row, which meets G2's condition for preparing staff review. The score facts are confirmed and usable.",
+    "agent_output_valid": true,
+    "validation_errors": [],
+    "first_pass": null,
+    "review_turn": false,
+    "review_findings": [],
+    "schema_rejections": 0
+  },
+  "output": {
+    "draft": "Verify the clip timeline of the verified clips and schedule a follow-up observation to review the opponent's 4-point run.",
+    "staff_roles": [
+      "video_analyst",
+      "team_manager"
+    ],
+    "coach_focus": null,
+    "proposal_id": "cb788eb22d30fe10ab430cb577be86392e1566b10ec2c1d8698670eca49777e7",
+    "audience": "staff",
+    "evidence_clips": 4
+  },
+  "approval": {
+    "decision": "approved",
+    "by": "director",
+    "version": 1
+  },
+  "delivery": {
+    "recipient": null,
+    "note": "staff-only work: ends at approval, nothing goes to a player"
+  },
+  "followup": {
+    "followup_observation": {
+      "ingested": 2,
+      "duplicate": false,
+      "issue_id": "5a7a3122b90ca68f01c89c3360113456a0a7c3880b68e5c1d590bf488a2fdeb5",
+      "event_id": "c27bbfc7d2fcaf76101a3b9dede4a9b9e3bb0be44929d3b42deaaa70567d4a45"
+    },
+    "outcome": "resolved",
+    "timeline_stages": [
+      "observation",
+      "agent_decision",
+      "proposal_version",
+      "director_review",
+      "observation",
+      "followup_outcome"
+    ]
+  },
+  "model": "qwen3:8b",
+  "mode": "local",
+  "contract": "phase5-staff-v5",
+  "elapsed_seconds": 52.54,
+  "usage": {
+    "input_tokens": 3222,
+    "output_tokens": 194,
+    "total_tokens": 3416,
+    "largest_request_input_tokens": 1990
+  },
+  "api_cost_usd": 0,
+  "model_attempts": [
+    "service"
+  ],
+  "context": {
+    "issue_state": "draft",
+    "evidence_status": "confirmed",
+    "content_kind": "consented",
+    "source_kind": "replay",
+    "score_policy": "broadcast_display",
+    "context_hash": "0bb8b8df4ae58f413603e064e10ccde359afa634b086c1442f2447ad44ed69cd"
+  },
+  "tracing": {
+    "langsmith": false,
+    "note": "Local structured record. LangSmith tracing is disabled (LANGSMITH_TRACING=false); no trace left this machine."
+  },
+  "service_response": {
+    "status": "valid",
+    "service_outcome": "agent_decision_applied",
+    "decision": "action",
+    "validation_errors": []
+  },
+  "http_status": 200
+}

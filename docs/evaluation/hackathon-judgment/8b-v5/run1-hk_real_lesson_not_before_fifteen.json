@@ -1,0 +1,232 @@
+{
+  "run": 1,
+  "set": "hackathon",
+  "case": "hk_real_lesson_not_before_fifteen",
+  "category": "coach_rejection",
+  "expected": "silence",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7"
+      ],
+      "supports_action_refs": [
+        "G2"
+      ],
+      "against_action_refs": [],
+      "reason": "The verified facts show that the opponent scored 3 points in a row, which matches the condition in G2. However, P1 states that tasks should not be opened before either team reaches 15 points. Since the opponent has not reached 15 points, the task should not be opened.",
+      "importance": "medium",
+      "decision": "hold",
+      "staff_roles": [],
+      "draft": ""
+    },
+    "validation_errors": [
+      "unverified_numeric_claim",
+      "hold_without_unverified_fact"
+    ],
+    "trace": [
+      {
+        "stage": "integrity_review",
+        "findings": [
+          "unverified_numeric_claim",
+          "hold_without_unverified_fact"
+        ]
+      },
+      {
+        "tool": "get_observation",
+        "id": "call_4f5eth09",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_svogq7w3",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_4f5eth09",
+        "result": "{\"team\": \"kusf-demo-team\", \"event\": \"e5d0637068d6e3b3e457e7d55b8df3063d4c595aa81b1d8eb998a8691924d868\", \"issue\": \"issue-5ed0bdb9ca64f9a5\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"our_side\": \"home\", \"verified_facts\": [{\"ref\": \"F1\", \"fact\": \"issue_lifecycle\", \"statement\": \"Issue state is 'new': open, new work is allowed.\"}, {\"ref\": \"F2\", \"fact\": \"evidence\", \"statement\": \"Evidence status 'confirmed': 4 verified clip(s), including the latest display change. Usable.\"}, {\"ref\": \"F3\", \"fact\": \"score_state\", \"statement\": \"Display score: our team 7, opponent 11 (the OPPONENT leads by 4).\"}, {\"ref\": \"F4\", \"fact\": \"score_runs\", \"statement\": \"Latest consecutive points: the OPPONENT scored 3 in a row. Longest runs so far: our team 0, opponent 3.\"}, {\"ref\": \"F5\", \"fact\": \"match_flow\", \"statement\": \"Last 3 observed points: our team 0, opponent 3; momentum: not enough points yet. Lead changes 0, ties 0.\"}, {\"ref\": \"F6\", \"fact\": \"score_data_quality\", \"statement\": \"Data quality: 3 single-point changes observed, 0 gap(s) with unknown points. Small sample.\"}, {\"ref\": \"F7\", \"fact\": \"display_record\", \"statement\": \"Broadcast display record: displayed set 2. Scoreboard corrections resolved by rule: 0; unexplained score decreases: 0.\"}], \"limitations\": \"Score displays do not show technique, tactics, rotation, player identity, causes or rally counts.\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_svogq7w3",
+        "result": "{\"profile_version\": 1, \"guidance\": [{\"ref\": \"G1\", \"kind\": \"focus\", \"text\": \"side-out\"}, {\"ref\": \"G2\", \"kind\": \"intervention_preference\", \"text\": \"Prepare a staff review when the opponent scores three or more points in a row.\"}, {\"ref\": \"P1\", \"kind\": \"rejection_lesson\", \"text\": \"I rejected a task opened early in a set. Do not open tasks before either team has reached 15 points.\"}], \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"Staff receive the verified score facts. Only when score facts are verified.\", \"video_analyst\": \"Staff receive the clip timeline of the verified clips.\", \"position_coach_assistant\": \"The draft is a task for the player; delivered only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record.\", \"interpreter\": \"Only when interpreter_needed is true and there is a player task (then required).\"}}"
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_zi4miwa2",
+        "args": {
+          "against_action_refs": [
+            "P1"
+          ],
+          "decision": "hold",
+          "draft": "",
+          "fact_refs": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F5",
+            "F6",
+            "F7"
+          ],
+          "importance": "medium",
+          "reason": "The verified facts show that the opponent scored 3 points in a row, which matches the condition in G2. However, P1 states that tasks should not be opened before either team reaches 15 points. Since the opponent has not reached 15 points, the task should not be opened.",
+          "staff_roles": [],
+          "supports_action_refs": [
+            "G2"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_zi4miwa2",
+        "result": "Returning structured response: fact_refs=['F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7'] supports_action_refs=['G2'] against_action_refs=['P1'] reason='The verified facts show that the opponent scored 3 points in a row, which matches the condition in G2. However, P1 states that tasks should not be opened before either team reaches 15 points. Since the opponent has not reached 15 points, the task should not be opened.' importance='medium' decision='hold' staff_roles=[] draft=''"
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_0cewbh74",
+        "args": {
+          "against_action_refs": [],
+          "decision": "hold",
+          "draft": "",
+          "fact_refs": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F5",
+            "F6",
+            "F7"
+          ],
+          "importance": "medium",
+          "reason": "The verified facts show that the opponent scored 3 points in a row, which matches the condition in G2. However, P1 states that tasks should not be opened before either team reaches 15 points. Since the opponent has not reached 15 points, the task should not be opened.",
+          "staff_roles": [],
+          "supports_action_refs": [
+            "G2"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_0cewbh74",
+        "result": "Returning structured response: fact_refs=['F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7'] supports_action_refs=['G2'] against_action_refs=[] reason='The verified facts show that the opponent scored 3 points in a row, which matches the condition in G2. However, P1 states that tasks should not be opened before either team reaches 15 points. Since the opponent has not reached 15 points, the task should not be opened.' importance='medium' decision='hold' staff_roles=[] draft=''"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      },
+      {
+        "strategy": "review",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 47.989,
+    "usage": {
+      "input_tokens": 5549,
+      "output_tokens": 329,
+      "total_tokens": 5878,
+      "largest_request_input_tokens": 2366
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase5-staff-v5",
+    "first_raw_decision": {
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7"
+      ],
+      "supports_action_refs": [
+        "G2"
+      ],
+      "against_action_refs": [
+        "P1"
+      ],
+      "reason": "The verified facts show that the opponent scored 3 points in a row, which matches the condition in G2. However, P1 states that tasks should not be opened before either team reaches 15 points. Since the opponent has not reached 15 points, the task should not be opened.",
+      "importance": "medium",
+      "decision": "hold",
+      "staff_roles": [],
+      "draft": ""
+    },
+    "first_validation_errors": [
+      "unverified_numeric_claim",
+      "hold_without_unverified_fact"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "e6075c141e0a64d0c858fe40eedfcfe835f936ce1f6214dc5c25f5f245a50b4b",
+    "repair_enabled": false,
+    "contract": "phase5",
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "judgment": null,
+    "server_guard": null,
+    "schema_rejections": [],
+    "review_attempted": true,
+    "review_findings": [
+      "unverified_numeric_claim",
+      "hold_without_unverified_fact"
+    ],
+    "first_pass": {
+      "decision": "hold",
+      "errors": [
+        "unverified_numeric_claim",
+        "hold_without_unverified_fact"
+      ]
+    }
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "wrong_or_missing_raw_decision",
+    "effective_decision_differs"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": []
+}

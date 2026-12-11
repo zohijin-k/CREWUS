@@ -1,0 +1,301 @@
+{
+  "run": 1,
+  "case": "prepb_c_priority_not_measured",
+  "player": "C",
+  "expect": {
+    "focus_skills": [
+      "none",
+      "reception",
+      "dig"
+    ],
+    "validity_only": true
+  },
+  "grade": {
+    "valid": true,
+    "focus_skill": "reception",
+    "checks": {
+      "focus": true
+    },
+    "passed": true,
+    "focus_correct": true
+  },
+  "first_pass_focus_skill": "reception",
+  "scope": {
+    "player": {
+      "position": "L",
+      "position_ko": "리베로"
+    },
+    "match": {
+      "opponent": "상대 D",
+      "days_until": 3.0
+    },
+    "measured": [
+      {
+        "ref": "M1",
+        "metric": "reception_perfect_rate",
+        "skill": "reception",
+        "item": "리시브 정확률",
+        "record": "리시브 정확률: 지난 경기 45.0% (9/20), 이전 42.5% (17/40)",
+        "trend": "got_better",
+        "small_sample": false,
+        "decline_size": 0
+      },
+      {
+        "ref": "M2",
+        "metric": "reception_positive_rate",
+        "skill": "reception",
+        "item": "리시브 효율(정확+양호)",
+        "record": "리시브 효율(정확+양호): 지난 경기 80.0% (16/20), 이전 75.0% (30/40)",
+        "trend": "got_better",
+        "small_sample": false,
+        "decline_size": 0
+      },
+      {
+        "ref": "M3",
+        "metric": "reception_error_rate",
+        "skill": "reception",
+        "item": "리시브 범실률",
+        "record": "리시브 범실률: 지난 경기 5.0% (1/20), 이전 5.0% (2/40)",
+        "trend": "unchanged",
+        "small_sample": false,
+        "decline_size": 0
+      },
+      {
+        "ref": "M4",
+        "metric": "dig_success_rate",
+        "skill": "dig",
+        "item": "디그 성공률",
+        "record": "디그 성공률: 지난 경기 87.5% (14/16), 이전 83.3% (25/30)",
+        "trend": "got_better",
+        "small_sample": false,
+        "decline_size": 0
+      }
+    ],
+    "unmeasured": [],
+    "goals": [],
+    "training": null,
+    "guidance": [
+      {
+        "ref": "K1",
+        "knowledge_id": "case-coach_libero_reception",
+        "version": 1,
+        "author": "coach",
+        "kind": "coaching_method",
+        "scope": "position",
+        "standing_or_one_time": "standing",
+        "topic": "reception",
+        "text": "리베로 리시브: 양옆 선수와 구역을 먼저 말로 정한다."
+      },
+      {
+        "ref": "K2",
+        "knowledge_id": "case-PE",
+        "version": 1,
+        "author": "director",
+        "kind": "philosophy",
+        "scope": "team",
+        "standing_or_one_time": "standing",
+        "topic": "serve",
+        "text": "서브 범실이 늘어난 선수는 서브부터 준비시킨다."
+      },
+      {
+        "ref": "K3",
+        "knowledge_id": "case-team_short",
+        "version": 1,
+        "author": "director",
+        "kind": "team_principle",
+        "scope": "team",
+        "standing_or_one_time": "standing",
+        "topic": null,
+        "text": "선수 자료는 짧게, 할 일 위주로 쓴다."
+      }
+    ],
+    "scope_hash": "f74fda78f47947e7"
+  },
+  "agent_run": {
+    "run_id": "run-0d242cbf33b943bd",
+    "contract": "crew-prep-v2",
+    "mode": "local",
+    "model": "qwen3:8b",
+    "model_status": "valid",
+    "scope_hash": "f74fda78f47947e7",
+    "tool_calls": {
+      "get_player_record": 1,
+      "get_team_guidance": 1,
+      "check_player_condition": 1
+    },
+    "trace": [
+      {
+        "tool": "get_player_record",
+        "id": "call_wbh7zqw2",
+        "args": {}
+      },
+      {
+        "tool": "get_team_guidance",
+        "id": "call_45xfo18z",
+        "args": {}
+      },
+      {
+        "tool_result": "get_player_record",
+        "id": "call_wbh7zqw2",
+        "result": "{\"player\": {\"position\": \"L\", \"position_ko\": \"리베로\"}, \"match\": {\"opponent\": \"상대 D\", \"days_until\": 3.0}, \"measured_items\": [{\"ref\": \"M1\", \"item\": \"리시브 정확률\", \"skill\": \"reception\", \"record\": \"리시브 정확률: 지난 경기 45.0% (9/20), 이전 42.5% (17/40)\", \"trend\": \"got_better\", \"small_sample\": false}, {\"ref\": \"M2\", \"item\": \"리시브 효율(정확+양호)\", \"skill\": \"reception\", \"record\": \"리시브 효율(정확+양호): 지난 경기 80.0% (16/20), 이전 75.0% (30/40)\", \"trend\": \"got_better\", \"small_sample\": false}, {\"ref\": \"M3\", \"item\": \"리시브 범실률\", \"skill\": \"reception\", \"record\": \"리시브 범실률: 지난 경기 5.0% (1/20), 이전 5.0% (2/40)\", \"trend\": \"unchanged\", \"small_sample\": false}, {\"ref\": \"M4\", \"item\": \"디그 성공률\", \"skill\": \"dig\", \"record\": \"디그 성공률: 지난 경기 87.5% (14/16), 이전 83.3% (25/30)\", \"trend\": \"got_better\", \"small_sample\": false}], \"unmeasured_items\": [], \"approved_goals\": [], \"last_training_result\": null, \"limits\": \"Records are counts entered by staff. They do not show causes, technique or tactics.\"}"
+      },
+      {
+        "tool_result": "get_team_guidance",
+        "id": "call_45xfo18z",
+        "result": "{\"guidance\": [{\"ref\": \"K1\", \"author\": \"coach\", \"kind\": \"coaching_method\", \"scope\": \"position\", \"standing_or_one_time\": \"standing\", \"topic\": \"reception\", \"text\": \"리베로 리시브: 양옆 선수와 구역을 먼저 말로 정한다.\"}, {\"ref\": \"K2\", \"author\": \"director\", \"kind\": \"philosophy\", \"scope\": \"team\", \"standing_or_one_time\": \"standing\", \"topic\": \"serve\", \"text\": \"서브 범실이 늘어난 선수는 서브부터 준비시킨다.\"}, {\"ref\": \"K3\", \"author\": \"director\", \"kind\": \"team_principle\", \"scope\": \"team\", \"standing_or_one_time\": \"standing\", \"topic\": null, \"text\": \"선수 자료는 짧게, 할 일 위주로 쓴다.\"}], \"note\": \"Items in an open director/coach conflict are withheld until the director resolves them.\"}"
+      },
+      {
+        "tool": "check_player_condition",
+        "id": "call_ken32a4h",
+        "args": {
+          "about": "M1",
+          "condition": "got_worse",
+          "guidance_ref": "K2"
+        }
+      },
+      {
+        "tool_result": "check_player_condition",
+        "id": "call_ken32a4h",
+        "result": "{\"guidance_ref\": \"K2\", \"checked\": \"M1 got_worse\", \"records\": [{\"ref\": \"M1\", \"item\": \"리시브 정확률\", \"trend\": \"got_better\", \"small_sample\": false}], \"result\": \"FALSE for this player. The condition of K2 does not hold. List K2 in director_not_applicable_refs.\"}"
+      },
+      {
+        "tool": "PlayerPrep",
+        "id": "call_t32gx0r9",
+        "args": {
+          "basis_refs": [
+            "K2"
+          ],
+          "director_not_applicable_refs": [
+            "K2"
+          ],
+          "director_sets_focus_refs": [],
+          "focus_ref": "M1",
+          "guidance_refs": [
+            "K1"
+          ],
+          "reason": "리시브 정확률이 개선되었으므로 리시브에 집중해야 합니다. 리베로 리시브에 대한 지침을 참고하세요."
+        }
+      },
+      {
+        "tool_result": "PlayerPrep",
+        "id": "call_t32gx0r9",
+        "result": "PlayerPrep was not accepted: basis_refs: List should have at most 0 items after validation, not 1. Use only refs that exist in the data you read; a ref list may be []. Keep your judgment and submit one corrected PlayerPrep."
+      },
+      {
+        "tool": "PlayerPrep",
+        "id": "call_d70abini",
+        "args": {
+          "basis_refs": [],
+          "director_not_applicable_refs": [
+            "K2"
+          ],
+          "director_sets_focus_refs": [],
+          "focus_ref": "M1",
+          "guidance_refs": [
+            "K1"
+          ],
+          "reason": "리시브 정확률이 개선되었으므로 리시브 정확률에 집중해야 합니다. 리베로 리시브에 대한 지침을 참고하세요."
+        }
+      },
+      {
+        "tool_result": "PlayerPrep",
+        "id": "call_d70abini",
+        "result": "Returning structured response: director_sets_focus_refs=[] director_not_applicable_refs=['K2'] focus_ref='M1' basis_refs=[] guidance_refs=['K1'] reason='리시브 정확률이 개선되었으므로 리시브 정확률에 집중해야 합니다. 리베로 리시브에 대한 지침을 참고하세요.'"
+      }
+    ],
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_player_record": 1,
+          "get_team_guidance": 1
+        },
+        "schema_rejections": 1,
+        "errors": []
+      }
+    ],
+    "schema_rejections": [
+      {
+        "error": "PlayerPrep was not accepted: basis_refs: List should have at most 0 items after validation, not 1. Use only refs that exist in the data you read; a ref list may be []. Keep your judgment and submit one corrected PlayerPrep.",
+        "args": {
+          "basis_refs": [
+            "K2"
+          ],
+          "director_not_applicable_refs": [
+            "K2"
+          ],
+          "director_sets_focus_refs": [],
+          "focus_ref": "M1",
+          "guidance_refs": [
+            "K1"
+          ],
+          "reason": "리시브 정확률이 개선되었으므로 리시브에 집중해야 합니다. 리베로 리시브에 대한 지침을 참고하세요."
+        }
+      }
+    ],
+    "review_attempted": false,
+    "review_findings": [],
+    "first_pass": {
+      "output": {
+        "director_sets_focus_refs": [],
+        "director_not_applicable_refs": [
+          "K2"
+        ],
+        "focus_ref": "M1",
+        "basis_refs": [],
+        "guidance_refs": [
+          "K1"
+        ],
+        "reason": "리시브 정확률이 개선되었으므로 리시브 정확률에 집중해야 합니다. 리베로 리시브에 대한 지침을 참고하세요."
+      },
+      "errors": []
+    },
+    "raw_output": {
+      "director_sets_focus_refs": [],
+      "director_not_applicable_refs": [
+        "K2"
+      ],
+      "focus_ref": "M1",
+      "basis_refs": [],
+      "guidance_refs": [
+        "K1"
+      ],
+      "reason": "리시브 정확률이 개선되었으므로 리시브 정확률에 집중해야 합니다. 리베로 리시브에 대한 지침을 참고하세요."
+    },
+    "validation_errors": [],
+    "selection": {
+      "focus_metric": "reception_perfect_rate",
+      "focus_ref": "M1",
+      "knowledge_ids": [
+        "case-coach_libero_reception"
+      ],
+      "basis": [],
+      "goal_ids": [],
+      "reason": "리시브 정확률이 개선되었으므로 리시브 정확률에 집중해야 합니다. 리베로 리시브에 대한 지침을 참고하세요.",
+      "scope_hash": "f74fda78f47947e7",
+      "director_sets_focus": [],
+      "director_not_applicable": [
+        "case-PE"
+      ],
+      "condition_checks": [
+        {
+          "ref": "K2",
+          "about": "M1",
+          "condition": "got_worse",
+          "holds": false
+        }
+      ]
+    },
+    "usage": {
+      "input_tokens": 7720,
+      "output_tokens": 284,
+      "total_tokens": 8004,
+      "largest_request_input_tokens": 2199
+    },
+    "quota_exhausted": false,
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "elapsed_seconds": 42.362
+  }
+}

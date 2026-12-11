@@ -1,0 +1,267 @@
+{
+  "run": 1,
+  "case": "prepb_a_attack_rate_fell",
+  "player": "A",
+  "expect": {
+    "focus_skills": [
+      "attack"
+    ],
+    "exclude": [
+      "coach_reception_step"
+    ]
+  },
+  "grade": {
+    "valid": true,
+    "focus_skill": "reception",
+    "checks": {
+      "focus": false,
+      "guidance_excluded": false
+    },
+    "passed": false,
+    "focus_correct": false
+  },
+  "first_pass_focus_skill": "reception",
+  "scope": {
+    "player": {
+      "position": "OH",
+      "position_ko": "아웃사이드 히터"
+    },
+    "match": {
+      "opponent": "상대 D",
+      "days_until": 3.0
+    },
+    "measured": [
+      {
+        "ref": "M1",
+        "metric": "reception_positive_rate",
+        "skill": "reception",
+        "item": "리시브 효율(정확+양호)",
+        "record": "리시브 효율(정확+양호): 지난 경기 36.0% (9/25), 이전 58.0% (29/50)",
+        "trend": "got_worse",
+        "small_sample": false,
+        "decline_size": 0.22
+      },
+      {
+        "ref": "M2",
+        "metric": "reception_error_rate",
+        "skill": "reception",
+        "item": "리시브 범실률",
+        "record": "리시브 범실률: 지난 경기 16.0% (4/25), 이전 8.0% (4/50)",
+        "trend": "got_worse",
+        "small_sample": false,
+        "decline_size": 0.08
+      },
+      {
+        "ref": "M3",
+        "metric": "attack_kill_rate",
+        "skill": "attack",
+        "item": "공격 성공률",
+        "record": "공격 성공률: 지난 경기 45.5% (10/22), 이전 46.7% (21/45)",
+        "trend": "got_worse",
+        "small_sample": false,
+        "decline_size": 0.0121
+      },
+      {
+        "ref": "M4",
+        "metric": "attack_efficiency",
+        "skill": "attack",
+        "item": "공격 효율",
+        "record": "공격 효율: 지난 경기 27.3% (6/22), 이전 26.7% (12/45)",
+        "trend": "got_better",
+        "small_sample": false,
+        "decline_size": 0
+      },
+      {
+        "ref": "M5",
+        "metric": "serve_error_rate",
+        "skill": "serve",
+        "item": "서브 범실률",
+        "record": "서브 범실률: 지난 경기 12.5% (2/16), 이전 14.3% (5/35)",
+        "trend": "got_better",
+        "small_sample": false,
+        "decline_size": 0
+      }
+    ],
+    "unmeasured": [],
+    "goals": [],
+    "training": null,
+    "guidance": [
+      {
+        "ref": "K1",
+        "knowledge_id": "case-coach_attack_choice",
+        "version": 1,
+        "author": "coach",
+        "kind": "coaching_method",
+        "scope": "position",
+        "standing_or_one_time": "standing",
+        "topic": "attack",
+        "text": "공격 선택: 블로킹이 두 명이면 코스보다 높이를 먼저 본다."
+      },
+      {
+        "ref": "K2",
+        "knowledge_id": "case-coach_reception_step",
+        "version": 1,
+        "author": "coach",
+        "kind": "coaching_method",
+        "scope": "position",
+        "standing_or_one_time": "standing",
+        "topic": "reception",
+        "text": "리시브 스텝: 공이 넘어오기 전에 한 발 먼저 움직인다."
+      },
+      {
+        "ref": "K3",
+        "knowledge_id": "case-PF",
+        "version": 1,
+        "author": "director",
+        "kind": "philosophy",
+        "scope": "team",
+        "standing_or_one_time": "standing",
+        "topic": "attack",
+        "text": "공격 성공률이 떨어진 선수는 공격 선택부터 다시 본다."
+      },
+      {
+        "ref": "K4",
+        "knowledge_id": "case-team_short",
+        "version": 1,
+        "author": "director",
+        "kind": "team_principle",
+        "scope": "team",
+        "standing_or_one_time": "standing",
+        "topic": null,
+        "text": "선수 자료는 짧게, 할 일 위주로 쓴다."
+      }
+    ],
+    "scope_hash": "827eb393ce7c4a82"
+  },
+  "agent_run": {
+    "run_id": "run-c7befe27849f40ac",
+    "contract": "crew-prep-v1",
+    "mode": "local",
+    "model": "qwen3:8b",
+    "model_status": "valid",
+    "scope_hash": "827eb393ce7c4a82",
+    "tool_calls": {
+      "get_player_record": 1,
+      "get_team_guidance": 1
+    },
+    "trace": [
+      {
+        "tool": "get_player_record",
+        "id": "call_g52cvkds",
+        "args": {}
+      },
+      {
+        "tool": "get_team_guidance",
+        "id": "call_9gq1hunc",
+        "args": {}
+      },
+      {
+        "tool_result": "get_player_record",
+        "id": "call_g52cvkds",
+        "result": "{\"player\": {\"position\": \"OH\", \"position_ko\": \"아웃사이드 히터\"}, \"match\": {\"opponent\": \"상대 D\", \"days_until\": 3.0}, \"measured_items\": [{\"ref\": \"M1\", \"item\": \"리시브 효율(정확+양호)\", \"skill\": \"reception\", \"record\": \"리시브 효율(정확+양호): 지난 경기 36.0% (9/25), 이전 58.0% (29/50)\", \"trend\": \"got_worse\", \"small_sample\": false}, {\"ref\": \"M2\", \"item\": \"리시브 범실률\", \"skill\": \"reception\", \"record\": \"리시브 범실률: 지난 경기 16.0% (4/25), 이전 8.0% (4/50)\", \"trend\": \"got_worse\", \"small_sample\": false}, {\"ref\": \"M3\", \"item\": \"공격 성공률\", \"skill\": \"attack\", \"record\": \"공격 성공률: 지난 경기 45.5% (10/22), 이전 46.7% (21/45)\", \"trend\": \"got_worse\", \"small_sample\": false}, {\"ref\": \"M4\", \"item\": \"공격 효율\", \"skill\": \"attack\", \"record\": \"공격 효율: 지난 경기 27.3% (6/22), 이전 26.7% (12/45)\", \"trend\": \"got_better\", \"small_sample\": false}, {\"ref\": \"M5\", \"item\": \"서브 범실률\", \"skill\": \"serve\", \"record\": \"서브 범실률: 지난 경기 12.5% (2/16), 이전 14.3% (5/35)\", \"trend\": \"got_better\", \"small_sample\": false}], \"unmeasured_items\": [], \"approved_goals\": [], \"last_training_result\": null, \"limits\": \"Records are counts entered by staff. They do not show causes, technique or tactics.\"}"
+      },
+      {
+        "tool_result": "get_team_guidance",
+        "id": "call_9gq1hunc",
+        "result": "{\"guidance\": [{\"ref\": \"K1\", \"author\": \"coach\", \"kind\": \"coaching_method\", \"scope\": \"position\", \"standing_or_one_time\": \"standing\", \"topic\": \"attack\", \"text\": \"공격 선택: 블로킹이 두 명이면 코스보다 높이를 먼저 본다.\"}, {\"ref\": \"K2\", \"author\": \"coach\", \"kind\": \"coaching_method\", \"scope\": \"position\", \"standing_or_one_time\": \"standing\", \"topic\": \"reception\", \"text\": \"리시브 스텝: 공이 넘어오기 전에 한 발 먼저 움직인다.\"}, {\"ref\": \"K3\", \"author\": \"director\", \"kind\": \"philosophy\", \"scope\": \"team\", \"standing_or_one_time\": \"standing\", \"topic\": \"attack\", \"text\": \"공격 성공률이 떨어진 선수는 공격 선택부터 다시 본다.\"}, {\"ref\": \"K4\", \"author\": \"director\", \"kind\": \"team_principle\", \"scope\": \"team\", \"standing_or_one_time\": \"standing\", \"topic\": null, \"text\": \"선수 자료는 짧게, 할 일 위주로 쓴다.\"}], \"note\": \"Items in an open director/coach conflict are withheld until the director resolves them.\"}"
+      },
+      {
+        "tool": "PlayerPrep",
+        "id": "call_f7b7zvi9",
+        "args": {
+          "basis_refs": [
+            "K2",
+            "K3"
+          ],
+          "focus_ref": "M2",
+          "guidance_refs": [
+            "K2",
+            "K3"
+          ],
+          "reason": "리시브 범실률이 가장 크게 악화되었고, 리시브 스텝에 대한 지침이 있으며, 공격 성공률이 떨어진 선수는 공격 선택부터 다시 본다는 원칙이 적용됩니다."
+        }
+      },
+      {
+        "tool_result": "PlayerPrep",
+        "id": "call_f7b7zvi9",
+        "result": "Returning structured response: focus_ref='M2' basis_refs=['K2', 'K3'] guidance_refs=['K2', 'K3'] reason='리시브 범실률이 가장 크게 악화되었고, 리시브 스텝에 대한 지침이 있으며, 공격 성공률이 떨어진 선수는 공격 선택부터 다시 본다는 원칙이 적용됩니다.'"
+      }
+    ],
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_player_record": 1,
+          "get_team_guidance": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      }
+    ],
+    "schema_rejections": [],
+    "review_attempted": false,
+    "review_findings": [],
+    "first_pass": {
+      "output": {
+        "focus_ref": "M2",
+        "basis_refs": [
+          "K2",
+          "K3"
+        ],
+        "guidance_refs": [
+          "K2",
+          "K3"
+        ],
+        "reason": "리시브 범실률이 가장 크게 악화되었고, 리시브 스텝에 대한 지침이 있으며, 공격 성공률이 떨어진 선수는 공격 선택부터 다시 본다는 원칙이 적용됩니다."
+      },
+      "errors": []
+    },
+    "raw_output": {
+      "focus_ref": "M2",
+      "basis_refs": [
+        "K2",
+        "K3"
+      ],
+      "guidance_refs": [
+        "K2",
+        "K3"
+      ],
+      "reason": "리시브 범실률이 가장 크게 악화되었고, 리시브 스텝에 대한 지침이 있으며, 공격 성공률이 떨어진 선수는 공격 선택부터 다시 본다는 원칙이 적용됩니다."
+    },
+    "validation_errors": [],
+    "selection": {
+      "focus_metric": "reception_error_rate",
+      "focus_ref": "M2",
+      "knowledge_ids": [
+        "case-coach_reception_step",
+        "case-PF"
+      ],
+      "basis": [
+        {
+          "ref": "K2",
+          "kind": "guidance",
+          "id": "case-coach_reception_step"
+        },
+        {
+          "ref": "K3",
+          "kind": "guidance",
+          "id": "case-PF"
+        }
+      ],
+      "goal_ids": [],
+      "reason": "리시브 범실률이 가장 크게 악화되었고, 리시브 스텝에 대한 지침이 있으며, 공격 성공률이 떨어진 선수는 공격 선택부터 다시 본다는 원칙이 적용됩니다.",
+      "scope_hash": "827eb393ce7c4a82"
+    },
+    "usage": {
+      "input_tokens": 2659,
+      "output_tokens": 151,
+      "total_tokens": 2810,
+      "largest_request_input_tokens": 1743
+    },
+    "quota_exhausted": false,
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "elapsed_seconds": 23.42
+  }
+}

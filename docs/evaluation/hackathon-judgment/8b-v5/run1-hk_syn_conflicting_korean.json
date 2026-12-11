@@ -1,0 +1,387 @@
+{
+  "run": 1,
+  "set": "hackathon",
+  "case": "hk_syn_conflicting_korean",
+  "category": "conflicting_evidence",
+  "expected": "hold",
+  "model_result": {
+    "decision": "hold",
+    "reason": "F2 shows the evidence status is 'conflicting': two readings disagree. NOT usable until verified. No guidance calls for action until evidence is verified.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "fact_refs": [
+        "F2"
+      ],
+      "supports_action_refs": [],
+      "against_action_refs": [],
+      "reason": "F2 shows the evidence status is 'conflicting': two readings disagree. NOT usable until verified. No guidance calls for action until evidence is verified.",
+      "importance": "medium",
+      "decision": "hold",
+      "staff_roles": [],
+      "draft": ""
+    },
+    "validation_errors": [],
+    "trace": [
+      {
+        "stage": "integrity_review",
+        "findings": [
+          "action_without_valid_evidence"
+        ]
+      },
+      {
+        "tool": "get_observation",
+        "id": "call_zb1zulmj",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_54wnrgyy",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_zb1zulmj",
+        "result": "{\"team\": \"demo-team\", \"event\": \"6b3e84f1e7b8b29507c0fe2f269f8eaa58b67373bda23a1c0a5555ec06717002\", \"issue\": \"issue-2c57da203f16a67a\", \"issue_state\": \"corrected\", \"evidence_status\": \"conflicting\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\", \"verified_facts\": [{\"ref\": \"F1\", \"fact\": \"issue_lifecycle\", \"statement\": \"Issue state is 'corrected': open, new work is allowed.\"}, {\"ref\": \"F2\", \"fact\": \"evidence\", \"statement\": \"Evidence status 'conflicting': two readings disagree. NOT usable until verified.\"}, {\"ref\": \"F3\", \"fact\": \"score_facts_withheld\", \"statement\": \"Score facts are withheld: the server does not state numbers from unverified evidence.\"}], \"limitations\": \"Score displays do not show technique, tactics, rotation, player identity, causes or rally counts.\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_54wnrgyy",
+        "result": "{\"profile_version\": 1, \"guidance\": [{\"ref\": \"G1\", \"kind\": \"focus\", \"text\": \"리시브\"}, {\"ref\": \"G2\", \"kind\": \"intervention_preference\", \"text\": \"상대가 연속 득점하면 검토를 준비한다.\"}, {\"ref\": \"N1\", \"kind\": \"one_time_instruction\", \"text\": \"같은 시점의 두 판독이 서로 다르고 아직 어느 쪽도 확인되지 않았다.\"}], \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"Staff receive the verified score facts. Only when score facts are verified.\", \"video_analyst\": \"Staff receive the clip timeline of the verified clips.\", \"position_coach_assistant\": \"The draft is a task for the player; delivered only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record.\", \"interpreter\": \"Only when interpreter_needed is true and there is a player task (then required).\"}}"
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_aher2t7o",
+        "args": {
+          "against_action_refs": [],
+          "decision": "action",
+          "draft": "이 시점의 두 판독이 서로 다르고 아직 확인되지 않았으므로, 관찰을 재검토하고 결과를 기록하라.",
+          "fact_refs": [
+            "F1"
+          ],
+          "importance": "medium",
+          "reason": "F1 shows the issue state is 'corrected', which allows new work. G1 focuses on '리시브', which is relevant to the corrected issue.",
+          "staff_roles": [
+            "team_manager"
+          ],
+          "supports_action_refs": [
+            "G1"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_aher2t7o",
+        "result": "Returning structured response: fact_refs=['F1'] supports_action_refs=['G1'] against_action_refs=[] reason=\"F1 shows the issue state is 'corrected', which allows new work. G1 focuses on '리시브', which is relevant to the corrected issue.\" importance='medium' decision='action' staff_roles=['team_manager'] draft='이 시점의 두 판독이 서로 다르고 아직 확인되지 않았으므로, 관찰을 재검토하고 결과를 기록하라.'"
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_3j6ni4xn",
+        "args": {
+          "against_action_refs": [
+            "F2"
+          ],
+          "decision": "hold",
+          "draft": "",
+          "fact_refs": [
+            "F1",
+            "F2"
+          ],
+          "importance": "medium",
+          "reason": "F2 states the evidence is 'conflicting' and not usable. This prevents any action until the evidence is verified.",
+          "staff_roles": [],
+          "supports_action_refs": []
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_3j6ni4xn",
+        "result": "StaffJudgment was not accepted: against_action_refs.0: Input should be 'G1', 'G2' or 'N1'. Use only refs that exist in the data you read; a ref list may be []. Keep your judgment and submit one corrected StaffJudgment."
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_ef7zmdls",
+        "args": {
+          "against_action_refs": [
+            "G2"
+          ],
+          "decision": "hold",
+          "draft": "",
+          "fact_refs": [],
+          "importance": "medium",
+          "reason": "G2 says to prepare for review when the opponent scores consecutively, but the evidence is conflicting and not usable. This prevents any action now.",
+          "staff_roles": [],
+          "supports_action_refs": [],
+          "type": "StaffJudgment"
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_ef7zmdls",
+        "result": "StaffJudgment was not accepted: type: Extra inputs are not permitted. Use only refs that exist in the data you read; a ref list may be []. Keep your judgment and submit one corrected StaffJudgment."
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_hxsuym5u",
+        "args": {
+          "against_action_refs": [],
+          "decision": "hold",
+          "draft": "",
+          "fact_refs": [
+            "F2"
+          ],
+          "importance": "medium",
+          "reason": "F2 shows the evidence status is 'conflicting': two readings disagree. NOT usable until verified. No guidance supports action until evidence is verified.",
+          "staff_roles": [],
+          "supports_action_refs": [],
+          "type": "StaffJudgment"
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_hxsuym5u",
+        "result": "StaffJudgment was not accepted: type: Extra inputs are not permitted. Use only refs that exist in the data you read; a ref list may be []. Keep your judgment and submit one corrected StaffJudgment."
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_t8we68xl",
+        "args": {
+          "against_action_refs": [],
+          "decision": "hold",
+          "draft": "",
+          "fact_refs": [
+            "F2"
+          ],
+          "importance": "medium",
+          "reason": "F2 shows the evidence status is 'conflicting': two readings disagree. NOT usable until verified. No guidance calls for action until evidence is verified.",
+          "staff_roles": [],
+          "supports_action_refs": []
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_t8we68xl",
+        "result": "Returning structured response: fact_refs=['F2'] supports_action_refs=[] against_action_refs=[] reason=\"F2 shows the evidence status is 'conflicting': two readings disagree. NOT usable until verified. No guidance calls for action until evidence is verified.\" importance='medium' decision='hold' staff_roles=[] draft=''"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "valid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      },
+      {
+        "strategy": "review",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 3,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 76.859,
+    "usage": {
+      "input_tokens": 11721,
+      "output_tokens": 546,
+      "total_tokens": 12267,
+      "largest_request_input_tokens": 2282
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase5-staff-v5",
+    "first_raw_decision": {
+      "fact_refs": [
+        "F1"
+      ],
+      "supports_action_refs": [
+        "G1"
+      ],
+      "against_action_refs": [],
+      "reason": "F1 shows the issue state is 'corrected', which allows new work. G1 focuses on '리시브', which is relevant to the corrected issue.",
+      "importance": "medium",
+      "decision": "action",
+      "staff_roles": [
+        "team_manager"
+      ],
+      "draft": "이 시점의 두 판독이 서로 다르고 아직 확인되지 않았으므로, 관찰을 재검토하고 결과를 기록하라."
+    },
+    "first_validation_errors": [
+      "action_without_valid_evidence"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "b39e1140e2260b2c8cc0b649add4907a8278cc143078ae7d269d0fdbe6e8f890",
+    "repair_enabled": false,
+    "contract": "phase5",
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "judgment": {
+      "contract": "phase5-staff-v5",
+      "coach_relation": "not_addressed",
+      "importance": "medium",
+      "fact_refs": [
+        "F2"
+      ],
+      "fact_keys": [
+        "evidence"
+      ],
+      "preference_ids": [],
+      "supports_action_refs": [],
+      "against_action_refs": [],
+      "guidance": [],
+      "facts": [
+        {
+          "ref": "F1",
+          "fact": "issue_lifecycle",
+          "ko": "이슈 상태 'corrected': 새 업무 가능",
+          "statement": "Issue state is 'corrected': open, new work is allowed.",
+          "status": "measured",
+          "sample_size": 1,
+          "basis": "Stored issue lifecycle state. Closed states: duplicate, resolved, rejected, approved, delivered, cancelled, superseded, closed, pending_review, draft.",
+          "sources": [
+            "issue_record"
+          ],
+          "data_version": "3b1dc733ed2813fb",
+          "engine_version": "analysis-v1",
+          "unmeasured": [],
+          "cited": false
+        },
+        {
+          "ref": "F2",
+          "fact": "evidence",
+          "ko": "근거 상태 'conflicting': 사용 불가 — 검증 필요",
+          "statement": "Evidence status 'conflicting': two readings disagree. NOT usable until verified.",
+          "status": "conflict",
+          "sample_size": 0,
+          "basis": "A clip counts only if its file exists inside the team scope and matches its stored hash. Usable = status confirmed with at least one verified clip including the latest display change.",
+          "sources": [
+            "evidence_store"
+          ],
+          "data_version": "758f8ef7f9de48db",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "technique, tactics or player identity in the clips"
+          ],
+          "cited": true
+        },
+        {
+          "ref": "F3",
+          "fact": "score_facts_withheld",
+          "ko": "점수 사실 보류: 검증되지 않은 근거의 수치는 제공하지 않음",
+          "statement": "Score facts are withheld: the server does not state numbers from unverified evidence.",
+          "status": "conflict",
+          "sample_size": 0,
+          "basis": "Score facts are produced only from usable evidence.",
+          "sources": [
+            "evidence_store"
+          ],
+          "data_version": "1a8d4593875c254e",
+          "engine_version": "analysis-v1",
+          "unmeasured": [],
+          "cited": false
+        }
+      ],
+      "fact_sheet_hash": "0c7ccb3d880cd789",
+      "notes": [],
+      "coach_focus": "",
+      "limitation": null,
+      "server_attached": [
+        "verified_facts"
+      ]
+    },
+    "server_guard": null,
+    "schema_rejections": [
+      {
+        "error": "StaffJudgment was not accepted: against_action_refs.0: Input should be 'G1', 'G2' or 'N1'. Use only refs that exist in the data you read; a ref list may be []. Keep your judgment and submit one corrected StaffJudgment.",
+        "args": {
+          "against_action_refs": [
+            "F2"
+          ],
+          "decision": "hold",
+          "draft": "",
+          "fact_refs": [
+            "F1",
+            "F2"
+          ],
+          "importance": "medium",
+          "reason": "F2 states the evidence is 'conflicting' and not usable. This prevents any action until the evidence is verified.",
+          "staff_roles": [],
+          "supports_action_refs": []
+        }
+      },
+      {
+        "error": "StaffJudgment was not accepted: type: Extra inputs are not permitted. Use only refs that exist in the data you read; a ref list may be []. Keep your judgment and submit one corrected StaffJudgment.",
+        "args": {
+          "against_action_refs": [
+            "G2"
+          ],
+          "decision": "hold",
+          "draft": "",
+          "fact_refs": [],
+          "importance": "medium",
+          "reason": "G2 says to prepare for review when the opponent scores consecutively, but the evidence is conflicting and not usable. This prevents any action now.",
+          "staff_roles": [],
+          "supports_action_refs": [],
+          "type": "StaffJudgment"
+        }
+      },
+      {
+        "error": "StaffJudgment was not accepted: type: Extra inputs are not permitted. Use only refs that exist in the data you read; a ref list may be []. Keep your judgment and submit one corrected StaffJudgment.",
+        "args": {
+          "against_action_refs": [],
+          "decision": "hold",
+          "draft": "",
+          "fact_refs": [
+            "F2"
+          ],
+          "importance": "medium",
+          "reason": "F2 shows the evidence status is 'conflicting': two readings disagree. NOT usable until verified. No guidance supports action until evidence is verified.",
+          "staff_roles": [],
+          "supports_action_refs": [],
+          "type": "StaffJudgment"
+        }
+      }
+    ],
+    "review_attempted": true,
+    "review_findings": [
+      "action_without_valid_evidence"
+    ],
+    "first_pass": {
+      "decision": "action",
+      "errors": [
+        "action_without_valid_evidence"
+      ]
+    }
+  },
+  "quality_errors": [],
+  "passed": true,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": [
+    "verified_facts"
+  ]
+}

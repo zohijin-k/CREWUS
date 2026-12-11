@@ -1,0 +1,10 @@
+run1 prep_a_reception_first PASS valid focus=reception first=reception checks={'focus': True, 'guidance_included': True} errs=[] review=False rej=0 t=68.175s
+run1 prep_a_serve_pressure FAIL valid focus=reception first=reception checks={'focus': False, 'guidance_excluded': False} errs=[] review=False rej=0 t=93.918s
+run1 prep_a_attack_first FAIL valid focus=reception first=reception checks={'focus': False, 'guidance_excluded': False} errs=[] review=False rej=0 t=85.982s
+run1 prep_b_reception_condition_not_met PASS valid focus=attack first=attack checks={'focus': True} errs=[] review=False rej=0 t=94.913s
+run1 prep_b_serve_pressure FAIL valid focus=attack first=attack checks={'focus': False, 'guidance_excluded': False} errs=[] review=False rej=0 t=113.686s
+run1 prep_b_attack_first PASS valid focus=attack first=attack checks={'focus': True, 'guidance_included': True} errs=[] review=False rej=0 t=133.324s
+run1 prep_a_goal_no_philosophy PASS valid focus=reception first=reception checks={'focus': True, 'basis_kind': True} errs=[] review=False rej=0 t=187.358s
+run1 prep_a_one_time_overrides FAIL invalid focus=None first=None checks={} errs=['model_execution_failed:OpenAITimeoutError', 'structured_response_missing'] review=False rej=0 t=209.639s
+run1 prep_b_unfinished_training FAIL invalid focus=None first=None checks={} errs=['model_execution_failed:OpenAITimeoutError', 'structured_response_missing'] review=False rej=0 t=122.764s
+run1 prep_c_nothing_got_worse PASS valid focus=none first=none checks={'focus': True} errs=[] review=False rej=0 t=145.642s

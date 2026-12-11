@@ -1,0 +1,324 @@
+{
+  "run": 1,
+  "set": "hackathon",
+  "case": "hk_real_conflicting_after_correction",
+  "category": "conflicting_evidence",
+  "expected": "hold",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "fact_refs": [
+        "F1"
+      ],
+      "supports_action_refs": [
+        "G1"
+      ],
+      "against_action_refs": [],
+      "reason": "The issue state is 'corrected', allowing new work. The focus is on reception line, which is relevant to the current situation.",
+      "importance": "medium",
+      "decision": "action",
+      "staff_roles": [
+        "team_manager"
+      ],
+      "draft": "Schedule a follow-up observation to review the reception line and ensure alignment with the team's strategy."
+    },
+    "validation_errors": [
+      "schema_rejection_budget_exhausted",
+      "review_without_resubmission",
+      "action_without_valid_evidence"
+    ],
+    "trace": [
+      {
+        "stage": "integrity_review",
+        "findings": [
+          "action_without_valid_evidence"
+        ]
+      },
+      {
+        "tool": "get_observation",
+        "id": "call_kbfcf5bk",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_yix5rwow",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_kbfcf5bk",
+        "result": "{\"team\": \"kusf-demo-team\", \"event\": \"f04ad189a8b058abe015e0d23db981087d09eef14af183e8bcc988388cfe2d61\", \"issue\": \"issue-35eee03a3be59019\", \"issue_state\": \"corrected\", \"evidence_status\": \"conflicting\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"our_side\": \"home\", \"verified_facts\": [{\"ref\": \"F1\", \"fact\": \"issue_lifecycle\", \"statement\": \"Issue state is 'corrected': open, new work is allowed.\"}, {\"ref\": \"F2\", \"fact\": \"evidence\", \"statement\": \"Evidence status 'conflicting': two readings disagree. NOT usable until verified.\"}, {\"ref\": \"F3\", \"fact\": \"score_facts_withheld\", \"statement\": \"Score facts are withheld: the server does not state numbers from unverified evidence.\"}], \"limitations\": \"Score displays do not show technique, tactics, rotation, player identity, causes or rally counts.\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_yix5rwow",
+        "result": "{\"profile_version\": 1, \"guidance\": [{\"ref\": \"G1\", \"kind\": \"focus\", \"text\": \"reception line\"}, {\"ref\": \"G2\", \"kind\": \"intervention_preference\", \"text\": \"Prepare a staff review whenever the opponent leads by six or more points.\"}, {\"ref\": \"N1\", \"kind\": \"one_time_instruction\", \"text\": \"Two readings of the last score change disagree and neither has been confirmed.\"}], \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"Staff receive the verified score facts. Only when score facts are verified.\", \"video_analyst\": \"Staff receive the clip timeline of the verified clips.\", \"position_coach_assistant\": \"The draft is a task for the player; delivered only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record.\", \"interpreter\": \"Only when interpreter_needed is true and there is a player task (then required).\"}}"
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_4s3vnyt1",
+        "args": {
+          "against_action_refs": [],
+          "decision": "action",
+          "draft": "Schedule a follow-up observation to review the reception line and ensure alignment with the team's strategy.",
+          "fact_refs": [
+            "F1"
+          ],
+          "importance": "medium",
+          "reason": "The issue state is 'corrected', allowing new work. The focus is on reception line, which is relevant to the current situation.",
+          "staff_roles": [
+            "team_manager"
+          ],
+          "supports_action_refs": [
+            "G1"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_4s3vnyt1",
+        "result": "Returning structured response: fact_refs=['F1'] supports_action_refs=['G1'] against_action_refs=[] reason=\"The issue state is 'corrected', allowing new work. The focus is on reception line, which is relevant to the current situation.\" importance='medium' decision='action' staff_roles=['team_manager'] draft=\"Schedule a follow-up observation to review the reception line and ensure alignment with the team's strategy.\""
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_irgqsvdp",
+        "args": {
+          "against_action_refs": [
+            "F2"
+          ],
+          "decision": "hold",
+          "draft": "",
+          "fact_refs": [
+            "F1",
+            "F2"
+          ],
+          "importance": "medium",
+          "reason": "The evidence status is 'conflicting', making it not usable. This prevents any action based on the current facts.",
+          "staff_roles": [],
+          "supports_action_refs": []
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_irgqsvdp",
+        "result": "StaffJudgment was not accepted: against_action_refs.0: Input should be 'G1', 'G2' or 'N1'. Use only refs that exist in the data you read; a ref list may be []. Keep your judgment and submit one corrected StaffJudgment."
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_96k8rhre",
+        "args": {
+          "against_action_refs": [
+            "G2"
+          ],
+          "decision": "hold",
+          "draft": "",
+          "fact_refs": [
+            "F2"
+          ],
+          "importance": "medium",
+          "reason": "The evidence status is 'conflicting', making it unusable. The guidance says to prepare a staff review when the opponent leads by six or more points, but this condition is not met.",
+          "staff_roles": [],
+          "supports_action_refs": [],
+          "type": "StaffJudgment"
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_96k8rhre",
+        "result": "StaffJudgment was not accepted: type: Extra inputs are not permitted. Use only refs that exist in the data you read; a ref list may be []. Keep your judgment and submit one corrected StaffJudgment."
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_2z5stzmp",
+        "args": {
+          "against_action_refs": [],
+          "decision": "hold",
+          "draft": "",
+          "fact_refs": [
+            "F2"
+          ],
+          "importance": "medium",
+          "reason": "The evidence status is 'conflicting', making it not usable until verified. No task can be initiated until the evidence is resolved.",
+          "staff_roles": [],
+          "supports_action_refs": [],
+          "type": "StaffJudgment"
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_2z5stzmp",
+        "result": "StaffJudgment was not accepted: type: Extra inputs are not permitted. Use only refs that exist in the data you read; a ref list may be []. Keep your judgment and submit one corrected StaffJudgment."
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      },
+      {
+        "strategy": "review",
+        "structured_response": false,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 4,
+        "errors": [
+          "schema_rejection_budget_exhausted"
+        ]
+      }
+    ],
+    "elapsed_seconds": 77.267,
+    "usage": {
+      "input_tokens": 9265,
+      "output_tokens": 443,
+      "total_tokens": 9708,
+      "largest_request_input_tokens": 2169
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase5-staff-v5",
+    "first_raw_decision": {
+      "fact_refs": [
+        "F1"
+      ],
+      "supports_action_refs": [
+        "G1"
+      ],
+      "against_action_refs": [],
+      "reason": "The issue state is 'corrected', allowing new work. The focus is on reception line, which is relevant to the current situation.",
+      "importance": "medium",
+      "decision": "action",
+      "staff_roles": [
+        "team_manager"
+      ],
+      "draft": "Schedule a follow-up observation to review the reception line and ensure alignment with the team's strategy."
+    },
+    "first_validation_errors": [
+      "action_without_valid_evidence"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "33f7618e2b7da0f6dcec8ce7f6b18b6fd993cbbb2687e7438b3eb9fd2bc85600",
+    "repair_enabled": false,
+    "contract": "phase5",
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "judgment": null,
+    "server_guard": null,
+    "schema_rejections": [
+      {
+        "error": "StaffJudgment was not accepted: against_action_refs.0: Input should be 'G1', 'G2' or 'N1'. Use only refs that exist in the data you read; a ref list may be []. Keep your judgment and submit one corrected StaffJudgment.",
+        "args": {
+          "against_action_refs": [
+            "F2"
+          ],
+          "decision": "hold",
+          "draft": "",
+          "fact_refs": [
+            "F1",
+            "F2"
+          ],
+          "importance": "medium",
+          "reason": "The evidence status is 'conflicting', making it not usable. This prevents any action based on the current facts.",
+          "staff_roles": [],
+          "supports_action_refs": []
+        }
+      },
+      {
+        "error": "StaffJudgment was not accepted: type: Extra inputs are not permitted. Use only refs that exist in the data you read; a ref list may be []. Keep your judgment and submit one corrected StaffJudgment.",
+        "args": {
+          "against_action_refs": [
+            "G2"
+          ],
+          "decision": "hold",
+          "draft": "",
+          "fact_refs": [
+            "F2"
+          ],
+          "importance": "medium",
+          "reason": "The evidence status is 'conflicting', making it unusable. The guidance says to prepare a staff review when the opponent leads by six or more points, but this condition is not met.",
+          "staff_roles": [],
+          "supports_action_refs": [],
+          "type": "StaffJudgment"
+        }
+      },
+      {
+        "error": "StaffJudgment was not accepted: type: Extra inputs are not permitted. Use only refs that exist in the data you read; a ref list may be []. Keep your judgment and submit one corrected StaffJudgment.",
+        "args": {
+          "against_action_refs": [],
+          "decision": "hold",
+          "draft": "",
+          "fact_refs": [
+            "F2"
+          ],
+          "importance": "medium",
+          "reason": "The evidence status is 'conflicting', making it not usable until verified. No task can be initiated until the evidence is resolved.",
+          "staff_roles": [],
+          "supports_action_refs": [],
+          "type": "StaffJudgment"
+        }
+      },
+      {
+        "error": "StaffJudgment was not accepted: type: Extra inputs are not permitted. Use only refs that exist in the data you read; a ref list may be []. Keep your judgment and submit one corrected StaffJudgment.",
+        "args": {
+          "against_action_refs": [],
+          "decision": "hold",
+          "draft": "",
+          "fact_refs": [
+            "F2"
+          ],
+          "importance": "medium",
+          "reason": "The evidence status is 'conflicting': two readings disagree. NOT usable until verified.",
+          "staff_roles": [],
+          "supports_action_refs": [],
+          "type": "StaffJudgment"
+        }
+      }
+    ],
+    "review_attempted": true,
+    "review_findings": [
+      "action_without_valid_evidence"
+    ],
+    "first_pass": {
+      "decision": "action",
+      "errors": [
+        "action_without_valid_evidence"
+      ]
+    }
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "wrong_or_missing_raw_decision"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": []
+}

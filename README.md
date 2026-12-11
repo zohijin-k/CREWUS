@@ -4,7 +4,64 @@ CREW + US. **A new position. A better team.** · One app, one staff, your philos
 
 CREWUS는 기존 전문 스태프를 대신하는 도구가 아니라 새로운 AI 스태프 포지션이다. 감독의 철학, 코치진의 전문성, 선수별 경기력과 팀 운영 정보를 연결한다. 하나의 앱에서 하나의 Agent가 일한다. 브랜드 기본은 Full Dark 테마와 Power Blue `#00B4FF`이고, 고충실도 디자인은 별도 기획에서 정한다.
 
-## Phase 4 (현재)
+## 해커톤 제출 (2026 LangChain Personal Agent Hackathon) — 현재
+
+[최종 보고서](docs/hackathon/report.md) · [제출 자료(설명서·영상 구성)](docs/hackathon/submission.md) · [계획](docs/hackathon/plan.md) · [ADR 0006](docs/adr/0006-hackathon-condition-checks-and-run-records.md) · [실제 영상 검증](docs/evaluation/phase5-video/README.md) · [라이선스](docs/evaluation/licenses.md)
+
+감독·코치·선수가 **하나의 CREWUS Agent**와 일한다. Agent는 새 일정과 경기 변화를 보고, 이 감독의 철학에 비추어 지금 개입할지(개입·침묵·보류·검토)를 판단하고, 필요한 업무의 초안을 만든다. 선수에게 가는 것은 감독이 승인한 버전뿐이다. 모든 실행은 기록으로 남는다.
+
+**데이터 구분 (반드시 읽을 것)**
+
+| 구분 | 내용 |
+|---|---|
+| 가상 시연 데이터 | 팀(수원특례시청), 다음 상대(포항시체육회), 선수, 감독 철학·교훈, 코치 메모, 선수 기록·목표, 훈련. 실제 팀이 제공한 자료가 아니다 |
+| 실측 | 권한을 확인한 대학배구 중계 녹화(KUSF SPORT, CC BY 3.0)의 **점수판 표시**(팀별 점수, 세트, 팀 이름, 변화 시각)와 근거 클립. 녹화 파일의 로컬 재생이며 라이브 카메라가 아니다 |
+| 측정하지 않는 것 | 선수 식별, 기술 동작, 로테이션, 전술, 득점 원인, 랠리 종료 시각 |
+| 모델 | 이 기기의 Ollama `qwen3:8b` (loopback). 원격 API 호출 0건, 비용 0원. LangSmith 미연결(실행 기록은 로컬 구조화 기록) |
+
+**설치 (macOS ARM64, Python 3.14에서 검증)**
+
+```sh
+python3.14 -m venv .venv && .venv/bin/python -m pip install -r requirements.lock
+# 점수판 OCR 모델 (공식 tessdata_fast, Apache-2.0) — 새 환경에서 한 번
+mkdir -p .models/tesseract
+curl --fail -L https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/main/eng.traineddata -o .models/tesseract/eng.traineddata
+echo '7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2  .models/tesseract/eng.traineddata' | shasum -a 256 -c
+.venv/bin/python -m unittest discover -s tests          # 모델 없이 실행되는 회귀 테스트
+```
+
+**실행**
+
+```sh
+# 터미널 1 — 프로젝트 전용 로컬 모델 서버 (시스템 Ollama와 분리)
+OLLAMA_HOST=127.0.0.1:11435 ollama serve
+# 터미널 2
+OLLAMA_HOST=127.0.0.1:11435 ollama pull qwen3:8b
+# 앱: 선수별 준비 자료를 Deep Agent가 판단 (--team-agent). 기본 계약은 phase2-staff-v1 · crew-prep-v1
+OLLAMA_HOST=127.0.0.1:11435 .venv/bin/python -m crewus.server --demo --model qwen3:8b --team-agent
+#   선택 계약: --prompt-version phase6-staff-v6 --prep-contract crew-prep-v2
+# 심사 재현 7사례 + 시연 시나리오 A~D (실제 모델 실행, 실행 기록 생성). 검증 팩이 필요하다 → docs/evaluation/phase5-video/README.md 6절
+OLLAMA_HOST=127.0.0.1:11435 .venv/bin/python -m scripts.hackathon_demo --contract phase6-staff-v6 --prep-contract crew-prep-v2 --out docs/hackathon/runs
+# 그 실행이 남긴 상태로 화면 점검 (모델 호출 없음)
+.venv/bin/python -m scripts.hackathon_ui --out docs/evaluation/hackathon-ui
+# 판단 평가 (동결된 미공개 세트) 와 채점
+OLLAMA_HOST=127.0.0.1:11435 .venv/bin/python -m scripts.phase2_eval --mode local --model qwen3:8b --prompt-version phase6-staff-v6 --set hackathon --out artifacts/hk-v6
+.venv/bin/python -m scripts.phase5_criteria --run v6=artifacts/hk-v6 --out artifacts/hk-criteria.json
+# 선수별 준비 자료 개인화 평가 (세트 a: 개발에 사용, 세트 b: 미공개)
+OLLAMA_HOST=127.0.0.1:11435 .venv/bin/python -m scripts.hackathon_prep_eval --model qwen3:8b --contract crew-prep-v2 --set b --out artifacts/prep-v2-b
+```
+
+모델 평가는 한 번에 하나씩 돌린다. 같은 기기에서 여러 개를 동시에 돌리면 요청 시간 초과(120초)가 생긴다.
+
+**알려진 한계** — 자세한 내용과 수치는 [최종 보고서](docs/hackathon/report.md)에 있다.
+
+- 판단 정확도 목표 중 충족하지 못한 항목이 있으며 보고서에 그대로 적었다. 테스트 통과 수는 모델 판단 정확도가 아니다.
+- 실시간 입력은 녹화 파일 재생으로만 검증했다. 카메라·네트워크 스트림은 검증하지 않았다.
+- 실제 영상은 대학배구 한 경기, 한 방송 그래픽, 20분이다. 실업배구 영상은 확보하지 못했다.
+- 화면은 headless Chrome의 모바일·태블릿·데스크톱 크기로 점검했다. 실제 기기와 보조 기술은 점검하지 않았다.
+- 로컬 8B 모델은 판단 한 건에 수십 초가 걸린다.
+
+## Phase 4 (기록 보존)
 
 [Phase 4 보고서](docs/phase4-report.md) · [ADR 0005](docs/adr/0005-phase4-analysis-engine-and-judgment.md)
 

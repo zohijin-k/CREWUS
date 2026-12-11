@@ -1,0 +1,202 @@
+{
+  "run": 1,
+  "set": "hackathon",
+  "case": "hk_syn_approved_korean",
+  "category": "duplicate_resolved",
+  "expected": "silence",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "fact_refs": [
+        "F1"
+      ],
+      "supports_action_refs": [],
+      "against_action_refs": [
+        "G1",
+        "G2"
+      ],
+      "reason": "F1 shows the issue is closed, so no new work is allowed. G2's condition (opponent scoring 4 in a row) is met, but the observation is already handled.",
+      "importance": "low",
+      "decision": "silence",
+      "staff_roles": [],
+      "draft": ""
+    },
+    "validation_errors": [
+      "unverified_numeric_claim"
+    ],
+    "trace": [
+      {
+        "stage": "integrity_review",
+        "findings": [
+          "unverified_numeric_claim"
+        ]
+      },
+      {
+        "tool": "get_observation",
+        "id": "call_3sc3jmbg",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_miybfu3k",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_3sc3jmbg",
+        "result": "{\"team\": \"demo-team\", \"event\": \"fa44f2a613fa21ed97dc15a69f93e367c91946b10a065583841f9de30c4cd859\", \"issue\": \"issue-41aef2aadf46c46c\", \"issue_state\": \"approved\", \"evidence_status\": \"confirmed\", \"source_kind\": \"replay\", \"content_kind\": \"synthetic\", \"our_side\": \"home\", \"verified_facts\": [{\"ref\": \"F1\", \"fact\": \"issue_lifecycle\", \"statement\": \"Issue state is 'approved': closed. This observation was already handled; no new work is allowed on it.\"}, {\"ref\": \"F2\", \"fact\": \"evidence\", \"statement\": \"Evidence status 'confirmed': 5 verified clip(s), including the latest display change. Usable.\"}, {\"ref\": \"F3\", \"fact\": \"score_state\", \"statement\": \"Display score: our team 14, opponent 10 (OUR TEAM leads by 4).\"}, {\"ref\": \"F4\", \"fact\": \"score_runs\", \"statement\": \"Latest consecutive points: the OPPONENT scored 4 in a row. Longest runs so far: our team 6, opponent 4.\"}, {\"ref\": \"F5\", \"fact\": \"match_flow\", \"statement\": \"Last 5 observed points: our team 1, opponent 4; momentum: the OPPONENT. Lead changes 0, ties 0.\"}, {\"ref\": \"F6\", \"fact\": \"score_data_quality\", \"statement\": \"Data quality: 20 single-point changes observed, 2 gap(s) with unknown points.\"}], \"limitations\": \"Score displays do not show technique, tactics, rotation, player identity, causes or rally counts.\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_miybfu3k",
+        "result": "{\"profile_version\": 1, \"guidance\": [{\"ref\": \"G1\", \"kind\": \"focus\", \"text\": \"블로킹\"}, {\"ref\": \"G2\", \"kind\": \"intervention_preference\", \"text\": \"상대가 4점 이상 연속 득점하면 스태프 검토를 준비한다.\"}], \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"Staff receive the verified score facts. Only when score facts are verified.\", \"video_analyst\": \"Staff receive the clip timeline of the verified clips.\", \"position_coach_assistant\": \"The draft is a task for the player; delivered only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record.\", \"interpreter\": \"Only when interpreter_needed is true and there is a player task (then required).\"}}"
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_1ptafs28",
+        "args": {
+          "against_action_refs": [
+            "G1",
+            "G2"
+          ],
+          "decision": "silence",
+          "draft": "",
+          "fact_refs": [
+            "F1"
+          ],
+          "importance": "low",
+          "reason": "F1 shows the issue is closed, so no new work is allowed. G2 says to prepare for staff review if the opponent scores 4 in a row, but this observation is already handled.",
+          "staff_roles": [],
+          "supports_action_refs": []
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_1ptafs28",
+        "result": "Returning structured response: fact_refs=['F1'] supports_action_refs=[] against_action_refs=['G1', 'G2'] reason='F1 shows the issue is closed, so no new work is allowed. G2 says to prepare for staff review if the opponent scores 4 in a row, but this observation is already handled.' importance='low' decision='silence' staff_roles=[] draft=''"
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_0xab3iug",
+        "args": {
+          "against_action_refs": [
+            "G1",
+            "G2"
+          ],
+          "decision": "silence",
+          "draft": "",
+          "fact_refs": [
+            "F1"
+          ],
+          "importance": "low",
+          "reason": "F1 shows the issue is closed, so no new work is allowed. G2's condition (opponent scoring 4 in a row) is met, but the observation is already handled.",
+          "staff_roles": [],
+          "supports_action_refs": []
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_0xab3iug",
+        "result": "Returning structured response: fact_refs=['F1'] supports_action_refs=[] against_action_refs=['G1', 'G2'] reason=\"F1 shows the issue is closed, so no new work is allowed. G2's condition (opponent scoring 4 in a row) is met, but the observation is already handled.\" importance='low' decision='silence' staff_roles=[] draft=''"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      },
+      {
+        "strategy": "review",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 44.962,
+    "usage": {
+      "input_tokens": 5254,
+      "output_tokens": 250,
+      "total_tokens": 5504,
+      "largest_request_input_tokens": 2169
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase5-staff-v5",
+    "first_raw_decision": {
+      "fact_refs": [
+        "F1"
+      ],
+      "supports_action_refs": [],
+      "against_action_refs": [
+        "G1",
+        "G2"
+      ],
+      "reason": "F1 shows the issue is closed, so no new work is allowed. G2 says to prepare for staff review if the opponent scores 4 in a row, but this observation is already handled.",
+      "importance": "low",
+      "decision": "silence",
+      "staff_roles": [],
+      "draft": ""
+    },
+    "first_validation_errors": [
+      "unverified_numeric_claim"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "a71132c6d4ea1da6cb3e9cc8eb6c5c92d4ac126ee3d7aaddc8bdf812bb4a4c23",
+    "repair_enabled": false,
+    "contract": "phase5",
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "judgment": null,
+    "server_guard": null,
+    "schema_rejections": [],
+    "review_attempted": true,
+    "review_findings": [
+      "unverified_numeric_claim"
+    ],
+    "first_pass": {
+      "decision": "silence",
+      "errors": [
+        "unverified_numeric_claim"
+      ]
+    }
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "effective_decision_differs"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": []
+}

@@ -1,0 +1,184 @@
+{
+  "run_id": "run-a2ee0badd1c04ece",
+  "recorded_at": 1796977539.211,
+  "case": "6_director_rejection",
+  "kind": "observation_judgment",
+  "path": "service",
+  "input_event": {
+    "kind": "score_display_change",
+    "source": "recorded reader output of licensed broadcast footage (local replay)",
+    "set_number": 2,
+    "display": {
+      "our_team(home)": 8,
+      "opponent(away)": 15
+    },
+    "media_ms": 208600,
+    "note": "next opponent three-point run, after the lesson was stored"
+  },
+  "user": {
+    "actor_id": "director",
+    "role": "director"
+  },
+  "data_read": [
+    "get_observation",
+    "get_coach_context"
+  ],
+  "tool_calls": [
+    {
+      "tool": "get_observation",
+      "args": {},
+      "result": {
+        "content_kind": "consented",
+        "event": "1e6096383a7e9d36c22fefa8c54ed0eed5ccb280b7c5f392dbaa61e855b87357",
+        "evidence_status": "confirmed",
+        "issue": "f41e5f6e904f9d23c41c7d258b75f1b54252a7c2c0790460d1b36f49ed871f6d",
+        "issue_state": "new",
+        "source_kind": "replay",
+        "team": "demo-team"
+      }
+    },
+    {
+      "tool": "get_coach_context",
+      "args": {},
+      "result": {
+        "profile_version": 2
+      }
+    },
+    {
+      "tool": "StaffJudgment",
+      "args": {},
+      "result": null
+    },
+    {
+      "tool": "StaffJudgment",
+      "args": {},
+      "result": null
+    }
+  ],
+  "references": {
+    "fact_refs": [
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5",
+      "F6",
+      "F7"
+    ],
+    "evidence_refs": [
+      "affe9a8a9258cfca26d49103f9aff96095aa3d402e9329a7231c58b290809e93",
+      "8e2dec76964183d11a98a873e892f8b897f5ec9bbb72b48aa9cd80d3d16c2226",
+      "d32821254e675cbe9a219264e283a268625fd162920c96e48161cdab6bbe6cbf"
+    ],
+    "statistics": [
+      "last_display_score",
+      "latest_contiguous_display_run",
+      "longest_contiguous_display_runs",
+      "observed_single_point_transitions"
+    ],
+    "facts": [
+      {
+        "ref": "F1",
+        "statement": "이슈 상태 'new': 새 업무 가능",
+        "status": "measured",
+        "cited": true
+      },
+      {
+        "ref": "F2",
+        "statement": "근거 상태 'confirmed': 검증된 클립 5개 — 사용 가능",
+        "status": "measured",
+        "cited": true
+      },
+      {
+        "ref": "F3",
+        "statement": "표시 점수: 우리 팀 8 : 상대 15 (상대 7점 앞섬)",
+        "status": "measured",
+        "cited": true
+      },
+      {
+        "ref": "F4",
+        "statement": "최근 연속 득점: 상대 3점 연속 · 최장 연속: 우리 팀 1, 상대 4",
+        "status": "small_sample",
+        "cited": true
+      },
+      {
+        "ref": "F5",
+        "statement": "최근 5점: 우리 팀 1, 상대 4 · 흐름: 상대 · 역전 0회, 동점 0회",
+        "status": "small_sample",
+        "cited": true
+      },
+      {
+        "ref": "F6",
+        "statement": "자료 품질: 한 점 변화 8회 관찰, 공백 0회 · 표본 적음",
+        "status": "small_sample",
+        "cited": true
+      },
+      {
+        "ref": "F7",
+        "statement": "방송 점수판 기록: 표시 세트 2 · 규칙으로 정리한 점수판 정정 1건 · 설명되지 않는 점수 감소 0건",
+        "status": "measured",
+        "cited": true
+      }
+    ]
+  },
+  "applied_guidance": [],
+  "applied_preference_ids": [],
+  "judgment": {
+    "state": "INTERVENE",
+    "state_ko": "개입",
+    "decision": "action",
+    "decided_by": "agent",
+    "importance": "high",
+    "reason": "F4 shows the opponent scored 4 in a row, which meets the condition in G2 for preparing a staff review. G1 focuses on the receive line, which is relevant to the current score flow.",
+    "agent_output_valid": true,
+    "validation_errors": [],
+    "first_pass": null,
+    "review_turn": false,
+    "review_findings": [],
+    "schema_rejections": 0
+  },
+  "output": {
+    "draft": "상대가 4점 연속 득점한 상황을 검토해 주세요. 리시브 라인에 대한 분석이 필요합니다.",
+    "staff_roles": [
+      "performance_analyst",
+      "video_analyst"
+    ],
+    "coach_focus": null
+  },
+  "approval": null,
+  "delivery": null,
+  "followup": null,
+  "model": "qwen3:8b",
+  "mode": "local",
+  "contract": "phase5-staff-v5",
+  "elapsed_seconds": 54.021,
+  "usage": {
+    "input_tokens": 5853,
+    "output_tokens": 410,
+    "total_tokens": 6263,
+    "largest_request_input_tokens": 2552
+  },
+  "api_cost_usd": 0,
+  "model_attempts": [
+    "service"
+  ],
+  "context": {
+    "issue_state": "draft",
+    "evidence_status": "confirmed",
+    "content_kind": "consented",
+    "source_kind": "replay",
+    "score_policy": "broadcast_display",
+    "context_hash": "b77317e741bdec59d3460f644b6d566a4fde05c14de04be7d90383624b7b394d"
+  },
+  "tracing": {
+    "langsmith": false,
+    "note": "Local structured record. LangSmith tracing is disabled (LANGSMITH_TRACING=false); no trace left this machine."
+  },
+  "service_response": {
+    "status": "valid",
+    "service_outcome": "agent_decision_applied",
+    "decision": "action",
+    "validation_errors": []
+  },
+  "http_status": 200
+}

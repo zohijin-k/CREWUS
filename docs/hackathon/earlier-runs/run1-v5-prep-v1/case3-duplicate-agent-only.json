@@ -1,0 +1,238 @@
+{
+  "run_id": "run-cb83f6e804f843a4",
+  "recorded_at": 1796977422.995,
+  "case": "3_duplicate",
+  "kind": "observation_judgment",
+  "path": "agent_only",
+  "input_event": {
+    "kind": "score_display_change",
+    "source": "recorded reader output of licensed broadcast footage (local replay)",
+    "set_number": 2,
+    "display": {
+      "our_team(home)": 7,
+      "opponent(away)": 12
+    },
+    "media_ms": 119600,
+    "note": "same observation, already handled (state: approved)"
+  },
+  "user": {
+    "actor_id": "director",
+    "role": "director"
+  },
+  "data_read": [
+    "get_observation",
+    "get_coach_context"
+  ],
+  "tool_calls": [
+    {
+      "tool": "get_observation",
+      "args": {},
+      "result": {
+        "team": "demo-team",
+        "event": "3a357bcc08547f2c690040569c39886bdec2c2fff4a3f7feaddd934cd7754a08",
+        "issue": "5a7a3122b90ca68f01c89c3360113456a0a7c3880b68e5c1d590bf488a2fdeb5",
+        "issue_state": "approved",
+        "evidence_status": "confirmed",
+        "source_kind": "replay",
+        "content_kind": "consented",
+        "our_side": "home",
+        "verified_facts": [
+          {
+            "ref": "F1",
+            "fact": "issue_lifecycle",
+            "statement": "Issue state is 'approved': closed. This observation was already handled; no new work is allowed on it."
+          },
+          {
+            "ref": "F2",
+            "fact": "evidence",
+            "statement": "Evidence status 'confirmed': 5 verified clip(s), including the latest display change. Usable."
+          },
+          {
+            "ref": "F3",
+            "fact": "score_state",
+            "statement": "Display score: our team 7, opponent 12 (the OPPONENT leads by 5)."
+          },
+          {
+            "ref": "F4",
+            "fact": "score_runs",
+            "statement": "Latest consecutive points: the OPPONENT scored 4 in a row. Longest runs so far: our team 0, opponent 4."
+          },
+          {
+            "ref": "F5",
+            "fact": "match_flow",
+            "statement": "Last 4 observed points: our team 0, opponent 4; momentum: not enough points yet. Lead changes 0, ties 0."
+          },
+          {
+            "ref": "F6",
+            "fact": "score_data_quality",
+            "statement": "Data quality: 4 single-point changes observed, 0 gap(s) with unknown points. Small sample."
+          },
+          {
+            "ref": "F7",
+            "fact": "display_record",
+            "statement": "Broadcast display record: displayed set 2. Scoreboard corrections resolved by rule: 0; unexplained score decreases: 0."
+          }
+        ],
+        "limitations": "Score displays do not show technique, tactics, rotation, player identity, causes or rally counts."
+      }
+    },
+    {
+      "tool": "get_coach_context",
+      "args": {},
+      "result": {
+        "profile_version": 2,
+        "guidance": [
+          {
+            "ref": "G1",
+            "kind": "focus",
+            "text": "리시브 라인"
+          },
+          {
+            "ref": "G2",
+            "kind": "intervention_preference",
+            "text": "상대가 3점 이상 연속 득점하면 스태프 검토를 준비한다. 그 밖에는 조용히 있는다."
+          },
+          {
+            "ref": "G3",
+            "kind": "feedback_style",
+            "text": "concise, evidence-based"
+          }
+        ],
+        "recipient": {
+          "language": "ko",
+          "coach_language": "ko",
+          "interpreter_needed": false
+        },
+        "staff_roles": {
+          "performance_analyst": "Staff receive the verified score facts. Only when score facts are verified.",
+          "video_analyst": "Staff receive the clip timeline of the verified clips.",
+          "position_coach_assistant": "The draft is a task for the player; delivered only after director approval.",
+          "team_manager": "Schedules a follow-up observation and outcome record.",
+          "interpreter": "Only when interpreter_needed is true and there is a player task (then required)."
+        }
+      }
+    },
+    {
+      "tool": "StaffJudgment",
+      "args": {
+        "against_action_refs": [
+          "G1",
+          "G2"
+        ],
+        "decision": "silence",
+        "draft": "",
+        "fact_refs": [
+          "F1"
+        ],
+        "importance": "low",
+        "reason": "F1 shows the issue is closed, so no new work is allowed. G2 says to stay quiet unless the opponent scores 3+ points in a row, which is not the case here.",
+        "staff_roles": [],
+        "supports_action_refs": []
+      },
+      "result": "Returning structured response: fact_refs=['F1'] supports_action_refs=[] against_action_refs=['G1', 'G2'] reason='F1 shows the issue is closed, so no new work is allowed. G2 says to stay quiet unless the opponent scores 3+ points in a row, which is not the case here.' importance='low' decision='silence' staff_roles=[] draft=''"
+    },
+    {
+      "tool": "StaffJudgment",
+      "args": {
+        "against_action_refs": [
+          "G1",
+          "G2"
+        ],
+        "decision": "silence",
+        "draft": "",
+        "fact_refs": [
+          "F1"
+        ],
+        "importance": "low",
+        "reason": "F1 shows the issue is closed, so no new work is allowed. G2 says to stay quiet unless the opponent scores 3+ points in a row, which is not the case here.",
+        "staff_roles": [],
+        "supports_action_refs": []
+      },
+      "result": "Returning structured response: fact_refs=['F1'] supports_action_refs=[] against_action_refs=['G1', 'G2'] reason='F1 shows the issue is closed, so no new work is allowed. G2 says to stay quiet unless the opponent scores 3+ points in a row, which is not the case here.' importance='low' decision='silence' staff_roles=[] draft=''"
+    }
+  ],
+  "references": {
+    "fact_refs": [
+      "F1"
+    ],
+    "evidence_refs": [],
+    "statistics": [],
+    "facts": null
+  },
+  "applied_guidance": [
+    {
+      "ref": "G1",
+      "kind": "focus",
+      "text": "리시브 라인",
+      "bearing": "against"
+    },
+    {
+      "ref": "G2",
+      "kind": "intervention_preference",
+      "text": "상대가 3점 이상 연속 득점하면 스태프 검토를 준비한다. 그 밖에는 조용히 있는다.",
+      "bearing": "against"
+    }
+  ],
+  "applied_preference_ids": [],
+  "judgment": {
+    "state": "DEFER",
+    "state_ko": "보류",
+    "decision": "silence",
+    "decided_by": "safe_hold:agent_output_not_valid",
+    "importance": "low",
+    "reason": "F1 shows the issue is closed, so no new work is allowed. G2 says to stay quiet unless the opponent scores 3+ points in a row, which is not the case here.",
+    "agent_output_valid": false,
+    "validation_errors": [
+      "unverified_numeric_claim"
+    ],
+    "first_pass": {
+      "decision": "silence",
+      "errors": [
+        "unverified_numeric_claim"
+      ]
+    },
+    "review_turn": true,
+    "review_findings": [
+      "unverified_numeric_claim"
+    ],
+    "schema_rejections": 0
+  },
+  "output": null,
+  "approval": null,
+  "delivery": null,
+  "followup": null,
+  "model": "qwen3:8b",
+  "mode": "local",
+  "contract": "phase5-staff-v5",
+  "elapsed_seconds": 75.347,
+  "usage": {
+    "input_tokens": 5537,
+    "output_tokens": 251,
+    "total_tokens": 5788,
+    "largest_request_input_tokens": 2306
+  },
+  "api_cost_usd": 0,
+  "model_attempts": [
+    "tool",
+    "review"
+  ],
+  "context": {
+    "issue_state": "approved",
+    "evidence_status": "confirmed",
+    "content_kind": "consented",
+    "source_kind": "replay",
+    "score_policy": "broadcast_display",
+    "context_hash": "e4101948ec41f7240a3525bc8ae070c1dccaf8e7c38c4d7c1f43173a65ca596b"
+  },
+  "tracing": {
+    "langsmith": false,
+    "note": "Local structured record. LangSmith tracing is disabled (LANGSMITH_TRACING=false); no trace left this machine."
+  },
+  "fact_sheet_hash": "b3c4abf963ce0ec8",
+  "service_response": {
+    "status": "guarded_no_execution",
+    "validation_errors": [
+      "lifecycle_state_does_not_permit_model_execution"
+    ]
+  }
+}

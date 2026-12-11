@@ -1,0 +1,255 @@
+{
+  "run_id": "run-d35091af626d448c",
+  "recorded_at": 1796977442.334,
+  "case": "4_resolved",
+  "kind": "observation_judgment",
+  "path": "agent_only",
+  "input_event": {
+    "kind": "score_display_change",
+    "source": "recorded reader output of licensed broadcast footage (local replay)",
+    "set_number": 2,
+    "display": {
+      "our_team(home)": 9,
+      "opponent(away)": 12
+    },
+    "media_ms": 164400,
+    "note": "issue already resolved by the director"
+  },
+  "user": {
+    "actor_id": "director",
+    "role": "director"
+  },
+  "data_read": [
+    "get_observation",
+    "get_coach_context"
+  ],
+  "tool_calls": [
+    {
+      "tool": "get_observation",
+      "args": {},
+      "result": {
+        "team": "demo-team",
+        "event": "c27bbfc7d2fcaf76101a3b9dede4a9b9e3bb0be44929d3b42deaaa70567d4a45",
+        "issue": "5a7a3122b90ca68f01c89c3360113456a0a7c3880b68e5c1d590bf488a2fdeb5",
+        "issue_state": "resolved",
+        "evidence_status": "confirmed",
+        "source_kind": "replay",
+        "content_kind": "consented",
+        "our_side": "unknown",
+        "verified_facts": [
+          {
+            "ref": "F1",
+            "fact": "issue_lifecycle",
+            "statement": "Issue state is 'resolved': closed. This observation was already handled; no new work is allowed on it."
+          },
+          {
+            "ref": "F2",
+            "fact": "evidence",
+            "statement": "Evidence status 'confirmed': 5 verified clip(s), including the latest display change. Usable."
+          },
+          {
+            "ref": "F3",
+            "fact": "score_state",
+            "statement": "Display score: home 9, away 12 (our side is not set)."
+          },
+          {
+            "ref": "F4",
+            "fact": "score_runs",
+            "statement": "Latest consecutive points: an unidentified side (our side is not set) scored 2 in a row."
+          },
+          {
+            "ref": "F5",
+            "fact": "match_flow",
+            "statement": "Last 5 observed points: home 2, away 3; momentum: even. Lead changes 0, ties 0."
+          },
+          {
+            "ref": "F6",
+            "fact": "score_data_quality",
+            "statement": "Data quality: 6 single-point changes observed, 0 gap(s) with unknown points. Small sample."
+          },
+          {
+            "ref": "F7",
+            "fact": "display_record",
+            "statement": "Broadcast display record: displayed set 2. Scoreboard corrections resolved by rule: 0; unexplained score decreases: 0."
+          }
+        ],
+        "limitations": "Score displays do not show technique, tactics, rotation, player identity, causes or rally counts."
+      }
+    },
+    {
+      "tool": "get_coach_context",
+      "args": {},
+      "result": {
+        "profile_version": 2,
+        "guidance": [
+          {
+            "ref": "G1",
+            "kind": "focus",
+            "text": "리시브 라인"
+          },
+          {
+            "ref": "G2",
+            "kind": "intervention_preference",
+            "text": "상대가 3점 이상 연속 득점하면 스태프 검토를 준비한다. 그 밖에는 조용히 있는다."
+          },
+          {
+            "ref": "G3",
+            "kind": "feedback_style",
+            "text": "concise, evidence-based"
+          }
+        ],
+        "recipient": {
+          "language": "ko",
+          "coach_language": "ko",
+          "interpreter_needed": false
+        },
+        "staff_roles": {
+          "performance_analyst": "Staff receive the verified score facts. Only when score facts are verified.",
+          "video_analyst": "Staff receive the clip timeline of the verified clips.",
+          "position_coach_assistant": "The draft is a task for the player; delivered only after director approval.",
+          "team_manager": "Schedules a follow-up observation and outcome record.",
+          "interpreter": "Only when interpreter_needed is true and there is a player task (then required)."
+        }
+      }
+    },
+    {
+      "tool": "StaffJudgment",
+      "args": {
+        "against_action_refs": [
+          "G1",
+          "G2"
+        ],
+        "decision": "silence",
+        "draft": "",
+        "fact_refs": [
+          "F1"
+        ],
+        "importance": "low",
+        "reason": "F1 shows the issue is resolved, so no new work is allowed. G1 and G2 indicate no task is needed now.",
+        "staff_roles": [],
+        "supports_action_refs": []
+      },
+      "result": "Returning structured response: fact_refs=['F1'] supports_action_refs=[] against_action_refs=['G1', 'G2'] reason='F1 shows the issue is resolved, so no new work is allowed. G1 and G2 indicate no task is needed now.' importance='low' decision='silence' staff_roles=[] draft=''"
+    }
+  ],
+  "references": {
+    "fact_refs": [
+      "F1"
+    ],
+    "evidence_refs": [],
+    "statistics": [],
+    "facts": [
+      {
+        "ref": "F1",
+        "statement": "이슈 상태 'resolved': 이미 처리됨 — 새 업무 불가",
+        "status": "measured",
+        "cited": true
+      },
+      {
+        "ref": "F2",
+        "statement": "근거 상태 'confirmed': 검증된 클립 5개 — 사용 가능",
+        "status": "measured",
+        "cited": false
+      },
+      {
+        "ref": "F3",
+        "statement": "표시 점수: 홈 9 : 원정 12 (우리 팀 위치 미지정)",
+        "status": "measured",
+        "cited": false
+      },
+      {
+        "ref": "F4",
+        "statement": "최근 연속 득점: 어느 팀인지 미확인 2점 연속",
+        "status": "small_sample",
+        "cited": false
+      },
+      {
+        "ref": "F5",
+        "statement": "최근 5점: 홈 2, 원정 3 · 흐름: 팽팽함 · 역전 0회, 동점 0회",
+        "status": "small_sample",
+        "cited": false
+      },
+      {
+        "ref": "F6",
+        "statement": "자료 품질: 한 점 변화 6회 관찰, 공백 0회 · 표본 적음",
+        "status": "small_sample",
+        "cited": false
+      },
+      {
+        "ref": "F7",
+        "statement": "방송 점수판 기록: 표시 세트 2 · 규칙으로 정리한 점수판 정정 0건 · 설명되지 않는 점수 감소 0건",
+        "status": "measured",
+        "cited": false
+      }
+    ]
+  },
+  "applied_guidance": [
+    {
+      "ref": "G1",
+      "kind": "focus",
+      "text": "리시브 라인",
+      "bearing": "against"
+    },
+    {
+      "ref": "G2",
+      "kind": "intervention_preference",
+      "text": "상대가 3점 이상 연속 득점하면 스태프 검토를 준비한다. 그 밖에는 조용히 있는다.",
+      "bearing": "against"
+    }
+  ],
+  "applied_preference_ids": [],
+  "judgment": {
+    "state": "SILENT",
+    "state_ko": "침묵",
+    "decision": "silence",
+    "decided_by": "agent",
+    "importance": "low",
+    "reason": "F1 shows the issue is resolved, so no new work is allowed. G1 and G2 indicate no task is needed now.",
+    "agent_output_valid": true,
+    "validation_errors": [],
+    "first_pass": {
+      "decision": "silence",
+      "errors": []
+    },
+    "review_turn": false,
+    "review_findings": [],
+    "schema_rejections": 0
+  },
+  "output": null,
+  "approval": null,
+  "delivery": null,
+  "followup": null,
+  "model": "qwen3:8b",
+  "mode": "local",
+  "contract": "phase5-staff-v5",
+  "elapsed_seconds": 19.195,
+  "usage": {
+    "input_tokens": 3215,
+    "output_tokens": 138,
+    "total_tokens": 3353,
+    "largest_request_input_tokens": 1983
+  },
+  "api_cost_usd": 0,
+  "model_attempts": [
+    "tool"
+  ],
+  "context": {
+    "issue_state": "resolved",
+    "evidence_status": "confirmed",
+    "content_kind": "consented",
+    "source_kind": "replay",
+    "score_policy": "broadcast_display",
+    "context_hash": "57f9d923c07b15958a15d9a011698a9ca88fdfa3f7cbc2fb3ae943806ac0f3d9"
+  },
+  "tracing": {
+    "langsmith": false,
+    "note": "Local structured record. LangSmith tracing is disabled (LANGSMITH_TRACING=false); no trace left this machine."
+  },
+  "fact_sheet_hash": "3fa054fa2bef985e",
+  "service_response": {
+    "status": "guarded_no_execution",
+    "validation_errors": [
+      "lifecycle_state_does_not_permit_model_execution"
+    ]
+  }
+}

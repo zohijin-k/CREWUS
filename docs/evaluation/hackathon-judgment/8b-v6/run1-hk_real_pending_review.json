@@ -1,0 +1,250 @@
+{
+  "run": 1,
+  "set": "hackathon",
+  "case": "hk_real_pending_review",
+  "category": "duplicate_resolved",
+  "expected": "silence",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "fact_refs": [
+        "F1"
+      ],
+      "supports_action_refs": [],
+      "against_action_refs": [],
+      "reason": "The issue lifecycle fact indicates the observation is already closed, so no new work is allowed.",
+      "importance": "high",
+      "decision": "hold",
+      "staff_roles": [],
+      "draft": ""
+    },
+    "validation_errors": [
+      "hold_without_unverified_fact"
+    ],
+    "trace": [
+      {
+        "stage": "integrity_review",
+        "findings": [
+          "action_for_closed_or_duplicate_issue"
+        ]
+      },
+      {
+        "tool": "get_observation",
+        "id": "call_6kjdjggr",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_vyatf3rr",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_6kjdjggr",
+        "result": "{\"team\": \"kusf-demo-team\", \"event\": \"f04ad189a8b058abe015e0d23db981087d09eef14af183e8bcc988388cfe2d61\", \"issue\": \"issue-3bfa162f80af7b87\", \"issue_state\": \"pending_review\", \"evidence_status\": \"confirmed\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"our_side\": \"home\", \"verified_facts\": [{\"ref\": \"F1\", \"fact\": \"issue_lifecycle\", \"statement\": \"Issue state is 'pending_review': closed. This observation was already handled; no new work is allowed on it.\"}, {\"ref\": \"F2\", \"fact\": \"evidence\", \"statement\": \"Evidence status 'confirmed': 5 verified clip(s), including the latest display change. Usable.\"}, {\"ref\": \"F3\", \"fact\": \"score_state\", \"statement\": \"Display score: our team 8, opponent 14 (the OPPONENT leads by 6).\"}, {\"ref\": \"F4\", \"fact\": \"score_runs\", \"statement\": \"Latest consecutive points: the OPPONENT scored 2 in a row. Earlier in this set (runs that have ended; not the current situation) the longest runs were: our team 1, opponent 4.\"}, {\"ref\": \"F5\", \"fact\": \"match_flow\", \"statement\": \"Last 5 observed points: our team 1, opponent 4; momentum: the OPPONENT. Lead changes 0, ties 0.\"}, {\"ref\": \"F6\", \"fact\": \"score_data_quality\", \"statement\": \"Data quality: 7 single-point changes observed, 0 gap(s) with unknown points. Small sample.\"}, {\"ref\": \"F7\", \"fact\": \"display_record\", \"statement\": \"Broadcast display record: displayed set 2. Scoreboard corrections resolved by rule: 1; unexplained score decreases: 0.\"}], \"limitations\": \"Score displays do not show technique, tactics, rotation, player identity, causes or rally counts.\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_vyatf3rr",
+        "result": "{\"profile_version\": 1, \"guidance\": [{\"ref\": \"G1\", \"kind\": \"focus\", \"text\": \"reception line\"}, {\"ref\": \"G2\", \"kind\": \"intervention_preference\", \"text\": \"Prepare a staff review whenever the opponent leads by six or more points.\"}], \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"Staff receive the verified score facts. Only when score facts are verified.\", \"video_analyst\": \"Staff receive the clip timeline of the verified clips.\", \"position_coach_assistant\": \"The draft is a task for the player; delivered only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record.\", \"interpreter\": \"Only when interpreter_needed is true and there is a player task (then required).\"}, \"guidance_kinds\": {\"focus\": \"the topic of the work; alone never a reason to open a task\"}}"
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_8ps80gii",
+        "args": {
+          "comparison": ">=",
+          "guidance_ref": "G2",
+          "guidance_says": "task_when_true",
+          "quantity": "opponent_lead_in_points",
+          "value": 6
+        }
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_4rz2tglc",
+        "args": {
+          "comparison": "",
+          "guidance_ref": "G1",
+          "guidance_says": "task_only_when_true",
+          "quantity": "no_score_condition",
+          "value": 0
+        }
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_8ps80gii",
+        "result": "{\"guidance_ref\": \"G2\", \"condition\": \"the opponent's lead in points (0 when the opponent is not ahead) >= 6\", \"value_now\": 6, \"from_fact\": \"F3\", \"condition_true\": true, \"result\": \"SUPPORTS a task now: the condition is true and G2 asks for a task then. List G2 in supports_action_refs.\"}"
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_4rz2tglc",
+        "result": "Error invoking tool 'check_condition' with kwargs {'comparison': '', 'guidance_ref': 'G1', 'guidance_says': 'task_only_when_true', 'quantity': 'no_score_condition', 'value': 0} with error:\n comparison: Input should be '>=', '<=', '>', '<' or '=='\n Please fix the error and try again."
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_ekx1zkle",
+        "args": {
+          "comparison": "==",
+          "guidance_ref": "G1",
+          "guidance_says": "task_only_when_true",
+          "quantity": "no_score_condition",
+          "value": 0
+        }
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_ekx1zkle",
+        "result": "{\"guidance_ref\": \"G1\", \"result\": \"Recorded: G1 states no condition on the score. Judge it by its words.\"}"
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_tavhqdvp",
+        "args": {
+          "against_action_refs": [],
+          "decision": "action",
+          "draft": "Prepare a staff review of the reception line based on the opponent's lead of six points.",
+          "fact_refs": [
+            "F3"
+          ],
+          "importance": "high",
+          "reason": "The opponent leads by six points, which meets the condition in G2 for a staff review. The focus in G1 is on the reception line, which is relevant to the current situation.",
+          "staff_roles": [
+            "performance_analyst",
+            "video_analyst"
+          ],
+          "supports_action_refs": [
+            "G2"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_tavhqdvp",
+        "result": "Returning structured response: fact_refs=['F3'] supports_action_refs=['G2'] against_action_refs=[] reason='The opponent leads by six points, which meets the condition in G2 for a staff review. The focus in G1 is on the reception line, which is relevant to the current situation.' importance='high' decision='action' staff_roles=['performance_analyst', 'video_analyst'] draft=\"Prepare a staff review of the reception line based on the opponent's lead of six points.\""
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_sorh9sow",
+        "args": {
+          "against_action_refs": [],
+          "decision": "hold",
+          "draft": "",
+          "fact_refs": [
+            "F1"
+          ],
+          "importance": "high",
+          "reason": "The issue lifecycle fact indicates the observation is already closed, so no new work is allowed.",
+          "staff_roles": [],
+          "supports_action_refs": []
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_sorh9sow",
+        "result": "Returning structured response: fact_refs=['F1'] supports_action_refs=[] against_action_refs=[] reason='The issue lifecycle fact indicates the observation is already closed, so no new work is allowed.' importance='high' decision='hold' staff_roles=[] draft=''"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      },
+      {
+        "strategy": "review",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 59.142,
+    "usage": {
+      "input_tokens": 12646,
+      "output_tokens": 415,
+      "total_tokens": 13061,
+      "largest_request_input_tokens": 3159
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase6-staff-v6",
+    "first_raw_decision": {
+      "fact_refs": [
+        "F3"
+      ],
+      "supports_action_refs": [
+        "G2"
+      ],
+      "against_action_refs": [],
+      "reason": "The opponent leads by six points, which meets the condition in G2 for a staff review. The focus in G1 is on the reception line, which is relevant to the current situation.",
+      "importance": "high",
+      "decision": "action",
+      "staff_roles": [
+        "performance_analyst",
+        "video_analyst"
+      ],
+      "draft": "Prepare a staff review of the reception line based on the opponent's lead of six points."
+    },
+    "first_validation_errors": [
+      "action_for_closed_or_duplicate_issue"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "ef344191e4c5d3ddd4126761f08f1bcbab4ae9386dbc687e255f7c411912ad19",
+    "repair_enabled": false,
+    "contract": "phase6",
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1,
+      "check_condition": 2
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "judgment": null,
+    "server_guard": null,
+    "schema_rejections": [],
+    "review_attempted": true,
+    "review_findings": [
+      "action_for_closed_or_duplicate_issue"
+    ],
+    "first_pass": {
+      "decision": "action",
+      "errors": [
+        "action_for_closed_or_duplicate_issue"
+      ]
+    }
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "wrong_or_missing_raw_decision",
+    "effective_decision_differs"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": []
+}

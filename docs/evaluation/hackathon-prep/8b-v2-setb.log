@@ -1,0 +1,66 @@
+run1 prepb_b_serve_errors_rose PASS valid focus=serve first=serve checks={'focus': True, 'guidance_included': True, 'guidance_excluded': True} errs=[] review=False rej=1 t=54.207s
+run1 prepb_a_serve_condition_not_met FAIL valid focus=serve first=serve checks={'focus': False, 'guidance_excluded': False} errs=[] review=False rej=1 t=47.827s
+run1 prepb_a_attack_rate_fell PASS valid focus=attack first=attack checks={'focus': True, 'guidance_excluded': True} errs=[] review=False rej=1 t=52.498s
+run1 prepb_b_reception_always_first PASS valid focus=reception first=reception checks={'focus': True, 'guidance_excluded': True} errs=[] review=False rej=1 t=44.286s
+run1 prepb_c_reception_always_first FAIL valid focus=reception first=reception checks={'focus': True, 'guidance_included': False} errs=[] review=False rej=1 t=42.681s
+Deserializing unregistered type crewus.crew_agent.PlayerPrep from checkpoint. This will be blocked in a future version. Set LANGGRAPH_STRICT_MSGPACK=true to block now, or add to allowed_msgpack_modules to allow explicitly: [('crewus.crew_agent', 'PlayerPrep')]
+run1 prepb_a_one_time_serve FAIL valid focus=reception first=reception checks={'focus': False, 'basis_cited': True} errs=[] review=True rej=2 t=87.263s
+run1 prepb_b_goal_no_philosophy FAIL invalid focus=None first=attack checks={} errs=['basis_goal_is_for_another_item'] review=True rej=1 t=105.534s
+run1 prepb_c_priority_not_measured PASS valid focus=reception first=reception checks={'focus': True} errs=[] review=False rej=1 t=42.362s
+{
+  "contract": "crew-prep-v2",
+  "prompt_sha": "f585a124f1abbd5e",
+  "case_file": "hackathon_prep_cases_b.json",
+  "case_file_sha": "66d62c2451b3bb27",
+  "model": "qwen3:8b",
+  "mode": "local",
+  "runs": 8,
+  "api_cost_usd": 0,
+  "valid_outputs": 7,
+  "focus_correct": {
+    "passed": 4,
+    "of": 7
+  },
+  "all_checks": {
+    "passed": 3,
+    "of": 7
+  },
+  "first_pass_focus_correct": {
+    "passed": 4,
+    "of": 7
+  },
+  "philosophy_pairs": {
+    "passed": 1,
+    "of": 2,
+    "rows": [
+      {
+        "run": 1,
+        "pair": "philosophy_changes_focus_player_b",
+        "focus_skills": [
+          "serve",
+          "reception"
+        ],
+        "passed": true
+      },
+      {
+        "run": 1,
+        "pair": "philosophy_changes_focus_player_a",
+        "focus_skills": [
+          "attack",
+          "reception"
+        ],
+        "passed": false
+      }
+    ]
+  },
+  "review_turns": 2,
+  "schema_rejections": 9,
+  "verifier_errors_final": [
+    "basis_goal_is_for_another_item"
+  ],
+  "latency_seconds": {
+    "median": 52.498,
+    "max": 105.534
+  },
+  "total_tokens": 84259
+}

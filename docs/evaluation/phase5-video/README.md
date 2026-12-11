@@ -71,9 +71,15 @@
 
 ## 6. 재현
 
-```
-# 검증 팩을 artifacts/kusf-pack/ 에 풀어 둔 뒤
-.venv/bin/python -m scripts.phase5_video --help
+```sh
+# 검증 팩(CREWUS_KUSF_Validation_Pack.zip, SHA-256 4a2c82f7…58ca)을 artifacts/kusf-pack/ 에 풀어 둔 뒤
+.venv/bin/python -m scripts.phase5_video verify --pack artifacts/kusf-pack           # 파일 해시와 출처 문서 확인
+.venv/bin/python -m scripts.phase5_video run --pack artifacts/kusf-pack --clip set1 --out artifacts/hackathon/kusf-set1 --team-id demo-team --consent
+.venv/bin/python -m scripts.phase5_video run --pack artifacts/kusf-pack --clip set2 --out artifacts/hackathon/kusf-set2 --team-id demo-team --consent
+.venv/bin/python -m scripts.phase5_video evaluate --pipeline artifacts/hackathon/kusf-set2/pipeline.json --annotation docs/evaluation/phase5-video/set2/annotation.json --out artifacts/set2-eval.json
 ```
 
-검증 팩(MP4 두 개와 출처 문서)은 저장소에 포함하지 않는다. 팩이 없으면 판독은 재현할 수 없고, 저장된 판독 결과로 하는 채점과 판단 평가는 재현할 수 있다.
+`--consent`는 실행하는 사람이 이 영상을 처리할 권한(위 라이선스)을 확인했다는 표시다. `--realtime`을 붙이면 1배속으로 읽으며 지연을 잰다.
+OCR 모델 준비는 [Phase 1 영상 문서](../phase1-video/README.md)의 절차를 따른다.
+
+검증 팩(MP4 두 개와 출처 문서)은 저장소에 포함하지 않는다. 팩이 없으면 판독과 해커톤 재현 스크립트(근거 클립이 필요함)는 재현할 수 없고, 저장된 판독 결과로 하는 채점과 판단 평가는 재현할 수 있다.

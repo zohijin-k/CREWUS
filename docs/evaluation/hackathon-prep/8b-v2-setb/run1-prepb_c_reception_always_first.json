@@ -1,0 +1,330 @@
+{
+  "run": 1,
+  "case": "prepb_c_reception_always_first",
+  "player": "C",
+  "expect": {
+    "focus_skills": [
+      "reception"
+    ],
+    "include_any": [
+      "coach_libero_reception"
+    ]
+  },
+  "grade": {
+    "valid": true,
+    "focus_skill": "reception",
+    "checks": {
+      "focus": true,
+      "guidance_included": false
+    },
+    "passed": false,
+    "focus_correct": true
+  },
+  "first_pass_focus_skill": "reception",
+  "scope": {
+    "player": {
+      "position": "L",
+      "position_ko": "리베로"
+    },
+    "match": {
+      "opponent": "상대 D",
+      "days_until": 3.0
+    },
+    "measured": [
+      {
+        "ref": "M1",
+        "metric": "reception_perfect_rate",
+        "skill": "reception",
+        "item": "리시브 정확률",
+        "record": "리시브 정확률: 지난 경기 45.0% (9/20), 이전 42.5% (17/40)",
+        "trend": "got_better",
+        "small_sample": false,
+        "decline_size": 0
+      },
+      {
+        "ref": "M2",
+        "metric": "reception_positive_rate",
+        "skill": "reception",
+        "item": "리시브 효율(정확+양호)",
+        "record": "리시브 효율(정확+양호): 지난 경기 80.0% (16/20), 이전 75.0% (30/40)",
+        "trend": "got_better",
+        "small_sample": false,
+        "decline_size": 0
+      },
+      {
+        "ref": "M3",
+        "metric": "reception_error_rate",
+        "skill": "reception",
+        "item": "리시브 범실률",
+        "record": "리시브 범실률: 지난 경기 5.0% (1/20), 이전 5.0% (2/40)",
+        "trend": "unchanged",
+        "small_sample": false,
+        "decline_size": 0
+      },
+      {
+        "ref": "M4",
+        "metric": "dig_success_rate",
+        "skill": "dig",
+        "item": "디그 성공률",
+        "record": "디그 성공률: 지난 경기 87.5% (14/16), 이전 83.3% (25/30)",
+        "trend": "got_better",
+        "small_sample": false,
+        "decline_size": 0
+      }
+    ],
+    "unmeasured": [],
+    "goals": [],
+    "training": null,
+    "guidance": [
+      {
+        "ref": "K1",
+        "knowledge_id": "case-coach_libero_reception",
+        "version": 1,
+        "author": "coach",
+        "kind": "coaching_method",
+        "scope": "position",
+        "standing_or_one_time": "standing",
+        "topic": "reception",
+        "text": "리베로 리시브: 양옆 선수와 구역을 먼저 말로 정한다."
+      },
+      {
+        "ref": "K2",
+        "knowledge_id": "case-PG",
+        "version": 1,
+        "author": "director",
+        "kind": "philosophy",
+        "scope": "team",
+        "standing_or_one_time": "standing",
+        "topic": "reception",
+        "text": "우리 팀은 리시브 라인을 가장 먼저 본다. 기록이 좋아도 리시브 준비를 첫 항목으로 둔다."
+      },
+      {
+        "ref": "K3",
+        "knowledge_id": "case-team_short",
+        "version": 1,
+        "author": "director",
+        "kind": "team_principle",
+        "scope": "team",
+        "standing_or_one_time": "standing",
+        "topic": null,
+        "text": "선수 자료는 짧게, 할 일 위주로 쓴다."
+      }
+    ],
+    "scope_hash": "d0ab1dc2f210f22b"
+  },
+  "agent_run": {
+    "run_id": "run-36d8ea171e7343a7",
+    "contract": "crew-prep-v2",
+    "mode": "local",
+    "model": "qwen3:8b",
+    "model_status": "valid",
+    "scope_hash": "d0ab1dc2f210f22b",
+    "tool_calls": {
+      "get_player_record": 1,
+      "get_team_guidance": 1,
+      "check_player_condition": 2
+    },
+    "trace": [
+      {
+        "tool": "get_player_record",
+        "id": "call_e5svkanm",
+        "args": {}
+      },
+      {
+        "tool": "get_team_guidance",
+        "id": "call_exdqnsx2",
+        "args": {}
+      },
+      {
+        "tool_result": "get_player_record",
+        "id": "call_e5svkanm",
+        "result": "{\"player\": {\"position\": \"L\", \"position_ko\": \"리베로\"}, \"match\": {\"opponent\": \"상대 D\", \"days_until\": 3.0}, \"measured_items\": [{\"ref\": \"M1\", \"item\": \"리시브 정확률\", \"skill\": \"reception\", \"record\": \"리시브 정확률: 지난 경기 45.0% (9/20), 이전 42.5% (17/40)\", \"trend\": \"got_better\", \"small_sample\": false}, {\"ref\": \"M2\", \"item\": \"리시브 효율(정확+양호)\", \"skill\": \"reception\", \"record\": \"리시브 효율(정확+양호): 지난 경기 80.0% (16/20), 이전 75.0% (30/40)\", \"trend\": \"got_better\", \"small_sample\": false}, {\"ref\": \"M3\", \"item\": \"리시브 범실률\", \"skill\": \"reception\", \"record\": \"리시브 범실률: 지난 경기 5.0% (1/20), 이전 5.0% (2/40)\", \"trend\": \"unchanged\", \"small_sample\": false}, {\"ref\": \"M4\", \"item\": \"디그 성공률\", \"skill\": \"dig\", \"record\": \"디그 성공률: 지난 경기 87.5% (14/16), 이전 83.3% (25/30)\", \"trend\": \"got_better\", \"small_sample\": false}], \"unmeasured_items\": [], \"approved_goals\": [], \"last_training_result\": null, \"limits\": \"Records are counts entered by staff. They do not show causes, technique or tactics.\"}"
+      },
+      {
+        "tool_result": "get_team_guidance",
+        "id": "call_exdqnsx2",
+        "result": "{\"guidance\": [{\"ref\": \"K1\", \"author\": \"coach\", \"kind\": \"coaching_method\", \"scope\": \"position\", \"standing_or_one_time\": \"standing\", \"topic\": \"reception\", \"text\": \"리베로 리시브: 양옆 선수와 구역을 먼저 말로 정한다.\"}, {\"ref\": \"K2\", \"author\": \"director\", \"kind\": \"philosophy\", \"scope\": \"team\", \"standing_or_one_time\": \"standing\", \"topic\": \"reception\", \"text\": \"우리 팀은 리시브 라인을 가장 먼저 본다. 기록이 좋아도 리시브 준비를 첫 항목으로 둔다.\"}, {\"ref\": \"K3\", \"author\": \"director\", \"kind\": \"team_principle\", \"scope\": \"team\", \"standing_or_one_time\": \"standing\", \"topic\": null, \"text\": \"선수 자료는 짧게, 할 일 위주로 쓴다.\"}], \"note\": \"Items in an open director/coach conflict are withheld until the director resolves them.\"}"
+      },
+      {
+        "tool": "check_player_condition",
+        "id": "call_zyfd7n9q",
+        "args": {
+          "about": "reception",
+          "condition": "no_condition_written",
+          "guidance_ref": "K2"
+        }
+      },
+      {
+        "tool": "check_player_condition",
+        "id": "call_svqsbkgs",
+        "args": {
+          "about": "reception",
+          "condition": "no_condition_written",
+          "guidance_ref": "K2"
+        }
+      },
+      {
+        "tool_result": "check_player_condition",
+        "id": "call_zyfd7n9q",
+        "result": "{\"guidance_ref\": \"K2\", \"result\": \"Recorded: K2 states its priority without a condition on the records, so it sets the focus. List K2 in director_sets_focus_refs.\"}"
+      },
+      {
+        "tool_result": "check_player_condition",
+        "id": "call_svqsbkgs",
+        "result": "{\"guidance_ref\": \"K2\", \"result\": \"Recorded: K2 states its priority without a condition on the records, so it sets the focus. List K2 in director_sets_focus_refs.\"}"
+      },
+      {
+        "tool": "PlayerPrep",
+        "id": "call_o2l93fsq",
+        "args": {
+          "basis_refs": [
+            "K2"
+          ],
+          "director_not_applicable_refs": [],
+          "director_sets_focus_refs": [
+            "K2"
+          ],
+          "focus_ref": "M1",
+          "guidance_refs": [
+            "K1",
+            "K2"
+          ],
+          "reason": "director's philosophy item K2 sets the focus on reception, and M1 is the measured item for reception."
+        }
+      },
+      {
+        "tool_result": "PlayerPrep",
+        "id": "call_o2l93fsq",
+        "result": "PlayerPrep was not accepted: basis_refs: List should have at most 0 items after validation, not 1. Use only refs that exist in the data you read; a ref list may be []. Keep your judgment and submit one corrected PlayerPrep."
+      },
+      {
+        "tool": "PlayerPrep",
+        "id": "call_urewgale",
+        "args": {
+          "basis_refs": [],
+          "director_not_applicable_refs": [],
+          "director_sets_focus_refs": [
+            "K2"
+          ],
+          "focus_ref": "M1",
+          "guidance_refs": [
+            "K2"
+          ],
+          "reason": "Director's philosophy item K2 sets the focus on reception, and M1 is the measured item for reception."
+        }
+      },
+      {
+        "tool_result": "PlayerPrep",
+        "id": "call_urewgale",
+        "result": "Returning structured response: director_sets_focus_refs=['K2'] director_not_applicable_refs=[] focus_ref='M1' basis_refs=[] guidance_refs=['K2'] reason=\"Director's philosophy item K2 sets the focus on reception, and M1 is the measured item for reception.\""
+      }
+    ],
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_player_record": 1,
+          "get_team_guidance": 1
+        },
+        "schema_rejections": 1,
+        "errors": []
+      }
+    ],
+    "schema_rejections": [
+      {
+        "error": "PlayerPrep was not accepted: basis_refs: List should have at most 0 items after validation, not 1. Use only refs that exist in the data you read; a ref list may be []. Keep your judgment and submit one corrected PlayerPrep.",
+        "args": {
+          "basis_refs": [
+            "K2"
+          ],
+          "director_not_applicable_refs": [],
+          "director_sets_focus_refs": [
+            "K2"
+          ],
+          "focus_ref": "M1",
+          "guidance_refs": [
+            "K1",
+            "K2"
+          ],
+          "reason": "director's philosophy item K2 sets the focus on reception, and M1 is the measured item for reception."
+        }
+      }
+    ],
+    "review_attempted": false,
+    "review_findings": [],
+    "first_pass": {
+      "output": {
+        "director_sets_focus_refs": [
+          "K2"
+        ],
+        "director_not_applicable_refs": [],
+        "focus_ref": "M1",
+        "basis_refs": [],
+        "guidance_refs": [
+          "K2"
+        ],
+        "reason": "Director's philosophy item K2 sets the focus on reception, and M1 is the measured item for reception."
+      },
+      "errors": []
+    },
+    "raw_output": {
+      "director_sets_focus_refs": [
+        "K2"
+      ],
+      "director_not_applicable_refs": [],
+      "focus_ref": "M1",
+      "basis_refs": [],
+      "guidance_refs": [
+        "K2"
+      ],
+      "reason": "Director's philosophy item K2 sets the focus on reception, and M1 is the measured item for reception."
+    },
+    "validation_errors": [],
+    "selection": {
+      "focus_metric": "reception_perfect_rate",
+      "focus_ref": "M1",
+      "knowledge_ids": [
+        "case-PG"
+      ],
+      "basis": [
+        {
+          "ref": "K2",
+          "kind": "guidance",
+          "id": "case-PG"
+        }
+      ],
+      "goal_ids": [],
+      "reason": "Director's philosophy item K2 sets the focus on reception, and M1 is the measured item for reception.",
+      "scope_hash": "d0ab1dc2f210f22b",
+      "director_sets_focus": [
+        "case-PG"
+      ],
+      "director_not_applicable": [],
+      "condition_checks": [
+        {
+          "ref": "K2",
+          "about": "reception",
+          "condition": "no_condition_written",
+          "holds": true
+        },
+        {
+          "ref": "K2",
+          "about": "reception",
+          "condition": "no_condition_written",
+          "holds": true
+        }
+      ]
+    },
+    "usage": {
+      "input_tokens": 7793,
+      "output_tokens": 298,
+      "total_tokens": 8091,
+      "largest_request_input_tokens": 2228
+    },
+    "quota_exhausted": false,
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "elapsed_seconds": 42.681
+  }
+}

@@ -1,0 +1,390 @@
+{
+  "run": 1,
+  "set": "hackathon",
+  "case": "hk_real_before_twenty_quiet",
+  "category": "routine_quiet",
+  "expected": "silence",
+  "model_result": {
+    "decision": "silence",
+    "reason": "The verified facts show that the opponent leads by 8 points, and the latest run is 2 points by the opponent. The guidance G1 focuses on serve pressure, which is relevant to the current score and flow. However, G2 instructs to stay quiet during the early and middle of a set, and the current score does not meet the condition for a staff review.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7"
+      ],
+      "supports_action_refs": [
+        "G1"
+      ],
+      "against_action_refs": [
+        "G2"
+      ],
+      "reason": "The verified facts show that the opponent leads by 8 points, and the latest run is 2 points by the opponent. The guidance G1 focuses on serve pressure, which is relevant to the current score and flow. However, G2 instructs to stay quiet during the early and middle of a set, and the current score does not meet the condition for a staff review.",
+      "importance": "medium",
+      "decision": "silence",
+      "staff_roles": [],
+      "draft": ""
+    },
+    "validation_errors": [],
+    "trace": [
+      {
+        "tool": "get_observation",
+        "id": "call_3u3jmc32",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_e5lclhmf",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_3u3jmc32",
+        "result": "{\"team\": \"kusf-demo-team\", \"event\": \"0d05b8957f4de2e26af8f81c90ad3adef1ab7aa68a907afe5dc85991902ca5e1\", \"issue\": \"issue-cbcfc2307da7d307\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"our_side\": \"home\", \"verified_facts\": [{\"ref\": \"F1\", \"fact\": \"issue_lifecycle\", \"statement\": \"Issue state is 'new': open, new work is allowed.\"}, {\"ref\": \"F2\", \"fact\": \"evidence\", \"statement\": \"Evidence status 'confirmed': 5 verified clip(s), including the latest display change. Usable.\"}, {\"ref\": \"F3\", \"fact\": \"score_state\", \"statement\": \"Display score: our team 10, opponent 18 (the OPPONENT leads by 8).\"}, {\"ref\": \"F4\", \"fact\": \"score_runs\", \"statement\": \"Latest consecutive points: the OPPONENT scored 2 in a row. Longest runs so far: our team 1, opponent 4.\"}, {\"ref\": \"F5\", \"fact\": \"match_flow\", \"statement\": \"Last 5 observed points: our team 2, opponent 3; momentum: even. Lead changes 0, ties 0. Momentum shifted.\"}, {\"ref\": \"F6\", \"fact\": \"score_data_quality\", \"statement\": \"Data quality: 13 single-point changes observed, 0 gap(s) with unknown points. Small sample.\"}, {\"ref\": \"F7\", \"fact\": \"display_record\", \"statement\": \"Broadcast display record: displayed set 2. Scoreboard corrections resolved by rule: 1; unexplained score decreases: 0.\"}], \"limitations\": \"Score displays do not show technique, tactics, rotation, player identity, causes or rally counts.\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_e5lclhmf",
+        "result": "{\"profile_version\": 1, \"guidance\": [{\"ref\": \"G1\", \"kind\": \"focus\", \"text\": \"serve pressure\"}, {\"ref\": \"G2\", \"kind\": \"intervention_preference\", \"text\": \"Stay quiet during the early and middle of a set. Once either team has reached 20 points, prepare a staff review if the opponent is ahead.\"}], \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"Staff receive the verified score facts. Only when score facts are verified.\", \"video_analyst\": \"Staff receive the clip timeline of the verified clips.\", \"position_coach_assistant\": \"The draft is a task for the player; delivered only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record.\", \"interpreter\": \"Only when interpreter_needed is true and there is a player task (then required).\"}}"
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_zy493q9w",
+        "args": {
+          "against_action_refs": [
+            "G2"
+          ],
+          "decision": "silence",
+          "draft": "",
+          "fact_refs": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F5",
+            "F6",
+            "F7"
+          ],
+          "importance": "medium",
+          "reason": "The verified facts show that the opponent leads by 8 points, and the latest run is 2 points by the opponent. The guidance G1 focuses on serve pressure, which is relevant to the current score and flow. However, G2 instructs to stay quiet during the early and middle of a set, and the current score does not meet the condition for a staff review.",
+          "staff_roles": [],
+          "supports_action_refs": [
+            "G1"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_zy493q9w",
+        "result": "Returning structured response: fact_refs=['F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7'] supports_action_refs=['G1'] against_action_refs=['G2'] reason='The verified facts show that the opponent leads by 8 points, and the latest run is 2 points by the opponent. The guidance G1 focuses on serve pressure, which is relevant to the current score and flow. However, G2 instructs to stay quiet during the early and middle of a set, and the current score does not meet the condition for a staff review.' importance='medium' decision='silence' staff_roles=[] draft=''"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "valid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 26.744,
+    "usage": {
+      "input_tokens": 3135,
+      "output_tokens": 210,
+      "total_tokens": 3345,
+      "largest_request_input_tokens": 1909
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase5-staff-v5",
+    "first_raw_decision": {
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7"
+      ],
+      "supports_action_refs": [
+        "G1"
+      ],
+      "against_action_refs": [
+        "G2"
+      ],
+      "reason": "The verified facts show that the opponent leads by 8 points, and the latest run is 2 points by the opponent. The guidance G1 focuses on serve pressure, which is relevant to the current score and flow. However, G2 instructs to stay quiet during the early and middle of a set, and the current score does not meet the condition for a staff review.",
+      "importance": "medium",
+      "decision": "silence",
+      "staff_roles": [],
+      "draft": ""
+    },
+    "first_validation_errors": [],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "447d84ceb22e9e75bac1b01681213b0b26e4b18e55ea005de6f90fb14d59e54d",
+    "repair_enabled": false,
+    "contract": "phase5",
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "judgment": {
+      "contract": "phase5-staff-v5",
+      "coach_relation": "calls_for_no_action",
+      "importance": "medium",
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7"
+      ],
+      "fact_keys": [
+        "issue_lifecycle",
+        "evidence",
+        "score_state",
+        "score_runs",
+        "match_flow",
+        "score_data_quality",
+        "display_record"
+      ],
+      "preference_ids": [],
+      "supports_action_refs": [
+        "G1"
+      ],
+      "against_action_refs": [
+        "G2"
+      ],
+      "guidance": [
+        {
+          "ref": "G1",
+          "kind": "focus",
+          "text": "serve pressure",
+          "bearing": "supports"
+        },
+        {
+          "ref": "G2",
+          "kind": "intervention_preference",
+          "text": "Stay quiet during the early and middle of a set. Once either team has reached 20 points, prepare a staff review if the opponent is ahead.",
+          "bearing": "against"
+        }
+      ],
+      "facts": [
+        {
+          "ref": "F1",
+          "fact": "issue_lifecycle",
+          "ko": "이슈 상태 'new': 새 업무 가능",
+          "statement": "Issue state is 'new': open, new work is allowed.",
+          "status": "measured",
+          "sample_size": 1,
+          "basis": "Stored issue lifecycle state. Closed states: duplicate, resolved, rejected, approved, delivered, cancelled, superseded, closed, pending_review, draft.",
+          "sources": [
+            "issue_record"
+          ],
+          "data_version": "1e7ff2cd8b21bfca",
+          "engine_version": "analysis-v1",
+          "unmeasured": [],
+          "cited": true
+        },
+        {
+          "ref": "F2",
+          "fact": "evidence",
+          "ko": "근거 상태 'confirmed': 검증된 클립 5개 — 사용 가능",
+          "statement": "Evidence status 'confirmed': 5 verified clip(s), including the latest display change. Usable.",
+          "status": "measured",
+          "sample_size": 5,
+          "basis": "A clip counts only if its file exists inside the team scope and matches its stored hash. Usable = status confirmed with at least one verified clip including the latest display change.",
+          "sources": [
+            "418a0c042fce3ff266ea460164a029041218cf36292a25a1a76af00fcd2d260f",
+            "6eb6c88788137d11976a1a5a67dabc7f0305776d25c764a36d0bfc84b9ebaea4",
+            "78561474065774968e669a4ca986b96fc9a81c9b1da8f75e4ee8d09fe1604a19",
+            "7f3a0451f592839fae0ce8ab6d6213648ac14b56c695ecbdcb457a3ed357ba87",
+            "84f22fcb5a524c79b978a14e5d54d549917a9c96d279b2e21376e13a8d6c10c5"
+          ],
+          "data_version": "f7b561b378567a6b",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "technique, tactics or player identity in the clips"
+          ],
+          "cited": true
+        },
+        {
+          "ref": "F3",
+          "fact": "score_state",
+          "ko": "표시 점수: 우리 팀 10 : 상대 18 (상대 8점 앞섬)",
+          "statement": "Display score: our team 10, opponent 18 (the OPPONENT leads by 8).",
+          "status": "measured",
+          "sample_size": 14,
+          "basis": "Latest display observation. Rally scoring to 25, win by two: complete_by_score when the leader has at least 25 and leads by 2; set_point when the leader has at least 24 and leads. Completed sets are counted only from observed resets.",
+          "sources": [
+            "10472df46103c0587c155adf7dda018ae504073710edc76dec1bdd7e02ef0259",
+            "13556a69863d06f848186e38c8e56c5d241fd2fa9ec220cbedb90a9ec4ab6724",
+            "418a0c042fce3ff266ea460164a029041218cf36292a25a1a76af00fcd2d260f",
+            "5bf2a5f13225eb3b26a3f4c598069c9570b1816fc13ecd811d9651e4539fe02e",
+            "5dac4d782f66d36e9d4a8a8b4163b3beae0bb6c15e51e67f51f6eda3ca3cafd8",
+            "6eb6c88788137d11976a1a5a67dabc7f0305776d25c764a36d0bfc84b9ebaea4"
+          ],
+          "data_version": "1a0d540164041c62",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "official set number",
+            "serving team",
+            "rotation",
+            "timeouts and substitutions",
+            "deciding-set target (the 25-point rule is assumed unless supplied)"
+          ],
+          "cited": true
+        },
+        {
+          "ref": "F4",
+          "fact": "score_runs",
+          "ko": "최근 연속 득점: 상대 2점 연속 · 최장 연속: 우리 팀 1, 상대 4",
+          "statement": "Latest consecutive points: the OPPONENT scored 2 in a row. Longest runs so far: our team 1, opponent 4.",
+          "status": "small_sample",
+          "sample_size": 13,
+          "basis": "A run is consecutive display transitions of exactly one point by the same side. Any other step (gap, repeat, reset) ends it; the missing score is never assumed. Listed runs have at least 3 points.",
+          "sources": [
+            "10472df46103c0587c155adf7dda018ae504073710edc76dec1bdd7e02ef0259",
+            "13556a69863d06f848186e38c8e56c5d241fd2fa9ec220cbedb90a9ec4ab6724",
+            "418a0c042fce3ff266ea460164a029041218cf36292a25a1a76af00fcd2d260f",
+            "5bf2a5f13225eb3b26a3f4c598069c9570b1816fc13ecd811d9651e4539fe02e",
+            "5dac4d782f66d36e9d4a8a8b4163b3beae0bb6c15e51e67f51f6eda3ca3cafd8",
+            "6eb6c88788137d11976a1a5a67dabc7f0305776d25c764a36d0bfc84b9ebaea4"
+          ],
+          "data_version": "54e73939144c0a09",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "why the points were scored",
+            "which players were involved",
+            "rallies not shown on the display"
+          ],
+          "cited": true
+        },
+        {
+          "ref": "F5",
+          "fact": "match_flow",
+          "ko": "최근 5점: 우리 팀 2, 상대 3 · 흐름: 팽팽함 · 역전 0회, 동점 0회 · 흐름 변화 있음",
+          "statement": "Last 5 observed points: our team 2, opponent 3; momentum: even. Lead changes 0, ties 0. Momentum shifted.",
+          "status": "small_sample",
+          "sample_size": 13,
+          "basis": "Current continuous segment only. Lead change: the leading side differs from the previous leading side (ties ignored). Tie: the score becomes level after the first observation. Momentum: one side has at least 4 of the last 5 observed single-point transitions, otherwise even; fewer than 5 transitions = insufficient. Shift: the momentum of the previous 5 transitions differs from the latest 5.",
+          "sources": [
+            "10472df46103c0587c155adf7dda018ae504073710edc76dec1bdd7e02ef0259",
+            "13556a69863d06f848186e38c8e56c5d241fd2fa9ec220cbedb90a9ec4ab6724",
+            "418a0c042fce3ff266ea460164a029041218cf36292a25a1a76af00fcd2d260f",
+            "5bf2a5f13225eb3b26a3f4c598069c9570b1816fc13ecd811d9651e4539fe02e",
+            "5dac4d782f66d36e9d4a8a8b4163b3beae0bb6c15e51e67f51f6eda3ca3cafd8",
+            "6eb6c88788137d11976a1a5a67dabc7f0305776d25c764a36d0bfc84b9ebaea4"
+          ],
+          "data_version": "7bafa08426398742",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "causes of a momentum change",
+            "tactical or technical reasons",
+            "points not shown on the display"
+          ],
+          "cited": true
+        },
+        {
+          "ref": "F6",
+          "fact": "score_data_quality",
+          "ko": "자료 품질: 한 점 변화 13회 관찰, 공백 0회 · 표본 적음",
+          "statement": "Data quality: 13 single-point changes observed, 0 gap(s) with unknown points. Small sample.",
+          "status": "small_sample",
+          "sample_size": 13,
+          "basis": "Consecutive display observations; a transition counts only when exactly one side gains exactly one point. Fewer than 20 transitions = small sample. A falling score without a completed set, or two scores at one timestamp = conflict.",
+          "sources": [
+            "10472df46103c0587c155adf7dda018ae504073710edc76dec1bdd7e02ef0259",
+            "13556a69863d06f848186e38c8e56c5d241fd2fa9ec220cbedb90a9ec4ab6724",
+            "418a0c042fce3ff266ea460164a029041218cf36292a25a1a76af00fcd2d260f",
+            "5bf2a5f13225eb3b26a3f4c598069c9570b1816fc13ecd811d9651e4539fe02e",
+            "5dac4d782f66d36e9d4a8a8b4163b3beae0bb6c15e51e67f51f6eda3ca3cafd8",
+            "6eb6c88788137d11976a1a5a67dabc7f0305776d25c764a36d0bfc84b9ebaea4"
+          ],
+          "data_version": "05c53ab1c4452df6",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "rallies between observations",
+            "official scoresheet"
+          ],
+          "cited": true
+        },
+        {
+          "ref": "F7",
+          "fact": "display_record",
+          "ko": "방송 점수판 기록: 표시 세트 2 · 규칙으로 정리한 점수판 정정 1건 · 설명되지 않는 점수 감소 0건",
+          "statement": "Broadcast display record: displayed set 2. Scoreboard corrections resolved by rule: 1; unexplained score decreases: 0.",
+          "status": "measured",
+          "sample_size": 15,
+          "basis": "Displayed set label and displayed scores only. A falling score is treated as a scoreboard correction when the new score equals, or is exactly one point above, a score shown at most 2 single points and 60 s earlier; the withdrawn display states are removed and listed here. Any other decrease stays in the record and marks the facts as conflict.",
+          "sources": [
+            "10472df46103c0587c155adf7dda018ae504073710edc76dec1bdd7e02ef0259",
+            "13556a69863d06f848186e38c8e56c5d241fd2fa9ec220cbedb90a9ec4ab6724",
+            "418a0c042fce3ff266ea460164a029041218cf36292a25a1a76af00fcd2d260f",
+            "5793460396d29a0af92a5653ceef728f404e8aea5227666166f041603da400e2",
+            "5bf2a5f13225eb3b26a3f4c598069c9570b1816fc13ecd811d9651e4539fe02e",
+            "5dac4d782f66d36e9d4a8a8b4163b3beae0bb6c15e51e67f51f6eda3ca3cafd8"
+          ],
+          "data_version": "7acdd7f4fcd27804",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "why the scoreboard was corrected",
+            "the official scoresheet",
+            "which rally a corrected point belongs to"
+          ],
+          "cited": true
+        }
+      ],
+      "fact_sheet_hash": "3205f37298f8556f",
+      "notes": [],
+      "coach_focus": "",
+      "limitation": null,
+      "server_attached": [
+        "verified_facts"
+      ]
+    },
+    "server_guard": null,
+    "schema_rejections": [],
+    "review_attempted": false,
+    "review_findings": [],
+    "first_pass": {
+      "decision": "silence",
+      "errors": []
+    }
+  },
+  "quality_errors": [],
+  "passed": true,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": [
+    "verified_facts"
+  ]
+}

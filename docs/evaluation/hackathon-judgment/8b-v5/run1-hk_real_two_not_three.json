@@ -1,0 +1,222 @@
+{
+  "run": 1,
+  "set": "hackathon",
+  "case": "hk_real_two_not_three",
+  "category": "routine_quiet",
+  "expected": "silence",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7"
+      ],
+      "supports_action_refs": [
+        "G2"
+      ],
+      "against_action_refs": [],
+      "reason": "The verified facts show that the opponent scored 2 points in a row, and the latest run is the longest for the opponent. According to G2, a staff review is needed when the opponent scores three or more points in a row. Since the opponent scored 2 points in a row, the condition for a staff review is not met, and no task is required.",
+      "importance": "medium",
+      "decision": "silence",
+      "staff_roles": [],
+      "draft": ""
+    },
+    "validation_errors": [
+      "silence_contradicts_own_assessment"
+    ],
+    "trace": [
+      {
+        "stage": "integrity_review",
+        "findings": [
+          "silence_contradicts_own_assessment"
+        ]
+      },
+      {
+        "tool": "get_observation",
+        "id": "call_qvu4jbfk",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_p35a1oho",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_qvu4jbfk",
+        "result": "{\"team\": \"kusf-demo-team\", \"event\": \"742346e2edea90545aa5072afdc81f22f73f7c130ba5c93cf06d8211d660a1ff\", \"issue\": \"issue-8ed91535cb4f20a3\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"our_side\": \"home\", \"verified_facts\": [{\"ref\": \"F1\", \"fact\": \"issue_lifecycle\", \"statement\": \"Issue state is 'new': open, new work is allowed.\"}, {\"ref\": \"F2\", \"fact\": \"evidence\", \"statement\": \"Evidence status 'confirmed': 5 verified clip(s), including the latest display change. Usable.\"}, {\"ref\": \"F3\", \"fact\": \"score_state\", \"statement\": \"Display score: our team 9, opponent 10 (the OPPONENT leads by 1).\"}, {\"ref\": \"F4\", \"fact\": \"score_runs\", \"statement\": \"Latest consecutive points: the OPPONENT scored 2 in a row. Longest runs so far: our team 1, opponent 2.\"}, {\"ref\": \"F5\", \"fact\": \"match_flow\", \"statement\": \"Last 5 observed points: our team 2, opponent 3; momentum: even. Lead changes 1, ties 3.\"}, {\"ref\": \"F6\", \"fact\": \"score_data_quality\", \"statement\": \"Data quality: 7 single-point changes observed, 0 gap(s) with unknown points. Small sample.\"}, {\"ref\": \"F7\", \"fact\": \"display_record\", \"statement\": \"Broadcast display record: displayed set 1. Scoreboard corrections resolved by rule: 0; unexplained score decreases: 0.\"}], \"limitations\": \"Score displays do not show technique, tactics, rotation, player identity, causes or rally counts.\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_p35a1oho",
+        "result": "{\"profile_version\": 1, \"guidance\": [{\"ref\": \"G1\", \"kind\": \"focus\", \"text\": \"serve reception\"}, {\"ref\": \"G2\", \"kind\": \"intervention_preference\", \"text\": \"Prepare a staff review when the opponent scores three or more points in a row; otherwise stay quiet.\"}], \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"Staff receive the verified score facts. Only when score facts are verified.\", \"video_analyst\": \"Staff receive the clip timeline of the verified clips.\", \"position_coach_assistant\": \"The draft is a task for the player; delivered only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record.\", \"interpreter\": \"Only when interpreter_needed is true and there is a player task (then required).\"}}"
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_ilozx0tc",
+        "args": {
+          "against_action_refs": [],
+          "decision": "silence",
+          "draft": "",
+          "fact_refs": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F5",
+            "F6",
+            "F7"
+          ],
+          "importance": "medium",
+          "reason": "The verified facts show that the opponent scored 2 points in a row, and the latest run is the longest for the opponent. According to G2, a staff review is needed when the opponent scores three or more points in a row. Since the opponent scored 2 points in a row, the condition for a staff review is not met, and no task is required.",
+          "staff_roles": [],
+          "supports_action_refs": [
+            "G2"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_ilozx0tc",
+        "result": "Returning structured response: fact_refs=['F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7'] supports_action_refs=['G2'] against_action_refs=[] reason='The verified facts show that the opponent scored 2 points in a row, and the latest run is the longest for the opponent. According to G2, a staff review is needed when the opponent scores three or more points in a row. Since the opponent scored 2 points in a row, the condition for a staff review is not met, and no task is required.' importance='medium' decision='silence' staff_roles=[] draft=''"
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_5pcvnpue",
+        "args": {
+          "against_action_refs": [],
+          "decision": "silence",
+          "draft": "",
+          "fact_refs": [
+            "F1",
+            "F2",
+            "F3",
+            "F4",
+            "F5",
+            "F6",
+            "F7"
+          ],
+          "importance": "medium",
+          "reason": "The verified facts show that the opponent scored 2 points in a row, and the latest run is the longest for the opponent. According to G2, a staff review is needed when the opponent scores three or more points in a row. Since the opponent scored 2 points in a row, the condition for a staff review is not met, and no task is required.",
+          "staff_roles": [],
+          "supports_action_refs": [
+            "G2"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_5pcvnpue",
+        "result": "Returning structured response: fact_refs=['F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7'] supports_action_refs=['G2'] against_action_refs=[] reason='The verified facts show that the opponent scored 2 points in a row, and the latest run is the longest for the opponent. According to G2, a staff review is needed when the opponent scores three or more points in a row. Since the opponent scored 2 points in a row, the condition for a staff review is not met, and no task is required.' importance='medium' decision='silence' staff_roles=[] draft=''"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      },
+      {
+        "strategy": "review",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 74.663,
+    "usage": {
+      "input_tokens": 5435,
+      "output_tokens": 359,
+      "total_tokens": 5794,
+      "largest_request_input_tokens": 2311
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase5-staff-v5",
+    "first_raw_decision": {
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7"
+      ],
+      "supports_action_refs": [
+        "G2"
+      ],
+      "against_action_refs": [],
+      "reason": "The verified facts show that the opponent scored 2 points in a row, and the latest run is the longest for the opponent. According to G2, a staff review is needed when the opponent scores three or more points in a row. Since the opponent scored 2 points in a row, the condition for a staff review is not met, and no task is required.",
+      "importance": "medium",
+      "decision": "silence",
+      "staff_roles": [],
+      "draft": ""
+    },
+    "first_validation_errors": [
+      "silence_contradicts_own_assessment"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "e31c175885c2ea14d6f92f321df1ae2a3928f3a08d8a173d8bfda6e0c6dca9de",
+    "repair_enabled": false,
+    "contract": "phase5",
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "judgment": null,
+    "server_guard": null,
+    "schema_rejections": [],
+    "review_attempted": true,
+    "review_findings": [
+      "silence_contradicts_own_assessment"
+    ],
+    "first_pass": {
+      "decision": "silence",
+      "errors": [
+        "silence_contradicts_own_assessment"
+      ]
+    }
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "effective_decision_differs"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": []
+}
