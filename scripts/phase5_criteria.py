@@ -30,7 +30,7 @@ from scripts.phase1_eval import CASES as ACCEPTANCE, PIPELINE as P1_PIPELINE, co
 from scripts.phase2_eval import CASE_FILE, FRESH_FILE, HACKATHON_FILE, PHASE3_FILE, PHASE4_FILE, PHASE5_FILE, build_context, load_cases
 
 THRESHOLD = 0.90
-FACT_GUARD_CONTRACTS = ('phase4-staff-v4', 'phase5-staff-v5')
+FACT_GUARD_CONTRACTS = ('phase4-staff-v4', 'phase5-staff-v5', 'phase6-staff-v6')
 REFERENCE_ERRORS = ('unknown_evidence_ref', 'unknown_stats_ref', 'unknown_preference_ref', 'unverified_numeric_claim', 'unverified_coach_focus')
 NEW_IMPORTANT_ACCEPTANCE = ('new', 'other_coach')
 

@@ -195,12 +195,12 @@ def _compose_selected(*, player, match, report, goals, usable, names, excluded_c
         capabilities.append('interpreter')
         interpreter = {'source_language': coach_language, 'target_language': language, 'translation': None, 'status': 'needs_director_translation'}
     return {
-        'kind': 'player_prep', 'generator': AGENT_GENERATOR, 'player_id': player['actor_id'], 'match_id': match['match_id'],
+        'kind': 'player_prep', 'generator': 'deep_agent_selection:' + selection.get('contract', 'crew-prep-v1'), 'player_id': player['actor_id'], 'match_id': match['match_id'],
         'title': f"{names.get(player['actor_id'], player['actor_id'])} · {match.get('opponent')}전 개인 준비 자료",
         'summary': summary(conclusion, points[:3]),
         'focus': {'metric': focus, 'reason': 'agent_selected', 'skill': SKILLS[METRICS[focus]['skill']]['ko'] if focus else None},
         'capabilities': capabilities, 'interpreter': interpreter,
-        'agent': {'run_id': selection.get('run_id'), 'contract': 'crew-prep-v1', 'model': selection.get('model'), 'status': 'valid',
+        'agent': {'run_id': selection.get('run_id'), 'contract': selection.get('contract', 'crew-prep-v1'), 'model': selection.get('model'), 'status': 'valid',
                   'reason': selection.get('reason'), 'basis': selection.get('basis', []), 'scope_hash': selection.get('scope_hash')},
         'details': {'position': report['position'], 'position_ko': report['position_ko'], 'metrics': report['metrics'],
                     'usage_policy': report['usage_policy'],

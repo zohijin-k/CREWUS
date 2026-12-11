@@ -92,7 +92,7 @@ def write(out: Path, name: str, record: dict):
     (out / name).write_text(text)
 
 
-def run(out: Path, model: str, contract: str, video: Path):
+def run(out: Path, model: str, contract: str, video: Path, prep_contract: str = 'crew-prep-v1'):
     work = ROOT / 'artifacts' / 'hackathon-demo'
     shutil.rmtree(work, ignore_errors=True)
     work.mkdir(parents=True)
@@ -100,7 +100,7 @@ def run(out: Path, model: str, contract: str, video: Path):
     for old in out.glob('*.json'):
         old.unlink()
     db = work / 'demo.sqlite'
-    app = Application(db, work / 'work', mode='local', model=model, demo=True, prompt_version=contract, team_agent={'mode': 'local', 'model': model})
+    app = Application(db, work / 'work', mode='local', model=model, demo=True, prompt_version=contract, team_agent={'mode': 'local', 'model': model, 'prep_contract': prep_contract})
     server = build_server(app, 0)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     c = Client(server.server_port)
@@ -145,9 +145,9 @@ def run(out: Path, model: str, contract: str, video: Path):
         rec['http_status'] = status
         return rec, res, issue
 
-    def agent_only(issue_id, case, input_event, profile=None):
+    def agent_only(issue_id, case, input_event, profile=None, ctx=None):
         """The agent's own judgment on the stored context, with no server pre-gate. Nothing is applied to the workflow."""
-        ctx = director_ctx(issue_id)
+        ctx = dict(ctx) if ctx is not None else director_ctx(issue_id)
         if profile:
             ctx = {**ctx, 'coach_profile': {**ctx['coach_profile'], **profile}}
             ctx['context_hash'] = digest({k: v for k, v in ctx.items() if k != 'context_hash'})
@@ -174,7 +174,7 @@ def run(out: Path, model: str, contract: str, video: Path):
         checks['1_schedule_event_started_work_without_a_request'] = any(w['routine'] == 'opponent_check' and w['match_id'] == mid for w in c.req('/api/work', cookie=d)[1])
         checks['1_one_preparation_per_player'] = sorted(full) == ['player', 'player2', 'player3']
         checks['1_every_preparation_has_an_agent_run'] = sorted(by_player) == ['player', 'player2', 'player3']
-        agent_made = {p: w['payload'].get('generator') == 'deep_agent_selection:crew-prep-v1' for p, w in full.items()}
+        agent_made = {p: w['payload'].get('generator') == 'deep_agent_selection:' + prep_contract for p, w in full.items()}
         checks['1_agent_selection_valid_for_all_players'] = all(agent_made.values())
         points = {p: tuple(pt['text'] for pt in w['payload']['summary']['points']) for p, w in full.items()}
         checks['1_same_position_players_get_different_material'] = points.get('player') != points.get('player2')
@@ -198,7 +198,17 @@ def run(out: Path, model: str, contract: str, video: Path):
             revised = c.req('/api/work/revise', {**base(b), 'conclusion': b['payload']['summary']['conclusion'] + ' · 첫 세트 서브 코스 확인', 'reason': '첫 세트 서브 코스를 같이 본다'}, d)[1]
             b2 = c.req('/api/work/' + b['work_id'], cookie=d)[1]
             c.req('/api/work/review', {**base(b2), 'decision': 'approved', 'reason': '수정본 승인'}, d)
-            checks['1_revised_version_is_what_gets_delivered'] = c.req('/api/work/deliver', base(b2), d)[1].get('delivered') is True and b2['version'] == b['version'] + 1
+            # This player reads English (fictional). The product delivers nothing until the director supplies the translation.
+            needs_translation = bool(b2['payload'].get('interpreter'))
+            if needs_translation:
+                checks['1_foreign_language_material_waits_for_the_directors_translation'] = c.req('/api/work/deliver', base(b2), d)[0] == 400
+                c.req('/api/work/revise', {**base(b2), 'translation': 'Preparation for the next match (fictional demo text). Your focus and the first-set serve course check are in the items below.',
+                                           'reason': '감독 번역 제공'}, d)
+                b2 = c.req('/api/work/' + b['work_id'], cookie=d)[1]
+                c.req('/api/work/review', {**base(b2), 'decision': 'approved', 'reason': '수정본 및 번역 승인'}, d)
+            checks['1_revised_version_is_what_gets_delivered'] = (c.req('/api/work/deliver', base(b2), d)[1].get('delivered') is True
+                                                                  and b2['version'] == b['version'] + (2 if needs_translation else 1)
+                                                                  and [i['version'] for i in c.req('/api/team-inbox', cookie=pb)[1]] == [b2['version']])
             c.req('/api/work/review', {**base(cc), 'decision': 'rejected', 'reason': '이번 경기는 리베로 자료를 따로 보내지 않는다'}, d)
             checks['1_rejected_material_is_not_delivered'] = c.req('/api/work/deliver', base(cc), d)[0] == 400 and c.req('/api/team-inbox', cookie=pc)[1] == []
             review = {'player': 'approved_delivered_acknowledged', 'player2': 'revised_then_approved_delivered', 'player3': 'rejected_not_delivered',
@@ -295,6 +305,7 @@ def run(out: Path, model: str, contract: str, video: Path):
 
         # ================= Case 6. Director rejects -> delivery blocked, lesson stored, lesson applied to the next similar change
         z = wf.ingest(truncated(set1, 8), op, artifact_dir=video / 'kusf-set1', our_side='home')
+        ctx_before_lesson = director_ctx(z['issue_id'])     # the stored context of this observation before any lesson exists (used by case 7)
         rec6, res6, issue6 = service_decide(z['issue_id'], '6_director_rejection', ev(set1, 8))
         proposed = res6.get('service_outcome') == 'agent_decision_applied' and res6.get('decision') == 'action' and bool(issue6['proposals'])
         checks['6_agent_proposed_before_the_lesson'] = proposed
@@ -322,8 +333,8 @@ def run(out: Path, model: str, contract: str, video: Path):
                                          'after_lesson': res6b.get('decision'), 'after_lesson_status': res6b.get('status'), 'lesson_cited': bool(applied)}
 
         # ================= Case 7. Philosophy change -> same facts, different judgment (agent asked on the same stored context)
-        rec7a, own7a = agent_only(z['issue_id'], '7_philosophy_change', {**ev(set1, 8), 'note': 'director A profile'}, {**PROFILE_A})
-        rec7b, own7b = agent_only(z['issue_id'], '7_philosophy_change', {**ev(set1, 8), 'note': 'director B profile'}, {**PROFILE_B})
+        rec7a, own7a = agent_only(z['issue_id'], '7_philosophy_change', {**ev(set1, 8), 'note': 'director A profile'}, {**PROFILE_A}, ctx=ctx_before_lesson)
+        rec7b, own7b = agent_only(z['issue_id'], '7_philosophy_change', {**ev(set1, 8), 'note': 'director B profile'}, {**PROFILE_B}, ctx=ctx_before_lesson)
         keep(rec7a, 'case7a-director-a.json')
         keep(rec7b, 'case7b-director-b.json')
         checks['7_objective_facts_identical_for_both_directors'] = rec7a['fact_sheet_hash'] == rec7b['fact_sheet_hash']
@@ -331,11 +342,11 @@ def run(out: Path, model: str, contract: str, video: Path):
         checks['7_judgment_follows_each_philosophy'] = own7a.get('model_status') == 'valid' and own7b.get('model_status') == 'valid' and la == 'action' and lb == 'silence'
         cases['7_philosophy_change'] = {'expected': '동일 입력에서 적절한 판단 변화', 'director_a': {'profile': PROFILE_A, 'decision': la, 'status': own7a.get('model_status')},
                                         'director_b': {'profile': PROFILE_B, 'decision': lb, 'status': own7b.get('model_status')},
-                                        'note': 'The stored context of case 6a is judged twice; the rejection lesson of case 6 is part of both contexts.'}
+                                        'note': 'The context stored for the case 6a observation BEFORE the rejection (no lesson in it) is judged twice; only the director profile differs.'}
 
         # ================= Restart: the same database, a new server process state
         server.shutdown(); server.server_close(); wf.close()
-        app2 = Application(db, work / 'work', mode='local', model=model, demo=True, prompt_version=contract, team_agent={'mode': 'local', 'model': model})
+        app2 = Application(db, work / 'work', mode='local', model=model, demo=True, prompt_version=contract, team_agent={'mode': 'local', 'model': model, 'prep_contract': prep_contract})
         server2 = build_server(app2, 0)
         threading.Thread(target=server2.serve_forever, daemon=True).start()
         c2 = Client(server2.server_port)
@@ -363,7 +374,7 @@ def run(out: Path, model: str, contract: str, video: Path):
     finally:
         check_db.close()
     checks['no_delivery_without_an_approval_of_that_exact_version'] = unapproved == 0
-    summary = {'generated_at': time.strftime('%Y-%m-%dT%H:%M:%S%z'), 'model': model, 'mode': 'local', 'judgment_contract': contract, 'prep_contract': 'crew-prep-v1',
+    summary = {'generated_at': time.strftime('%Y-%m-%dT%H:%M:%S%z'), 'model': model, 'mode': 'local', 'judgment_contract': contract, 'prep_contract': prep_contract,
                'api_cost_usd': 0, 'wall_seconds': round(time.time() - started, 1),
                'data_labels': {'team': TEAM_LABEL, 'next_opponent': OPPONENT,
                                'measured_from_real_video': ['display score per team', 'displayed set label', 'team names on the scoreboard', 'time of each display change', 'evidence clips'],
@@ -383,8 +394,9 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('--out', default='docs/hackathon/runs'); p.add_argument('--model', default='qwen3:8b')
     p.add_argument('--contract', default='phase5-staff-v5'); p.add_argument('--video', default='artifacts/hackathon')
+    p.add_argument('--prep-contract', default='crew-prep-v1', choices=('crew-prep-v1', 'crew-prep-v2'))
     args = p.parse_args()
-    summary = run(Path(args.out), args.model, args.contract, Path(args.video))
+    summary = run(Path(args.out), args.model, args.contract, Path(args.video), args.prep_contract)
     print(json.dumps({k: summary[k] for k in ('all_checks_passed', 'checks_passed', 'checks_total', 'checks', 'cases', 'wall_seconds')}, ensure_ascii=False, indent=2))
     return 0 if summary['all_checks_passed'] else 1
 

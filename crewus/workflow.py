@@ -663,10 +663,11 @@ class Workflow:
             from .judgment import PHASE4_V4, LIMITATION_KO, fact_sheet, public_facts, sheet_hash
             from .decision import _focus   # the same derivation the verifier uses: a profile that states its focus under another field is not shown as empty
             from .judgment5 import PHASE5_V5, coach_relation as relation_v5, scope_v5
+            from .judgment6 import PHASE6_V6, derived_bearings, evaluate as evaluate_condition, needs_check
             j=result['judgment']; sheet=fact_sheet(context)
-            if not isinstance(j,dict) or j.get('contract') not in (PHASE4_V4,PHASE5_V5) or j.get('fact_sheet_hash')!=sheet_hash(sheet):
+            if not isinstance(j,dict) or j.get('contract') not in (PHASE4_V4,PHASE5_V5,PHASE6_V6) or j.get('fact_sheet_hash')!=sheet_hash(sheet):
                 raise ValueError('verified facts do not match independent analysis')
-            v5=j['contract']==PHASE5_V5
+            v5=j['contract'] in (PHASE5_V5,PHASE6_V6)
             fact_refs=j.get('fact_refs')
             # v5 lets a hold cite the withheld-facts row; an action still needs a fact that can back it.
             if not isinstance(fact_refs,list) or len(fact_refs)!=len(set(fact_refs)) or not set(fact_refs)<={f['ref'] for f in sheet if v5 or f['cite']}:
@@ -697,6 +698,33 @@ class Workflow:
                       'server_attached':['coach_focus','evidence_refs','limitation','verified_facts'] if choice=='action' else ['verified_facts']}
             if v5:
                 judgment.update(supports_action_refs=list(supports),against_action_refs=list(against),guidance=guidance_rows)
+            if j['contract']==PHASE6_V6:
+                # The stored condition checks are recomputed from the verified facts: a check the engine would answer
+                # differently, or a judgment that does not follow its own checks, is not stored.
+                checks=j.get('condition_checks')
+                if not isinstance(checks,list) or len(checks)>16:
+                    raise ValueError('invalid condition checks')
+                clean=[]
+                for c in checks:
+                    if not isinstance(c,dict) or c.get('ref') not in guidance:
+                        raise ValueError('condition check is not about written coach guidance')
+                    if c.get('bearing')=='not_a_condition':
+                        clean.append({'ref':c['ref'],'bearing':'not_a_condition'}); continue
+                    try:
+                        again=evaluate_condition(sheet,c.get('quantity'),c.get('comparison'),int(c.get('value')),c.get('guidance_says'))
+                    except (KeyError,TypeError,ValueError):
+                        raise ValueError('invalid condition checks') from None
+                    if again['bearing']!=c.get('bearing') or again.get('value_now')!=c.get('value_now'):
+                        raise ValueError('condition check does not match independent analysis')
+                    clean.append({'ref':c['ref'],'quantity':c['quantity'],'comparison':c['comparison'],'value':int(c['value']),'guidance_says':c['guidance_says'],
+                                  'value_now':again.get('value_now'),'met':again.get('met'),'bearing':again['bearing'],'fact_ref':again.get('fact_ref')})
+                for ref,bearing in derived_bearings(clean).items():
+                    if (bearing=='against' and ref not in against) or (bearing=='neutral' and ref in supports) or (bearing in ('supports','permits') and ref in against):
+                        raise ValueError('judgment does not follow its own condition checks')
+                from .judgment import evidence_usable, issue_open
+                if issue_open(context) and evidence_usable(context) and set(needs_check(list(guidance.values())))-{c['ref'] for c in clean}:
+                    raise ValueError('a written score condition was not checked')
+                judgment['condition_checks']=clean
         model=_text(result.get('model'),'model identifier',limit=200)
         trace=Workflow._decision_trace(result)
         if result['model_status']=='valid':

@@ -11,7 +11,7 @@ from __future__ import annotations
 import argparse, json, os, sys, tempfile
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from crewus.crew_agent import PREP_V1, PROMPT_PREP, decide_prep, prep_scope
+from crewus.crew_agent import PREP_V1, PREP_V2, PROMPT_PREP, PROMPT_PREP_V2, decide_prep, prep_scope
 from crewus.domain import digest
 from crewus.skills import METRICS
 from crewus.team import TeamOps
@@ -20,6 +20,9 @@ from crewus.workflow import Workflow
 
 ROOT = Path(__file__).resolve().parents[1]
 CASES = ROOT / 'evals/prep/hackathon_prep_cases.json'
+CASES_B = ROOT / 'evals/prep/hackathon_prep_cases_b.json'      # second set, frozen before crew-prep-v2 existed
+SETS = {'a': CASES, 'b': CASES_B}
+PROMPTS = {PREP_V1: PROMPT_PREP, PREP_V2: PROMPT_PREP_V2}
 
 
 def fixtures():
@@ -86,17 +89,20 @@ def main():
     p.add_argument('--model', default='qwen3:8b'); p.add_argument('--out', required=True); p.add_argument('--repeat', type=int, default=1)
     p.add_argument('--case', action='append', help='Explicit subset probe; not a result.')
     p.add_argument('--resummarize', action='store_true', help='Recompute summary.json from the stored run records.')
+    p.add_argument('--contract', choices=(PREP_V1, PREP_V2), default=PREP_V1)
+    p.add_argument('--set', choices=tuple(SETS), default='a', help='a: first frozen set; b: second set, frozen before crew-prep-v2 existed.')
     args = p.parse_args()
+    cases_file = SETS[args.set]
     out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
     if args.resummarize:      # recompute the summary from stored records; no model is called
-        spec = json.loads(CASES.read_text(encoding='utf-8'))
+        spec = json.loads(cases_file.read_text(encoding='utf-8'))
         records = [json.loads(f.read_text()) for f in sorted(out.glob('run*-*.json'))]
-        summary = summarize(records, spec, records[0]['agent_run']['model'])
+        summary = summarize(records, spec, records[0]['agent_run']['model'], records[0]['agent_run']['contract'], cases_file)
         (out / 'summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2))
         print(json.dumps({k: v for k, v in summary.items() if k != 'cases'}, ensure_ascii=False, indent=2))
         return
     os.environ.setdefault('CREWUS_USAGE_LOG', str(out / 'usage.jsonl'))
-    spec = json.loads(CASES.read_text(encoding='utf-8'))
+    spec = json.loads(cases_file.read_text(encoding='utf-8'))
     wf, team = fixtures()
     records = []
     try:
@@ -105,7 +111,7 @@ def main():
                 if args.case and case['id'] not in args.case:
                     continue
                 scope = build_scope(team, spec, case)
-                run = decide_prep(scope, mode='local', model=args.model, usage_label='hackathon-prep-eval')
+                run = decide_prep(scope, mode='local', model=args.model, usage_label='hackathon-prep-eval', contract=args.contract)
                 g = grade(run, case)
                 rec = {'run': run_no, 'case': case['id'], 'player': case['player'], 'expect': case['expect'], 'grade': g,
                        'first_pass_focus_skill': first_pass_focus(run, scope), 'scope': scope, 'agent_run': run}
@@ -118,13 +124,13 @@ def main():
                       f"checks={g['checks']} errs={run['validation_errors']} review={run['review_attempted']} rej={len(run['schema_rejections'])} t={run['elapsed_seconds']}s", flush=True)
     finally:
         wf.close()
-    summary = summarize(records, spec, args.model)
+    summary = summarize(records, spec, args.model, args.contract, cases_file)
     if not args.case:
         (out / 'summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2))
     print(json.dumps({k: v for k, v in summary.items() if k != 'cases'}, ensure_ascii=False, indent=2))
 
 
-def summarize(records, spec, model):
+def summarize(records, spec, model, contract=PREP_V1, cases_file=CASES):
     scored = [r for r in records if not r['expect'].get('validity_only')]
     by = {(r['run'], r['case']): r for r in records}
     pairs = []
@@ -136,7 +142,7 @@ def summarize(records, spec, model):
                 pairs.append({'run': run_no, 'pair': pair['id'], 'focus_skills': skills,
                               'passed': all(r['grade'].get('focus_correct') for r in rows) and len(set(skills)) == len(skills)})
     times = sorted(r['agent_run']['elapsed_seconds'] for r in records)
-    return {'contract': PREP_V1, 'prompt_sha': digest(PROMPT_PREP)[:16], 'case_file_sha': digest(CASES.read_text(encoding='utf-8'))[:16], 'model': model, 'mode': 'local',
+    return {'contract': contract, 'prompt_sha': digest(PROMPTS[contract])[:16], 'case_file': cases_file.name, 'case_file_sha': digest(cases_file.read_text(encoding='utf-8'))[:16], 'model': model, 'mode': 'local',
             'runs': len(records), 'api_cost_usd': 0,
             'valid_outputs': sum(r['grade']['valid'] for r in records),
             'focus_correct': {'passed': sum(bool(r['grade'].get('focus_correct')) for r in scored), 'of': len(scored)},

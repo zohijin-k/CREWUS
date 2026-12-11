@@ -1266,18 +1266,23 @@ class TeamOps(Phase4Mixin):
         selection = held = None
         if self.agent:
             # The Agent's verified selection for exactly these inputs, if a run exists. No run is started here (this is inside a transaction).
-            row = self.db.execute("SELECT run_id,status,model,record FROM ag_run WHERE team_id=? AND kind='player_prep' AND subject_id=? AND player_id=? AND scope_hash=? "
-                                  "ORDER BY wall_at DESC LIMIT 1", (team, match['match_id'], player['actor_id'], self._prep_scope(inputs)['scope_hash'])).fetchone()
+            row = self.db.execute("SELECT run_id,status,model,contract,record FROM ag_run WHERE team_id=? AND kind='player_prep' AND subject_id=? AND player_id=? AND scope_hash=? "
+                                  "AND contract=? ORDER BY wall_at DESC LIMIT 1",
+                                  (team, match['match_id'], player['actor_id'], self._prep_scope(inputs)['scope_hash'], self._prep_contract())).fetchone()
             if row and row['status'] in ('valid', 'wiring_only'):
-                selection = {**json.loads(row['record'])['selection'], 'run_id': row['run_id'], 'model': row['model']}
+                selection = {**json.loads(row['record'])['selection'], 'run_id': row['run_id'], 'model': row['model'], 'contract': row['contract']}
             elif row:
-                held = {'run_id': row['run_id'], 'contract': 'crew-prep-v1', 'model': row['model'], 'status': 'held',
+                held = {'run_id': row['run_id'], 'contract': row['contract'], 'model': row['model'], 'status': 'held',
                         'errors': json.loads(row['record']).get('validation_errors', [])}
         payload = compose_player_prep(**inputs, selection=selection)
         if held:
             payload['agent'] = held      # the Agent's output did not pass the integrity check: the template below is shown, and labelled as such
         payload['source_hash'] = digest(payload)  # identifies the inputs; a refresh compares this, so human edits are never silently replaced
         return payload
+
+    def _prep_contract(self):
+        from .crew_agent import PREP_V1
+        return (self.agent or {}).get('prep_contract') or PREP_V1
 
     def _agent_prep_pass(self, team, now):
         """Run the Deep Agent for every player preparation that is due or whose inputs changed, once per distinct input.
@@ -1298,15 +1303,15 @@ class TeamOps(Phase4Mixin):
                     if not player['position']:
                         continue
                     scope = self._prep_scope(self._prep_inputs(team, player, match))
-                    seen = self.db.execute("SELECT 1 FROM ag_run WHERE team_id=? AND kind='player_prep' AND subject_id=? AND player_id=? AND scope_hash=?",
-                                           (team, match_id, player['actor_id'], scope['scope_hash'])).fetchone()
+                    seen = self.db.execute("SELECT 1 FROM ag_run WHERE team_id=? AND kind='player_prep' AND subject_id=? AND player_id=? AND scope_hash=? AND contract=?",
+                                           (team, match_id, player['actor_id'], scope['scope_hash'], self._prep_contract())).fetchone()
                     if not seen:
                         todo.append((match, player, scope))
         runs = []
         for match, player, scope in todo:
             factory = self.agent.get('model_factory')      # tests only: a scripted chat model per run (wiring, never model quality)
             run = decide_prep(scope, mode=self.agent.get('mode', 'local'), model=self.agent.get('model'),
-                              model_instance=factory(scope) if factory else None, usage_label='player_prep')
+                              model_instance=factory(scope) if factory else None, usage_label='player_prep', contract=self._prep_contract())
             run['input_event'] = {'kind': 'player_prep_due', 'match_id': match['match_id'], 'opponent': match['opponent'], 'player_id': player['actor_id']}
             run['scope'] = scope
             with self._tx():

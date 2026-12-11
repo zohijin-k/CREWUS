@@ -172,9 +172,10 @@ def coach_relation(supports: list[str], against: list[str]) -> str:
 
 # --------------------------------------------------------------------------- verification
 
-def verify_judgment(context: dict, raw: dict, reads: dict[str, int]) -> dict:
+def verify_judgment(context: dict, raw: dict, reads: dict[str, int], *, grounding=None) -> dict:
     """Integrity and self-consistency only. Returns errors plus the server-completed fields.
-    Never replaces the model's decision: a finding leads to one review turn by the model, then to a held output."""
+    Never replaces the model's decision: a finding leads to one review turn by the model, then to a held output.
+    `grounding(text, cited, refs, guidance, decision)` lets a later contract supply its own grounding rules."""
     out = {'errors': [], 'notes': [], 'evidence_refs': [], 'stats_refs': [], 'pref_ids': [], 'fact_keys': [], 'sheet': [], 'draft': ''}
     try:
         _obs, coach, sheet, pref_aliases, guidance = scope_v5(context)
@@ -211,10 +212,11 @@ def verify_judgment(context: dict, raw: dict, reads: dict[str, int]) -> dict:
     known = {g['ref'] for g in guidance}
     text = _GUIDANCE_TOKEN.sub(lambda m: ' ' if m.group(0) in known else m.group(0), schema.reason + '. ' + draft)
     text = mask_guidance_quotes(text, [g['text'] for g in guidance])
-    grounding = grounding_issues(text, cited, set(by_ref) | known)
-    if grounding:
+    found = (grounding(text, cited, set(by_ref) | known, guidance, schema.decision) if grounding
+             else grounding_issues(text, cited, set(by_ref) | known))
+    if found:
         p1_errors.append('unverified_numeric_claim')
-        out['notes'] += ['grounding:' + g for g in grounding]
+        out['notes'] += ['grounding:' + g for g in found]
     errors += p1_errors
     one_time_for = any(r.startswith('N') for r in supports)
     one_time_against = any(r.startswith('N') for r in against)
@@ -271,17 +273,27 @@ def decide_judgment(context: dict, *, mode: str = 'local', model: str | None = N
     """One scoped tool loop in one conversation: read facts, read guidance, submit StaffJudgment; schema errors are
     answered inside the loop; an integrity finding gets one review turn. `native_retry` and `repair` are accepted
     for call compatibility and unused: v5 has no context-free second call. `use_pregate` is the service path."""
+    return run_contract(V5_SPEC, context, mode=mode, model=model, model_instance=model_instance, prompt_version=prompt_version,
+                        usage_label=usage_label, use_pregate=use_pregate, review=review)
+
+
+def run_contract(spec: dict, context: dict, *, mode: str = 'local', model: str | None = None, model_instance: Any = None,
+                 prompt_version: str | None = None, usage_label: str | None = None, use_pregate: bool = False, review: bool = True) -> dict:
+    """The tool loop shared by this contract and the ones built on it. `spec` supplies the contract's own parts:
+    version, prompt, scope, verify(context, raw, reads, session), record, review_message(errors, check) and
+    optional extra tools (a factory that receives the run environment)."""
     start = time.perf_counter()
     out = p1._base_result(p1._model_name(mode, model), mode)
-    out.update(context_hash=context.get('context_hash'), prompt_version=prompt_version, repair_enabled=False, contract='phase5',
+    out.update(context_hash=context.get('context_hash'), prompt_version=prompt_version, repair_enabled=False, contract=spec['contract'],
                staff_roles=[], applied_preference_ids=[], tool_calls={}, redundant_tool_calls=0, refused_tool_calls=0, judgment=None, server_guard=None,
                schema_rejections=[], review_attempted=False, review_findings=[], first_pass=None)
     reads = {'get_observation': 0, 'get_coach_context': 0}
+    session = {'tool_calls': {}}
     invoked = False
     try:
-        if prompt_version != PHASE5_V5:
+        if prompt_version != spec['version']:
             raise RuntimeError('invalid_prompt_version')
-        observation, coach, sheet, _pref_aliases, guidance = scope_v5(context)
+        observation, coach, sheet, _pref_aliases, guidance = spec['scope'](context)
         if use_pregate:
             guard = J.pregate(context)
             if guard:
@@ -332,9 +344,10 @@ def decide_judgment(context: dict, *, mode: str = 'local', model: str | None = N
         register_harness_profile('openai', restricted)
         register_harness_profile('google_genai', restricted)
         os.environ['LANGSMITH_TRACING'] = 'false'
-        agent = create_deep_agent(model=llm, tools=[get_observation, get_coach_context], system_prompt=PROMPT_P5,
+        extra = spec['tools']({'context': context, 'sheet': sheet, 'guidance': guidance, 'session': session, 'out': out}) if spec.get('tools') else []
+        agent = create_deep_agent(model=llm, tools=[get_observation, get_coach_context, *extra], system_prompt=spec['prompt'],
                                   response_format=ToolStrategy(schema, handle_errors=on_schema_error), checkpointer=InMemorySaver())
-        config = {'configurable': {'thread_id': str(context['event_id'])}, 'recursion_limit': 16}
+        config = {'configurable': {'thread_id': str(context['event_id'])}, 'recursion_limit': spec.get('recursion_limit', 16)}
         suffix = ' /no_think' if 'qwen3' in model_name.lower() else ''
 
         def submissions(state) -> int:
@@ -370,7 +383,7 @@ def decide_judgment(context: dict, *, mode: str = 'local', model: str | None = N
         raw, check = None, None
         if result is not None:
             raw = result.model_dump() if isinstance(result, BaseModel) else dict(result)
-            check = verify_judgment(context, raw, reads)
+            check = spec['verify'](context, raw, reads, session)
             out['first_raw_decision'] = raw
             out['first_validation_errors'] = list(check['errors'])
             out['first_pass'] = {'decision': raw.get('decision'), 'errors': list(check['errors'])}
@@ -378,12 +391,15 @@ def decide_judgment(context: dict, *, mode: str = 'local', model: str | None = N
                 out['review_attempted'] = True
                 out['review_findings'] = list(check['errors'])
                 out['trace'].append({'stage': 'integrity_review', 'findings': list(check['errors'])})
-                state, reviewed, errors = turn(review_message(check['errors']), 'review')
+                state, reviewed, errors = turn(spec['review_message'](check['errors'], check), 'review')
+                if reviewed is None and not errors and spec.get('reminder_after_review'):
+                    out['trace'].append({'stage': 'submission_reminder_after_review'})
+                    state, reviewed, errors = turn('You have not submitted a corrected StaffJudgment. Submit it now with the StaffJudgment tool.', 'reminder')
                 if reviewed is None:
                     errors = errors + ['review_without_resubmission']
                 else:
                     raw = reviewed.model_dump() if isinstance(reviewed, BaseModel) else dict(reviewed)
-                    check = verify_judgment(context, raw, reads)
+                    check = spec['verify'](context, raw, reads, session)
         for msg in state.get('messages', []):
             if isinstance(msg, AIMessage):
                 for call in msg.tool_calls:
@@ -406,7 +422,7 @@ def decide_judgment(context: dict, *, mode: str = 'local', model: str | None = N
         action = raw['decision'] == 'action'
         out.update(decision=raw['decision'], reason=raw['reason'], draft=check['draft'], evidence_refs=check['evidence_refs'], stats_refs=check['stats_refs'],
                    coach_focus=check['focus'], staff_roles=check['roles'], applied_preference_ids=check['pref_ids'] if action else [],
-                   resolved_statistics={k: context['analytics'][k] for k in check['stats_refs']}, judgment=judgment_record(context, check, raw))
+                   resolved_statistics={k: context['analytics'][k] for k in check['stats_refs']}, judgment=spec['record'](context, check, raw))
         return out
     except (RuntimeError, ValueError, TypeError, KeyError) as exc:
         known = ('cloud_consent_not_established', 'invalid_model_mode', 'invalid_prompt_version', 'paid_api_disabled', 'local_model_required',
@@ -426,12 +442,17 @@ def decide_judgment(context: dict, *, mode: str = 'local', model: str | None = N
         return out
     finally:
         out['elapsed_seconds'] = round(time.perf_counter() - start, 3)
-        out['tool_calls'] = dict(reads)
+        out['tool_calls'] = {**reads, **session['tool_calls']}
         if model_instance is None and invoked:
             try:
                 record_usage(out, label=usage_label)
             except (OSError, RuntimeError) as exc:
                 out['usage_log_error'] = type(exc).__name__
+
+
+V5_SPEC = {'version': PHASE5_V5, 'contract': 'phase5', 'prompt': PROMPT_P5, 'scope': scope_v5,
+           'verify': lambda context, raw, reads, session: verify_judgment(context, raw, reads), 'record': judgment_record,
+           'review_message': lambda errors, check: review_message(errors), 'tools': None, 'recursion_limit': 16, 'reminder_after_review': False}
 
 
 def _state(agent, config) -> dict:

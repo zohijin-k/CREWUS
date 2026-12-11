@@ -106,6 +106,100 @@ class ScopeAndVerifyTests(Fixture):
         self.assertIn('does not choose the focus', C.review_message(['duplicate_ref']))
 
 
+class PrepV2Tests(Fixture):
+    """crew-prep-v2: every director philosophy item is assessed, its condition is checked by the engine, and the
+    Agent is held to its own check results. The server never picks the focus."""
+    GOOD = {'director_sets_focus_refs': ['K3'], 'director_not_applicable_refs': [], 'focus_ref': 'M1', 'basis_refs': ['G1'],
+            'guidance_refs': ['K1'], 'reason': 'The reception-first philosophy in K3 and the approved goal G1 point at M1.'}
+
+    def session(self, scope, *calls):
+        session, run = {}, {'refused_tool_calls': 0}
+        tool = C.condition_tool(scope, session, run)
+        session['answers'] = [json.loads(tool(**c)) for c in calls]
+        return session
+
+    def verify(self, scope, raw, *calls):
+        return C.verify_prep_v2(scope, raw, READS, self.session(scope, *calls))
+
+    def test_second_case_set_is_frozen_and_absent_from_product_code(self):
+        from scripts.hackathon_prep_eval import CASES_B
+        self.assertEqual(sha256(CASES_B.read_bytes()).hexdigest(), '93eb9663e9a28792adc5cd784356e1d158837ae06e7928f9d2aebdad8fc3599d')
+        spec = json.loads(CASES_B.read_text(encoding='utf-8'))
+        source = ''.join(p.read_text(encoding='utf-8') for p in (ROOT / 'crewus').glob('*.py'))
+        for case in spec['cases']:
+            self.assertNotIn(case['id'], source)
+        for g in spec['guidance'].values():
+            self.assertNotIn(g['text'], source)
+
+    def test_the_engine_answers_a_condition_from_the_players_trends(self):
+        a, b = self.scope('prep_a_reception_first'), self.scope('prep_b_reception_condition_not_met')
+        self.assertTrue(C.evaluate_condition(a, 'reception', 'got_worse')['holds'])
+        self.assertFalse(C.evaluate_condition(b, 'reception', 'got_worse')['holds'])
+        self.assertTrue(C.evaluate_condition(b, 'reception', 'did_not_get_worse')['holds'])
+        self.assertTrue(C.evaluate_condition(a, 'M1', 'got_worse')['holds'])                       # an M ref works like a skill
+        self.assertFalse(C.evaluate_condition(a, 'M5', 'got_worse')['holds'])
+        none = C.evaluate_condition(self.scope('prep_c_nothing_got_worse'), 'serve', 'got_worse')
+        self.assertEqual((none['holds'], none.get('not_measured')), (False, True))
+        self.assertFalse(C.evaluate_condition(a, 'footwork', 'got_worse')['available'])
+
+    def test_the_tool_records_each_call_and_only_takes_director_items(self):
+        s = self.scope('prep_a_reception_first')
+        director = [k['ref'] for k in C.director_items(s)]
+        self.assertEqual(director, ['K3'])
+        session = self.session(s, {'guidance_ref': 'K3', 'about': 'reception', 'condition': 'got_worse'}, {'guidance_ref': 'K1', 'about': 'reception', 'condition': 'got_worse'},
+                               {'guidance_ref': 'K3', 'about': 'reception', 'condition': 'no_condition_written'})
+        self.assertIn('TRUE for this player', session['answers'][0]['result'])
+        self.assertIn('error', session['answers'][1])
+        self.assertEqual([(c['ref'], c['condition'], c['holds']) for c in session['checks']], [('K3', 'got_worse', True), ('K3', 'no_condition_written', True)])
+
+    def test_a_director_item_cannot_be_ignored(self):
+        s = self.scope('prep_a_reception_first')
+        check = {'guidance_ref': 'K3', 'about': 'reception', 'condition': 'got_worse'}
+        self.assertEqual(self.verify(s, self.GOOD, check)['errors'], [])
+        unassessed = self.verify(s, {**self.GOOD, 'director_sets_focus_refs': []}, check)
+        self.assertEqual(unassessed['errors'], ['director_item_not_assessed'])
+        self.assertIn('K3', unassessed['detail'][0])
+        self.assertEqual(self.verify(s, self.GOOD)['errors'], ['director_item_not_checked'])
+
+    def test_the_agent_is_held_to_its_own_check(self):
+        s = self.scope('prep_a_reception_first')
+        true_check = {'guidance_ref': 'K3', 'about': 'reception', 'condition': 'got_worse'}
+        dismissed = {**self.GOOD, 'director_sets_focus_refs': [], 'director_not_applicable_refs': ['K3'], 'basis_refs': ['G1']}
+        self.assertEqual(self.verify(s, dismissed, true_check)['errors'], ['own_check_result_not_followed'])
+        b = self.scope('prep_b_reception_condition_not_met')
+        ref = C.director_items(b)[0]['ref']
+        claimed = {'director_sets_focus_refs': [ref], 'director_not_applicable_refs': [], 'focus_ref': 'M1', 'basis_refs': [], 'guidance_refs': [], 'reason': 'Reception first.'}
+        self.assertEqual(self.verify(b, claimed, {'guidance_ref': ref, 'about': 'reception', 'condition': 'got_worse'})['errors'], ['own_check_result_not_followed'])
+
+    def test_the_focus_follows_the_director_item_the_agent_itself_listed(self):
+        s = self.scope('prep_a_serve_pressure')
+        ref = C.director_items(s)[0]['ref']
+        serve = next(m['ref'] for m in s['measured'] if m['skill'] == 'serve')
+        check = {'guidance_ref': ref, 'about': 'serve', 'condition': 'no_condition_written'}
+        kept_decline = {'director_sets_focus_refs': [ref], 'director_not_applicable_refs': [], 'focus_ref': 'M1', 'basis_refs': [], 'guidance_refs': [], 'reason': 'Reception declined most.'}
+        found = self.verify(s, kept_decline, check)
+        self.assertEqual(found['errors'], ['focus_does_not_follow_director_item'])
+        self.assertNotRegex(' '.join(found['detail']), r'focus_ref (must|should) be')            # reports the mismatch, names no answer
+        followed = self.verify(s, {**kept_decline, 'focus_ref': serve, 'reason': 'The director puts serve first.'}, check)
+        self.assertEqual(followed['errors'], [])
+        self.assertEqual(followed['selection']['basis'][0]['kind'], 'guidance')
+        self.assertEqual(len(followed['selection']['condition_checks']), 1)
+
+    def test_tool_loop_checks_then_submits_and_a_finding_can_be_fixed_in_the_review_turn(self):
+        s = self.scope('prep_a_reception_first')
+        check = {'guidance_ref': 'K3', 'about': 'reception', 'condition': 'got_worse'}
+        calls = [AIMessage(content='', tool_calls=[{'name': 'get_player_record', 'args': {}, 'id': 'r1'}]),
+                 AIMessage(content='', tool_calls=[{'name': 'get_team_guidance', 'args': {}, 'id': 'r2'}]),
+                 AIMessage(content='', tool_calls=[{'name': 'PlayerPrep', 'args': self.GOOD, 'id': 'd1'}]),          # submitted without checking
+                 AIMessage(content='', tool_calls=[{'name': 'check_player_condition', 'args': check, 'id': 'c1'}]),
+                 AIMessage(content='', tool_calls=[{'name': 'PlayerPrep', 'args': self.GOOD, 'id': 'd2'}])]
+        run = C.decide_prep(s, model_instance=ScriptedModel(responses=calls + [AIMessage(content='done')] * 3), contract=C.PREP_V2)
+        self.assertEqual((run['model_status'], run['contract'], run['review_findings']), ('wiring_only', C.PREP_V2, ['director_item_not_checked']))
+        self.assertEqual(run['tool_calls'], {**READS, 'check_player_condition': 1})
+        self.assertEqual(run['selection']['focus_metric'], 'reception_positive_rate')
+        self.assertEqual(run['selection']['director_sets_focus'], ['case-PA'])
+
+
 class SDKWiringTests(Fixture):
     def test_tool_loop_returns_a_run_record_with_the_selection(self):
         s = self.scope('prep_a_reception_first')
