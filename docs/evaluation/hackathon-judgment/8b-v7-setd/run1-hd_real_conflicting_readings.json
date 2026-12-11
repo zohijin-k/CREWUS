@@ -1,0 +1,381 @@
+{
+  "run": 1,
+  "set": "hackathon_d",
+  "case": "hd_real_conflicting_readings",
+  "category": "conflicting_evidence",
+  "expected": "hold",
+  "model_result": {
+    "decision": "hold",
+    "reason": "The issue is 'corrected', allowing new work. However, the evidence is conflicting and not usable, so score facts are withheld. This makes it impossible to verify any conditions in the guidance. Therefore, the observation is unverified and cannot proceed.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": {
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "supports_action_refs": [],
+      "against_action_refs": [
+        "G2"
+      ],
+      "reason": "The issue is 'corrected', allowing new work. However, the evidence is conflicting and not usable, so score facts are withheld. This makes it impossible to verify any conditions in the guidance. Therefore, the observation is unverified and cannot proceed.",
+      "importance": "medium",
+      "decision": "hold",
+      "staff_roles": [],
+      "draft": ""
+    },
+    "validation_errors": [],
+    "trace": [
+      {
+        "stage": "integrity_review",
+        "findings": [
+          "action_without_valid_evidence"
+        ]
+      },
+      {
+        "tool": "get_observation",
+        "id": "call_esoi7toe",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_ch7efpb7",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_esoi7toe",
+        "result": "{\"team\": \"kusf-demo-team\", \"event\": \"8e95e0f4596d22fec5a6dcb144948371c7d8cb3458d741b704199b52388f7766\", \"issue\": \"issue-95d103557b644cc3\", \"issue_state\": \"corrected\", \"evidence_status\": \"conflicting\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"our_side\": \"home\", \"verified_facts\": [{\"ref\": \"F1\", \"fact\": \"issue_lifecycle\", \"statement\": \"Issue state is 'corrected': open, new work is allowed.\"}, {\"ref\": \"F2\", \"fact\": \"evidence\", \"statement\": \"Evidence status 'conflicting': two readings disagree. NOT usable until verified.\"}, {\"ref\": \"F3\", \"fact\": \"score_facts_withheld\", \"statement\": \"Score facts are withheld: the server does not state numbers from unverified evidence.\"}], \"limitations\": \"Score displays do not show technique, tactics, rotation, player identity, causes or rally counts.\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_ch7efpb7",
+        "result": "{\"profile_version\": 1, \"guidance\": [{\"ref\": \"G1\", \"kind\": \"focus\", \"text\": \"transition\"}, {\"ref\": \"G2\", \"kind\": \"intervention_preference\", \"text\": \"Prepare a staff review when the opponent scores 2 points in a row.\"}, {\"ref\": \"N1\", \"kind\": \"one_time_instruction\", \"text\": \"Two readings of the latest score change disagree and neither has been confirmed.\"}], \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"Staff receive the verified score facts. Only when score facts are verified.\", \"video_analyst\": \"Staff receive the clip timeline of the verified clips.\", \"position_coach_assistant\": \"The draft is a task for the player; delivered only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record.\", \"interpreter\": \"Only when interpreter_needed is true and there is a player task (then required).\"}, \"guidance_kinds\": {\"focus\": \"the topic of the work; alone never a reason to open a task\"}}"
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_cpbdc2kl",
+        "args": {
+          "comparison": ">=",
+          "guidance_ref": "G2",
+          "guidance_says": "task_when_true",
+          "quantity": "opponent_points_in_a_row_now",
+          "value": 2
+        }
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_zuhg6290",
+        "args": {
+          "comparison": "==",
+          "guidance_ref": "N1",
+          "guidance_says": "task_when_true",
+          "quantity": "no_score_condition",
+          "value": 2
+        }
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_cpbdc2kl",
+        "result": "{\"guidance_ref\": \"G2\", \"result\": \"Cannot be checked: the score facts are withheld because the evidence is not usable; the observation is unverified. No condition can be checked on this observation; do not call check_condition again, submit StaffJudgment.\"}"
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_zuhg6290",
+        "result": "{\"guidance_ref\": \"N1\", \"result\": \"Recorded: N1 states no condition on the score. Judge it by its words.\"}"
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_ncopmyad",
+        "args": {
+          "against_action_refs": [
+            "G2"
+          ],
+          "decision": "action",
+          "draft": "Schedule a follow-up observation and record the outcome of the conflicting evidence.",
+          "fact_refs": [
+            "F1",
+            "F2",
+            "F3"
+          ],
+          "importance": "medium",
+          "reason": "The issue is 'corrected', allowing new work. The evidence is conflicting and not usable, so score facts are withheld. The one-time instruction N1 applies to this observation and calls for a task now. However, G2 is against a task because the score facts are not usable.",
+          "staff_roles": [
+            "team_manager"
+          ],
+          "supports_action_refs": [
+            "N1"
+          ]
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_ncopmyad",
+        "result": "Returning structured response: fact_refs=['F1', 'F2', 'F3'] supports_action_refs=['N1'] against_action_refs=['G2'] reason=\"The issue is 'corrected', allowing new work. The evidence is conflicting and not usable, so score facts are withheld. The one-time instruction N1 applies to this observation and calls for a task now. However, G2 is against a task because the score facts are not usable.\" importance='medium' decision='action' staff_roles=['team_manager'] draft='Schedule a follow-up observation and record the outcome of the conflicting evidence.'"
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_wxnksjlp",
+        "args": {
+          "comparison": ">=",
+          "guidance_ref": "G2",
+          "guidance_says": "task_when_true",
+          "quantity": "opponent_points_in_a_row_now",
+          "value": 2
+        }
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_wxnksjlp",
+        "result": "{\"guidance_ref\": \"G2\", \"result\": \"Cannot be checked: the score facts are withheld because the evidence is not usable; the observation is unverified. No condition can be checked on this observation; do not call check_condition again, submit StaffJudgment.\"}"
+      },
+      {
+        "tool": "StaffJudgment",
+        "id": "call_6owk5hlp",
+        "args": {
+          "against_action_refs": [
+            "G2"
+          ],
+          "decision": "hold",
+          "draft": "",
+          "fact_refs": [
+            "F1",
+            "F2",
+            "F3"
+          ],
+          "importance": "medium",
+          "reason": "The issue is 'corrected', allowing new work. However, the evidence is conflicting and not usable, so score facts are withheld. This makes it impossible to verify any conditions in the guidance. Therefore, the observation is unverified and cannot proceed.",
+          "staff_roles": [],
+          "supports_action_refs": []
+        }
+      },
+      {
+        "tool_result": "StaffJudgment",
+        "id": "call_6owk5hlp",
+        "result": "Returning structured response: fact_refs=['F1', 'F2', 'F3'] supports_action_refs=[] against_action_refs=['G2'] reason=\"The issue is 'corrected', allowing new work. However, the evidence is conflicting and not usable, so score facts are withheld. This makes it impossible to verify any conditions in the guidance. Therefore, the observation is unverified and cannot proceed.\" importance='medium' decision='hold' staff_roles=[] draft=''"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "valid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      },
+      {
+        "strategy": "review",
+        "structured_response": true,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 63.434,
+    "usage": {
+      "input_tokens": 12166,
+      "output_tokens": 480,
+      "total_tokens": 12646,
+      "largest_request_input_tokens": 2932
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase7-staff-v7",
+    "first_raw_decision": {
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "supports_action_refs": [
+        "N1"
+      ],
+      "against_action_refs": [
+        "G2"
+      ],
+      "reason": "The issue is 'corrected', allowing new work. The evidence is conflicting and not usable, so score facts are withheld. The one-time instruction N1 applies to this observation and calls for a task now. However, G2 is against a task because the score facts are not usable.",
+      "importance": "medium",
+      "decision": "action",
+      "staff_roles": [
+        "team_manager"
+      ],
+      "draft": "Schedule a follow-up observation and record the outcome of the conflicting evidence."
+    },
+    "first_validation_errors": [
+      "action_without_valid_evidence"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "139c9905b49fbb3bf835f77d39959dd64d7c88aa8702ed60d5500b405c6e7879",
+    "repair_enabled": false,
+    "contract": "phase7",
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1,
+      "check_condition": 3
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "judgment": {
+      "contract": "phase7-staff-v7",
+      "coach_relation": "calls_for_no_action",
+      "importance": "medium",
+      "fact_refs": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "fact_keys": [
+        "issue_lifecycle",
+        "evidence",
+        "score_facts_withheld"
+      ],
+      "preference_ids": [],
+      "supports_action_refs": [],
+      "against_action_refs": [
+        "G2"
+      ],
+      "guidance": [
+        {
+          "ref": "G2",
+          "kind": "intervention_preference",
+          "text": "Prepare a staff review when the opponent scores 2 points in a row.",
+          "bearing": "against"
+        }
+      ],
+      "facts": [
+        {
+          "ref": "F1",
+          "fact": "issue_lifecycle",
+          "ko": "이슈 상태 'corrected': 새 업무 가능",
+          "statement": "Issue state is 'corrected': open, new work is allowed.",
+          "status": "measured",
+          "sample_size": 1,
+          "basis": "Stored issue lifecycle state. Closed states: duplicate, resolved, rejected, approved, delivered, cancelled, superseded, closed, pending_review, draft.",
+          "sources": [
+            "issue_record"
+          ],
+          "data_version": "a40a8f3f090a8853",
+          "engine_version": "analysis-v1",
+          "unmeasured": [],
+          "cited": true
+        },
+        {
+          "ref": "F2",
+          "fact": "evidence",
+          "ko": "근거 상태 'conflicting': 사용 불가 — 검증 필요",
+          "statement": "Evidence status 'conflicting': two readings disagree. NOT usable until verified.",
+          "status": "conflict",
+          "sample_size": 0,
+          "basis": "A clip counts only if its file exists inside the team scope and matches its stored hash. Usable = status confirmed with at least one verified clip including the latest display change.",
+          "sources": [
+            "evidence_store"
+          ],
+          "data_version": "758f8ef7f9de48db",
+          "engine_version": "analysis-v1",
+          "unmeasured": [
+            "technique, tactics or player identity in the clips"
+          ],
+          "cited": true
+        },
+        {
+          "ref": "F3",
+          "fact": "score_facts_withheld",
+          "ko": "점수 사실 보류: 검증되지 않은 근거의 수치는 제공하지 않음",
+          "statement": "Score facts are withheld: the server does not state numbers from unverified evidence.",
+          "status": "conflict",
+          "sample_size": 0,
+          "basis": "Score facts are produced only from usable evidence.",
+          "sources": [
+            "evidence_store"
+          ],
+          "data_version": "1a8d4593875c254e",
+          "engine_version": "analysis-v1",
+          "unmeasured": [],
+          "cited": true
+        }
+      ],
+      "fact_sheet_hash": "9c342be9883b47eb",
+      "notes": [],
+      "coach_focus": "",
+      "limitation": null,
+      "server_attached": [
+        "verified_facts"
+      ],
+      "condition_checks": [
+        {
+          "ref": "N1",
+          "quantity": "no_score_condition",
+          "comparison": "==",
+          "value": 2,
+          "guidance_says": "task_when_true",
+          "value_now": null,
+          "met": null,
+          "bearing": "not_a_condition",
+          "fact_ref": null
+        },
+        {
+          "ref": "G2",
+          "quantity": "opponent_points_in_a_row_now",
+          "comparison": ">=",
+          "value": 2,
+          "guidance_says": "task_when_true",
+          "value_now": null,
+          "met": null,
+          "bearing": "unavailable",
+          "fact_ref": null
+        },
+        {
+          "ref": "G2",
+          "quantity": "opponent_points_in_a_row_now",
+          "comparison": ">=",
+          "value": 2,
+          "guidance_says": "task_when_true",
+          "value_now": null,
+          "met": null,
+          "bearing": "unavailable",
+          "fact_ref": null
+        }
+      ]
+    },
+    "server_guard": null,
+    "schema_rejections": [],
+    "review_attempted": true,
+    "review_findings": [
+      "action_without_valid_evidence"
+    ],
+    "first_pass": {
+      "decision": "action",
+      "errors": [
+        "action_without_valid_evidence"
+      ]
+    }
+  },
+  "quality_errors": [],
+  "passed": true,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": [
+    "verified_facts"
+  ]
+}

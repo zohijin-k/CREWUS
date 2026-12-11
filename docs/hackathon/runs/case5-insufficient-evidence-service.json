@@ -1,0 +1,131 @@
+{
+  "run_id": "run-75ccfa82d1ae4a50",
+  "recorded_at": 1797004660.426,
+  "case": "5_insufficient_evidence",
+  "kind": "observation_judgment",
+  "path": "service",
+  "input_event": {
+    "kind": "score_display_change",
+    "source": "recorded reader output of licensed broadcast footage (local replay)",
+    "set_number": 1,
+    "display": {
+      "our_team(home)": 9,
+      "opponent(away)": 9
+    },
+    "media_ms": 129400,
+    "note": "the clip for the latest display change is missing"
+  },
+  "user": {
+    "actor_id": "director",
+    "role": "director"
+  },
+  "data_read": [],
+  "tool_calls": [],
+  "references": {
+    "fact_refs": [],
+    "evidence_refs": [],
+    "statistics": [],
+    "facts": [
+      {
+        "ref": "F1",
+        "fact": "issue_lifecycle",
+        "ko": "이슈 상태 'new': 새 업무 가능",
+        "statement": "Issue state is 'new': open, new work is allowed.",
+        "status": "measured",
+        "sample_size": 1,
+        "basis": "Stored issue lifecycle state. Closed states: duplicate, resolved, rejected, approved, delivered, cancelled, superseded, closed, pending_review, draft.",
+        "sources": [
+          "issue_record"
+        ],
+        "data_version": "446525c27d73624c",
+        "engine_version": "analysis-v1",
+        "unmeasured": [],
+        "cited": false
+      },
+      {
+        "ref": "F2",
+        "fact": "evidence",
+        "ko": "근거 상태 'missing': 사용 불가 — 검증 필요",
+        "statement": "Evidence status 'missing': the clip for the latest display change is missing or failed its integrity check. NOT usable until verified.",
+        "status": "insufficient",
+        "sample_size": 4,
+        "basis": "A clip counts only if its file exists inside the team scope and matches its stored hash. Usable = status confirmed with at least one verified clip including the latest display change.",
+        "sources": [
+          "303dfd6d99a88c2d498eb5b38c3735cc30951eb1899ce0f56a9f3c4c596172a5",
+          "40a479009b29d95619e9d84428bfda2d757269ccba7e596cb7e9c80d4fc77515",
+          "5897fb8676600463eeb37477ee9102476e965ed4ef4bba85844baf8c440322ae",
+          "e1a0e884a0157895e6ead3b0384c71b10db8180946611736dcc67905082ac4da"
+        ],
+        "data_version": "17990d4a1d79a2ab",
+        "engine_version": "analysis-v1",
+        "unmeasured": [
+          "technique, tactics or player identity in the clips"
+        ],
+        "cited": false
+      },
+      {
+        "ref": "F3",
+        "fact": "score_facts_withheld",
+        "ko": "점수 사실 보류: 검증되지 않은 근거의 수치는 제공하지 않음",
+        "statement": "Score facts are withheld: the server does not state numbers from unverified evidence.",
+        "status": "insufficient",
+        "sample_size": 0,
+        "basis": "Score facts are produced only from usable evidence.",
+        "sources": [
+          "evidence_store"
+        ],
+        "data_version": "e147a27121dd80da",
+        "engine_version": "analysis-v1",
+        "unmeasured": [],
+        "cited": false
+      }
+    ],
+    "condition_checks": []
+  },
+  "applied_guidance": [],
+  "applied_preference_ids": [],
+  "judgment": {
+    "state": "DEFER",
+    "state_ko": "보류",
+    "decision": "hold",
+    "decided_by": "server_guard:evidence_not_usable",
+    "importance": null,
+    "reason": "근거 검증 전 — 판단 보류 (서버 판정)",
+    "agent_output_valid": null,
+    "validation_errors": [],
+    "first_pass": null,
+    "review_turn": false,
+    "review_findings": [],
+    "schema_rejections": 0
+  },
+  "output": null,
+  "approval": null,
+  "delivery": null,
+  "followup": null,
+  "model": "qwen3:8b",
+  "mode": "local",
+  "contract": "phase8-staff-v8",
+  "elapsed_seconds": 0.0,
+  "usage": {},
+  "api_cost_usd": 0,
+  "model_attempts": [],
+  "context": {
+    "issue_state": "hold",
+    "evidence_status": "missing",
+    "content_kind": "consented",
+    "source_kind": "replay",
+    "score_policy": "broadcast_display",
+    "context_hash": "0297a93790a3acc95627c7ec8e32d9dcfd2a8a39139f01b4f8de6441e2b9cbe1"
+  },
+  "tracing": {
+    "langsmith": false,
+    "note": "Local structured record. LangSmith tracing is disabled (LANGSMITH_TRACING=false); no trace left this machine."
+  },
+  "service_response": {
+    "status": "server_guard",
+    "service_outcome": "server_guard_evidence_not_usable",
+    "decision": "hold",
+    "validation_errors": []
+  },
+  "http_status": 200
+}

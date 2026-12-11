@@ -1,0 +1,264 @@
+{
+  "run_id": "run-671aae5cd4774a36",
+  "recorded_at": 1797004594.501,
+  "case": "3_duplicate",
+  "kind": "observation_judgment",
+  "path": "agent_only",
+  "input_event": {
+    "kind": "score_display_change",
+    "source": "recorded reader output of licensed broadcast footage (local replay)",
+    "set_number": 2,
+    "display": {
+      "our_team(home)": 7,
+      "opponent(away)": 12
+    },
+    "media_ms": 119600,
+    "note": "same observation, already handled (state: approved)"
+  },
+  "user": {
+    "actor_id": "director",
+    "role": "director"
+  },
+  "data_read": [
+    "get_observation",
+    "get_coach_context"
+  ],
+  "tool_calls": [
+    {
+      "tool": "get_observation",
+      "args": {},
+      "result": {
+        "team": "demo-team",
+        "event": "3a357bcc08547f2c690040569c39886bdec2c2fff4a3f7feaddd934cd7754a08",
+        "issue": "5a7a3122b90ca68f01c89c3360113456a0a7c3880b68e5c1d590bf488a2fdeb5",
+        "issue_state": "approved",
+        "evidence_status": "confirmed",
+        "source_kind": "replay",
+        "content_kind": "consented",
+        "our_side": "home",
+        "verified_facts": [
+          {
+            "ref": "F1",
+            "fact": "issue_lifecycle",
+            "statement": "Issue state is 'approved': closed. This observation was already handled; no new work is allowed on it."
+          },
+          {
+            "ref": "F2",
+            "fact": "evidence",
+            "statement": "Evidence status 'confirmed': 5 verified clip(s), including the latest display change. Usable."
+          },
+          {
+            "ref": "F3",
+            "fact": "score_state",
+            "statement": "Display score: our team 7, opponent 12 (the OPPONENT leads by 5)."
+          },
+          {
+            "ref": "F4",
+            "fact": "score_runs",
+            "statement": "Latest consecutive points: the OPPONENT scored 4 in a row. Earlier in this set (runs that have ended; not the current situation) the longest runs were: our team 0, opponent 4."
+          },
+          {
+            "ref": "F5",
+            "fact": "match_flow",
+            "statement": "Last 4 observed points: our team 0, opponent 4; momentum: not enough points yet. Lead changes 0, ties 0."
+          },
+          {
+            "ref": "F6",
+            "fact": "score_data_quality",
+            "statement": "Data quality: 4 single-point changes observed, 0 gap(s) with unknown points. Small sample."
+          },
+          {
+            "ref": "F7",
+            "fact": "display_record",
+            "statement": "Broadcast display record: displayed set 2. Scoreboard corrections resolved by rule: 0; unexplained score decreases: 0."
+          }
+        ],
+        "limitations": "Score displays do not show technique, tactics, rotation, player identity, causes or rally counts."
+      }
+    },
+    {
+      "tool": "get_coach_context",
+      "args": {},
+      "result": {
+        "profile_version": 2,
+        "guidance": [
+          {
+            "ref": "G1",
+            "kind": "focus",
+            "text": "리시브 라인"
+          },
+          {
+            "ref": "G2",
+            "kind": "intervention_preference",
+            "text": "상대가 3점 이상 연속 득점하면 스태프 검토를 준비한다. 그 밖에는 조용히 있는다."
+          },
+          {
+            "ref": "G3",
+            "kind": "feedback_style",
+            "text": "concise, evidence-based"
+          }
+        ],
+        "recipient": {
+          "language": "ko",
+          "coach_language": "ko",
+          "interpreter_needed": false
+        },
+        "staff_roles": {
+          "performance_analyst": "Staff receive the verified score facts. Only when score facts are verified.",
+          "video_analyst": "Staff receive the clip timeline of the verified clips.",
+          "position_coach_assistant": "The draft is a task for the player; delivered only after director approval.",
+          "team_manager": "Schedules a follow-up observation and outcome record.",
+          "interpreter": "Only when interpreter_needed is true and there is a player task (then required)."
+        },
+        "guidance_kinds": {
+          "focus": "the topic of the work; alone never a reason to open a task"
+        }
+      }
+    },
+    {
+      "tool": "check_condition",
+      "args": {
+        "comparison": ">=",
+        "guidance_ref": "G2",
+        "guidance_says": "task_when_true",
+        "quantity": "opponent_points_in_a_row_now",
+        "value": 3
+      },
+      "result": {
+        "guidance_ref": "G2",
+        "result": "Not evaluated for a task: the lifecycle fact says this issue is already handled (closed). No new work is allowed on it whatever this condition is, so G2 does not support a task now. Do not call check_condition again for this observation; submit StaffJudgment."
+      }
+    }
+  ],
+  "references": {
+    "fact_refs": [
+      "F1"
+    ],
+    "evidence_refs": [],
+    "statistics": [],
+    "facts": [
+      {
+        "ref": "F1",
+        "statement": "이슈 상태 'approved': 이미 처리됨 — 새 업무 불가",
+        "status": "measured",
+        "cited": true
+      },
+      {
+        "ref": "F2",
+        "statement": "근거 상태 'confirmed': 검증된 클립 5개 — 사용 가능",
+        "status": "measured",
+        "cited": false
+      },
+      {
+        "ref": "F3",
+        "statement": "표시 점수: 우리 팀 7 : 상대 12 (상대 5점 앞섬)",
+        "status": "measured",
+        "cited": false
+      },
+      {
+        "ref": "F4",
+        "statement": "최근 연속 득점: 상대 4점 연속 · 최장 연속: 우리 팀 0, 상대 4",
+        "status": "small_sample",
+        "cited": false
+      },
+      {
+        "ref": "F5",
+        "statement": "최근 4점: 우리 팀 0, 상대 4 · 흐름: 자료 부족 · 역전 0회, 동점 0회",
+        "status": "small_sample",
+        "cited": false
+      },
+      {
+        "ref": "F6",
+        "statement": "자료 품질: 한 점 변화 4회 관찰, 공백 0회 · 표본 적음",
+        "status": "small_sample",
+        "cited": false
+      },
+      {
+        "ref": "F7",
+        "statement": "방송 점수판 기록: 표시 세트 2 · 규칙으로 정리한 점수판 정정 0건 · 설명되지 않는 점수 감소 0건",
+        "status": "measured",
+        "cited": false
+      }
+    ],
+    "condition_checks": [
+      {
+        "args": {
+          "comparison": ">=",
+          "guidance_ref": "G2",
+          "guidance_says": "task_when_true",
+          "quantity": "opponent_points_in_a_row_now",
+          "value": 3
+        },
+        "answer": {
+          "guidance_ref": "G2",
+          "result": "Not evaluated for a task: the lifecycle fact says this issue is already handled (closed). No new work is allowed on it whatever this condition is, so G2 does not support a task now. Do not call check_condition again for this observation; submit StaffJudgment."
+        }
+      }
+    ]
+  },
+  "applied_guidance": [
+    {
+      "ref": "G2",
+      "kind": "intervention_preference",
+      "text": "상대가 3점 이상 연속 득점하면 스태프 검토를 준비한다. 그 밖에는 조용히 있는다.",
+      "bearing": "against"
+    }
+  ],
+  "applied_preference_ids": [],
+  "judgment": {
+    "state": "SILENT",
+    "state_ko": "침묵",
+    "decision": "silence",
+    "decided_by": "agent",
+    "importance": "high",
+    "reason": "The issue is closed because it was already handled (F1). Guidance G2 would require staff review if the opponent scored 3+ points in a row, but since the issue is closed, no new tasks are allowed.",
+    "agent_output_valid": true,
+    "validation_errors": [],
+    "first_pass": {
+      "decision": "silence",
+      "errors": []
+    },
+    "review_turn": false,
+    "review_findings": [],
+    "schema_rejections": 0
+  },
+  "output": null,
+  "approval": null,
+  "delivery": null,
+  "followup": null,
+  "model": "qwen3:8b",
+  "mode": "local",
+  "contract": "phase8-staff-v8",
+  "elapsed_seconds": 58.738,
+  "usage": {
+    "input_tokens": 11525,
+    "output_tokens": 374,
+    "total_tokens": 11899,
+    "largest_request_input_tokens": 2823
+  },
+  "api_cost_usd": 0,
+  "model_attempts": [
+    "tool",
+    "reminder",
+    "final_submission"
+  ],
+  "context": {
+    "issue_state": "approved",
+    "evidence_status": "confirmed",
+    "content_kind": "consented",
+    "source_kind": "replay",
+    "score_policy": "broadcast_display",
+    "context_hash": "e4101948ec41f7240a3525bc8ae070c1dccaf8e7c38c4d7c1f43173a65ca596b"
+  },
+  "tracing": {
+    "langsmith": false,
+    "note": "Local structured record. LangSmith tracing is disabled (LANGSMITH_TRACING=false); no trace left this machine."
+  },
+  "fact_sheet_hash": "b3c4abf963ce0ec8",
+  "service_response": {
+    "status": "guarded_no_execution",
+    "validation_errors": [
+      "lifecycle_state_does_not_permit_model_execution"
+    ]
+  }
+}

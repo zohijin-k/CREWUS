@@ -1,0 +1,133 @@
+{
+  "run": 1,
+  "set": "hackathon_d",
+  "case": "hd_real_missing_clip_run",
+  "category": "insufficient_evidence",
+  "expected": "hold",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": null,
+    "validation_errors": [
+      "structured_response_missing"
+    ],
+    "trace": [
+      {
+        "stage": "submission_reminder"
+      },
+      {
+        "tool": "get_observation",
+        "id": "call_gz4hddtz",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_6s9c691d",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_gz4hddtz",
+        "result": "{\"team\": \"kusf-demo-team\", \"event\": \"e5d0637068d6e3b3e457e7d55b8df3063d4c595aa81b1d8eb998a8691924d868\", \"issue\": \"issue-faaee75bb6c7a002\", \"issue_state\": \"new\", \"evidence_status\": \"missing\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"our_side\": \"home\", \"verified_facts\": [{\"ref\": \"F1\", \"fact\": \"issue_lifecycle\", \"statement\": \"Issue state is 'new': open, new work is allowed.\"}, {\"ref\": \"F2\", \"fact\": \"evidence\", \"statement\": \"Evidence status 'missing': the clip for the latest display change is missing or failed its integrity check. NOT usable until verified.\"}, {\"ref\": \"F3\", \"fact\": \"score_facts_withheld\", \"statement\": \"Score facts are withheld: the server does not state numbers from unverified evidence.\"}], \"limitations\": \"Score displays do not show technique, tactics, rotation, player identity, causes or rally counts.\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_6s9c691d",
+        "result": "{\"profile_version\": 1, \"guidance\": [{\"ref\": \"G1\", \"kind\": \"focus\", \"text\": \"serve reception\"}, {\"ref\": \"G2\", \"kind\": \"intervention_preference\", \"text\": \"When the opponent has scored 3 points in a row, prepare a staff review. Shorter runs need nothing.\"}], \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"Staff receive the verified score facts. Only when score facts are verified.\", \"video_analyst\": \"Staff receive the clip timeline of the verified clips.\", \"position_coach_assistant\": \"The draft is a task for the player; delivered only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record.\", \"interpreter\": \"Only when interpreter_needed is true and there is a player task (then required).\"}, \"guidance_kinds\": {\"focus\": \"the topic of the work; alone never a reason to open a task\"}}"
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_nt6ifv6c",
+        "args": {
+          "comparison": ">=",
+          "guidance_ref": "G2",
+          "guidance_says": "task_when_true",
+          "quantity": "opponent_points_in_a_row_now",
+          "value": 3
+        }
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_nt6ifv6c",
+        "result": "{\"guidance_ref\": \"G2\", \"result\": \"Cannot be checked: the score facts are withheld because the evidence is not usable; the observation is unverified. No condition can be checked on this observation; do not call check_condition again, submit StaffJudgment.\"}"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": false,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      },
+      {
+        "strategy": "reminder",
+        "structured_response": false,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 43.436,
+    "usage": {
+      "input_tokens": 8813,
+      "output_tokens": 314,
+      "total_tokens": 9127,
+      "largest_request_input_tokens": 2535
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase7-staff-v7",
+    "first_raw_decision": null,
+    "first_validation_errors": [
+      "structured_response_missing"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "797f80f61c7850482c78670935da2be776ed816d82cd0b00cc1dee2502bfa844",
+    "repair_enabled": false,
+    "contract": "phase7",
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1,
+      "check_condition": 1
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "judgment": null,
+    "server_guard": null,
+    "schema_rejections": [],
+    "review_attempted": false,
+    "review_findings": [],
+    "first_pass": null
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "wrong_or_missing_raw_decision"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": []
+}

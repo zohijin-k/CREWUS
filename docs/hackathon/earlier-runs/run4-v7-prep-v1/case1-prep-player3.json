@@ -1,0 +1,245 @@
+{
+  "run_id": "run-8bdd2fd1f7bf4dc0",
+  "recorded_at": 1797000338.581026,
+  "case": "1_new_match_schedule",
+  "kind": "player_preparation",
+  "path": "service",
+  "input_event": {
+    "kind": "player_prep_due",
+    "match_id": "match-b627acf1218c",
+    "opponent": "포항시체육회 (가상)",
+    "player_id": "player3",
+    "trigger": "match_scheduled",
+    "team": "수원특례시청 (가상 시연 데이터)"
+  },
+  "user": {
+    "actor_id": "crewus",
+    "role": "scheduled_routine"
+  },
+  "data_read": [
+    "get_player_record",
+    "get_team_guidance"
+  ],
+  "tool_calls": [
+    {
+      "tool": "get_player_record",
+      "args": {},
+      "result": {
+        "player": {
+          "position": "L",
+          "position_ko": "리베로"
+        },
+        "match": {
+          "opponent": "포항시체육회 (가상)",
+          "days_until": null
+        },
+        "measured_items": [
+          {
+            "ref": "M1",
+            "item": "리시브 정확률",
+            "skill": "reception",
+            "record": "리시브 정확률: 지난 경기 45.0% (9/20), 이전 42.5% (17/40)",
+            "trend": "got_better",
+            "small_sample": false
+          },
+          {
+            "ref": "M2",
+            "item": "리시브 효율(정확+양호)",
+            "skill": "reception",
+            "record": "리시브 효율(정확+양호): 지난 경기 80.0% (16/20), 이전 75.0% (30/40)",
+            "trend": "got_better",
+            "small_sample": false
+          },
+          {
+            "ref": "M3",
+            "item": "리시브 범실률",
+            "skill": "reception",
+            "record": "리시브 범실률: 지난 경기 5.0% (1/20), 이전 5.0% (2/40)",
+            "trend": "unchanged",
+            "small_sample": false
+          },
+          {
+            "ref": "M4",
+            "item": "디그 성공률",
+            "skill": "dig",
+            "record": "디그 성공률: 지난 경기 87.5% (14/16), 이전 83.3% (25/30)",
+            "trend": "got_better",
+            "small_sample": false
+          }
+        ],
+        "unmeasured_items": [],
+        "approved_goals": [],
+        "last_training_result": null,
+        "limits": "Records are counts entered by staff. They do not show causes, technique or tactics."
+      }
+    },
+    {
+      "tool": "get_team_guidance",
+      "args": {},
+      "result": {
+        "guidance": [
+          {
+            "ref": "K1",
+            "author": "director",
+            "kind": "opponent_note",
+            "scope": "opponent",
+            "standing_or_one_time": "standing",
+            "topic": null,
+            "text": "포항시체육회 (가상)는 짧은 플로터 서브로 OH 앞 공간을 노린다. (가상 메모)"
+          },
+          {
+            "ref": "K2",
+            "author": "director",
+            "kind": "philosophy",
+            "scope": "team",
+            "standing_or_one_time": "standing",
+            "topic": "reception",
+            "text": "리시브가 흔들리면 서브 공략보다 첫 패스 안정에 먼저 집중한다."
+          },
+          {
+            "ref": "K3",
+            "author": "director",
+            "kind": "team_principle",
+            "scope": "team",
+            "standing_or_one_time": "standing",
+            "topic": null,
+            "text": "경기 전 자료는 한 화면, 핵심 세 가지로 전달한다."
+          }
+        ],
+        "note": "Items in an open director/coach conflict are withheld until the director resolves them."
+      }
+    },
+    {
+      "tool": "PlayerPrep",
+      "args": {
+        "basis_refs": [
+          "K2"
+        ],
+        "focus_ref": "M1",
+        "guidance_refs": [
+          "K1",
+          "K2"
+        ],
+        "reason": "리시브 정확률이 개선되었으나, 리시브가 흔들리면 첫 패스 안정에 집중해야 하며, 포항시체육회 (가상)는 짧은 플로터 서브로 OH 앞 공간을 노린다."
+      },
+      "result": "Returning structured response: focus_ref='M1' basis_refs=['K2'] guidance_refs=['K1', 'K2'] reason='리시브 정확률이 개선되었으나, 리시브가 흔들리면 첫 패스 안정에 집중해야 하며, 포항시체육회 (가상)는 짧은 플로터 서브로 OH 앞 공간을 노린다.'"
+    }
+  ],
+  "references": {
+    "focus_ref": "M1",
+    "basis_refs": [
+      "K2"
+    ],
+    "guidance_refs": [
+      "K1",
+      "K2"
+    ],
+    "focus_record": "리시브 정확률: 지난 경기 45.0% (9/20), 이전 42.5% (17/40)",
+    "director_sets_focus_refs": [],
+    "director_not_applicable_refs": [],
+    "condition_checks": []
+  },
+  "applied_guidance": [
+    {
+      "ref": "K2",
+      "author": "director",
+      "kind": "philosophy",
+      "text": "리시브가 흔들리면 서브 공략보다 첫 패스 안정에 먼저 집중한다."
+    },
+    {
+      "ref": "K1",
+      "author": "director",
+      "kind": "opponent_note",
+      "text": "포항시체육회 (가상)는 짧은 플로터 서브로 OH 앞 공간을 노린다. (가상 메모)"
+    }
+  ],
+  "judgment": {
+    "state": "INTERVENE",
+    "state_ko": "개입",
+    "decision": "prepare_material",
+    "decided_by": "agent",
+    "focus_metric": "reception_perfect_rate",
+    "reason": "리시브 정확률이 개선되었으나, 리시브가 흔들리면 첫 패스 안정에 집중해야 하며, 포항시체육회 (가상)는 짧은 플로터 서브로 OH 앞 공간을 노린다.",
+    "agent_output_valid": true,
+    "validation_errors": [],
+    "first_pass": {
+      "errors": [],
+      "output": {
+        "basis_refs": [
+          "K2"
+        ],
+        "focus_ref": "M1",
+        "guidance_refs": [
+          "K1",
+          "K2"
+        ],
+        "reason": "리시브 정확률이 개선되었으나, 리시브가 흔들리면 첫 패스 안정에 집중해야 하며, 포항시체육회 (가상)는 짧은 플로터 서브로 OH 앞 공간을 노린다."
+      }
+    },
+    "review_turn": false,
+    "review_findings": [],
+    "schema_rejections": 0
+  },
+  "output": {
+    "work_id": "work-174d912109da",
+    "title": "선수 C · 포항시체육회 (가상)전 개인 준비 자료",
+    "conclusion": "포항시체육회 (가상)전 준비 — 리시브 정확률 중심",
+    "points": [
+      {
+        "refs": [
+          "metric:reception_perfect_rate"
+        ],
+        "text": "리시브 정확률: 지난 경기 45.0% (9/20), 이전 42.5% (17/40)"
+      },
+      {
+        "refs": [
+          "knowledge:k-fb46680699a1@v1"
+        ],
+        "text": "상대 메모(포항시체육회 (가상)): 포항시체육회 (가상)는 짧은 플로터 서브로 OH 앞 공간을 노린다. (가상 메모)"
+      },
+      {
+        "refs": [
+          "knowledge:demo-k-00@v1"
+        ],
+        "text": "감독: 리시브가 흔들리면 서브 공략보다 첫 패스 안정에 먼저 집중한다."
+      }
+    ],
+    "generator": "deep_agent_selection:crew-prep-v1",
+    "state": "rejected",
+    "version": 1
+  },
+  "approval": [
+    {
+      "version": 1,
+      "actor_id": "director",
+      "decision": "rejected",
+      "reason": "이번 경기는 리베로 자료를 따로 보내지 않는다"
+    }
+  ],
+  "delivery": [],
+  "followup": {
+    "acknowledged": false
+  },
+  "model": "qwen3:8b",
+  "mode": "local",
+  "contract": "crew-prep-v1",
+  "elapsed_seconds": 21.633,
+  "usage": {
+    "input_tokens": 2509,
+    "largest_request_input_tokens": 1602,
+    "output_tokens": 156,
+    "total_tokens": 2665
+  },
+  "api_cost_usd": 0,
+  "model_attempts": [
+    "tool"
+  ],
+  "context": {
+    "scope_hash": "a422d66fe66b2b65",
+    "origin": "demo_replay"
+  },
+  "tracing": {
+    "langsmith": false,
+    "note": "Local structured record. LangSmith tracing is disabled (LANGSMITH_TRACING=false); no trace left this machine."
+  }
+}

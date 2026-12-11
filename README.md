@@ -39,23 +39,24 @@ OLLAMA_HOST=127.0.0.1:11435 ollama serve
 OLLAMA_HOST=127.0.0.1:11435 ollama pull qwen3:8b
 # 앱: 선수별 준비 자료를 Deep Agent가 판단 (--team-agent). 기본 계약은 phase2-staff-v1 · crew-prep-v1
 OLLAMA_HOST=127.0.0.1:11435 .venv/bin/python -m crewus.server --demo --model qwen3:8b --team-agent
-#   선택 계약: --prompt-version phase6-staff-v6 --prep-contract crew-prep-v2
+#   선택 계약: --prompt-version phase8-staff-v8 (판단), --prep-contract crew-prep-v2 (준비 자료, 채택하지 않음)
 # 심사 재현 7사례 + 시연 시나리오 A~D (실제 모델 실행, 실행 기록 생성). 검증 팩이 필요하다 → docs/evaluation/phase5-video/README.md 6절
-OLLAMA_HOST=127.0.0.1:11435 .venv/bin/python -m scripts.hackathon_demo --contract phase6-staff-v6 --prep-contract crew-prep-v2 --out docs/hackathon/runs
+OLLAMA_HOST=127.0.0.1:11435 .venv/bin/python -m scripts.hackathon_demo --contract phase8-staff-v8 --prep-contract crew-prep-v1 --out docs/hackathon/runs
 # 그 실행이 남긴 상태로 화면 점검 (모델 호출 없음)
 .venv/bin/python -m scripts.hackathon_ui --out docs/evaluation/hackathon-ui
 # 판단 평가 (동결된 미공개 세트) 와 채점
-OLLAMA_HOST=127.0.0.1:11435 .venv/bin/python -m scripts.phase2_eval --mode local --model qwen3:8b --prompt-version phase6-staff-v6 --set hackathon --out artifacts/hk-v6
-.venv/bin/python -m scripts.phase5_criteria --run v6=artifacts/hk-v6 --out artifacts/hk-criteria.json
+OLLAMA_HOST=127.0.0.1:11435 .venv/bin/python -m scripts.phase2_eval --mode local --model qwen3:8b --prompt-version phase8-staff-v8 --set hackathon_d --out artifacts/hk-v8   # --set hackathon | hackathon_c | hackathon_d | phase5
+.venv/bin/python -m scripts.phase5_criteria --run v8=artifacts/hk-v8 --out artifacts/hk-criteria.json
 # 선수별 준비 자료 개인화 평가 (세트 a: 개발에 사용, 세트 b: 미공개)
-OLLAMA_HOST=127.0.0.1:11435 .venv/bin/python -m scripts.hackathon_prep_eval --model qwen3:8b --contract crew-prep-v2 --set b --out artifacts/prep-v2-b
+OLLAMA_HOST=127.0.0.1:11435 .venv/bin/python -m scripts.hackathon_prep_eval --model qwen3:8b --contract crew-prep-v1 --set b --out artifacts/prep-v1-b
 ```
 
 모델 평가는 한 번에 하나씩 돌린다. 같은 기기에서 여러 개를 동시에 돌리면 요청 시간 초과(120초)가 생긴다.
 
 **알려진 한계** — 자세한 내용과 수치는 [최종 보고서](docs/hackathon/report.md)에 있다.
 
-- 판단 정확도 목표 중 충족하지 못한 항목이 있으며 보고서에 그대로 적었다. 테스트 통과 수는 모델 판단 정확도가 아니다.
+- 판단 정확도 목표 중 충족하지 못한 항목이 있으며 보고서에 그대로 적었다(미공개 세트에서 판단 필요 사례 73~91%, 비개입 처리는 모델 자체 56~67%, 서버 검증 후 81~95%). 재현 실행의 7사례 중 거절 교훈의 다음 판단 반영은 실패했다. 테스트 통과 수는 모델 판단 정확도가 아니다.
+- 서버 기본 계약은 `phase2-staff-v1` 그대로다. 시연 명령은 `phase8-staff-v8`을 명시한다.
 - 실시간 입력은 녹화 파일 재생으로만 검증했다. 카메라·네트워크 스트림은 검증하지 않았다.
 - 실제 영상은 대학배구 한 경기, 한 방송 그래픽, 20분이다. 실업배구 영상은 확보하지 못했다.
 - 화면은 headless Chrome의 모바일·태블릿·데스크톱 크기로 점검했다. 실제 기기와 보조 기술은 점검하지 않았다.

@@ -1,0 +1,531 @@
+{
+ "what": "Hackathon screens rendered by the real server in headless Chrome (loopback) on a copy of the database the demo run left.",
+ "database": {
+  "from": "artifacts/hackathon-demo/demo.sqlite",
+  "agent_runs": [
+   {
+    "run_id": "run-4729b5f96fd741aa",
+    "player_id": "player",
+    "status": "valid",
+    "contract": "crew-prep-v1",
+    "model": "qwen3:8b"
+   },
+   {
+    "run_id": "run-5d521bacf4544777",
+    "player_id": "player2",
+    "status": "invalid",
+    "contract": "crew-prep-v1",
+    "model": "qwen3:8b"
+   },
+   {
+    "run_id": "run-9da4a4c2dde64009",
+    "player_id": "player3",
+    "status": "valid",
+    "contract": "crew-prep-v1",
+    "model": "qwen3:8b"
+   }
+  ]
+ },
+ "not_verified": [
+  "real phones and tablets",
+  "screen readers and other assistive technology",
+  "final high-fidelity design (delivered separately)"
+ ],
+ "model_calls_during_screen_check": 0,
+ "api_cost_usd": 0,
+ "condition_checks_visible": true,
+ "applied_guidance_visible": true,
+ "checks": {
+  "work_review_names_who_chose_the_focus": true,
+  "held_agent_output_is_labelled_and_template_shown": true,
+  "run_record_opens_from_the_work_item": true,
+  "run_record_page_lists_every_run": true,
+  "judgment_shows_server_verified_facts": true,
+  "real_video_is_labelled_measured_scoreboard_only": true,
+  "coach_run_list_is_a_subset": true,
+  "player_sees_no_staff_control": true,
+  "player_cannot_read_run_records": true,
+  "no_model_call": true
+ },
+ "script_errors": [],
+ "expected_network_log": [
+  "Failed to load resource: the server responded with a status of 401 (Unauthorized) :63285/api/me",
+  "Failed to load resource: the server responded with a status of 404 (Not Found) :63285/favicon.ico"
+ ],
+ "views": [
+  {
+   "view": "01-desktop-home",
+   "passed": true,
+   "checks": {
+    "no_horizontal_overflow": true,
+    "six_role_menus": true,
+    "at_most_three_points_per_card": true,
+    "touch_targets_at_least_44px": true,
+    "graphs_present": true,
+    "expected_sections": true,
+    "theme": true,
+    "power_blue_token": true
+   },
+   "observed": {
+    "theme": "dark",
+    "overflow_px": 0,
+    "top_menu": [
+     "홈",
+     "선수단",
+     "경기",
+     "훈련",
+     "일정",
+     "스태프"
+    ],
+    "bottom_menu": [],
+    "all_menu": [
+     "홈",
+     "선수단",
+     "경기",
+     "훈련",
+     "일정",
+     "스태프"
+    ],
+    "min_button_height": 48,
+    "max_points_in_a_card": 3,
+    "cards": 4,
+    "charts": 1,
+    "conclusion": "오늘 확인할 업무 3건 · 관찰 이슈 1건",
+    "headings": [
+     "경기 브리핑",
+     "먼저 볼 업무",
+     "선수단 기량"
+    ],
+    "text_length": 820,
+    "bg": "rgb(24, 24, 24)",
+    "accent": "#00B4FF"
+   }
+  },
+  {
+   "view": "02-desktop-work-review-agent-selection",
+   "passed": true,
+   "checks": {
+    "no_horizontal_overflow": true,
+    "six_role_menus": true,
+    "at_most_three_points_per_card": true,
+    "touch_targets_at_least_44px": true,
+    "graphs_present": true,
+    "expected_sections": true,
+    "theme": true,
+    "power_blue_token": true
+   },
+   "observed": {
+    "theme": "dark",
+    "overflow_px": 0,
+    "top_menu": [
+     "홈",
+     "선수단",
+     "경기",
+     "훈련",
+     "일정",
+     "스태프"
+    ],
+    "bottom_menu": [],
+    "all_menu": [
+     "홈",
+     "선수단",
+     "경기",
+     "훈련",
+     "일정",
+     "스태프"
+    ],
+    "min_button_height": 44,
+    "max_points_in_a_card": 3,
+    "cards": 6,
+    "charts": 3,
+    "conclusion": "포항시체육회 (가상)전 브리핑 — 승인 대기 3건",
+    "headings": [
+     "검토 대기 3건",
+     "승인됨 · 전달 대기 0건",
+     "전달·완료 2건",
+     "거절·취소 1건"
+    ],
+    "text_length": 2809,
+    "bg": "rgb(24, 24, 24)",
+    "accent": "#00B4FF"
+   }
+  },
+  {
+   "view": "03-desktop-run-records",
+   "passed": true,
+   "checks": {
+    "no_horizontal_overflow": true,
+    "six_role_menus": true,
+    "at_most_three_points_per_card": true,
+    "touch_targets_at_least_44px": true,
+    "graphs_present": true,
+    "expected_sections": true,
+    "theme": true,
+    "power_blue_token": true
+   },
+   "observed": {
+    "theme": "dark",
+    "overflow_px": 0,
+    "top_menu": [
+     "홈",
+     "선수단",
+     "경기",
+     "훈련",
+     "일정",
+     "스태프"
+    ],
+    "bottom_menu": [],
+    "all_menu": [
+     "홈",
+     "선수단",
+     "경기",
+     "훈련",
+     "일정",
+     "스태프"
+    ],
+    "min_button_height": 44,
+    "max_points_in_a_card": 0,
+    "cards": 0,
+    "charts": 0,
+    "conclusion": null,
+    "headings": [
+     "Agent 실행 기록 3건"
+    ],
+    "text_length": 592,
+    "bg": "rgb(24, 24, 24)",
+    "accent": "#00B4FF"
+   }
+  },
+  {
+   "view": "04-desktop-agent-judgment-proposals",
+   "passed": true,
+   "checks": {
+    "no_horizontal_overflow": true,
+    "six_role_menus": true,
+    "at_most_three_points_per_card": true,
+    "touch_targets_at_least_44px": true,
+    "graphs_present": true,
+    "expected_sections": true,
+    "theme": true,
+    "power_blue_token": true
+   },
+   "observed": {
+    "theme": "dark",
+    "overflow_px": 0,
+    "top_menu": [
+     "홈",
+     "선수단",
+     "경기",
+     "훈련",
+     "일정",
+     "스태프"
+    ],
+    "bottom_menu": [],
+    "all_menu": [
+     "홈",
+     "선수단",
+     "경기",
+     "훈련",
+     "일정",
+     "스태프"
+    ],
+    "min_button_height": 44,
+    "max_points_in_a_card": 0,
+    "cards": 0,
+    "charts": 0,
+    "conclusion": null,
+    "headings": [
+     "Agent 판단 제안 (점수판 관찰)"
+    ],
+    "text_length": 4883,
+    "bg": "rgb(24, 24, 24)",
+    "accent": "#00B4FF"
+   }
+  },
+  {
+   "view": "05-desktop-live-observation",
+   "passed": true,
+   "checks": {
+    "no_horizontal_overflow": true,
+    "six_role_menus": true,
+    "at_most_three_points_per_card": true,
+    "touch_targets_at_least_44px": true,
+    "graphs_present": true,
+    "expected_sections": true,
+    "theme": true,
+    "power_blue_token": true
+   },
+   "observed": {
+    "theme": "dark",
+    "overflow_px": 0,
+    "top_menu": [
+     "홈",
+     "선수단",
+     "경기",
+     "훈련",
+     "일정",
+     "스태프"
+    ],
+    "bottom_menu": [],
+    "all_menu": [
+     "홈",
+     "선수단",
+     "경기",
+     "훈련",
+     "일정",
+     "스태프"
+    ],
+    "min_button_height": 44,
+    "max_points_in_a_card": 0,
+    "cards": 0,
+    "charts": 0,
+    "conclusion": null,
+    "headings": [
+     "점수판 관찰",
+     "관찰된 이슈",
+     "이슈 상세"
+    ],
+    "text_length": 1438,
+    "bg": "rgb(24, 24, 24)",
+    "accent": "#00B4FF"
+   }
+  },
+  {
+   "view": "06-tablet-coach-work-review",
+   "passed": true,
+   "checks": {
+    "no_horizontal_overflow": true,
+    "six_role_menus": true,
+    "at_most_three_points_per_card": true,
+    "touch_targets_at_least_44px": true,
+    "graphs_present": true,
+    "expected_sections": true,
+    "theme": true,
+    "power_blue_token": true
+   },
+   "observed": {
+    "theme": "dark",
+    "overflow_px": 0,
+    "top_menu": [
+     "홈",
+     "선수단",
+     "경기",
+     "훈련",
+     "일정",
+     "스태프"
+    ],
+    "bottom_menu": [],
+    "all_menu": [
+     "홈",
+     "선수단",
+     "경기",
+     "훈련",
+     "일정",
+     "스태프"
+    ],
+    "min_button_height": 44,
+    "max_points_in_a_card": 3,
+    "cards": 6,
+    "charts": 3,
+    "conclusion": "포항시체육회 (가상)전 브리핑 — 승인 대기 3건",
+    "headings": [
+     "검토 대기 3건",
+     "승인됨 · 전달 대기 0건",
+     "전달·완료 2건",
+     "거절·취소 1건"
+    ],
+    "text_length": 2185,
+    "bg": "rgb(24, 24, 24)",
+    "accent": "#00B4FF"
+   }
+  },
+  {
+   "view": "07-tablet-coach-run-records",
+   "passed": true,
+   "checks": {
+    "no_horizontal_overflow": true,
+    "six_role_menus": true,
+    "at_most_three_points_per_card": true,
+    "touch_targets_at_least_44px": true,
+    "graphs_present": true,
+    "expected_sections": true,
+    "theme": true,
+    "power_blue_token": true
+   },
+   "observed": {
+    "theme": "dark",
+    "overflow_px": 0,
+    "top_menu": [
+     "홈",
+     "선수단",
+     "경기",
+     "훈련",
+     "일정",
+     "스태프"
+    ],
+    "bottom_menu": [],
+    "all_menu": [
+     "홈",
+     "선수단",
+     "경기",
+     "훈련",
+     "일정",
+     "스태프"
+    ],
+    "min_button_height": 44,
+    "max_points_in_a_card": 0,
+    "cards": 0,
+    "charts": 0,
+    "conclusion": null,
+    "headings": [
+     "Agent 실행 기록 2건"
+    ],
+    "text_length": 211,
+    "bg": "rgb(24, 24, 24)",
+    "accent": "#00B4FF"
+   }
+  },
+  {
+   "view": "08-mobile-director-work-review",
+   "passed": true,
+   "checks": {
+    "no_horizontal_overflow": true,
+    "six_role_menus": true,
+    "at_most_three_points_per_card": true,
+    "touch_targets_at_least_44px": true,
+    "graphs_present": true,
+    "expected_sections": true,
+    "theme": true,
+    "power_blue_token": true
+   },
+   "observed": {
+    "theme": "dark",
+    "overflow_px": 0,
+    "top_menu": [],
+    "bottom_menu": [
+     "홈",
+     "경기",
+     "일정",
+     "스태프",
+     "전체"
+    ],
+    "all_menu": [
+     "홈",
+     "선수단",
+     "경기",
+     "훈련",
+     "일정",
+     "스태프"
+    ],
+    "min_button_height": 44,
+    "max_points_in_a_card": 3,
+    "cards": 6,
+    "charts": 3,
+    "conclusion": "포항시체육회 (가상)전 브리핑 — 승인 대기 3건",
+    "headings": [
+     "검토 대기 3건",
+     "승인됨 · 전달 대기 0건",
+     "전달·완료 2건",
+     "거절·취소 1건"
+    ],
+    "text_length": 2219,
+    "bg": "rgb(24, 24, 24)",
+    "accent": "#00B4FF"
+   }
+  },
+  {
+   "view": "09-mobile-player-home",
+   "passed": true,
+   "checks": {
+    "no_horizontal_overflow": true,
+    "six_role_menus": true,
+    "at_most_three_points_per_card": true,
+    "touch_targets_at_least_44px": true,
+    "graphs_present": true,
+    "expected_sections": true,
+    "theme": true,
+    "power_blue_token": true
+   },
+   "observed": {
+    "theme": "dark",
+    "overflow_px": 0,
+    "top_menu": [],
+    "bottom_menu": [
+     "홈",
+     "경기",
+     "일정",
+     "스태프",
+     "전체"
+    ],
+    "all_menu": [
+     "홈",
+     "내 기량",
+     "경기",
+     "훈련",
+     "일정",
+     "스태프"
+    ],
+    "min_button_height": 52,
+    "max_points_in_a_card": 3,
+    "cards": 2,
+    "charts": 1,
+    "conclusion": "선수 A 님, 확인할 자료 0건",
+    "headings": [
+     "내 기량",
+     "경기 브리핑",
+     "받은 자료"
+    ],
+    "text_length": 700,
+    "bg": "rgb(24, 24, 24)",
+    "accent": "#00B4FF"
+   }
+  },
+  {
+   "view": "10-mobile-player-received-material",
+   "passed": true,
+   "checks": {
+    "no_horizontal_overflow": true,
+    "six_role_menus": true,
+    "at_most_three_points_per_card": true,
+    "touch_targets_at_least_44px": true,
+    "graphs_present": true,
+    "expected_sections": true,
+    "theme": true,
+    "power_blue_token": true
+   },
+   "observed": {
+    "theme": "dark",
+    "overflow_px": 0,
+    "top_menu": [],
+    "bottom_menu": [
+     "홈",
+     "경기",
+     "일정",
+     "스태프",
+     "전체"
+    ],
+    "all_menu": [
+     "홈",
+     "내 기량",
+     "경기",
+     "훈련",
+     "일정",
+     "스태프"
+    ],
+    "min_button_height": 56,
+    "max_points_in_a_card": 3,
+    "cards": 1,
+    "charts": 2,
+    "conclusion": "포항시체육회 (가상)전 준비 — 리시브 효율(정확+양호) 중심",
+    "headings": [
+     "내 경기 준비 자료",
+     "경기"
+    ],
+    "text_length": 469,
+    "bg": "rgb(24, 24, 24)",
+    "accent": "#00B4FF"
+   }
+  }
+ ],
+ "passed": true
+}

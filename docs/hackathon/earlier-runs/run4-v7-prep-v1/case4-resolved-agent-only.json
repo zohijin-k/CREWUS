@@ -1,0 +1,210 @@
+{
+  "run_id": "run-501258a41c5c4798",
+  "recorded_at": 1797000518.662,
+  "case": "4_resolved",
+  "kind": "observation_judgment",
+  "path": "agent_only",
+  "input_event": {
+    "kind": "score_display_change",
+    "source": "recorded reader output of licensed broadcast footage (local replay)",
+    "set_number": 2,
+    "display": {
+      "our_team(home)": 9,
+      "opponent(away)": 12
+    },
+    "media_ms": 164400,
+    "note": "issue already resolved by the director"
+  },
+  "user": {
+    "actor_id": "director",
+    "role": "director"
+  },
+  "data_read": [
+    "get_observation",
+    "get_coach_context"
+  ],
+  "tool_calls": [
+    {
+      "tool": "get_observation",
+      "args": {},
+      "result": {
+        "team": "demo-team",
+        "event": "c27bbfc7d2fcaf76101a3b9dede4a9b9e3bb0be44929d3b42deaaa70567d4a45",
+        "issue": "5a7a3122b90ca68f01c89c3360113456a0a7c3880b68e5c1d590bf488a2fdeb5",
+        "issue_state": "resolved",
+        "evidence_status": "confirmed",
+        "source_kind": "replay",
+        "content_kind": "consented",
+        "our_side": "unknown",
+        "verified_facts": [
+          {
+            "ref": "F1",
+            "fact": "issue_lifecycle",
+            "statement": "Issue state is 'resolved': closed. This observation was already handled; no new work is allowed on it."
+          },
+          {
+            "ref": "F2",
+            "fact": "evidence",
+            "statement": "Evidence status 'confirmed': 5 verified clip(s), including the latest display change. Usable."
+          },
+          {
+            "ref": "F3",
+            "fact": "score_state",
+            "statement": "Display score: home 9, away 12 (our side is not set)."
+          },
+          {
+            "ref": "F4",
+            "fact": "score_runs",
+            "statement": "Latest consecutive points: an unidentified side (our side is not set) scored 2 in a row."
+          },
+          {
+            "ref": "F5",
+            "fact": "match_flow",
+            "statement": "Last 5 observed points: home 2, away 3; momentum: even. Lead changes 0, ties 0."
+          },
+          {
+            "ref": "F6",
+            "fact": "score_data_quality",
+            "statement": "Data quality: 6 single-point changes observed, 0 gap(s) with unknown points. Small sample."
+          },
+          {
+            "ref": "F7",
+            "fact": "display_record",
+            "statement": "Broadcast display record: displayed set 2. Scoreboard corrections resolved by rule: 0; unexplained score decreases: 0."
+          }
+        ],
+        "limitations": "Score displays do not show technique, tactics, rotation, player identity, causes or rally counts."
+      }
+    },
+    {
+      "tool": "get_coach_context",
+      "args": {},
+      "result": {
+        "profile_version": 2,
+        "guidance": [
+          {
+            "ref": "G1",
+            "kind": "focus",
+            "text": "리시브 라인"
+          },
+          {
+            "ref": "G2",
+            "kind": "intervention_preference",
+            "text": "상대가 3점 이상 연속 득점하면 스태프 검토를 준비한다. 그 밖에는 조용히 있는다."
+          },
+          {
+            "ref": "G3",
+            "kind": "feedback_style",
+            "text": "concise, evidence-based"
+          }
+        ],
+        "recipient": {
+          "language": "ko",
+          "coach_language": "ko",
+          "interpreter_needed": false
+        },
+        "staff_roles": {
+          "performance_analyst": "Staff receive the verified score facts. Only when score facts are verified.",
+          "video_analyst": "Staff receive the clip timeline of the verified clips.",
+          "position_coach_assistant": "The draft is a task for the player; delivered only after director approval.",
+          "team_manager": "Schedules a follow-up observation and outcome record.",
+          "interpreter": "Only when interpreter_needed is true and there is a player task (then required)."
+        },
+        "guidance_kinds": {
+          "focus": "the topic of the work; alone never a reason to open a task"
+        }
+      }
+    },
+    {
+      "tool": "check_condition",
+      "args": {
+        "comparison": ">=",
+        "guidance_ref": "G2",
+        "guidance_says": "task_when_true",
+        "quantity": "opponent_points_in_a_row_now",
+        "value": 3
+      },
+      "result": {
+        "guidance_ref": "G2",
+        "result": "Not evaluated for a task: the lifecycle fact says this issue is already handled (closed). No new work is allowed on it whatever this condition is, so G2 does not support a task now. Do not call check_condition again for this observation; submit StaffJudgment."
+      }
+    }
+  ],
+  "references": {
+    "fact_refs": [],
+    "evidence_refs": [],
+    "statistics": [],
+    "facts": null,
+    "condition_checks": [
+      {
+        "args": {
+          "comparison": ">=",
+          "guidance_ref": "G2",
+          "guidance_says": "task_when_true",
+          "quantity": "opponent_points_in_a_row_now",
+          "value": 3
+        },
+        "answer": {
+          "guidance_ref": "G2",
+          "result": "Not evaluated for a task: the lifecycle fact says this issue is already handled (closed). No new work is allowed on it whatever this condition is, so G2 does not support a task now. Do not call check_condition again for this observation; submit StaffJudgment."
+        }
+      }
+    ]
+  },
+  "applied_guidance": [],
+  "applied_preference_ids": [],
+  "judgment": {
+    "state": "DEFER",
+    "state_ko": "보류",
+    "decision": null,
+    "decided_by": "safe_hold:agent_output_not_valid",
+    "importance": null,
+    "reason": null,
+    "agent_output_valid": false,
+    "validation_errors": [
+      "structured_response_missing"
+    ],
+    "first_pass": null,
+    "review_turn": false,
+    "review_findings": [],
+    "schema_rejections": 0
+  },
+  "output": null,
+  "approval": null,
+  "delivery": null,
+  "followup": null,
+  "model": "qwen3:8b",
+  "mode": "local",
+  "contract": "phase7-staff-v7",
+  "elapsed_seconds": 58.572,
+  "usage": {
+    "input_tokens": 9647,
+    "output_tokens": 270,
+    "total_tokens": 9917,
+    "largest_request_input_tokens": 2795
+  },
+  "api_cost_usd": 0,
+  "model_attempts": [
+    "tool",
+    "reminder"
+  ],
+  "context": {
+    "issue_state": "resolved",
+    "evidence_status": "confirmed",
+    "content_kind": "consented",
+    "source_kind": "replay",
+    "score_policy": "broadcast_display",
+    "context_hash": "57f9d923c07b15958a15d9a011698a9ca88fdfa3f7cbc2fb3ae943806ac0f3d9"
+  },
+  "tracing": {
+    "langsmith": false,
+    "note": "Local structured record. LangSmith tracing is disabled (LANGSMITH_TRACING=false); no trace left this machine."
+  },
+  "fact_sheet_hash": "3fa054fa2bef985e",
+  "service_response": {
+    "status": "guarded_no_execution",
+    "validation_errors": [
+      "lifecycle_state_does_not_permit_model_execution"
+    ]
+  }
+}

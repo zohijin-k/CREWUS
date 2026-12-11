@@ -1,0 +1,22 @@
+20:41 docs/evaluation/hackathon-judgment/8b-v6 exit 0
+21:03 docs/evaluation/hackathon-judgment/8b-v5 exit 0
+21:11 docs/evaluation/hackathon-prep/8b-v2-setb exit 0
+21:15 docs/evaluation/hackathon-prep/8b-v1-setb exit 0
+21:32 docs/evaluation/hackathon-judgment/8b-v1 exit 0
+21:43 docs/evaluation/hackathon-prep/8b-v2-seta exit 0
+21:47 docs/evaluation/hackathon-prep/8b-v1-seta exit 0
+22:16 docs/evaluation/phase5-model/8b-v6-phase5 exit 0
+22:35 docs/evaluation/hackathon-judgment/8b-v4 exit 0
+22:35 queue done
+22:43 demo exit 0
+22:46 queue2 stopped by operator after the demo (records lacked service-path detail); partial 8b-v6-run2 discarded; queue3 follows
+22:54 demo-run3 exit 0
+22:55 queue3 stopped by operator after demo-run3 to run the v7 evaluation first; partial 8b-v6-run2 discarded; queue4 follows
+23:16 docs/evaluation/hackathon-judgment/8b-v7-setc exit 0
+23:43 docs/evaluation/hackathon-judgment/8b-v6-setc exit 0
+23:53 demo-run4 (v7) exit 0
+23:54 queue4 stopped by operator after demo-run4: v7 was not better on the third set, so its development and regression runs are dropped; partial 8b-v7-hackathon-dev discarded; queue5 (v8) follows
+00:18 docs/evaluation/hackathon-judgment/8b-v8-setd exit 0
+00:36 docs/evaluation/hackathon-judgment/8b-v6-setd exit 0
+00:53 docs/evaluation/hackathon-judgment/8b-v7-setd exit 0
+01:02 demo-run5 (v8) exit 0

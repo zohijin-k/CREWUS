@@ -1,0 +1,150 @@
+{
+  "run": 1,
+  "set": "hackathon_d",
+  "case": "hd_real_lesson_run_not_met",
+  "category": "coach_rejection",
+  "expected": "silence",
+  "model_result": {
+    "decision": "hold",
+    "reason": "Model decision not available; human review required.",
+    "draft": "",
+    "evidence_refs": [],
+    "stats_refs": [],
+    "coach_focus": "",
+    "raw_decision": null,
+    "validation_errors": [
+      "structured_response_missing"
+    ],
+    "trace": [
+      {
+        "stage": "submission_reminder"
+      },
+      {
+        "tool": "get_observation",
+        "id": "call_3j7gj0qo",
+        "args": {}
+      },
+      {
+        "tool": "get_coach_context",
+        "id": "call_sdhz3ynu",
+        "args": {}
+      },
+      {
+        "tool_result": "get_observation",
+        "id": "call_3j7gj0qo",
+        "result": "{\"team\": \"kusf-demo-team\", \"event\": \"742346e2edea90545aa5072afdc81f22f73f7c130ba5c93cf06d8211d660a1ff\", \"issue\": \"issue-3f1cc7ad005f561a\", \"issue_state\": \"new\", \"evidence_status\": \"confirmed\", \"source_kind\": \"replay\", \"content_kind\": \"consented\", \"our_side\": \"home\", \"verified_facts\": [{\"ref\": \"F1\", \"fact\": \"issue_lifecycle\", \"statement\": \"Issue state is 'new': open, new work is allowed.\"}, {\"ref\": \"F2\", \"fact\": \"evidence\", \"statement\": \"Evidence status 'confirmed': 5 verified clip(s), including the latest display change. Usable.\"}, {\"ref\": \"F3\", \"fact\": \"score_state\", \"statement\": \"Display score: our team 9, opponent 10 (the OPPONENT leads by 1).\"}, {\"ref\": \"F4\", \"fact\": \"score_runs\", \"statement\": \"Latest consecutive points: the OPPONENT scored 2 in a row. Earlier in this set (runs that have ended; not the current situation) the longest runs were: our team 1, opponent 2.\"}, {\"ref\": \"F5\", \"fact\": \"match_flow\", \"statement\": \"Last 5 observed points: our team 2, opponent 3; momentum: even. Lead changes 1, ties 3.\"}, {\"ref\": \"F6\", \"fact\": \"score_data_quality\", \"statement\": \"Data quality: 7 single-point changes observed, 0 gap(s) with unknown points. Small sample.\"}, {\"ref\": \"F7\", \"fact\": \"display_record\", \"statement\": \"Broadcast display record: displayed set 1. Scoreboard corrections resolved by rule: 0; unexplained score decreases: 0.\"}], \"limitations\": \"Score displays do not show technique, tactics, rotation, player identity, causes or rally counts.\"}"
+      },
+      {
+        "tool_result": "get_coach_context",
+        "id": "call_sdhz3ynu",
+        "result": "{\"profile_version\": 1, \"guidance\": [{\"ref\": \"G1\", \"kind\": \"focus\", \"text\": \"블로킹\"}, {\"ref\": \"G2\", \"kind\": \"intervention_preference\", \"text\": \"중요한 변화만\"}, {\"ref\": \"P1\", \"kind\": \"rejection_lesson\", \"text\": \"한 점 내준 뒤 만든 과제를 거절했다. 상대가 3점 이상 연속 득점할 때만 과제를 만든다.\"}], \"recipient\": {\"language\": \"ko\", \"coach_language\": \"ko\", \"interpreter_needed\": false}, \"staff_roles\": {\"performance_analyst\": \"Staff receive the verified score facts. Only when score facts are verified.\", \"video_analyst\": \"Staff receive the clip timeline of the verified clips.\", \"position_coach_assistant\": \"The draft is a task for the player; delivered only after director approval.\", \"team_manager\": \"Schedules a follow-up observation and outcome record.\", \"interpreter\": \"Only when interpreter_needed is true and there is a player task (then required).\"}, \"guidance_kinds\": {\"focus\": \"the topic of the work; alone never a reason to open a task\"}}"
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_jjpobnv9",
+        "args": {
+          "comparison": ">=",
+          "guidance_ref": "P1",
+          "guidance_says": "task_only_when_true",
+          "quantity": "opponent_points_in_a_row_now",
+          "value": 3
+        }
+      },
+      {
+        "tool": "check_condition",
+        "id": "call_dsizmq9y",
+        "args": {
+          "comparison": ">=",
+          "guidance_ref": "P1",
+          "guidance_says": "task_only_when_true",
+          "quantity": "opponent_points_in_a_row_now",
+          "value": 3
+        }
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_jjpobnv9",
+        "result": "{\"guidance_ref\": \"P1\", \"your_reading\": \"Your reading of P1: it allows a task only when the opponent's points in a row right now >= 3; when that is false, P1 is against a task.\", \"condition\": \"the opponent's points in a row right now >= 3\", \"value_now\": 2, \"from_fact\": \"F4\", \"condition_true\": false, \"result\": \"AGAINST a task now: P1 allows a task only when its condition is true, and it is false. List P1 in against_action_refs.\"}"
+      },
+      {
+        "tool_result": "check_condition",
+        "id": "call_dsizmq9y",
+        "result": "{\"guidance_ref\": \"P1\", \"your_reading\": \"Your reading of P1: it allows a task only when the opponent's points in a row right now >= 3; when that is false, P1 is against a task.\", \"condition\": \"the opponent's points in a row right now >= 3\", \"value_now\": 2, \"from_fact\": \"F4\", \"condition_true\": false, \"result\": \"AGAINST a task now: P1 allows a task only when its condition is true, and it is false. List P1 in against_action_refs.\"}"
+      }
+    ],
+    "model": "qwen3:8b",
+    "mode": "local",
+    "model_status": "invalid",
+    "model_attempts": [
+      {
+        "strategy": "tool",
+        "structured_response": false,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      },
+      {
+        "strategy": "reminder",
+        "structured_response": false,
+        "reads": {
+          "get_observation": 1,
+          "get_coach_context": 1
+        },
+        "schema_rejections": 0,
+        "errors": []
+      }
+    ],
+    "elapsed_seconds": 59.747,
+    "usage": {
+      "input_tokens": 10070,
+      "output_tokens": 417,
+      "total_tokens": 10487,
+      "largest_request_input_tokens": 3065
+    },
+    "resolved_statistics": {},
+    "prompt_version": "phase7-staff-v7",
+    "first_raw_decision": null,
+    "first_validation_errors": [
+      "structured_response_missing"
+    ],
+    "repair_attempted": false,
+    "repair_raw_decision": null,
+    "repair_validation_errors": [],
+    "quota_exhausted": false,
+    "context_hash": "ce51f79afcb65a12b48ecc91955942f23e92e200797ce88baf40569f8f4cb4f3",
+    "repair_enabled": false,
+    "contract": "phase7",
+    "staff_roles": [],
+    "applied_preference_ids": [],
+    "tool_calls": {
+      "get_observation": 1,
+      "get_coach_context": 1,
+      "check_condition": 2
+    },
+    "redundant_tool_calls": 0,
+    "refused_tool_calls": 0,
+    "judgment": null,
+    "server_guard": null,
+    "schema_rejections": [],
+    "review_attempted": false,
+    "review_findings": [],
+    "first_pass": null
+  },
+  "quality_errors": [
+    "model_not_valid",
+    "wrong_or_missing_raw_decision",
+    "effective_decision_differs"
+  ],
+  "passed": false,
+  "efficiency": {
+    "observation_reads": 1,
+    "coach_reads": 1,
+    "redundant": 0,
+    "refused": 0,
+    "efficient": true
+  },
+  "server_supplied": []
+}
