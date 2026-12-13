@@ -1,8 +1,8 @@
-/* CREWUS semantic design tokens — brand base confirmed 2026-12 (Phase 2).
-   Signature theme: Full Dark (default). Alternate: Full Light. Accent: Power Blue #00B4FF.
+/* CREWUS semantic design tokens. Documented in docs/product/design-system.md.
+   Signature theme: Full Dark (default). Alternate: Full Light. Brand: Staff Black #181818, Surface #242424,
+   Divider #363636, Power Blue #00B4FF (primary action, selected state, key figure only).
    Components use only semantic tokens below, never raw brand values.
-   Contrast (WCAG 2.x) is verified by tests/test_tokens.py; change a value only with that test.
-   Final logo, typography, IA and per-screen design are NOT decided here. */
+   Contrast (WCAG 2.x) is verified by tests/test_tokens.py; change a value only with that test. */
 
 :root, html[data-theme=dark] {
   color-scheme: dark;
@@ -10,8 +10,8 @@
 
   --color-sidebar: #141414;
   --color-bg: #181818;
-  --color-surface: #222222;
-  --color-divider: #303030;          /* decorative separators only */
+  --color-surface: #242424;
+  --color-divider: #363636;          /* decorative separators only */
   --color-border-strong: #757575;    /* functional boundaries (inputs, controls): >= 3:1 */
   --color-text: #F5F5F5;
   --color-text-secondary: #A0A0A0;
@@ -25,11 +25,11 @@
   --color-success-text: #3FB950;
 
   /* Chart series (fixed order, never cycled). Validated with the dataviz palette checker:
-     dark surface #181818/#222222: all checks pass (Power Blue stepped to #00A6EB for the chart lightness band). */
+     dark surface #181818/#242424: all checks pass (Power Blue stepped to #00A6EB for the chart lightness band). */
   --chart-1: #00A6EB;
   --chart-2: #E76624;
   --chart-3: #00A888;
-  --chart-grid: #303030;
+  --chart-grid: #363636;
 }
 
 html[data-theme=light] {
@@ -62,7 +62,25 @@ html[data-theme=light] {
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
   --radius-sm: 4px;
   --radius-md: 6px;
-  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px; --space-8: 32px;
-  /* No gradients, glows or decorative shadows by design. */
+
+  /* Spacing: one 4px scale. Use only these steps. */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-6: 24px; --space-8: 32px; --space-10: 40px; --space-12: 48px;
+
+  /* Layout */
+  --content-max: 1200px;             /* every page, header and footer share this grid */
+  --gutter: 16px;                    /* page side padding: 16 mobile, 24 tablet, 32 desktop (app.css) */
+  --control-h: 44px;                 /* minimum touch target */
+
+  /* Typography: size / weight pairs */
+  --fs-page: 28px;    --fw-page: 700;      /* page title */
+  --fs-section: 20px; --fw-section: 600;   /* section title */
+  --fs-card: 16px;    --fw-card: 600;      /* card title */
+  --fs-body: 16px;    --fw-body: 400;      /* body */
+  --fs-small: 14px;   --fw-small: 400;     /* secondary text; nothing smaller in the UI */
+  --fs-figure: 32px;  --fw-figure: 700;    /* key figure: 32 mobile, 36 tablet, 40 desktop (app.css); whole pixels only */
+  --ls-ko: 0.05em;                         /* Hangul runs only (span.ko); Latin, digits and figures stay at 0 */
+
+  /* No gradients, glows, decorative shadows or motion by design. */
   --shadow-none: none;
 }

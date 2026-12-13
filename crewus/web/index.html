@@ -2,7 +2,7 @@
 <html lang="ko" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#141414">
 <title>CREWUS | 팀 업무 공간</title>
 <link rel="manifest" href="/manifest.webmanifest">
@@ -11,18 +11,19 @@
 <script src="/app.js" defer></script>
 </head>
 <body>
-<header><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>CREWUS <small>Phase 4</small></a><div class="header-controls"><span id="identity"></span><button id="menu" type="button" aria-controls="all-menu" hidden>전체 메뉴</button><button id="theme" type="button" aria-label="라이트/다크 화면 전환">라이트 모드</button><button id="logout" hidden>로그아웃</button></div></header>
-<main>
-<section id="login" hidden><h1>팀 업무 공간</h1><p class="lead">A new position. A better team.</p><p class="meta">One app, one staff, your philosophy.</p><p>로컬 기술 검증 환경입니다. 선수·경기 데이터는 모두 시연용 합성 데이터입니다.</p><div id="roles"></div><p class="meta">역할은 서버의 데모 계정으로 전환되며, 실제 서비스 인증과 구분됩니다.</p></section>
+<div id="busy" hidden></div>
+<header><div class="wrap"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>CREWUS</a><div class="header-controls"><span id="identity"></span><button id="menu" type="button" aria-controls="all-menu" hidden>전체 메뉴</button><button id="theme" type="button" aria-label="라이트/다크 화면 전환">라이트 모드</button><button id="logout" type="button" hidden>로그아웃</button></div></div></header>
+<main class="wrap">
+<section id="login" hidden><h1>팀 업무 공간</h1><p class="lead">A new position. A better team.</p><p class="meta">로컬 시연 환경입니다. 선수·경기 데이터는 모두 시연용 합성 데이터이고, 역할은 서버의 데모 계정으로 전환됩니다.</p><div id="roles"></div></section>
 <section id="workspace" hidden>
-<div class="intro"><h1 id="title"></h1><button id="refresh">새로고침</button></div>
 <nav id="navigation" aria-label="주 메뉴"></nav>
-<div id="notice" role="status" aria-live="polite"></div>
+<div class="intro"><h1 id="title"></h1><button id="refresh" type="button">새로고침</button></div>
 <div id="content" aria-live="polite"></div>
 </section>
 <nav id="all-menu" aria-label="전체 메뉴" hidden></nav>
 </main>
+<div id="notice" role="status" aria-live="polite"></div>
 <nav id="bottom-nav" aria-label="주요 메뉴"></nav>
-<footer>CREWUS · A new position. A better team. · 로컬 기술 검증 · 최종 로고·타이포그래피·화면 디자인 미확정</footer>
+<footer><div class="wrap">CREWUS · A new position. A better team. · 로컬 시연 환경 · 시연용 합성 데이터</div></footer>
 </body>
 </html>

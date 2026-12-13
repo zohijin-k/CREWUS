@@ -1,0 +1,7881 @@
+{
+ "summary": {
+  "label": "before",
+  "web": "/private/tmp/claude-501/s/050775244621/scratchpad/before/crewus/web",
+  "views": 144,
+  "views_passed": 0,
+  "failed_by_check": {
+   "no_horizontal_overflow": [],
+   "no_overlapping_controls": [],
+   "touch_targets_44": [
+    "d1440/coach-01-home",
+    "d1440/coach-02-work-review",
+    "d1440/coach-03-squad-graph",
+    "d1440/director-01-home",
+    "d1440/director-01-home-light",
+    "d1440/director-02-squad-player",
+    "d1440/director-03-squad-graph",
+    "d1440/director-04-games",
+    "d1440/director-05-live",
+    "d1440/director-06-training",
+    "d1440/director-07-schedule",
+    "d1440/director-08-work-review",
+    "d1440/director-09-knowledge",
+    "d1440/director-10-proposals",
+    "d1440/director-11-profile",
+    "d1440/director-12-chat",
+    "d1440/player-01-home",
+    "d1440/player-01-home-light",
+    "d1440/player-02-my-skills",
+    "d1440/player-03-games",
+    "d1440/player-04-training",
+    "d1440/player-05-schedule",
+    "d1440/player-06-staff",
+    "d1920/coach-01-home",
+    "d1920/coach-02-work-review",
+    "d1920/coach-03-squad-graph",
+    "d1920/director-01-home",
+    "d1920/director-01-home-light",
+    "d1920/director-02-squad-player",
+    "d1920/director-03-squad-graph",
+    "d1920/director-04-games",
+    "d1920/director-05-live",
+    "d1920/director-06-training",
+    "d1920/director-07-schedule",
+    "d1920/director-08-work-review",
+    "d1920/director-09-knowledge",
+    "d1920/director-10-proposals",
+    "d1920/director-11-profile",
+    "d1920/director-12-chat",
+    "d1920/player-01-home",
+    "d1920/player-01-home-light",
+    "d1920/player-02-my-skills",
+    "d1920/player-03-games",
+    "d1920/player-04-training",
+    "d1920/player-05-schedule",
+    "d1920/player-06-staff",
+    "m360/coach-02-work-review",
+    "m360/coach-03-squad-graph",
+    "m360/director-02-squad-player",
+    "m360/director-03-squad-graph",
+    "m360/director-04-games",
+    "m360/director-05-live",
+    "m360/director-06-training",
+    "m360/director-08-work-review",
+    "m360/director-09-knowledge",
+    "m360/director-10-proposals",
+    "m360/director-12-chat",
+    "m360/player-01-home",
+    "m360/player-01-home-light",
+    "m360/player-03-games",
+    "m360/player-06-staff",
+    "m390/coach-02-work-review",
+    "m390/coach-03-squad-graph",
+    "m390/director-02-squad-player",
+    "m390/director-03-squad-graph",
+    "m390/director-04-games",
+    "m390/director-05-live",
+    "m390/director-06-training",
+    "m390/director-08-work-review",
+    "m390/director-09-knowledge",
+    "m390/director-10-proposals",
+    "m390/director-12-chat",
+    "m390/player-01-home",
+    "m390/player-01-home-light",
+    "m390/player-03-games",
+    "m390/player-06-staff",
+    "t1024/coach-01-home",
+    "t1024/coach-02-work-review",
+    "t1024/coach-03-squad-graph",
+    "t1024/director-01-home",
+    "t1024/director-01-home-light",
+    "t1024/director-02-squad-player",
+    "t1024/director-03-squad-graph",
+    "t1024/director-04-games",
+    "t1024/director-05-live",
+    "t1024/director-06-training",
+    "t1024/director-07-schedule",
+    "t1024/director-08-work-review",
+    "t1024/director-09-knowledge",
+    "t1024/director-10-proposals",
+    "t1024/director-11-profile",
+    "t1024/director-12-chat",
+    "t1024/player-01-home",
+    "t1024/player-01-home-light",
+    "t1024/player-02-my-skills",
+    "t1024/player-03-games",
+    "t1024/player-04-training",
+    "t1024/player-05-schedule",
+    "t1024/player-06-staff",
+    "t768/coach-01-home",
+    "t768/coach-02-work-review",
+    "t768/coach-03-squad-graph",
+    "t768/director-01-home",
+    "t768/director-01-home-light",
+    "t768/director-02-squad-player",
+    "t768/director-03-squad-graph",
+    "t768/director-04-games",
+    "t768/director-05-live",
+    "t768/director-06-training",
+    "t768/director-07-schedule",
+    "t768/director-08-work-review",
+    "t768/director-09-knowledge",
+    "t768/director-10-proposals",
+    "t768/director-11-profile",
+    "t768/director-12-chat",
+    "t768/player-01-home",
+    "t768/player-01-home-light",
+    "t768/player-02-my-skills",
+    "t768/player-03-games",
+    "t768/player-04-training",
+    "t768/player-05-schedule",
+    "t768/player-06-staff"
+   ],
+   "no_text_under_14px": [
+    "d1440/coach-01-home",
+    "d1440/coach-02-work-review",
+    "d1440/coach-03-squad-graph",
+    "d1440/director-01-home",
+    "d1440/director-01-home-light",
+    "d1440/director-02-squad-player",
+    "d1440/director-03-squad-graph",
+    "d1440/director-04-games",
+    "d1440/director-05-live",
+    "d1440/director-06-training",
+    "d1440/director-07-schedule",
+    "d1440/director-08-work-review",
+    "d1440/director-09-knowledge",
+    "d1440/director-10-proposals",
+    "d1440/director-11-profile",
+    "d1440/director-12-chat",
+    "d1440/login",
+    "d1440/player-01-home",
+    "d1440/player-01-home-light",
+    "d1440/player-02-my-skills",
+    "d1440/player-03-games",
+    "d1440/player-04-training",
+    "d1440/player-05-schedule",
+    "d1440/player-06-staff",
+    "d1920/coach-01-home",
+    "d1920/coach-02-work-review",
+    "d1920/coach-03-squad-graph",
+    "d1920/director-01-home",
+    "d1920/director-01-home-light",
+    "d1920/director-02-squad-player",
+    "d1920/director-03-squad-graph",
+    "d1920/director-04-games",
+    "d1920/director-05-live",
+    "d1920/director-06-training",
+    "d1920/director-07-schedule",
+    "d1920/director-08-work-review",
+    "d1920/director-09-knowledge",
+    "d1920/director-10-proposals",
+    "d1920/director-11-profile",
+    "d1920/director-12-chat",
+    "d1920/login",
+    "d1920/player-01-home",
+    "d1920/player-01-home-light",
+    "d1920/player-02-my-skills",
+    "d1920/player-03-games",
+    "d1920/player-04-training",
+    "d1920/player-05-schedule",
+    "d1920/player-06-staff",
+    "m360/coach-01-home",
+    "m360/coach-02-work-review",
+    "m360/coach-03-squad-graph",
+    "m360/director-01-home",
+    "m360/director-01-home-light",
+    "m360/director-02-squad-player",
+    "m360/director-03-squad-graph",
+    "m360/director-04-games",
+    "m360/director-05-live",
+    "m360/director-06-training",
+    "m360/director-07-schedule",
+    "m360/director-08-work-review",
+    "m360/director-09-knowledge",
+    "m360/director-10-proposals",
+    "m360/director-11-profile",
+    "m360/director-12-chat",
+    "m360/login",
+    "m360/player-01-home",
+    "m360/player-01-home-light",
+    "m360/player-02-my-skills",
+    "m360/player-03-games",
+    "m360/player-04-training",
+    "m360/player-05-schedule",
+    "m360/player-06-staff",
+    "m390/coach-01-home",
+    "m390/coach-02-work-review",
+    "m390/coach-03-squad-graph",
+    "m390/director-01-home",
+    "m390/director-01-home-light",
+    "m390/director-02-squad-player",
+    "m390/director-03-squad-graph",
+    "m390/director-04-games",
+    "m390/director-05-live",
+    "m390/director-06-training",
+    "m390/director-07-schedule",
+    "m390/director-08-work-review",
+    "m390/director-09-knowledge",
+    "m390/director-10-proposals",
+    "m390/director-11-profile",
+    "m390/director-12-chat",
+    "m390/login",
+    "m390/player-01-home",
+    "m390/player-01-home-light",
+    "m390/player-02-my-skills",
+    "m390/player-03-games",
+    "m390/player-04-training",
+    "m390/player-05-schedule",
+    "m390/player-06-staff",
+    "t1024/coach-01-home",
+    "t1024/coach-02-work-review",
+    "t1024/coach-03-squad-graph",
+    "t1024/director-01-home",
+    "t1024/director-01-home-light",
+    "t1024/director-02-squad-player",
+    "t1024/director-03-squad-graph",
+    "t1024/director-04-games",
+    "t1024/director-05-live",
+    "t1024/director-06-training",
+    "t1024/director-07-schedule",
+    "t1024/director-08-work-review",
+    "t1024/director-09-knowledge",
+    "t1024/director-10-proposals",
+    "t1024/director-11-profile",
+    "t1024/director-12-chat",
+    "t1024/login",
+    "t1024/player-01-home",
+    "t1024/player-01-home-light",
+    "t1024/player-02-my-skills",
+    "t1024/player-03-games",
+    "t1024/player-04-training",
+    "t1024/player-05-schedule",
+    "t1024/player-06-staff",
+    "t768/coach-01-home",
+    "t768/coach-02-work-review",
+    "t768/coach-03-squad-graph",
+    "t768/director-01-home",
+    "t768/director-01-home-light",
+    "t768/director-02-squad-player",
+    "t768/director-03-squad-graph",
+    "t768/director-04-games",
+    "t768/director-05-live",
+    "t768/director-06-training",
+    "t768/director-07-schedule",
+    "t768/director-08-work-review",
+    "t768/director-09-knowledge",
+    "t768/director-10-proposals",
+    "t768/director-11-profile",
+    "t768/director-12-chat",
+    "t768/login",
+    "t768/player-01-home",
+    "t768/player-01-home-light",
+    "t768/player-02-my-skills",
+    "t768/player-03-games",
+    "t768/player-04-training",
+    "t768/player-05-schedule",
+    "t768/player-06-staff"
+   ]
+  },
+  "flows": {
+   "tab_select": true,
+   "subtab_select": false,
+   "hover_active": true,
+   "refresh": true,
+   "approve": true,
+   "reject": true,
+   "live_update": true
+  },
+  "navigation_failures": [],
+  "script_errors": [
+   "Failed to load resource: the server responded with a status of 400 (Bad Request) :59669/api/evidence/50e1f6b47d56538af6a537a7f0d90033d1b411c6",
+   "Failed to load resource: the server responded with a status of 400 (Bad Request) :59669/api/evidence/50e1f6b47d56538af6a537a7f0d90033d1b411c6",
+   "Failed to load resource: the server responded with a status of 400 (Bad Request) :59669/api/evidence/50e1f6b47d56538af6a537a7f0d90033d1b411c6",
+   "Failed to load resource: the server responded with a status of 400 (Bad Request) :59669/api/evidence/50e1f6b47d56538af6a537a7f0d90033d1b411c6",
+   "Failed to load resource: the server responded with a status of 400 (Bad Request) :59669/api/evidence/50e1f6b47d56538af6a537a7f0d90033d1b411c6",
+   "Failed to load resource: the server responded with a status of 400 (Bad Request) :59669/api/evidence/50e1f6b47d56538af6a537a7f0d90033d1b411c6"
+  ]
+ },
+ "flows": {
+  "tab_select": {
+   "stable": true,
+   "before": [
+    [
+     20,
+     175.5,
+     21.8,
+     50.8
+    ],
+    [
+     57.8,
+     175.5,
+     49.5,
+     50.8
+    ],
+    [
+     123.4,
+     175.5,
+     35.7,
+     50.8
+    ],
+    [
+     175.1,
+     175.5,
+     35.7,
+     50.8
+    ],
+    [
+     226.8,
+     175.5,
+     35.7,
+     50.8
+    ],
+    [
+     278.4,
+     175.5,
+     49.5,
+     50.8
+    ]
+   ],
+   "after": [
+    [
+     20,
+     175.5,
+     21.8,
+     50.8
+    ],
+    [
+     57.8,
+     175.5,
+     49.5,
+     50.8
+    ],
+    [
+     123.4,
+     175.5,
+     35.7,
+     50.8
+    ],
+    [
+     175.1,
+     175.5,
+     35.7,
+     50.8
+    ],
+    [
+     226.8,
+     175.5,
+     35.7,
+     50.8
+    ],
+    [
+     278.4,
+     175.5,
+     49.5,
+     50.8
+    ]
+   ]
+  },
+  "subtab_select": {
+   "stable": false,
+   "before": [
+    [
+     20,
+     251.3,
+     85.3,
+     44
+    ],
+    [
+     113.3,
+     251.3,
+     71.7,
+     44
+    ],
+    [
+     193,
+     251.3,
+     132.5,
+     44
+    ],
+    [
+     333.6,
+     251.3,
+     99.4,
+     44
+    ],
+    [
+     441,
+     251.3,
+     85.6,
+     44
+    ],
+    [
+     534.5,
+     251.3,
+     99.4,
+     44
+    ]
+   ],
+   "after": [
+    [
+     20,
+     251.3,
+     85.6,
+     44
+    ],
+    [
+     113.6,
+     251.3,
+     71.5,
+     44
+    ],
+    [
+     193,
+     251.3,
+     132.5,
+     44
+    ],
+    [
+     333.6,
+     251.3,
+     99.4,
+     44
+    ],
+    [
+     441,
+     251.3,
+     85.6,
+     44
+    ],
+    [
+     534.5,
+     251.3,
+     99.4,
+     44
+    ]
+   ]
+  },
+  "hover_active": [
+   {
+    "selector": "#navigation button:not(.active)",
+    "states": [
+     "hover"
+    ],
+    "before": [
+     [
+      20,
+      175.5,
+      21.8,
+      50.8
+     ]
+    ],
+    "after": [
+     [
+      20,
+      175.5,
+      21.8,
+      50.8
+     ]
+    ],
+    "stable": true
+   },
+   {
+    "selector": "#navigation button:not(.active)",
+    "states": [
+     "active"
+    ],
+    "before": [
+     [
+      20,
+      175.5,
+      21.8,
+      50.8
+     ]
+    ],
+    "after": [
+     [
+      20,
+      175.5,
+      21.8,
+      50.8
+     ]
+    ],
+    "stable": true
+   },
+   {
+    "selector": "#content .subnav button:not(.active)",
+    "states": [
+     "hover"
+    ],
+    "before": [
+     [
+      113.3,
+      251.3,
+      71.7,
+      44
+     ]
+    ],
+    "after": [
+     [
+      113.3,
+      251.3,
+      71.7,
+      44
+     ]
+    ],
+    "stable": true
+   },
+   {
+    "selector": "#content .primary",
+    "states": [
+     "hover"
+    ],
+    "before": [
+     [
+      43,
+      709.2,
+      160,
+      48
+     ]
+    ],
+    "after": [
+     [
+      43,
+      709.2,
+      160,
+      48
+     ]
+    ],
+    "stable": true
+   },
+   {
+    "selector": "#content .primary",
+    "states": [
+     "active"
+    ],
+    "before": [
+     [
+      43,
+      709.2,
+      160,
+      48
+     ]
+    ],
+    "after": [
+     [
+      43,
+      709.2,
+      160,
+      48
+     ]
+    ],
+    "stable": true
+   },
+   {
+    "selector": "#content button:not(.primary)",
+    "states": [
+     "hover"
+    ],
+    "before": [
+     [
+      20,
+      251.3,
+      85.3,
+      44
+     ]
+    ],
+    "after": [
+     [
+      20,
+      251.3,
+      85.3,
+      44
+     ]
+    ],
+    "stable": true
+   },
+   {
+    "selector": "#content .primary",
+    "states": [
+     "focus-visible"
+    ],
+    "before": [
+     [
+      43,
+      709.2,
+      160,
+      48
+     ]
+    ],
+    "after": [
+     [
+      43,
+      709.2,
+      160,
+      48
+     ]
+    ],
+    "stable": true
+   }
+  ],
+  "refresh": {
+   "stable": true,
+   "before": [
+    [
+     20,
+     102,
+     76.1,
+     37.5
+    ],
+    [
+     20,
+     175.5,
+     984,
+     51.8
+    ],
+    [
+     20,
+     251.3,
+     984,
+     44
+    ]
+   ],
+   "after": [
+    [
+     20,
+     102,
+     76.1,
+     37.5
+    ],
+    [
+     20,
+     175.5,
+     984,
+     51.8
+    ],
+    [
+     20,
+     251.3,
+     984,
+     44
+    ]
+   ]
+  },
+  "approve": {
+   "clicked": true,
+   "stable": true,
+   "scroll_before": 0,
+   "scroll_after": 349,
+   "notice": ""
+  },
+  "reject": {
+   "clicked": true,
+   "stable": true,
+   "scroll_before": 349,
+   "scroll_after": 320,
+   "notice": ""
+  },
+  "live_update": {
+   "updated": true,
+   "figure_before": "50.7% (38/75)",
+   "figure_after": "51.9% (40/77)",
+   "stable": true,
+   "notice": "기록이 갱신되어 그래프를 다시 계산했습니다."
+  }
+ },
+ "views": [
+  {
+   "viewport": "m360",
+   "screen": "login",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": true,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [],
+   "overlap_count": 0,
+   "tiny_text_count": 4,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": null,
+   "h3": null,
+   "ko_text": null,
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 328,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "m360",
+   "screen": "director-01-home",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": true,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [],
+   "overlap_count": 0,
+   "tiny_text_count": 19,
+   "svg_text_min_px": 7,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "13px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "22px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "22px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 328,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 3
+  },
+  {
+   "viewport": "m360",
+   "screen": "director-02-squad-player",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "input \"\" 174x42",
+    "select \"없음리시브 효율(정확+양호)리시브 범실률공격\" 172x39"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 45,
+   "svg_text_min_px": 7,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "16px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "16px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "22px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "22px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 328,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "m360",
+   "screen": "director-03-squad-graph",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "select \"리시브 정확률리시브 효율(정확+양호)리시브 \" 172x39"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 15,
+   "svg_text_min_px": 7,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "16px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "22px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "22px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 328,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "m360",
+   "screen": "director-04-games",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "input \"\" 174x42",
+    "select \"1일 뒤2일 뒤3일 뒤5일 뒤7일 뒤\" 77x39"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 16,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "16px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 328,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "m360",
+   "screen": "director-05-live",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "select \"미지정홈 (점수판 왼쪽)원정 (점수판 오른쪽\" 155x39",
+    "label \"이 관찰을 복기·추가 근거 수집 과제로 검토\" 328x22",
+    "summary \"관찰 · 객관적 통계 · Agent 실행 기\" 328x25"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 17,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "16px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "16px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 328,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "m360",
+   "screen": "director-06-training",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "input \"\" 174x42"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 4,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 328,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "m360",
+   "screen": "director-07-schedule",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": true,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [],
+   "overlap_count": 0,
+   "tiny_text_count": 16,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 328,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "m360",
+   "screen": "director-08-work-review",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "select \"완료일부미완료필요 없어짐\" 105x39",
+    "input \"\" 174x42"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 55,
+   "svg_text_min_px": 7,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "16px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "22px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "22px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 328,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 5
+  },
+  {
+   "viewport": "m360",
+   "screen": "director-09-knowledge",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "select \"감독 철학지도 방식선수 메모팀 원칙상대 분석\" 93x39",
+    "select \"팀 전체포지션선수상대 팀이번 경기\" 93x39",
+    "input \"\" 174x42",
+    "select \"없음리시브공격서브블로킹디그훈련량소통\" 77x39",
+    "select \"강조피함제한\" 65x39",
+    "label \"이번 경기에만 적용 (일회성 지시)\" 328x22",
+    "label \"비공개 메모 (나만 보기, 자료에 쓰지 않음\" 328x22"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 22,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "16px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 328,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "m360",
+   "screen": "director-10-proposals",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "label \"이 사유를 다음 업무에도 적용 (지속 선호로\" 328x22",
+    "summary \"버전 및 무결성 기록\" 328x25"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 22,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "16px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "16px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 328,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "m360",
+   "screen": "director-11-profile",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": true,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [],
+   "overlap_count": 0,
+   "tiny_text_count": 5,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "16px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 328,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 2
+  },
+  {
+   "viewport": "m360",
+   "screen": "director-12-chat",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "input \"\" 174x42"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 5,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "16px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 328,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "m360",
+   "screen": "coach-01-home",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": true,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [],
+   "overlap_count": 0,
+   "tiny_text_count": 19,
+   "svg_text_min_px": 7,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "13px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "22px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "22px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 328,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 3
+  },
+  {
+   "viewport": "m360",
+   "screen": "coach-02-work-review",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "select \"완료일부미완료필요 없어짐\" 105x39",
+    "input \"\" 174x42"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 55,
+   "svg_text_min_px": 7,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "16px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "22px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "22px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 328,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "m360",
+   "screen": "coach-03-squad-graph",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "select \"리시브 정확률리시브 효율(정확+양호)리시브 \" 172x39"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 15,
+   "svg_text_min_px": 7,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "16px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "22px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "22px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 328,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "m360",
+   "screen": "player-01-home",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "input \"\" 174x42"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 15,
+   "svg_text_min_px": 7,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "13px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "22px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "22px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 328,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "m360",
+   "screen": "player-02-my-skills",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": true,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [],
+   "overlap_count": 0,
+   "tiny_text_count": 30,
+   "svg_text_min_px": 7,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "22px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "22px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 328,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "m360",
+   "screen": "player-03-games",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "input \"\" 174x42"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 15,
+   "svg_text_min_px": 7,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": {
+    "size": "14px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 328,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "m360",
+   "screen": "player-04-training",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": true,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [],
+   "overlap_count": 0,
+   "tiny_text_count": 4,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 328,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "m360",
+   "screen": "player-05-schedule",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": true,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [],
+   "overlap_count": 0,
+   "tiny_text_count": 5,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 328,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "m360",
+   "screen": "player-06-staff",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "input \"\" 174x42",
+    "label \"답이 없으면 코치에게 질문 전달\" 328x22"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 5,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 328,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "m360",
+   "screen": "director-01-home-light",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": true,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [],
+   "overlap_count": 0,
+   "tiny_text_count": 19,
+   "svg_text_min_px": 7,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "13px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "22px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "22px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 328,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 3
+  },
+  {
+   "viewport": "m360",
+   "screen": "player-01-home-light",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "input \"\" 174x42"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 15,
+   "svg_text_min_px": 7,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "13px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "22px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "22px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 328,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "m390",
+   "screen": "login",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": true,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [],
+   "overlap_count": 0,
+   "tiny_text_count": 4,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": null,
+   "h3": null,
+   "ko_text": null,
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 358,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "m390",
+   "screen": "director-01-home",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": true,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [],
+   "overlap_count": 0,
+   "tiny_text_count": 19,
+   "svg_text_min_px": 8,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "13px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "22px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "22px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 358,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 3
+  },
+  {
+   "viewport": "m390",
+   "screen": "director-02-squad-player",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "input \"\" 174x42",
+    "select \"없음리시브 효율(정확+양호)리시브 범실률공격\" 172x39"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 45,
+   "svg_text_min_px": 8,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "16px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "16px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "22px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "22px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 358,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "m390",
+   "screen": "director-03-squad-graph",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "select \"리시브 정확률리시브 효율(정확+양호)리시브 \" 172x39"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 15,
+   "svg_text_min_px": 8,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "16px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "22px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "22px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 358,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "m390",
+   "screen": "director-04-games",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "input \"\" 174x42",
+    "select \"1일 뒤2일 뒤3일 뒤5일 뒤7일 뒤\" 77x39"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 16,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "16px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 358,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "m390",
+   "screen": "director-05-live",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "select \"미지정홈 (점수판 왼쪽)원정 (점수판 오른쪽\" 155x39",
+    "label \"이 관찰을 복기·추가 근거 수집 과제로 검토\" 358x22",
+    "summary \"관찰 · 객관적 통계 · Agent 실행 기\" 358x25"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 17,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "16px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "16px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 358,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "m390",
+   "screen": "director-06-training",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "input \"\" 174x42"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 4,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 358,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "m390",
+   "screen": "director-07-schedule",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": true,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [],
+   "overlap_count": 0,
+   "tiny_text_count": 16,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 358,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "m390",
+   "screen": "director-08-work-review",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "select \"완료일부미완료필요 없어짐\" 105x39",
+    "input \"\" 174x42"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 55,
+   "svg_text_min_px": 7,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "16px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "22px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "22px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 358,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 5
+  },
+  {
+   "viewport": "m390",
+   "screen": "director-09-knowledge",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "select \"감독 철학지도 방식선수 메모팀 원칙상대 분석\" 93x39",
+    "select \"팀 전체포지션선수상대 팀이번 경기\" 93x39",
+    "input \"\" 174x42",
+    "select \"없음리시브공격서브블로킹디그훈련량소통\" 77x39",
+    "select \"강조피함제한\" 65x39",
+    "label \"이번 경기에만 적용 (일회성 지시)\" 358x22",
+    "label \"비공개 메모 (나만 보기, 자료에 쓰지 않음\" 358x22"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 22,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "16px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 358,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "m390",
+   "screen": "director-10-proposals",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "label \"이 사유를 다음 업무에도 적용 (지속 선호로\" 358x22",
+    "summary \"버전 및 무결성 기록\" 358x25"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 22,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "16px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "16px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 358,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "m390",
+   "screen": "director-11-profile",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": true,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [],
+   "overlap_count": 0,
+   "tiny_text_count": 5,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "16px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 358,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 2
+  },
+  {
+   "viewport": "m390",
+   "screen": "director-12-chat",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "input \"\" 174x42"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 5,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "16px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 358,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "m390",
+   "screen": "coach-01-home",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": true,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [],
+   "overlap_count": 0,
+   "tiny_text_count": 19,
+   "svg_text_min_px": 8,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "13px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "22px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "22px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 358,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 3
+  },
+  {
+   "viewport": "m390",
+   "screen": "coach-02-work-review",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "select \"완료일부미완료필요 없어짐\" 105x39",
+    "input \"\" 174x42"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 55,
+   "svg_text_min_px": 7,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "16px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "22px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "22px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 358,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "m390",
+   "screen": "coach-03-squad-graph",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "select \"리시브 정확률리시브 효율(정확+양호)리시브 \" 172x39"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 15,
+   "svg_text_min_px": 8,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "16px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "22px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "22px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 358,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "m390",
+   "screen": "player-01-home",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "input \"\" 174x42"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 15,
+   "svg_text_min_px": 7,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "13px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "22px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "22px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 358,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "m390",
+   "screen": "player-02-my-skills",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": true,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [],
+   "overlap_count": 0,
+   "tiny_text_count": 30,
+   "svg_text_min_px": 8,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "22px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "22px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 358,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "m390",
+   "screen": "player-03-games",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "input \"\" 174x42"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 15,
+   "svg_text_min_px": 7,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": {
+    "size": "14px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 358,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "m390",
+   "screen": "player-04-training",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": true,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [],
+   "overlap_count": 0,
+   "tiny_text_count": 4,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 358,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "m390",
+   "screen": "player-05-schedule",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": true,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [],
+   "overlap_count": 0,
+   "tiny_text_count": 5,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 358,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "m390",
+   "screen": "player-06-staff",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "input \"\" 174x42",
+    "label \"답이 없으면 코치에게 질문 전달\" 358x22"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 5,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 358,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "m390",
+   "screen": "director-01-home-light",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": true,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [],
+   "overlap_count": 0,
+   "tiny_text_count": 19,
+   "svg_text_min_px": 8,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "13px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "22px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "22px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 358,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 3
+  },
+  {
+   "viewport": "m390",
+   "screen": "player-01-home-light",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "input \"\" 174x42"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 15,
+   "svg_text_min_px": 7,
+   "title": {
+    "size": "25px",
+    "weight": "700",
+    "letterSpacing": "-0.5px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "13px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "22px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "22px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 358,
+    "left": 16,
+    "right_gap": 16
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "t768",
+   "screen": "login",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": true,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [],
+   "overlap_count": 0,
+   "tiny_text_count": 5,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": null,
+   "h3": null,
+   "ko_text": null,
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 728,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "t768",
+   "screen": "director-01-home",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 20,
+   "svg_text_min_px": 16,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "19px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "13px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 728,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 3
+  },
+  {
+   "viewport": "t768",
+   "screen": "director-02-squad-player",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "input \"\" 174x42",
+    "select \"없음리시브 효율(정확+양호)리시브 범실률공격\" 172x39"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 46,
+   "svg_text_min_px": 10,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "16px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "16px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 728,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "t768",
+   "screen": "director-03-squad-graph",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "select \"리시브 정확률리시브 효율(정확+양호)리시브 \" 172x39"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 16,
+   "svg_text_min_px": 8,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "16px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 728,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "t768",
+   "screen": "director-04-games",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "input \"\" 174x42",
+    "select \"1일 뒤2일 뒤3일 뒤5일 뒤7일 뒤\" 77x39"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 17,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "16px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 728,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "t768",
+   "screen": "director-05-live",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "select \"미지정홈 (점수판 왼쪽)원정 (점수판 오른쪽\" 155x39",
+    "label \"이 관찰을 복기·추가 근거 수집 과제로 검토\" 728x22",
+    "summary \"관찰 · 객관적 통계 · Agent 실행 기\" 439x25"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 18,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "16px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "16px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 728,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "t768",
+   "screen": "director-06-training",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "input \"\" 174x42"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 5,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 728,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "t768",
+   "screen": "director-07-schedule",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 17,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 728,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "t768",
+   "screen": "director-08-work-review",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "select \"완료일부미완료필요 없어짐\" 105x39",
+    "input \"\" 174x42"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 56,
+   "svg_text_min_px": 16,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "19px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "16px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 728,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 5
+  },
+  {
+   "viewport": "t768",
+   "screen": "director-09-knowledge",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "select \"감독 철학지도 방식선수 메모팀 원칙상대 분석\" 93x39",
+    "select \"팀 전체포지션선수상대 팀이번 경기\" 93x39",
+    "input \"\" 174x42",
+    "select \"없음리시브공격서브블로킹디그훈련량소통\" 77x39",
+    "select \"강조피함제한\" 65x39",
+    "label \"이번 경기에만 적용 (일회성 지시)\" 728x22",
+    "label \"비공개 메모 (나만 보기, 자료에 쓰지 않음\" 728x22"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 23,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "16px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 728,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "t768",
+   "screen": "director-10-proposals",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "label \"이 사유를 다음 업무에도 적용 (지속 선호로\" 728x22",
+    "summary \"버전 및 무결성 기록\" 728x25"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 23,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "16px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "16px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 728,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "t768",
+   "screen": "director-11-profile",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 6,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "16px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 728,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 2
+  },
+  {
+   "viewport": "t768",
+   "screen": "director-12-chat",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "input \"\" 174x42"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 6,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "16px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 728,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "t768",
+   "screen": "coach-01-home",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 20,
+   "svg_text_min_px": 16,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "19px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "13px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 728,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 3
+  },
+  {
+   "viewport": "t768",
+   "screen": "coach-02-work-review",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "select \"완료일부미완료필요 없어짐\" 105x39",
+    "input \"\" 174x42"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 56,
+   "svg_text_min_px": 16,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "19px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "16px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 728,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "t768",
+   "screen": "coach-03-squad-graph",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "select \"리시브 정확률리시브 효율(정확+양호)리시브 \" 172x39"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 16,
+   "svg_text_min_px": 8,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "16px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 728,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "t768",
+   "screen": "player-01-home",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "input \"\" 174x42"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 16,
+   "svg_text_min_px": 16,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "19px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "13px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 728,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "t768",
+   "screen": "player-02-my-skills",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 31,
+   "svg_text_min_px": 16,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 728,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "t768",
+   "screen": "player-03-games",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "input \"\" 174x42"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 16,
+   "svg_text_min_px": 16,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "19px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": {
+    "size": "14px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 728,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "t768",
+   "screen": "player-04-training",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 5,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 728,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "t768",
+   "screen": "player-05-schedule",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 6,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 728,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "t768",
+   "screen": "player-06-staff",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "input \"\" 174x42",
+    "label \"답이 없으면 코치에게 질문 전달\" 728x22"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 6,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 728,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "t768",
+   "screen": "director-01-home-light",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 20,
+   "svg_text_min_px": 16,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "19px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "13px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 728,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 3
+  },
+  {
+   "viewport": "t768",
+   "screen": "player-01-home-light",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "input \"\" 174x42"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 16,
+   "svg_text_min_px": 16,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "19px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "13px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 728,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "t1024",
+   "screen": "login",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": true,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [],
+   "overlap_count": 0,
+   "tiny_text_count": 5,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": null,
+   "h3": null,
+   "ko_text": null,
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 984,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "t1024",
+   "screen": "director-01-home",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 20,
+   "svg_text_min_px": 11,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "19px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "13px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 984,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 3
+  },
+  {
+   "viewport": "t1024",
+   "screen": "director-02-squad-player",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "input \"\" 174x42",
+    "select \"없음리시브 효율(정확+양호)리시브 범실률공격\" 172x39"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 46,
+   "svg_text_min_px": 15,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "16px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "16px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 984,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "t1024",
+   "screen": "director-03-squad-graph",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "select \"리시브 정확률리시브 효율(정확+양호)리시브 \" 172x39"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 16,
+   "svg_text_min_px": 11,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "16px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 984,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "t1024",
+   "screen": "director-04-games",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "input \"\" 174x42",
+    "select \"1일 뒤2일 뒤3일 뒤5일 뒤7일 뒤\" 77x39"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 17,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "16px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 984,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "t1024",
+   "screen": "director-05-live",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "select \"미지정홈 (점수판 왼쪽)원정 (점수판 오른쪽\" 155x39",
+    "label \"이 관찰을 복기·추가 근거 수집 과제로 검토\" 984x22",
+    "summary \"관찰 · 객관적 통계 · Agent 실행 기\" 610x25"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 18,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "16px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "16px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 984,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "t1024",
+   "screen": "director-06-training",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "input \"\" 174x42"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 5,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 984,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "t1024",
+   "screen": "director-07-schedule",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 17,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 984,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "t1024",
+   "screen": "director-08-work-review",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "select \"완료일부미완료필요 없어짐\" 105x39",
+    "input \"\" 174x42"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 56,
+   "svg_text_min_px": 16,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "19px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "16px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 984,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 5
+  },
+  {
+   "viewport": "t1024",
+   "screen": "director-09-knowledge",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "select \"감독 철학지도 방식선수 메모팀 원칙상대 분석\" 93x39",
+    "select \"팀 전체포지션선수상대 팀이번 경기\" 93x39",
+    "input \"\" 174x42",
+    "select \"없음리시브공격서브블로킹디그훈련량소통\" 77x39",
+    "select \"강조피함제한\" 65x39",
+    "label \"이번 경기에만 적용 (일회성 지시)\" 984x22",
+    "label \"비공개 메모 (나만 보기, 자료에 쓰지 않음\" 984x22"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 23,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "16px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 984,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "t1024",
+   "screen": "director-10-proposals",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "label \"이 사유를 다음 업무에도 적용 (지속 선호로\" 984x22",
+    "summary \"버전 및 무결성 기록\" 984x25"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 23,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "16px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "16px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 984,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "t1024",
+   "screen": "director-11-profile",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 6,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "16px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 984,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 2
+  },
+  {
+   "viewport": "t1024",
+   "screen": "director-12-chat",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "input \"\" 174x42"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 6,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "16px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 984,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "t1024",
+   "screen": "coach-01-home",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 20,
+   "svg_text_min_px": 11,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "19px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "13px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 984,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 3
+  },
+  {
+   "viewport": "t1024",
+   "screen": "coach-02-work-review",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "select \"완료일부미완료필요 없어짐\" 105x39",
+    "input \"\" 174x42"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 56,
+   "svg_text_min_px": 16,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "19px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "16px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 984,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "t1024",
+   "screen": "coach-03-squad-graph",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "select \"리시브 정확률리시브 효율(정확+양호)리시브 \" 172x39"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 16,
+   "svg_text_min_px": 11,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "16px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 984,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "t1024",
+   "screen": "player-01-home",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "input \"\" 174x42"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 16,
+   "svg_text_min_px": 16,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "19px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "13px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 984,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "t1024",
+   "screen": "player-02-my-skills",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 31,
+   "svg_text_min_px": 16,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 984,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "t1024",
+   "screen": "player-03-games",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "input \"\" 174x42"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 16,
+   "svg_text_min_px": 16,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "19px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": {
+    "size": "14px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 984,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "t1024",
+   "screen": "player-04-training",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 5,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 984,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "t1024",
+   "screen": "player-05-schedule",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 6,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 984,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "t1024",
+   "screen": "player-06-staff",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "input \"\" 174x42",
+    "label \"답이 없으면 코치에게 질문 전달\" 984x22"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 6,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 984,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "t1024",
+   "screen": "director-01-home-light",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 20,
+   "svg_text_min_px": 11,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "19px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "13px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 984,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 3
+  },
+  {
+   "viewport": "t1024",
+   "screen": "player-01-home-light",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "input \"\" 174x42"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 16,
+   "svg_text_min_px": 16,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "19px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "13px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 984,
+    "left": 20,
+    "right_gap": 20
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "d1440",
+   "screen": "login",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": true,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [],
+   "overlap_count": 0,
+   "tiny_text_count": 5,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": null,
+   "h3": null,
+   "ko_text": null,
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 1320,
+    "left": 60,
+    "right_gap": 60
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "d1440",
+   "screen": "director-01-home",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 20,
+   "svg_text_min_px": 16,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "19px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "13px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 1320,
+    "left": 60,
+    "right_gap": 60
+   },
+   "primary_buttons": 3
+  },
+  {
+   "viewport": "d1440",
+   "screen": "director-02-squad-player",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "input \"\" 174x42",
+    "select \"없음리시브 효율(정확+양호)리시브 범실률공격\" 172x39"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 46,
+   "svg_text_min_px": 16,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "16px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "16px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 1320,
+    "left": 60,
+    "right_gap": 60
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "d1440",
+   "screen": "director-03-squad-graph",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "select \"리시브 정확률리시브 효율(정확+양호)리시브 \" 172x39"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 16,
+   "svg_text_min_px": 10,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "16px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 1320,
+    "left": 60,
+    "right_gap": 60
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "d1440",
+   "screen": "director-04-games",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "input \"\" 174x42",
+    "select \"1일 뒤2일 뒤3일 뒤5일 뒤7일 뒤\" 77x39"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 17,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "16px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 1320,
+    "left": 60,
+    "right_gap": 60
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "d1440",
+   "screen": "director-05-live",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "select \"미지정홈 (점수판 왼쪽)원정 (점수판 오른쪽\" 155x39",
+    "label \"이 관찰을 복기·추가 근거 수집 과제로 검토\" 1320x22",
+    "summary \"관찰 · 객관적 통계 · Agent 실행 기\" 834x25"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 18,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "16px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "16px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 1320,
+    "left": 60,
+    "right_gap": 60
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "d1440",
+   "screen": "director-06-training",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "input \"\" 174x42"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 5,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 1320,
+    "left": 60,
+    "right_gap": 60
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "d1440",
+   "screen": "director-07-schedule",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 17,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 1320,
+    "left": 60,
+    "right_gap": 60
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "d1440",
+   "screen": "director-08-work-review",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "select \"완료일부미완료필요 없어짐\" 105x39",
+    "input \"\" 174x42"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 56,
+   "svg_text_min_px": 16,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "19px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "16px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 1320,
+    "left": 60,
+    "right_gap": 60
+   },
+   "primary_buttons": 5
+  },
+  {
+   "viewport": "d1440",
+   "screen": "director-09-knowledge",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "select \"감독 철학지도 방식선수 메모팀 원칙상대 분석\" 93x39",
+    "select \"팀 전체포지션선수상대 팀이번 경기\" 93x39",
+    "input \"\" 174x42",
+    "select \"없음리시브공격서브블로킹디그훈련량소통\" 77x39",
+    "select \"강조피함제한\" 65x39",
+    "label \"이번 경기에만 적용 (일회성 지시)\" 1320x22",
+    "label \"비공개 메모 (나만 보기, 자료에 쓰지 않음\" 1320x22"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 23,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "16px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 1320,
+    "left": 60,
+    "right_gap": 60
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "d1440",
+   "screen": "director-10-proposals",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "label \"이 사유를 다음 업무에도 적용 (지속 선호로\" 1320x22",
+    "summary \"버전 및 무결성 기록\" 1320x25"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 23,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "16px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "16px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 1320,
+    "left": 60,
+    "right_gap": 60
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "d1440",
+   "screen": "director-11-profile",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 6,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "16px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 1320,
+    "left": 60,
+    "right_gap": 60
+   },
+   "primary_buttons": 2
+  },
+  {
+   "viewport": "d1440",
+   "screen": "director-12-chat",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "input \"\" 174x42"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 6,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "16px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 1320,
+    "left": 60,
+    "right_gap": 60
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "d1440",
+   "screen": "coach-01-home",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 20,
+   "svg_text_min_px": 16,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "19px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "13px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 1320,
+    "left": 60,
+    "right_gap": 60
+   },
+   "primary_buttons": 3
+  },
+  {
+   "viewport": "d1440",
+   "screen": "coach-02-work-review",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "select \"완료일부미완료필요 없어짐\" 105x39",
+    "input \"\" 174x42"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 56,
+   "svg_text_min_px": 16,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "19px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "16px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 1320,
+    "left": 60,
+    "right_gap": 60
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "d1440",
+   "screen": "coach-03-squad-graph",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "select \"리시브 정확률리시브 효율(정확+양호)리시브 \" 172x39"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 16,
+   "svg_text_min_px": 10,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "16px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 1320,
+    "left": 60,
+    "right_gap": 60
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "d1440",
+   "screen": "player-01-home",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "input \"\" 174x42"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 16,
+   "svg_text_min_px": 16,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "19px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "13px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 1320,
+    "left": 60,
+    "right_gap": 60
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "d1440",
+   "screen": "player-02-my-skills",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 31,
+   "svg_text_min_px": 16,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 1320,
+    "left": 60,
+    "right_gap": 60
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "d1440",
+   "screen": "player-03-games",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "input \"\" 174x42"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 16,
+   "svg_text_min_px": 16,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "19px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": {
+    "size": "14px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 1320,
+    "left": 60,
+    "right_gap": 60
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "d1440",
+   "screen": "player-04-training",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 5,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 1320,
+    "left": 60,
+    "right_gap": 60
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "d1440",
+   "screen": "player-05-schedule",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 6,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 1320,
+    "left": 60,
+    "right_gap": 60
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "d1440",
+   "screen": "player-06-staff",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "input \"\" 174x42",
+    "label \"답이 없으면 코치에게 질문 전달\" 1320x22"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 6,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 1320,
+    "left": 60,
+    "right_gap": 60
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "d1440",
+   "screen": "director-01-home-light",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 20,
+   "svg_text_min_px": 16,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "19px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "13px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 1320,
+    "left": 60,
+    "right_gap": 60
+   },
+   "primary_buttons": 3
+  },
+  {
+   "viewport": "d1440",
+   "screen": "player-01-home-light",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "input \"\" 174x42"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 16,
+   "svg_text_min_px": 16,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "19px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "13px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 1320,
+    "left": 60,
+    "right_gap": 60
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "d1920",
+   "screen": "login",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": true,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [],
+   "overlap_count": 0,
+   "tiny_text_count": 5,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": null,
+   "h3": null,
+   "ko_text": null,
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 1320,
+    "left": 300,
+    "right_gap": 300
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "d1920",
+   "screen": "director-01-home",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 20,
+   "svg_text_min_px": 16,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "19px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "13px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 1320,
+    "left": 300,
+    "right_gap": 300
+   },
+   "primary_buttons": 3
+  },
+  {
+   "viewport": "d1920",
+   "screen": "director-02-squad-player",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "input \"\" 174x42",
+    "select \"없음리시브 효율(정확+양호)리시브 범실률공격\" 172x39"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 46,
+   "svg_text_min_px": 16,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "16px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "16px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 1320,
+    "left": 300,
+    "right_gap": 300
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "d1920",
+   "screen": "director-03-squad-graph",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "select \"리시브 정확률리시브 효율(정확+양호)리시브 \" 172x39"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 16,
+   "svg_text_min_px": 10,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "16px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 1320,
+    "left": 300,
+    "right_gap": 300
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "d1920",
+   "screen": "director-04-games",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "input \"\" 174x42",
+    "select \"1일 뒤2일 뒤3일 뒤5일 뒤7일 뒤\" 77x39"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 17,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "16px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 1320,
+    "left": 300,
+    "right_gap": 300
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "d1920",
+   "screen": "director-05-live",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "select \"미지정홈 (점수판 왼쪽)원정 (점수판 오른쪽\" 155x39",
+    "label \"이 관찰을 복기·추가 근거 수집 과제로 검토\" 1320x22",
+    "summary \"관찰 · 객관적 통계 · Agent 실행 기\" 834x25"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 18,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "16px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "16px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 1320,
+    "left": 300,
+    "right_gap": 300
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "d1920",
+   "screen": "director-06-training",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "input \"\" 174x42"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 5,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 1320,
+    "left": 300,
+    "right_gap": 300
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "d1920",
+   "screen": "director-07-schedule",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 17,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 1320,
+    "left": 300,
+    "right_gap": 300
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "d1920",
+   "screen": "director-08-work-review",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "select \"완료일부미완료필요 없어짐\" 105x39",
+    "input \"\" 174x42"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 56,
+   "svg_text_min_px": 16,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "19px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "16px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 1320,
+    "left": 300,
+    "right_gap": 300
+   },
+   "primary_buttons": 5
+  },
+  {
+   "viewport": "d1920",
+   "screen": "director-09-knowledge",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "select \"감독 철학지도 방식선수 메모팀 원칙상대 분석\" 93x39",
+    "select \"팀 전체포지션선수상대 팀이번 경기\" 93x39",
+    "input \"\" 174x42",
+    "select \"없음리시브공격서브블로킹디그훈련량소통\" 77x39",
+    "select \"강조피함제한\" 65x39",
+    "label \"이번 경기에만 적용 (일회성 지시)\" 1320x22",
+    "label \"비공개 메모 (나만 보기, 자료에 쓰지 않음\" 1320x22"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 23,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "16px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 1320,
+    "left": 300,
+    "right_gap": 300
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "d1920",
+   "screen": "director-10-proposals",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "label \"이 사유를 다음 업무에도 적용 (지속 선호로\" 1320x22",
+    "summary \"버전 및 무결성 기록\" 1320x25"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 23,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "16px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "16px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 1320,
+    "left": 300,
+    "right_gap": 300
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "d1920",
+   "screen": "director-11-profile",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 6,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "16px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 1320,
+    "left": 300,
+    "right_gap": 300
+   },
+   "primary_buttons": 2
+  },
+  {
+   "viewport": "d1920",
+   "screen": "director-12-chat",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "input \"\" 174x42"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 6,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "16px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 1320,
+    "left": 300,
+    "right_gap": 300
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "d1920",
+   "screen": "coach-01-home",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 20,
+   "svg_text_min_px": 16,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "19px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "13px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 1320,
+    "left": 300,
+    "right_gap": 300
+   },
+   "primary_buttons": 3
+  },
+  {
+   "viewport": "d1920",
+   "screen": "coach-02-work-review",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "select \"완료일부미완료필요 없어짐\" 105x39",
+    "input \"\" 174x42"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 56,
+   "svg_text_min_px": 16,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "19px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "16px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 1320,
+    "left": 300,
+    "right_gap": 300
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "d1920",
+   "screen": "coach-03-squad-graph",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "select \"리시브 정확률리시브 효율(정확+양호)리시브 \" 172x39"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 16,
+   "svg_text_min_px": 10,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "16px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 1320,
+    "left": 300,
+    "right_gap": 300
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "d1920",
+   "screen": "player-01-home",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "input \"\" 174x42"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 16,
+   "svg_text_min_px": 16,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "19px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "13px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 1320,
+    "left": 300,
+    "right_gap": 300
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "d1920",
+   "screen": "player-02-my-skills",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 31,
+   "svg_text_min_px": 16,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 1320,
+    "left": 300,
+    "right_gap": 300
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "d1920",
+   "screen": "player-03-games",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "input \"\" 174x42"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 16,
+   "svg_text_min_px": 16,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "19px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": {
+    "size": "14px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 1320,
+    "left": 300,
+    "right_gap": 300
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "d1920",
+   "screen": "player-04-training",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 5,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 1320,
+    "left": 300,
+    "right_gap": 300
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "d1920",
+   "screen": "player-05-schedule",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 6,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 1320,
+    "left": 300,
+    "right_gap": 300
+   },
+   "primary_buttons": 0
+  },
+  {
+   "viewport": "d1920",
+   "screen": "player-06-staff",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "input \"\" 174x42",
+    "label \"답이 없으면 코치에게 질문 전달\" 1320x22"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 6,
+   "svg_text_min_px": null,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": null,
+   "ko_text": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "figure": null,
+   "number_only": null,
+   "content": {
+    "width": 1320,
+    "left": 300,
+    "right_gap": 300
+   },
+   "primary_buttons": 1
+  },
+  {
+   "viewport": "d1920",
+   "screen": "director-01-home-light",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 20,
+   "svg_text_min_px": 16,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "19px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "13px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 1320,
+    "left": 300,
+    "right_gap": 300
+   },
+   "primary_buttons": 3
+  },
+  {
+   "viewport": "d1920",
+   "screen": "player-01-home-light",
+   "checks": {
+    "no_horizontal_overflow": true,
+    "no_overlapping_controls": true,
+    "touch_targets_44": false,
+    "no_text_under_14px": false
+   },
+   "passed": false,
+   "overflow_px": 0,
+   "small_targets": [
+    "button \"홈\" 22x51",
+    "button \"경기\" 36x51",
+    "button \"훈련\" 36x51",
+    "button \"일정\" 36x51",
+    "input \"\" 174x42"
+   ],
+   "overlap_count": 0,
+   "tiny_text_count": 16,
+   "svg_text_min_px": 16,
+   "title": {
+    "size": "30px",
+    "weight": "700",
+    "letterSpacing": "-0.6px"
+   },
+   "h2": {
+    "size": "20px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "h3": {
+    "size": "19px",
+    "weight": "700",
+    "letterSpacing": "normal"
+   },
+   "ko_text": {
+    "size": "13px",
+    "weight": "400",
+    "letterSpacing": "normal"
+   },
+   "figure": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "number_only": {
+    "size": "20px",
+    "weight": "600",
+    "letterSpacing": "normal"
+   },
+   "content": {
+    "width": 1320,
+    "left": 300,
+    "right_gap": 300
+   },
+   "primary_buttons": 1
+  }
+ ]
+}

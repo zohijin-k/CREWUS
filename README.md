@@ -62,6 +62,18 @@ OLLAMA_HOST=127.0.0.1:11435 .venv/bin/python -m scripts.hackathon_prep_eval --mo
 - 화면은 headless Chrome의 모바일·태블릿·데스크톱 크기로 점검했다. 실제 기기와 보조 기술은 점검하지 않았다.
 - 로컬 8B 모델은 판단 한 건에 수십 초가 걸린다.
 
+## 화면 디자인 정리 (2026-12-13)
+
+[디자인 토큰과 공통 컴포넌트](docs/product/design-system.md) · 점검 기록 `docs/evaluation/ui-refine/`
+
+기능·API·권한·메뉴는 그대로 두고 화면만 정리했다. 1200px 격자, 4px 여백 단위, 28/20/16/14px 글자 체계, Staff Black·Surface `#242424`·Divider `#363636`·Power Blue 토큰을 쓴다. 스태프 홈은 다음 경기와 준비 현황, 선수 홈은 개인 기량 그래프를 맨 위에 둔다. 상태가 바뀌어도 요소의 위치와 크기가 변하지 않는다.
+
+```sh
+.venv/bin/python -m crewus.server --demo --port 8787                 # 로컬 미리보기 (모델 없이 화면 확인) → http://127.0.0.1:8787
+.venv/bin/python -m scripts.ui_review --label after                  # 6개 화면 크기 × 3역할 화면 점검 → artifacts/ui-refine/after
+.venv/bin/python -m scripts.ui_review --compare                      # artifacts/ui-refine/compare.html (전후 비교)
+```
+
 ## Phase 4 (기록 보존)
 
 [Phase 4 보고서](docs/phase4-report.md) · [ADR 0005](docs/adr/0005-phase4-analysis-engine-and-judgment.md)

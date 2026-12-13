@@ -8,13 +8,16 @@ WEB = Path(__file__).resolve().parents[1] / 'crewus/web'
 
 def themes():
     css = (WEB / 'tokens.css').read_text()
-    blocks = {}
+    blocks, shared = {}, {}
     for selector, body in re.findall(r'([^{}]+)\{([^{}]*)\}', re.sub(r'/\*.*?\*/', '', css, flags=re.S)):
         tokens = dict(re.findall(r'--([\w-]+):\s*([^;]+);', body))
         if 'data-theme=light' in selector:
             blocks['light'] = tokens
         elif 'data-theme=dark' in selector:
             blocks['dark'] = tokens
+        elif selector.strip() == ':root':
+            shared.update(tokens)
+    blocks['dark'] = {**shared, **blocks['dark']}
     blocks['light'] = {**blocks['dark'], **blocks['light']}
     return blocks
 
@@ -32,7 +35,7 @@ class TokenTests(unittest.TestCase):
     def test_confirmed_brand_values(self):
         t = themes()
         self.assertEqual(t['dark']['brand-power-blue'], '#00B4FF')
-        expected_dark = {'color-sidebar': '#141414', 'color-bg': '#181818', 'color-surface': '#222222', 'color-divider': '#303030',
+        expected_dark = {'color-sidebar': '#141414', 'color-bg': '#181818', 'color-surface': '#242424', 'color-divider': '#363636',
                          'color-text': '#F5F5F5', 'color-text-secondary': '#A0A0A0', 'color-accent': '#00B4FF'}
         expected_light = {'color-bg': '#FFFFFF', 'color-surface': '#F7F7F7', 'color-divider': '#EAEAEA', 'color-text': '#181818',
                           'color-text-secondary': '#737373', 'color-accent': '#00B4FF'}
@@ -40,6 +43,14 @@ class TokenTests(unittest.TestCase):
             self.assertEqual(t['dark'][k], v, k)
         for k, v in expected_light.items():
             self.assertEqual(t['light'][k], v, k)
+
+    def test_layout_and_type_scale(self):
+        t = themes()['dark']
+        self.assertEqual([t[f'space-{n}'] for n in (1, 2, 3, 4, 6, 8, 10, 12)], ['4px', '8px', '12px', '16px', '24px', '32px', '40px', '48px'])
+        self.assertEqual(t['content-max'], '1200px')
+        self.assertEqual((t['fs-page'], t['fw-page'], t['fs-section'], t['fw-section'], t['fs-card'], t['fw-card']), ('28px', '700', '20px', '600', '16px', '600'))
+        self.assertEqual((t['fs-body'], t['fs-small'], t['ls-ko']), ('16px', '14px', '0.05em'))
+        self.assertEqual(t['control-h'], '44px')
 
     def test_contrast(self):
         for name, t in themes().items():
